@@ -1,0 +1,28 @@
+name: wildfire-v2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas>=2.2
+  - scipy
+  - xarray>=2024.6
+  - dask
+  - netcdf4
+  - h5netcdf
+  - cftime
+  - s3fs            # read NEX-GDDP-CMIP6 straight from AWS
+  - pyyaml
+  - geopandas       # fire records, state / ecoregion masks
+  - pyogrio
+  - regionmask
+  - scikit-learn>=1.4
+  - shap
+  - joblib
+  - matplotlib
+  - cartopy         # maps
+  - jupyterlab
+  - pytest
+  - pip
+  - pip:
+      - -e .

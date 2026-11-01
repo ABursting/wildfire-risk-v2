@@ -1,0 +1,15 @@
+# Comparison region: the v1 study area (12 states), rerun with the v2 pipeline.
+region:
+  name: southeast
+  label: Southeastern US
+  lat: [24.0, 37.0]
+  lon: [-95.0, -75.0]
+  mask: none
+  subregions: []
+
+features:
+  offshore_wind: false
+
+labels:
+  # Prescribed burning is very common here; excluding it matters more than in CA.
+  exclude_causes: [prescribed, debris_burning]

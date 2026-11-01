@@ -1,0 +1,55 @@
+# Shared settings for every region. A region file (config/regions/*.yaml)
+# is layered on top of this one; any key it sets wins.
+
+project:
+  name: wildfire-risk-v2
+  version: "2.0.0-dev"
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  models: models
+  figures: figures
+
+climate:
+  # NASA NEX-GDDP-CMIP6: daily, 0.25 deg, bias-corrected, public on AWS (no login).
+  source: nex-gddp-cmip6
+  s3_bucket: s3://nex-gddp-cmip6/NEX-GDDP-CMIP6
+  member: r1i1p1f1
+  # Start with the v1 model so results are comparable; add more in Milestone 6.
+  models: [MPI-ESM1-2-HR]
+  scenarios: [historical, ssp245, ssp585]
+  variables: [tasmax, pr, huss, hurs, sfcWind]
+
+reference:
+  # gridMET: ~4 km daily observed surface weather for CONUS, includes VPD and ERC.
+  source: gridmet
+  variables: [tmmx, pr, vpd, vs, rmin, erc]
+
+periods:
+  baseline: [1991, 2020]       # climatology for anomalies and change maps
+  train: [2001, 2015]          # FPA-FOD labels end in 2020
+  validate: [2016, 2020]
+  future_windows:
+    mid_century: [2041, 2070]
+    late_century: [2071, 2100]
+
+features:
+  dry_day_threshold_mm: 1.0    # one threshold everywhere (v1 bug #5)
+  dry_streak_cap_days: 120
+  rolling_windows_days: [7, 30]
+  antecedent_precip_months: 6  # prior wet-season rain -> fine fuel (grass) load
+
+labels:
+  source: fpa-fod              # observed ignitions, 1992-2020
+  # Options: any_fire | large_fire (>= min_size_acres)
+  target: large_fire
+  min_size_acres: 100
+  exclude_causes: [prescribed]  # revisit per region; keep a cause-split variant
+
+model:
+  random_state: 42
+  calibration: sigmoid
+  primary: random_forest
+  cross_check: logistic_regression

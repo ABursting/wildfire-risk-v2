@@ -1,0 +1,47 @@
+# v2 plan
+
+Each milestone is sized for one agent session (local or cloud) and ends with a **pull request** that the project owner reviews before the next one starts. Every PR description must include: what changed, the audit output (shapes, time ranges, NaN %, units), metric changes from the previous milestone, and a plain-English summary.
+
+Status key: ☐ not started · ◐ in progress · ☑ merged
+
+## ☑ Milestone 0: Repository skeleton
+Config files for both regions, package layout, environment, tests, README, legacy v1 material.
+
+## ☐ Milestone 1: Data acquisition
+- `src/wildfire/download.py` and `scripts/download.py --region california`.
+- NEX-GDDP-CMIP6 for MPI-ESM1-2-HR, `historical` (1991–2014) + `ssp245` / `ssp585` (2015–2100), variables `tasmax, pr, huss, hurs, sfcWind`. Read from S3 lazily and **subset to the region before saving**; never keep global files. Verify the exact S3 key layout and file versions (some files have `_v1.1` / `_v2.0` suffixes) before writing the downloader.
+- gridMET 1991–2020 for the region: `tmmx, pr, vpd, vs, rmin, erc`, regridded to the NEX-GDDP 0.25° grid.
+- FPA-FOD 6th edition (RDS-2013-0009.6) for the national point file, plus CAL FIRE FRAP perimeters for California.
+- State and ecoregion boundary files for masking.
+- Downloads must be resumable and idempotent (skip existing, verified files). Log total size. **Stop and report before downloading more than 20 GB in total.**
+- Run for both regions. Deliverable: an audit report per dataset.
+
+## ☐ Milestone 2: Features
+- `src/wildfire/features.py`: VPD (from gridMET directly; from tasmax + huss/hurs for CMIP6, documenting the formula), rolling 7/30-day means and sums, dry streak (1 mm threshold, stored as float days), antecedent wet-season precipitation, monthly wind p95, and offshore-wind indicator for California.
+- Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
+- Unit tests for each feature function on small synthetic arrays.
+
+## ☐ Milestone 3: Observed labels and baseline model
+- `src/wildfire/labels.py`: grid FPA-FOD ignitions to cell × day; `large_fire` (≥ `min_size_acres`) and `any_fire` variants; cause filtering per region config.
+- `src/wildfire/train.py`: temporal split (train 2001–2015, validate 2016–2020), random forest + logistic regression, sigmoid calibration, saved with joblib.
+- **Benchmark:** gridMET ERC percentile alone as a predictor. The ML model must be compared against it.
+- Metrics: ROC-AUC, PR-AUC (report the base rate), Brier score, reliability curves. Expect much lower scores than v1's proxy-label results; that is the honest number.
+- Run both regions.
+
+## ☐ Milestone 4: Validation and interpretation
+- Spatial-block cross-validation in addition to the temporal split.
+- Permutation importance and SHAP; check effect directions are physical (higher VPD → higher risk).
+- California vs Southeast comparison: which features matter in each, and how strongly does climate explain fire in each region?
+
+## ☐ Milestone 5: Projections
+- Score 2021–2100 under ssp245 and ssp585.
+- Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
+- Show projected VPD change alongside projected risk change.
+
+## ☐ Milestone 6: Ensemble and uncertainty
+- Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.
+
+## ☐ Milestone 7: Portfolio polish
+- README results section with key figures and an honest limitations section.
+- Optional: an interactive map (Streamlit or a static web map).
+- Final pass on docs/AI_PROCESS.md.

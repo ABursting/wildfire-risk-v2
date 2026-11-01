@@ -1,0 +1,14 @@
+# Primary study region.
+region:
+  name: california
+  label: California
+  # Bounding box; cells outside the state are masked using the state boundary.
+  lat: [32.5, 42.0]
+  lon: [-124.5, -114.0]
+  mask: state_boundary
+  # Report results separately for ecoregions with different fire regimes.
+  subregions: [forest, shrub_grass]
+
+features:
+  # Diablo / Santa Ana offshore wind events drive many fall fires.
+  offshore_wind: true
