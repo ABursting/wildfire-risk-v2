@@ -12,6 +12,7 @@ Sources and choices are documented in docs/DATA_DECISIONS.md.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import logging
@@ -125,6 +126,12 @@ def is_verified(path: Path) -> bool:
 
 
 _thread_local = threading.local()
+
+# The HDF5/netCDF C libraries are not thread-safe: opening or writing NetCDF files from
+# several threads at once segfaults (seen in the first test run). Downloads stay parallel;
+# all NetCDF reads/writes go through this lock.
+NETCDF_LOCK = threading.Lock()
+CFTIME = xr.coders.CFDatetimeCoder(use_cftime=True)
 
 
 def _session():
@@ -271,7 +278,8 @@ def pick_latest_versions(keys: list[str]) -> dict[int, str | None]:
     return {y: v for y, (_, v) in best.items()}
 
 
-def s3_list_keys(https_base: str, prefix: str) -> list[str]:
+@functools.lru_cache(maxsize=None)
+def s3_list_keys(https_base: str, prefix: str) -> tuple[str, ...]:
     """List object keys under ``prefix`` with anonymous S3 ListObjectsV2 over HTTPS."""
     bucket_url = https_base.split("/NEX-GDDP-CMIP6")[0] + "/"
     keys, token = [], None
@@ -284,7 +292,7 @@ def s3_list_keys(https_base: str, prefix: str) -> list[str]:
         keys += re.findall(r"<Key>([^<]+)</Key>", r.text)
         m = re.search(r"<NextContinuationToken>([^<]+)<", r.text)
         if not m:
-            return keys
+            return tuple(keys)
         token = m.group(1)
 
 
@@ -323,7 +331,7 @@ def validate_daily(da: xr.DataArray, year: int) -> None:
     n = len(times)
     if n not in expected_days(times):
         raise ValueError(f"{da.name} {year}: {n} time steps (expected {sorted(expected_days(times))})")
-    years = {t.year for t in pd.Index(times)} if not hasattr(times[0], "calendar") else {t.year for t in times}
+    years = {t.year for t in times}  # opened with use_cftime=True, so these are cftime dates
     if years != {year}:
         raise ValueError(f"{da.name}: time steps outside {year}: {sorted(years)}")
     all_nan_days = int(da.isnull().all(dim=("lat", "lon")).sum())
@@ -355,14 +363,15 @@ def fetch_nex_year(config: dict, model: dict, scenario: str, var: str, year: int
             budget.check(3e8)
             transferred, method = http_get(url, tmp_file, budget), "s3_full_file"
 
-        with xr.open_dataset(tmp_file, use_cftime=True) as ds:
-            sub = crop_to_grid(ds[[var]], config["region"]).load()
-        validate_daily(sub[var], year)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        enc = {var: {"zlib": True, "complevel": 4, "dtype": "float32"}}
-        sub.attrs.update(source_url=url, access_method=method, nex_version=version or "1.0")
-        sub.to_netcdf(dest, encoding=enc)
-        sub.close()
+        with NETCDF_LOCK:
+            with xr.open_dataset(tmp_file, decode_times=CFTIME) as ds:
+                sub = crop_to_grid(ds[[var]], config["region"]).load()
+            validate_daily(sub[var], year)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            enc = {var: {"zlib": True, "complevel": 4, "dtype": "float32"}}
+            sub.attrs.update(source_url=url, access_method=method, nex_version=version or "1.0")
+            sub.to_netcdf(dest, encoding=enc)
+            sub.close()
 
     write_sidecar(dest, dataset="nex_gddp_cmip6", model=model["name"], member=model["member"],
                   scenario=scenario, variable=var, year=year, version=version or "1.0",
@@ -429,12 +438,19 @@ def fetch_gridmet_year(configs: list[dict], year: int, budget: Budget) -> list[P
                 if is_verified(dest):
                     continue
                 g_lat, g_lon = region_grid(config["region"])
-                lat, lon = da["lat"].values, da["lon"].values
+                # Crop the national grid to the region (plus half a cell) before loading it,
+                # so only the region's values are ever read into memory.
+                h = GRID_RES / 2
+                iy = np.flatnonzero((da["lat"].values >= g_lat[0] - h) & (da["lat"].values < g_lat[-1] + h))
+                ix = np.flatnonzero((da["lon"].values >= g_lon[0] - h) & (da["lon"].values < g_lon[-1] + h))
+                sub = da.isel(lat=iy, lon=ix)
+                lat, lon = sub["lat"].values, sub["lon"].values
                 if var == "th":
-                    out = wind_direction_mean(speed.values, da.values, lat, lon, g_lat, g_lon)
+                    spd = speed.isel(lat=iy, lon=ix).values
+                    out = wind_direction_mean(spd, sub.values, lat, lon, g_lat, g_lon)
                     units = "degrees_from_north (vector mean, speed-weighted)"
                 else:
-                    out = block_mean(da.values, lat, lon, g_lat, g_lon)
+                    out = block_mean(sub.values, lat, lon, g_lat, g_lon)
                     units = da.attrs.get("units", "")
                 time_name = "day" if "day" in da.dims else "time"
                 res = xr.Dataset(
@@ -624,10 +640,11 @@ def fetch_boundaries(configs: list[dict], budget: Budget) -> list[Path]:
 def build_manifest(config: dict) -> Path:
     """One row per saved file (from its sidecar): what, where from, size, checksum."""
     raw = config["paths"]["raw"]
-    rows = [json.loads(p.read_text()) | {"path": str(p.with_suffix("").relative_to(raw)).removesuffix("")}
-            for p in sorted(raw.rglob("*.json")) if p.name != "_transfer_ledger.json"]
-    for row in rows:
-        row["path"] = str((Path(row["path"]).parent / row["file"]))
+    rows = []
+    for side in sorted(raw.rglob("*.json")):
+        meta = json.loads(side.read_text())
+        meta["path"] = str((side.parent / meta["file"]).relative_to(raw))
+        rows.append(meta)
     out = REPO_ROOT / config["storage"]["manifest_dir"] / f"{config['region']['name']}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out, index=False)
@@ -648,7 +665,7 @@ def summarize(values: np.ndarray, max_sample: int = 20_000_000, seed: int = 0) -
 
 
 def audit_netcdf_group(paths: list[Path], var: str) -> dict:
-    with xr.open_mfdataset(paths, combine="by_coords", use_cftime=True) as ds:
+    with xr.open_mfdataset(paths, combine="by_coords", decode_times=CFTIME) as ds:
         da = ds[var]
         values = da.values
         t = ds["time"].values

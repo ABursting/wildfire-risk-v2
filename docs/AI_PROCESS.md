@@ -22,7 +22,7 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-10-30 | Switch from raw MPI-ESM1-2-HR (~100 km) to NEX-GDDP-CMIP6 (~25 km, bias-corrected) | Me, on agent recommendation | California terrain needs finer resolution; removes v1's bias-correction bugs; makes a multi-model ensemble easy |
 | 2026-10-30 | gridMET as the observed reference instead of ERA5-Land | Me, on agent recommendation | Higher resolution, includes VPD and ERC (a standard fire-danger benchmark), no account needed |
 | 2026-11-01 | Milestone-based plan; each milestone is a PR I review | Me | Keeps me as the decision-maker while agents run long jobs in the cloud |
-| 2026-11-02 | **PENDING owner confirmation.** Milestone 1a data decisions: NEX-GDDP-CMIP6 v2.0 via server-side subsetting; 6 models (ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 r3i1p1f1, MIROC6, + MRI-ESM2-0); `hurs` instead of `huss`; gridMET 1991–2024 as training predictors and ERC benchmark; FPA-FOD 7th ed., cell-day, ≥ 100 ac, all causes; train 1992–2014 / validate 2015–2019 / test 2020–2024; re-download per milestone with a manifest; download NEX futures only in Milestone 5 | Agent proposal (see docs/DATA_DECISIONS.md); owner's in-session answers recorded there, for the owner to confirm | Verified in the S3 bucket and with test downloads |
+| 2026-11-02 | **Confirmed by the owner in session (PR #1 approved; Option B download, offshore wind diagnostic only, Hugging Face storage, SE ecoregion grouping in Milestone 2, refit on all years before projecting).** Milestone 1a data decisions: NEX-GDDP-CMIP6 v2.0 via server-side subsetting; 6 models (ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 r3i1p1f1, MIROC6, + MRI-ESM2-0); `hurs` instead of `huss`; gridMET 1991–2024 as training predictors and ERC benchmark; FPA-FOD 7th ed., cell-day, ≥ 100 ac, all causes; train 1992–2014 / validate 2015–2019 / test 2020–2024; re-download per milestone with a manifest; download NEX futures only in Milestone 5 | Agent proposal (see docs/DATA_DECISIONS.md); owner's in-session answers recorded there, for the owner to confirm | Verified in the S3 bucket and with test downloads |
 
 ## Agent-side notes: Milestone 1a
 | Date | What happened | Caught by | Fix |
@@ -33,3 +33,10 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-11-02 | Found that a gridMET-trained model would be applied to NEX-GDDP data bias-corrected to a different reference (GMFD) | Agent, reading the NEX-GDDP v2 tech note | Proposed a quantile-mapping step to gridMET in Milestone 2 |
 | 2026-11-02 | First parse of the NIFC Preparedness Level spreadsheet counted 425 days per year: it was also reading the "days at each level" summary block under each month | Agent, from the impossible day count | Read only the contiguous day-1..31 block; 365/366 days per year, all values 1–5 |
 | 2026-11-02 | The PL spreadsheet is silently incomplete for 2023 (filled only Feb–May and Dec) | Agent, auditing coverage per year | Use NICC annual-report change dates for 2023–2024; cross-check an overlap year in Milestone 1 |
+
+## Agent-side notes: Milestone 1
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-02 | First real test run crashed (segmentation fault) when 4 threads opened NetCDF files at once. The HDF5/netCDF C libraries aren't thread-safe | Agent, from exit code 139 in the test run | Downloads stay parallel; NetCDF reads and writes go through one lock. Re-run resumed cleanly and skipped every verified file |
+| 2026-11-02 | Cross-checked the PL spreadsheet against the 2023 NICC report on the 145 days both cover | Agent | 0 disagreements; rebuilt 2023–2024 day counts match the reports' tables exactly |
+

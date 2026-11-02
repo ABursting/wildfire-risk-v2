@@ -90,11 +90,10 @@ labels:
 storage:
   # Disks don't persist between sessions: re-download per milestone from the public
   # sources, verified against a committed manifest; commit only small derived files.
-  # Owner chose a private Hugging Face dataset (2026-11-02). The repo id is read from the
-  # HF_DATASET_REPO environment variable (e.g. "<hf-user>/wildfire-risk-v2-data") and the
-  # write token from HF_TOKEN; neither is ever committed.
+  # Owner chose a private Hugging Face dataset (2026-11-02), licensed CC BY 4.0.
+  # The write token is read from the HF_TOKEN environment secret and is never committed.
   strategy: huggingface_dataset
-  hf_repo_env: HF_DATASET_REPO
+  hf_repo: ABurstin/wildfire-risk-v2-data
   hf_token_env: HF_TOKEN
   manifest_dir: data/manifest
   ledger: data/raw/_transfer_ledger.json   # running total of GB transferred, per milestone
