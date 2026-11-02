@@ -1,0 +1,73 @@
+# Project changelog
+
+A chronological record of how this project, its objectives and its working process have evolved. Newest entries go at the top. Each entry says **what changed**, **why**, and, where relevant, **who decided**.
+
+How this differs from the other docs:
+- `docs/AI_PROCESS.md` focuses on the split of work between me and the AI agents, and the mistakes caught.
+- `PLAN.md` holds the current plan, while this file records how the plan got there.
+- Git history records individual code changes.
+
+---
+
+## 2026-11-01: Product layer added; first cloud session launched
+**Objective shift.** Building the model alone is no longer enough to stand out, since AI tools make that much more accessible. The project goal grows from "a credible research model" to **"a research model delivered as a working public product"**: an interactive website, a live daily risk map, and the engineering that keeps them running.
+- Added a product layer to `PLAN.md`:
+  - CI and a one-command pipeline (ongoing)
+  - Milestone 8: live daily fire-weather risk via a nightly GitHub Action
+  - Milestone 9: interactive website on GitHub Pages
+  - Milestone 10: fire-season replay animation
+  - Milestone 11 (stretch): a Claude-powered "Ask the map" chat
+- Portfolio polish moved to the end (Milestone 12).
+- Decided by: me, choosing from options the agent proposed.
+
+**Process.** Started this changelog to keep a long-term record of decisions and objectives.
+
+**Process.** Launched the first cloud session (Milestone 1: data decisions, then downloads). It runs unattended. Each phase ends in a pull request that I review, and downloads only start after I approve the data-decisions report. *Why:* long download jobs shouldn't depend on my laptop, and I had cloud credits to use by Nov 4.
+
+**Research.** Added a cited literature review (`docs/LITERATURE_REVIEW.md`, 21 sources). Findings that changed the plan:
+- FPA-FOD now has a **7th edition (1992–2024)**, four more years of fire records than planned.
+- California's Fifth Climate Assessment uses a vetted five-model set (ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3, MIROC6), which became the starting shortlist.
+- New methods ideas: an area-of-applicability map (where the model is extrapolating), a CA ↔ SE transfer test, results by global warming level, and time-of-emergence maps.
+- Added a Milestone 1a "data decisions" step so data choices get researched and approved before any download.
+
+**Process.** Created the GitHub repo (`ABursting/wildfire-risk-v2`, private) and the Milestone 0 skeleton:
+- region config files
+- package layout and environment
+- tests
+- README and plan
+- agent instructions (`CLAUDE.md`)
+- the v1 notebooks and handoff under `legacy/`
+
+Changes are pushed through GitHub Desktop.
+
+## 2026-10-30: v2 refocused on California
+**Objective shift.** The primary study region moves from the Southeastern US to **California**, and the Southeast becomes a comparison run of the same pipeline. *Why:*
+- California is personally relevant.
+- Fire there is closely tied to fuel aridity and VPD, which is well documented in the literature.
+- v1's Southeast model projected little change by 2050.
+
+Framed as "a region where climate is a documented fire driver", not "a region chosen for a dramatic result". Results will be reported as they come out.
+
+**Data.** Planned switch from raw MPI-ESM1-2-HR (~100 km) to **NASA NEX-GDDP-CMIP6** (~25 km, bias-corrected, many models), and from ERA5-Land to **gridMET** as the observed reference, which also gives a fire-danger (ERC) benchmark. *Why:* California's terrain needs finer resolution, and pre-corrected data removes v1's bias-correction bugs.
+
+**Process.** Plan to run long milestones in cloud sessions, each ending in a pull request I review.
+
+## 2026-10-27: v1 post-mortem and handoff
+Reviewed v1 with an AI agent and wrote a full handoff (`legacy/HANDOFF_v1.md`). Key findings:
+- The proxy label was circular, so validation ROC-AUC 0.994 overstated skill.
+- A path bug limited training to 2015 only.
+- Bias correction never reached the final model.
+- Original data and models were gone; only the notebooks survived.
+
+**Objective set:** rebuild as a reproducible v2 for my GitHub portfolio that shows I can direct AI tools on a highly technical project.
+
+## 2026-04: v1 notebook final update
+Last edits to the canonical v1 notebook. The project folder with all data and model outputs was later lost.
+
+## 2025-10 → 2025-12: v1 built and presented
+Built a wildfire-susceptibility model for the Southeastern US for the NSF-supported Climate Leaders Academy fellowship. It was presented at COP30 and written up in the group's final paper (Dec 13, 2025).
+- Built with ChatGPT, by pasting generated cells into Jupyter notebooks.
+- Climate data: CMIP6 MPI-ESM1-2-HR, bias-corrected against ERA5-Land.
+- Models: random forest + logistic regression.
+- Label: a weather-derived proxy.
+- Projections: 2021–2050 under SSP2-4.5.

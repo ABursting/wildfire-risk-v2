@@ -16,4 +16,5 @@ An applied-math / climate-studies student with limited hands-on coding experienc
 - **Data budget:** stop and report before downloading more than 20 GB in total. Subset to the region immediately and never keep global files.
 - Never commit data, models, or credentials (see `.gitignore`).
 - Append decisions and mistakes caught to `docs/AI_PROCESS.md` (agent side), but leave the owner's decisions for them to confirm.
+- **Keep `docs/CHANGELOG.md` current.** Any change to objectives, scope, data sources, methods or process gets a dated entry at the top (what changed, why, who decided). Each milestone PR adds an entry summarizing what the milestone changed and learned.
 - Work on a branch named `milestone-N-<short-name>` and finish with a PR to `main`.
