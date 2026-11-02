@@ -220,6 +220,21 @@ Cloud session disks are wiped, data can't go in git, and the repo is **private**
 | 4. Zenodo / Hugging Face dataset | Good for the *final* outputs (gives a citable DOI for the portfolio), but needs the owner's account. Suggest it for Milestone 7 |
 | 5. Git LFS | 1 GB free storage and bandwidth per month. Too small, and it's unclear whether it works through this environment's git proxy [Guessing] |
 
+### 6.1 Persistent storage options, priced (researched 2026-11-02)
+For ~25 GB of cropped data (Option B), re-read in every later session:
+
+| Service | What it is | Free tier | Cost for ~25 GB | Fits? |
+| --- | --- | --- | --- | --- |
+| **Hugging Face dataset (recommended)** | Git-style file hosting built for ML datasets | **Private: 100 GB free.** Public: "best-effort" free, expected to be useful to others, with a dataset card [D11] | **$0** | ✓ Reachable from this session [Certain, tested]. Uploads need a write token stored as `HF_TOKEN` (an environment secret). Files up to 200 GB recommended; < 10k files per folder |
+| Cloudflare R2 | S3-compatible *file* storage (not Cloudflare's D1 *database*) | 10 GB free; no download (egress) fees | ~$0.23/month ($0.015/GB-month) [Likely] | ✓ Fine, but needs an account, a bucket and three keys |
+| Supabase | Postgres database + auth + file storage for apps | **1 GB storage, 50 MB max file, 5 GB downloads/month**; free projects **pause after 1 week idle** [D12] | Pro plan **$25/month** (100 GB storage, 250 GB egress) | ✗ The free tier is ~25× too small, and one re-download (25 GB) is 5× the monthly egress. Supabase's strengths (a live database, user accounts, realtime) are things a static website doesn't need |
+
+**Private vs public on Hugging Face:**
+- **Private** (recommended for the working data): free up to 100 GB, and nobody can see half-finished data. Every session needs the token, even to read.
+- **Public:** anyone can download without a token. That helps reproducibility and the portfolio ("download the data behind this map"). But Hugging Face asks that large public datasets be useful to others and have a dataset card. Raw regional crops of public data are of limited reuse value, so make public **only the finished outputs**, in a separate dataset, later. The sources' terms allow redistribution with attribution (NEX-GDDP is CC-BY 4.0; gridMET and FPA-FOD are US-government public data) [Likely].
+
+**Does Hugging Face help the website?** Only a little [Likely]. The planned site (Milestone 9) is static on GitHub Pages, and its map files are a few MB (§7), so they can live in the site itself. A *public* Hugging Face dataset would be useful as the site's "download the full data" link, or for larger files such as daily risk cubes, since public files have stable URLs. It isn't required for the site to work.
+
 **Budget rule clarification needed from the owner:** CLAUDE.md says "stop before downloading more than 20 GB in total". I suggest interpreting that as **20 GB transferred per milestone run**, counting temporary national files that get deleted. Under that rule, Option A fits (just), and Milestone 5's futures (~18 GB) fit separately.
 
 ---
@@ -303,7 +318,7 @@ Podschwit & Cullen (2020) [D8] found that counts of simultaneous fires track the
 | 3 | Offshore wind | **Diagnostic only** |
 | 4 | Labels: ≥ 100 acres, cell-day, all causes | Default accepted |
 | 5 | Split 1992–2014 / 2015–2019 / 2020–2024 | Default accepted. *Still open:* refit on all years before projecting? (recommended: yes) |
-| 6 | Storage between sessions | **Open.** Options: Cloudflare R2 or a Hugging Face dataset (owner creates an account and adds a key as an environment secret), the owner's own computer via Remote Control, or re-download each session |
+| 6 | Storage between sessions | **Open.** Recommended: a **private Hugging Face dataset** (free up to 100 GB), with finished outputs made public later (§6.1). Alternatives: Cloudflare R2 (~$0.23/month), the owner's computer, or re-download each session. Supabase doesn't fit (§6.1) |
 | 7 | Strain-index subregions (§8.1) | **Open.** Recommended: EPA Level III ecoregions plus GACC areas |
 
 ---
@@ -318,4 +333,6 @@ Podschwit & Cullen (2020) [D8] found that counts of simultaneous fires track the
 - **D8.** Podschwit, H., & Cullen, A. (2020). Patterns and trends in simultaneous wildfire activity in the United States from 1984 to 2015. *International Journal of Wildland Fire*, 29(12), 1057–1071. https://doi.org/10.1071/WF19150
 - **D9.** National Interagency Fire Center. *Preparedness Levels* (historical daily national PL, spreadsheet). https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx (accessed 2026-11-02)
 - **D10.** National Interagency Coordination Center. *Wildland Fire Summary and Statistics Annual Report* 2023 and 2024, section "National Preparedness Levels". https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf (2023: `.../2023/annual_report_2023_0.pdf`)
+- **D11.** Hugging Face Hub documentation, *Storage limits* (accessed 2026-11-02). https://huggingface.co/docs/hub/storage-limits
+- **D12.** Supabase pricing page (accessed 2026-11-02). https://supabase.com/pricing
 - **D6.** Model climate sensitivities (ECS) from Meehl, G. A., et al. (2020). Context for interpreting equilibrium climate sensitivity and transient climate response from the CMIP6 Earth system models. *Science Advances*, 6(26), eaba1981. https://doi.org/10.1126/sciadv.aba1981. Values quoted here are approximate [Likely]; verify before publishing.
