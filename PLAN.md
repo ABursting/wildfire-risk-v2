@@ -40,6 +40,11 @@ Research and recommend datasets, climate models, label design and storage before
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
+- **Simultaneous-fire strain index.** From the daily risk maps, count how many cells (and how many distinct subregions) reach extreme risk on the same day, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.
+  - Validate against the historical National Preparedness Level (1–5) if daily or weekly records can be obtained. If they can't, say so and treat the index as unvalidated.
+  - It measures fire-weather overlap, not actual fires or resources; state that limit wherever it appears.
+  - Sources: McGinnis et al. 2023 (simultaneous large western US fires); Podschwit and colleagues (preparedness levels). Add full citations to `docs/LITERATURE_REVIEW.md` after checking them.
+  - Website: a "strain calendar" view in Milestone 9.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
 - Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.

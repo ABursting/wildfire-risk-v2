@@ -9,6 +9,10 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-02: Simultaneous-fire strain index added to projections
+**Scope addition.** Milestone 5 now includes a strain index: how many places reach extreme fire risk on the same day, as a proxy for pressure on shared firefighting resources. *Why:* response tends to break down when many fires happen at once and crews are stretched, which is also when international aid gets called in. It's a cheap calculation on the model's own outputs, and it connects the project to emergency management.
+- Decided by: me, choosing from two options the agent proposed. The other option, a local "response gap" map of risk vs. distance to fire stations, is not in the plan for now. Station locations don't show staffing or equipment, so it would need careful framing.
+
 ## 2026-11-01: Product layer added; first cloud session launched
 **Objective shift.** Building the model alone is no longer enough to stand out, since AI tools make that much more accessible. The project goal grows from "a credible research model" to **"a research model delivered as a working public product"**: an interactive website, a live daily risk map, and the engineering that keeps them running.
 - Added a product layer to `PLAN.md`:
