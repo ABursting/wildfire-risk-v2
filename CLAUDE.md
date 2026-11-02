@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-Read `PLAN.md` first and work only on the milestone you were assigned. `legacy/HANDOFF_v1.md` explains the v1 project and its known bugs; don't repeat them.
+Read `PLAN.md` first and work only on the milestone you were assigned. `legacy/HANDOFF_v1.md` explains the v1 project and its known bugs; don't repeat them. `docs/LITERATURE_REVIEW.md` holds the cited best practices and innovation ideas the methods should follow.
 
 ## About the project owner
 An applied-math / climate-studies student with limited hands-on coding experience who directs the project and makes the scientific decisions. In every PR and summary, explain what each step does and why in plain English, alongside the technical output. Don't assume they'll read the code.
