@@ -42,11 +42,44 @@ Research and recommend datasets, climate models, label design and storage before
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
+- **Simultaneous-fire strain index.** From the daily risk maps, count how many cells (and how many distinct subregions) reach extreme risk on the same day, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.
+  - Validate against the historical National Preparedness Level (1–5) if daily or weekly records can be obtained. If they can't, say so and treat the index as unvalidated.
+  - It measures fire-weather overlap, not actual fires or resources; state that limit wherever it appears.
+  - Sources: McGinnis et al. 2023 (simultaneous large western US fires); Podschwit and colleagues (preparedness levels). Add full citations to `docs/LITERATURE_REVIEW.md` after checking them.
+  - Website: a "strain calendar" view in Milestone 9.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
 - Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.
 
-## ☐ Milestone 7: Portfolio polish
-- README results section with key figures and an honest limitations section.
-- Optional: an interactive map (Streamlit or a static web map).
-- Final pass on docs/AI_PROCESS.md.
+## Product layer
+Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).
+
+### ☐ Ongoing from Milestone 2: engineering hygiene
+- GitHub Actions CI: run `pytest` and a tiny end-to-end sample run on every PR; add a status badge to the README.
+- One-command pipeline (e.g. `make all REGION=california` or Snakemake) that rebuilds everything from raw data to website assets.
+- Experiment tracking from Milestone 3 on: every training run logs its config, data version and metrics to a committed results table, so the README can chart how each fix changed the scores.
+
+### ☐ Milestone 8: Live daily fire-weather risk (needs Milestone 3)
+- Scheduled GitHub Action (nightly) that pulls the latest gridMET day for each region, scores it with the saved model, and publishes a "today's risk" map layer.
+- Fails loudly (open an issue) if the data source is late or the inputs look wrong; keeps a short history of daily maps.
+- Clear disclaimer: a research model, not an official fire-danger forecast.
+
+### ☐ Milestone 9: Interactive website (needs Milestones 5–6)
+- Static site on GitHub Pages: no server and no running costs. Use a web map library (e.g. MapLibre GL) with pre-built tiles (PMTiles / Cloud-Optimized GeoTIFF).
+- Layers and controls:
+  - Time slider (1992–2100), scenario toggle (ssp245 / ssp585), and global warming level slider (+1.5 / +2 / +3 °C).
+  - Click a location for a risk-over-time chart with the ensemble spread, and its top risk drivers (SHAP) in plain words.
+  - Time-of-emergence map, and area-of-applicability hatching where the future climate is outside the training data.
+  - California vs Southeast side-by-side view.
+  - Today's risk layer from Milestone 8.
+- Mobile-friendly, plus a methods/limitations page and a "How this was built with AI" page.
+
+### ☐ Milestone 10: Fire-season replay
+- Day-by-day animation of a past season (e.g. 2020 or 2021): predicted risk with observed ignitions and FRAP perimeters appearing on top. Embedded on the site and exported as a short video/GIF for the README and LinkedIn.
+
+### ☐ Milestone 11 (stretch): "Ask the map"
+- A chat box where a visitor asks about a location and Claude answers from that location's model outputs (risk, drivers, emergence year). Needs a small serverless function to keep the API key off the public site, plus a rate limit and cost cap. Only if time and budget allow.
+
+## ☐ Milestone 12: Portfolio polish
+- README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
+- Final pass on `docs/AI_PROCESS.md` and `docs/CHANGELOG.md`.
