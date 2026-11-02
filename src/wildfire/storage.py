@@ -2,8 +2,9 @@
 
 Cloud session disks are wiped, and data must never go in git. So each region's
 ``data/raw/<region>/`` folder is mirrored to ``raw/<region>/`` in a private Hugging Face
-dataset (``config['storage']['hf_repo']``). The write token comes from the environment
-secret named in ``config['storage']['hf_token_env']`` and is never written to disk.
+dataset (``config['storage']['hf_repo']``). The write token is either injected by the
+session's network proxy (a "network secret" for huggingface.co) or read from the
+``HF_TOKEN`` environment variable. It is never written to disk or committed.
 """
 
 from __future__ import annotations
@@ -16,15 +17,17 @@ from wildfire.config import REPO_ROOT
 IGNORE = ["**/*.part", "**/tmp*/**", "**/_transfer_ledger.json"]
 
 
-def _token(config: dict) -> str:
-    name = config["storage"]["hf_token_env"]
-    token = os.environ.get(name)
-    if not token:
-        raise RuntimeError(
-            f"Environment variable {name} is not set. Add the Hugging Face write token as an "
-            f"environment secret (never paste it into chat or commit it), then start a new session."
-        )
-    return token
+def _token(config: dict):
+    """The Hugging Face token, if this session can see it.
+
+    Two supported setups:
+    - Environment variable ``HF_TOKEN`` (value visible to the session): returned as-is.
+    - Network secret for huggingface.co (recommended): the session's egress proxy adds the
+      ``Authorization`` header itself and the session never sees the value. We then return
+      ``False`` so huggingface_hub sends no header of its own and the proxy's is used.
+    If neither is set up, the first Hub request fails with 401 Unauthorized.
+    """
+    return os.environ.get(config["storage"]["hf_token_env"]) or False
 
 
 def remote_prefix(config: dict) -> str:
