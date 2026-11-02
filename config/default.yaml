@@ -95,6 +95,9 @@ storage:
   strategy: huggingface_dataset
   hf_repo: ABurstin/wildfire-risk-v2-data
   hf_token_env: HF_TOKEN
+  # Files per Hub commit. Every commit through the session proxy answers 502 after ~30 s
+  # even though it lands, so push() verifies each batch instead (storage.py).
+  hf_commit_files: 200
   manifest_dir: data/manifest
   ledger: data/raw/_transfer_ledger.json   # running total of GB transferred, per milestone
   published_dir: data/published
