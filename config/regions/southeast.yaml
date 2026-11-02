@@ -11,5 +11,10 @@ features:
   offshore_wind: false
 
 labels:
-  # Prescribed burning is very common here; excluding it matters more than in CA.
-  exclude_causes: [prescribed, debris_burning]
+  # FPA-FOD has no prescribed-fire cause (it is a wildfire database), so there is nothing
+  # to exclude for it. Debris/open burning is 36% of SE fires (16% of >=100 ac): keep it in
+  # the primary label and test a variant without it (docs/DATA_DECISIONS.md section 4).
+  exclude_causes: []
+  sensitivity:
+    cause_variants:
+      no_debris: {exclude_causes: ["Debris and open burning"]}

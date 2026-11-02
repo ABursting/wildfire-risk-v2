@@ -11,4 +11,11 @@ region:
 
 features:
   # Diablo / Santa Ana offshore wind events drive many fall fires.
-  offshore_wind: true
+  # NEX-GDDP has no wind direction, so this is a gridMET-only diagnostic until the owner
+  # decides on a projection-side index (docs/DATA_DECISIONS.md section 1.4).
+  offshore_wind: diagnostic
+
+labels:
+  sensitivity:
+    cause_variants:
+      lightning_only: {include_causes: ["Natural"]}

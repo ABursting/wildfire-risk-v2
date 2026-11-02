@@ -22,3 +22,12 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-10-30 | Switch from raw MPI-ESM1-2-HR (~100 km) to NEX-GDDP-CMIP6 (~25 km, bias-corrected) | Me, on agent recommendation | California terrain needs finer resolution; removes v1's bias-correction bugs; makes a multi-model ensemble easy |
 | 2026-10-30 | gridMET as the observed reference instead of ERA5-Land | Me, on agent recommendation | Higher resolution, includes VPD and ERC (a standard fire-danger benchmark), no account needed |
 | 2026-11-01 | Milestone-based plan; each milestone is a PR I review | Me | Keeps me as the decision-maker while agents run long jobs in the cloud |
+| 2026-11-02 | **PENDING owner confirmation.** Milestone 1a data decisions: NEX-GDDP-CMIP6 v2.0 via server-side subsetting; 6 models (ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 r3i1p1f1, MIROC6, + MRI-ESM2-0); `hurs` instead of `huss`; gridMET 1991–2024 as training predictors and ERC benchmark; FPA-FOD 7th ed., cell-day, ≥ 100 ac, all causes; train 1992–2014 / validate 2015–2019 / test 2020–2024; re-download per milestone with a manifest; download NEX futures only in Milestone 5 | Agent proposal (see docs/DATA_DECISIONS.md) | Verified in the S3 bucket and with test downloads; keeps transfer at ~20 GB per milestone |
+
+## Agent-side notes: Milestone 1a
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-02 | The agent's first S3 inventory reported every file as version 1.0. Its parser skipped listing entries that carry checksum fields, which are exactly the newer `_v2.0` uploads | Agent, cross-checking one directory by hand | Parsed each listing entry by field; re-ran. All needed variables have v2.0 |
+| 2026-11-02 | First label-rate pass read FPA-FOD `DISCOVERY_DATE` as a timestamp, but it's a Julian day number, so dates were wrong | Agent, from an implausible month distribution | Converted from Julian days; recorded in config comments for Milestone 3 |
+| 2026-11-02 | Found that the config's `exclude_causes: [prescribed, debris_burning]` matched no FPA-FOD cause value (a silent no-op) | Agent, reading the cause codes | Replaced with exact `NWCG_GENERAL_CAUSE` strings as sensitivity variants (pending owner) |
+| 2026-11-02 | Found that a gridMET-trained model would be applied to NEX-GDDP data bias-corrected to a different reference (GMFD) | Agent, reading the NEX-GDDP v2 tech note | Proposed a quantile-mapping step to gridMET in Milestone 2 |

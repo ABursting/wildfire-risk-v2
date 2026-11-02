@@ -14,9 +14,31 @@ def test_region_configs_load(region):
 
 
 def test_region_overrides_default():
-    assert load_config("southeast")["labels"]["exclude_causes"] == ["prescribed", "debris_burning"]
-    # Keys the region doesn't set fall through from default.yaml.
-    assert load_config("southeast")["labels"]["target"] == "large_fire"
+    se = load_config("southeast")["labels"]
+    assert se["sensitivity"]["cause_variants"]["no_debris"]["exclude_causes"] == [
+        "Debris and open burning"
+    ]
+    # Nested keys the region doesn't set fall through from default.yaml (deep merge).
+    assert se["sensitivity"]["min_size_acres"] == [300, 1000]
+    assert se["target"] == "large_fire"
+
+
+@pytest.mark.parametrize("region", ["california", "southeast"])
+def test_climate_models_are_fully_specified(region):
+    climate = load_config(region)["climate"]
+    names = [m["name"] for m in climate["models"]]
+    assert len(names) == len(set(names))
+    for m in climate["models"]:
+        assert set(m) == {"name", "member", "grid"}
+    # hurs (not huss) is required: MIROC6 has no huss in NEX-GDDP.
+    assert "hurs" in climate["variables"] and "huss" not in climate["variables"]
+
+
+@pytest.mark.parametrize("region", ["california", "southeast"])
+def test_periods_do_not_overlap(region):
+    p = load_config(region)["periods"]
+    assert p["train"][1] < p["validate"][0] <= p["validate"][1] < p["test"][0]
+    assert p["test"][1] <= load_config(region)["labels"]["years"][1]
 
 
 def test_unknown_region():
