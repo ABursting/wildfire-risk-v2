@@ -5,7 +5,9 @@ region:
   lat: [24.0, 37.0]
   lon: [-95.0, -75.0]
   mask: none
+  # Needed by the Milestone 5 strain index; grouping of EPA Level III ecoregions TBD (owner).
   subregions: []
+  gacc: [Southern Area]
 
 features:
   offshore_wind: false

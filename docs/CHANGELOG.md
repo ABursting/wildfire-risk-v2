@@ -9,6 +9,21 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-02: Milestone 1a data decisions (PR, pending approval)
+**Data sources and methods.** The agent researched and verified the data choices before any download (`docs/DATA_DECISIONS.md`). What changed and what was learned:
+- **Climate data:** NEX-GDDP-CMIP6 v2.0, fetched through NASA's server-side subsetting. A test request was ~170× smaller than downloading the global file.
+- **Models:** six, the same in both regions: ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3, MIROC6 (California's assessment set) plus MRI-ESM2-0.
+- **Humidity variable:** `hurs` instead of `huss`, because MIROC6 has no `huss`.
+- **Training data:** the model trains on observed weather (gridMET, 1992–2024), not climate-model weather. Milestone 2 will add a step that maps each climate model onto gridMET, because NASA corrected NEX-GDDP against a different reference (GMFD).
+- **Fire labels:** FPA-FOD 7th edition, cell-day, ≥ 100 acres, all causes. Large fires occur on ~0.06% of cell-days in both regions. The old "prescribed" cause filter matched nothing; FPA-FOD has no such cause.
+- **Periods:** train 1992–2014, validate 2015–2019, test 2020–2024.
+- **Offshore wind:** NEX-GDDP has no wind direction, so offshore wind becomes a diagnostic only.
+- **Strain index (Milestone 5) needs:** daily per-cell risk, ecoregion and GACC subregions, and validation data. Daily National Preparedness Level records exist for 1990–2022 (NIFC spreadsheet), and 2023–2024 can be rebuilt from NICC annual reports. FPA-FOD containment dates give a second, regional validation target.
+- **Data budget:** the full download is ~38 GB, above the 20 GB guideline. The owner chose to download everything in Milestone 1 (Option B).
+- Decided by: the agent proposed; the owner answered the open questions in session (Option B, offshore wind diagnostic only, other defaults accepted). Formal approval of the PR and the storage choice are still pending.
+
+---
+
 ## 2026-11-02: Simultaneous-fire strain index added to projections
 **Scope addition.** Milestone 5 now includes a strain index: how many places reach extreme fire risk on the same day, as a proxy for pressure on shared firefighting resources. *Why:* response tends to break down when many fires happen at once and crews are stretched, which is also when international aid gets called in. It's a cheap calculation on the model's own outputs, and it connects the project to emergency management.
 - Decided by: me, choosing from two options the agent proposed. The other option, a local "response gap" map of risk vs. distance to fire stations, is not in the plan for now. Station locations don't show staffing or equipment, so it would need careful framing.

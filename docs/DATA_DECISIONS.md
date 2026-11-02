@@ -4,6 +4,8 @@ Recommendations for which datasets, climate models, labels, periods and storage 
 
 **Status: proposed, pending the owner's approval.** Nothing here is final until the owner confirms it in the PR.
 
+**Owner's answers so far (2026-11-02, in session; formal approval still pending):** download **Option B** (everything in Milestone 1, ~38 GB, knowingly above the 20 GB guideline); offshore wind **diagnostic only** (§1.4); defaults accepted for the sixth model (MRI-ESM2-0), labels, periods and storage. Persistent storage between sessions is still open (§6). Added 2026-11-02: requirements from the Milestone 5 strain index (§8).
+
 Confidence tags: **[Certain]** = checked directly (file listings, downloaded test files, official docs); **[Likely]** = strong inference from documentation or measurements; **[Guessing]** = a reasoned estimate that should be checked.
 
 ---
@@ -29,6 +31,7 @@ Also found: **FPA-FOD contains no "prescribed fire" cause code.** It's a wildfir
 | 5 | Periods | Train **1992–2014**, validate **2015–2019**, test **2020–2024** (all gridMET); baseline 1991–2020 | Keep PLAN's 2001–2015 / 2016–2020 split | — | — |
 | 6 | Storage | **Re-download per milestone from the public sources**, driven by a committed manifest with checksums; **commit only small derived files** (≤ 25 MB each) | GitHub Release assets (awkward while the repo is private); Zenodo at the end | — | — |
 | 7 | Web outputs | **COG** rasters for maps, a **GeoJSON** grid with summary attributes, **CSV/JSON** time series, **Zarr** for internal daily cubes | PMTiles (only if we ever publish 4 km layers) | — | few MB per map |
+| 8 | Strain index needs (M5) | Keep **daily, per-cell** risk for every model × scenario; assign every cell to **EPA Level III ecoregion** and **GACC** subregions; validate against the **daily National Preparedness Level** (NIFC spreadsheet 1990–2022 + NICC annual reports 2023–2024) and against **observed simultaneous large fires** from FPA-FOD | Validate against national PL only; skip validation and label the index unvalidated | < 0.2 GB (boundaries, PL files) | daily risk cubes ~2.3 GB (not committed); strain series a few MB (committed) |
 
 **Recommended Milestone 1 download (Option A):** gridMET + FPA-FOD + boundaries + NEX-GDDP *historical* for all 6 models = **~20 GB transferred, ~4 GB kept, ~1.5–2 h** [Likely]. **Option B** (everything now) = ~38 GB transferred, ~25 GB kept, ~6–8 h [Likely]. A cheaper **Option A-minus** (NEX historical for MPI-ESM1-2-HR only) is ~18 GB.
 
@@ -235,21 +238,73 @@ Later milestones should write these under `data/published/<region>/` so the webs
 
 ---
 
+---
+
+## 8. What the Milestone 5 strain index needs from the data (added 2026-11-02)
+
+The strain index counts how many places reach extreme fire risk **on the same day**. Nothing is built now. This section makes sure the Milestone 1 data choices don't rule it out.
+
+### In plain English
+The index needs three things the plan has to protect:
+1. **Every day, for every grid cell**, kept separately. If we average to months or merge cells too early, "same day" is lost.
+2. **A fixed list of subregions**, so we can count *how many different areas* are under pressure, not just how many cells. Counting cells overstates simultaneity, because neighbouring 25 km cells in climate data move together.
+3. **Something real to check it against.** The US National Preparedness Level (PL 1–5) is set daily by fire managers based on how stretched firefighting resources are. **Daily records exist and are downloadable** for 1990–2022, and the official annual reports give exact change dates for 2023–2024. So the index can be validated over our whole 1992–2024 training period.
+
+### 8.1 Daily, per-cell outputs and subregions
+| Requirement | How the data choices meet it | Confidence |
+| --- | --- | --- |
+| Daily resolution end-to-end | NEX-GDDP and gridMET are kept as **daily** files (§1, §3). Milestone 2 features are rolling windows *ending on each day*, never monthly means. Milestone 5 saves **daily risk per cell, per model, per scenario** (Zarr, internal) before any summary | [Certain] the inputs are daily |
+| Same cells in every dataset | Everything lives on the one NEX-GDDP 0.25° grid: gridMET is averaged onto it (§3) and fires are gridded onto it (§4). So "cell 1,234 on 2050-08-15" means the same place in every model | [Certain] |
+| Size of the daily risk cubes | 2015–2100 × 6 models × 2 scenarios, stored as int16 probabilities (×10,000): **~0.6 GB CA, ~1.7 GB SE**. Re-created per milestone, not committed. The *strain series* (daily counts per region × model × scenario) are a few MB and can be committed for the website's "strain calendar" | [Likely] |
+| **Subregions** | Assign each cell, once, by majority area, to (a) an **EPA Level III ecoregion** (public, no login, a few MB) and (b) a **Geographic Area Coordination Center (GACC)** from NIFC's open-data boundaries. CA spans *North Ops* and *South Ops*; the SE sits in the *Southern Area*. GACCs are the units fire managers actually move resources between and the units used in McGinnis et al. [D7], so counts per GACC are the most meaningful. California's existing `forest` / `shrub_grass` split can be built by grouping ecoregions. The Southeast currently has **no subregions** (`subregions: []`); it needs ecoregion groups too | [Likely] that these are the right units; the exact grouping is the owner's call |
+| Masks | Add a state mask (Census cartographic boundaries) and drop cells that are mostly ocean or outside the region, so counts aren't inflated by edge cells | [Certain] needed |
+| **Spatial co-occurrence must survive bias adjustment** | The index depends on *which cells are extreme together*. NEX-GDDP keeps each climate model's own daily weather pattern [D1 §5.2], and the Milestone 2 quantile mapping to gridMET works cell by cell while keeping each day's rank, so the daily pattern is mostly preserved. Two cautions: (1) 0.25° cells inside one climate-model grid box (~100–200 km) are smoother and more correlated than real weather, which is another reason to count **subregions** and not cells; (2) Milestone 2's bias check should compare the **distribution of daily "extreme-cell counts"** from NEX historical vs. gridMET over 1991–2014, not just per-cell averages | [Likely] |
+| "Extreme" threshold | Define extreme per cell as a percentile of that cell's own 1991–2020 risk (e.g. ≥ 95th), so arid and humid cells are treated alike. This needs the 1991–2020 baseline from NEX historical + ssp245 (§5), which is already planned | [Likely] |
+
+**Config changes for this (in this PR):** `strain_index` section (thresholds and subregion sources, *not used until Milestone 5*); boundary sources for ecoregions, GACCs and states added to the Milestone 1 download list.
+
+### 8.2 Historical National Preparedness Level records
+**Answer: yes, daily records can be downloaded, with no login.** [Certain, downloaded and audited 2026-11-02; [audit](data_decisions/national_pl_audit_2026-11-02.txt)]
+
+| Source | Years | Resolution | Format | Status |
+| --- | --- | --- | --- | --- |
+| **NIFC spreadsheet** `https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx` [D9] | **1990–2022 complete**; 2023 only partly filled | **Daily** national PL (1–5) | Excel: one sheet per month, rows = day of month, columns = year, plus a "days at each level" summary block underneath | Downloaded (150 KB). 12,204 days parsed; 0.05% missing (all in 2023); all values 1–5 |
+| **NICC annual reports** ("Wildland Fire Summary and Statistics"), section *National Preparedness Levels* [D10] | 2023, 2024 checked (other years exist) | Exact **dates of every PL change**, which lets us rebuild a daily series, plus a table of days at each level per month | PDF | Both downloaded and read. 2024: 14 changes; 59 days at PL 5. 2023: 6 changes; no PL 5 |
+| Geographic Area (GACC) PLs, e.g. South Ops, North Ops, Southern Area | Not found as a historical archive | Daily (published in each day's *Incident Management Situation Report*) | PDF per day | **Not available as a clean history** [Likely]. The Northwest GACC publishes its own historical PL charts, but California and the Southern Area didn't turn up. Scraping years of daily reports is possible but fragile; not recommended now |
+
+What the series shows (1992–2024): days at PL 4–5 range from **0** (1993, 1997, 2004, 2009, 2010, 2019) to **99** (2021) per year. That year-to-year spread is the signal we'd validate against.
+
+**Caveats** [Likely]:
+- The PL is **national**. It reflects fires in all regions, including Alaska and the Great Basin, and resource availability, not just weather. Agreement with a California-only or Southeast-only index will be partial. California usually drives national demand in big years, so the CA test is the more informative one.
+- The PL is set by people (the National Multi-Agency Coordinating Group), and the criteria have been revised over the decades. Compare within periods, and report agreement as a correlation or skill score, not a perfect match.
+- The spreadsheet sits under a 2020 folder but includes 2021–2022, so it was updated in place without a version. Milestone 1 should store its SHA-256 in the manifest and **cross-check one overlap year** (e.g. 2022) against that year's annual report.
+- Minor inconsistency: the 2023 report's narrative says PL 2 began May 8, but its change list says May 9. Use the change list.
+
+### 8.3 A second, regional validation target (recommended)
+Podschwit & Cullen (2020) [D8] found that counts of simultaneous fires track the PL at least as well as burned area does. We can build a **regional** version of that check from data we already have: FPA-FOD has discovery *and* containment dates (`DISCOVERY_DATE`, `CONT_DATE`), so we can count **active ≥ 1,000-acre fires per day per region and per GACC**, 1992–2024. This tests the strain index against *actual simultaneous fires in the same region*, which the national PL can't do. It's free, because the FPA-FOD download already covers it. [Likely] that `CONT_DATE` is missing for some records; Milestone 3 must report how many.
+
+**Recommendation:** validate the Milestone 5 index against (a) daily national PL ≥ 4 and (b) daily counts of simultaneous active large fires per region from FPA-FOD. Report both and state the "fire-weather overlap, not actual resources" limit wherever the index appears.
+
 ## Proposed config changes (in this PR)
 - `climate`: six models with explicit members and grid labels; variables `tasmax, tasmin, pr, hurs, sfcWind`; file version `latest` (= v2.0); access via NCSS with S3 fallback; historical years 1991–2014, future years 2015–2100.
 - `reference`: gridMET variables `tmmx, pr, vpd, vs, erc, th`, years 1991–2024, aggregation to the NEX-GDDP 0.25° grid.
 - `periods`: train 1992–2014 / validate 2015–2019 / test 2020–2024; bias-adjustment overlap 1991–2014.
 - `labels`: FPA-FOD 7th edition (DOI), 1992–2024, cell-day, ≥ 100 acres, all causes, with listed sensitivity variants using the real `NWCG_GENERAL_CAUSE` strings.
 - `storage`, `data_budget` and `outputs` sections.
-- `southeast.yaml`: drop the non-matching `exclude_causes`; add the debris-burning variant. `california.yaml`: mark `offshore_wind` as diagnostic-only pending §1.4.
+- `southeast.yaml`: drop the non-matching `exclude_causes`; add the debris-burning variant. `california.yaml`: mark `offshore_wind` as diagnostic-only (owner agreed, §1.4).
+- `download_stages`: everything in Milestone 1 (owner chose Option B); `data_budget` records the approved ~38 GB for this run.
+- `boundaries` and `strain_index` sections (§8): ecoregion, GACC and state boundary sources; PL validation sources; thresholds for Milestone 5.
 
 ## Decisions the owner needs to make
-1. Option A (recommended), A-minus or B for the Milestone 1 download, and whether "20 GB" means per milestone run.
-2. Sixth model: MRI-ESM2-0 (recommended), NorESM2-MM, or GFDL-ESM4.
-3. Offshore wind: diagnostic only (recommended), large-scale index later, or drop.
-4. Labels: ≥ 100 acres, cell-day, all causes as primary (recommended)?
-5. Split: 1992–2014 / 2015–2019 / 2020–2024 (recommended), and whether to refit on all years before projecting.
-6. Storage: re-download per milestone + commit small derived files (recommended)?
+| # | Decision | Owner's answer (2026-11-02, pending formal approval) |
+| --- | --- | --- |
+| 1 | Download scope: A (recommended), A-minus or B | **B**: all data in Milestone 1 (~38 GB transfer, above the 20 GB guideline) |
+| 2 | Sixth model | **MRI-ESM2-0** (default accepted) |
+| 3 | Offshore wind | **Diagnostic only** |
+| 4 | Labels: ≥ 100 acres, cell-day, all causes | Default accepted |
+| 5 | Split 1992–2014 / 2015–2019 / 2020–2024 | Default accepted. *Still open:* refit on all years before projecting? (recommended: yes) |
+| 6 | Storage between sessions | **Open.** Options: Cloudflare R2 or a Hugging Face dataset (owner creates an account and adds a key as an environment secret), the owner's own computer via Remote Control, or re-download each session |
+| 7 | Strain-index subregions (§8.1) | **Open.** Recommended: EPA Level III ecoregions plus GACC areas |
 
 ---
 
@@ -259,4 +314,8 @@ Later milestones should write these under `data/published/<region>/` so the webs
 - **D3.** Pierce, D. W., Cayan, D. R., et al. LOCA2 downscaled CMIP6 projections. https://loca.ucsd.edu/ (6 km North America, 3 km California; training data: unsplit Livneh, Pierce et al. 2021).
 - **D4.** Short, K. C. (2026). FPA-FOD 7th edition metadata (field definitions, cause codes, completeness caveats). https://www.fs.usda.gov/rds/archive/products/RDS-2013-0009.7/_metadata_RDS-2013-0009.7.html. Dataset: [15].
 - **D5.** Ashfaq, M., Rastogi, D., Abid, M. A., & Kao, S.-C. (2022). Evaluation of CMIP6 GCMs over the CONUS for downscaling studies. *JGR: Atmospheres*, 127(21). https://impact.ornl.gov/en/publications/evaluation-of-cmip6-gcms-over-the-conus-for-downscaling-studies/
+- **D7.** McGinnis, S., Kessenich, L., Mearns, L., Cullen, A., Podschwit, H., & Bukovsky, M. (2023). Future regional increases in simultaneous large Western USA wildfires. *International Journal of Wildland Fire*, 32(9), 1304–1314. https://doi.org/10.1071/WF22107
+- **D8.** Podschwit, H., & Cullen, A. (2020). Patterns and trends in simultaneous wildfire activity in the United States from 1984 to 2015. *International Journal of Wildland Fire*, 29(12), 1057–1071. https://doi.org/10.1071/WF19150
+- **D9.** National Interagency Fire Center. *Preparedness Levels* (historical daily national PL, spreadsheet). https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx (accessed 2026-11-02)
+- **D10.** National Interagency Coordination Center. *Wildland Fire Summary and Statistics Annual Report* 2023 and 2024, section "National Preparedness Levels". https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf (2023: `.../2023/annual_report_2023_0.pdf`)
 - **D6.** Model climate sensitivities (ECS) from Meehl, G. A., et al. (2020). Context for interpreting equilibrium climate sensitivity and transient climate response from the CMIP6 Earth system models. *Science Advances*, 6(26), eaba1981. https://doi.org/10.1126/sciadv.aba1981. Values quoted here are approximate [Likely]; verify before publishing.

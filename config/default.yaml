@@ -37,10 +37,9 @@ climate:
   years:
     historical: [1991, 2014]
     future: [2015, 2100]
-  # Proposed staging: Milestone 1 fetches historical only; futures in Milestone 5.
+  # Owner chose Option B (2026-11-02): fetch all scenarios in Milestone 1.
   download_stages:
-    milestone_1: [historical]
-    milestone_5: [ssp245, ssp585]
+    milestone_1: [historical, ssp245, ssp585]
 
 reference:
   # gridMET: ~4 km daily observed surface weather for CONUS, includes VPD and ERC.
@@ -98,9 +97,30 @@ storage:
   max_committed_total_mb: 200
 
 data_budget:
-  # Proposed reading of the CLAUDE.md rule (pending owner): transferred GB per milestone
-  # run, including temporary national files that are deleted after cropping.
+  # Counted as GB transferred per milestone run, including temporary national files that
+  # are deleted after cropping. Default guideline is 20 GB; the owner approved ~38 GB for
+  # the Milestone 1 run (Option B). The downloader still stops and reports above the cap.
   stop_and_report_gb: 20
+  approved_overrides:
+    milestone_1: 40
+
+boundaries:
+  # Small static files, downloaded in Milestone 1 and assigned to cells by majority area.
+  states: census_cartographic_boundary_states_500k
+  ecoregions: epa_level3_conus
+  gacc: nifc_gacc_boundaries      # NIFC open data; units fire managers move resources between
+
+strain_index:
+  # Milestone 5 only (not built yet). Kept here so earlier stages keep what it needs.
+  output_resolution: daily_per_cell
+  extreme_percentile: 95          # per cell, relative to its own 1991-2020 risk
+  count_units: [cells, ecoregions, gacc]
+  validation:
+    national_pl_daily: https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx   # 1990-2022
+    national_pl_change_dates:      # rebuild daily PL for years missing from the spreadsheet
+      2023: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2023/annual_report_2023_0.pdf
+      2024: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf
+    simultaneous_fires: {source: fpa-fod, min_size_acres: 1000, active_from: DISCOVERY_DATE, active_to: CONT_DATE}
 
 outputs:
   # For the later website milestone (nothing is built yet).

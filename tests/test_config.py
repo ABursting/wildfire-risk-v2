@@ -44,3 +44,10 @@ def test_periods_do_not_overlap(region):
 def test_unknown_region():
     with pytest.raises(ValueError, match="Unknown region"):
         load_config("atlantis")
+
+
+@pytest.mark.parametrize("region", ["california", "southeast"])
+def test_strain_index_inputs_configured(region):
+    config = load_config(region)
+    assert config["strain_index"]["output_resolution"] == "daily_per_cell"
+    assert config["region"]["gacc"], "every region needs GACC units for the strain index"
