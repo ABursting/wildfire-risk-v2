@@ -8,7 +8,8 @@ region:
   mask: state_boundary
   # Report results separately for ecoregions with different fire regimes.
   subregions: [forest, shrub_grass]   # built from EPA Level III ecoregion groups
-  gacc: [Northern California, Southern California]
+  states: [CA]                 # fire records are filtered to these states
+  gacc: [ONCC, OSCC]           # North Ops, South Ops
 
 features:
   # Diablo / Santa Ana offshore wind events drive many fall fires.

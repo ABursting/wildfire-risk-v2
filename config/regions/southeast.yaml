@@ -7,7 +7,8 @@ region:
   mask: none
   # Needed by the Milestone 5 strain index; grouping of EPA Level III ecoregions TBD (owner).
   subregions: []
-  gacc: [Southern Area]
+  states: []                   # empty = every fire inside the bounding box
+  gacc: [SACC]                 # Southern Area
 
 features:
   offshore_wind: false

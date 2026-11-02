@@ -90,8 +90,14 @@ labels:
 storage:
   # Disks don't persist between sessions: re-download per milestone from the public
   # sources, verified against a committed manifest; commit only small derived files.
-  strategy: redownload_per_milestone
+  # Owner chose a private Hugging Face dataset (2026-11-02). The repo id is read from the
+  # HF_DATASET_REPO environment variable (e.g. "<hf-user>/wildfire-risk-v2-data") and the
+  # write token from HF_TOKEN; neither is ever committed.
+  strategy: huggingface_dataset
+  hf_repo_env: HF_DATASET_REPO
+  hf_token_env: HF_TOKEN
   manifest_dir: data/manifest
+  ledger: data/raw/_transfer_ledger.json   # running total of GB transferred, per milestone
   published_dir: data/published
   max_committed_file_mb: 25
   max_committed_total_mb: 200
@@ -105,10 +111,12 @@ data_budget:
     milestone_1: 40
 
 boundaries:
-  # Small static files, downloaded in Milestone 1 and assigned to cells by majority area.
-  states: census_cartographic_boundary_states_500k
-  ecoregions: epa_level3_conus
-  gacc: nifc_gacc_boundaries      # NIFC open data; units fire managers move resources between
+  # Small static files, downloaded in Milestone 1, clipped to each region, assigned to
+  # cells by majority area in Milestone 2.
+  states: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_500k.zip
+  ecoregions: https://dmap-prod-oms-edc.s3.us-east-1.amazonaws.com/ORD/Ecoregions/us/us_eco_l3.zip
+  # NIFC open data; GACCs are the units fire managers move resources between.
+  gacc: https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_NationalGACCBoundaries_Public/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson
 
 strain_index:
   # Milestone 5 only (not built yet). Kept here so earlier stages keep what it needs.
