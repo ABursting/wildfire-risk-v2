@@ -7,10 +7,12 @@ Status key: ☐ not started · ◐ in progress · ☑ merged
 ## ☑ Milestone 0: Repository skeleton
 Config files for both regions, package layout, environment, tests, README, legacy v1 material.
 
-## ☐ Milestone 1a: Data decisions
+## ◐ Milestone 1a: Data decisions
 Research and recommend datasets, climate models, label design and storage before downloading (`docs/DATA_DECISIONS.md`), building on `docs/LITERATURE_REVIEW.md`. Notable leads from the review: FPA-FOD now has a 7th edition (1992–2024), and California's Fifth Assessment uses ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 and MIROC6. Owner approves before Milestone 1 starts.
 
-## ☐ Milestone 1: Data acquisition
+## ◐ Milestone 1: Data acquisition
+> Once approved, `docs/DATA_DECISIONS.md` and `config/` take precedence over the bullets below (e.g. FPA-FOD 7th edition, six models, `hurs` instead of `huss`, staged downloads).
+
 - `src/wildfire/download.py` and `scripts/download.py --region california`.
 - NEX-GDDP-CMIP6 for MPI-ESM1-2-HR, `historical` (1991–2014) + `ssp245` / `ssp585` (2015–2100), variables `tasmax, pr, huss, hurs, sfcWind`. Read from S3 lazily and **subset to the region before saving**; never keep global files. Verify the exact S3 key layout and file versions (some files have `_v1.1` / `_v2.0` suffixes) before writing the downloader.
 - gridMET 1991–2020 for the region: `tmmx, pr, vpd, vs, rmin, erc`, regridded to the NEX-GDDP 0.25° grid.

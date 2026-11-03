@@ -13,6 +13,11 @@ dependencies:
   - cftime
   - s3fs            # read NEX-GDDP-CMIP6 straight from AWS
   - pyyaml
+  - requests
+  - pyarrow         # FPA-FOD subsets as Parquet
+  - openpyxl        # National Preparedness Level workbook
+  - pypdf           # PL change dates from NICC annual reports
+  - huggingface_hub # persistent data storage between sessions
   - geopandas       # fire records, state / ecoregion masks
   - pyogrio
   - regionmask

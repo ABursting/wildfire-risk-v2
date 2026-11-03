@@ -21,3 +21,6 @@ __pycache__/
 .env
 .cdsapirc
 *.netrc
+
+# Hugging Face download cache (created by storage.pull)
+data/.cache/

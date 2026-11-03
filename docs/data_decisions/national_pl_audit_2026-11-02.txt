@@ -1,0 +1,45 @@
+# National Preparedness Level (PL) daily series, audited 2026-11-02.
+# Source: https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx (one sheet per month; rows = day, columns = year).
+# Parsed only the day-1..31 block of each sheet (a 'days at each level' summary block sits below it).
+# Finding: 1990-2022 complete; 2023 only partly filled (Feb-May 25 and Dec), so 2023-2024 must come from the NICC annual reports' PL change-date lists.
+years in header: 1990 - 2023
+rows 12204 missing PL % 0.05
+last non-missing date 2023-12-31
+non-1..5 values 0
+values {1.0: 7015, 2.0: 3084, 3.0: 1083, 4.0: 446, 5.0: 570}
+      days  max_PL  days_PL4plus
+date                            
+1990   365     5.0            13
+1991   365     3.0             0
+1992   366     4.0             6
+1993   365     2.0             0
+1994   365     5.0            50
+1995   365     3.0             0
+1996   366     5.0            29
+1997   365     2.0             0
+1998   365     4.0             6
+1999   365     4.0             8
+2000   366     5.0            53
+2001   365     5.0            26
+2002   365     5.0            88
+2003   365     5.0            58
+2004   366     3.0             0
+2005   365     4.0            41
+2006   365     5.0            66
+2007   365     5.0            60
+2008   366     5.0            58
+2009   365     3.0             0
+2010   365     2.0             0
+2011   365     4.0             7
+2012   366     4.0            45
+2013   365     5.0            24
+2014   365     4.0            15
+2015   365     5.0            43
+2016   366     4.0            14
+2017   365     5.0            77
+2018   365     5.0            49
+2019   365     3.0             0
+2020   366     5.0            71
+2021   365     5.0            99
+2022   365     4.0            10
+2023   145     2.0             0

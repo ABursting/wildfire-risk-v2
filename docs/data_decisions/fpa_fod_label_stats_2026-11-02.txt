@@ -1,0 +1,41 @@
+# FPA-FOD 7th edition (FPA_FOD_20260615) label statistics, computed 2026-11-02.
+# Grid: 0.25 deg cells (NEX-GDDP grid), 1992-01-01..2024-12-31 (12,054 days). CA = STATE=='CA' inside the CA bbox; cell count = cells containing >=1 CA fire (~740). SE = all fires in the SE bbox; cell count = NEX-GDDP land cells in the bbox (2,290).
+# cellday_pos = share of cell-days with >=1 qualifying fire discovered; cellweek_pos = same for cell-weeks.
+
+== california: fires=283,249 land_cells~740 days=12054
+{'Human': 0.671, 'Missing data/not specified/undetermined': 0.216, 'Natural': 0.113}
+{'Missing data/not specified/undetermined': 0.419, 'Equipment and vehicle use': 0.166, 'Natural': 0.113, 'Arson/incendiarism': 0.09, 'Debris and open burning': 0.078, 'Recreation and ceremony': 0.042, 'Misuse of fire by a minor': 0.034, 'Smoking': 0.031}
+ size>=    0 excl_debris=False fires= 283,249 fires/yr=  8583.3 cellday_pos=2.63e-02 cellweek_pos=1.26e-01
+ size>=    0 excl_debris=True  fires= 261,158 fires/yr=  7913.9 cellday_pos=2.42e-02 cellweek_pos=1.16e-01
+ size>=   10 excl_debris=False fires=  18,999 fires/yr=   575.7 cellday_pos=1.99e-03 cellweek_pos=1.31e-02
+ size>=   10 excl_debris=True  fires=  17,861 fires/yr=   541.2 cellday_pos=1.87e-03 cellweek_pos=1.23e-02
+ size>=  100 excl_debris=False fires=   5,991 fires/yr=   181.5 cellday_pos=6.30e-04 cellweek_pos=4.28e-03
+ size>=  100 excl_debris=True  fires=   5,709 fires/yr=   173.0 cellday_pos=5.99e-04 cellweek_pos=4.07e-03
+ size>=  300 excl_debris=False fires=   3,243 fires/yr=    98.3 cellday_pos=3.41e-04 cellweek_pos=2.33e-03
+ size>=  300 excl_debris=True  fires=   3,107 fires/yr=    94.2 cellday_pos=3.26e-04 cellweek_pos=2.23e-03
+ size>= 1000 excl_debris=False fires=   1,701 fires/yr=    51.5 cellday_pos=1.80e-04 cellweek_pos=1.23e-03
+ size>= 1000 excl_debris=True  fires=   1,642 fires/yr=    49.8 cellday_pos=1.73e-04 cellweek_pos=1.19e-03
+ size>= 5000 excl_debris=False fires=     628 fires/yr=    19.0 cellday_pos=6.77e-05 cellweek_pos=4.65e-04
+ size>= 5000 excl_debris=True  fires=     614 fires/yr=    18.6 cellday_pos=6.61e-05 cellweek_pos=4.54e-04
+ large(>=100ac) by cls: {'Human': 0.655, 'Natural': 0.205, 'Missing data/not specified/undetermined': 0.141}
+ large(>=100ac) months: {1: 0.006, 2: 0.006, 3: 0.01, 4: 0.021, 5: 0.079, 6: 0.198, 7: 0.236, 8: 0.224, 9: 0.123, 10: 0.068, 11: 0.019, 12: 0.009}
+ fires/yr by period: {Interval(1991, 2000, closed='right'): 8331.0, Interval(2000, 2010, closed='right'): 9525.0, Interval(2010, 2020, closed='right'): 8235.0, Interval(2020, 2024, closed='right'): 7669.0}
+
+== southeast: fires=940,022 land_cells~2290 days=12054
+{'Human': 0.868, 'Missing data/not specified/undetermined': 0.076, 'Natural': 0.056}
+{'Debris and open burning': 0.361, 'Arson/incendiarism': 0.208, 'Missing data/not specified/undetermined': 0.183, 'Equipment and vehicle use': 0.066, 'Natural': 0.056, 'Misuse of fire by a minor': 0.029, 'Railroad operations and maintenance': 0.026, 'Smoking': 0.023}
+ size>=    0 excl_debris=False fires= 940,022 fires/yr= 28485.5 cellday_pos=2.81e-02 cellweek_pos=1.39e-01
+ size>=    0 excl_debris=True  fires= 600,853 fires/yr= 18207.7 cellday_pos=1.83e-02 cellweek_pos=9.77e-02
+ size>=   10 excl_debris=False fires= 168,093 fires/yr=  5093.7 cellday_pos=5.54e-03 cellweek_pos=3.33e-02
+ size>=   10 excl_debris=True  fires= 122,562 fires/yr=  3714.0 cellday_pos=4.04e-03 cellweek_pos=2.45e-02
+ size>=  100 excl_debris=False fires=  17,524 fires/yr=   531.0 cellday_pos=6.03e-04 cellweek_pos=3.97e-03
+ size>=  100 excl_debris=True  fires=  14,752 fires/yr=   447.0 cellday_pos=5.07e-04 cellweek_pos=3.34e-03
+ size>=  300 excl_debris=False fires=   5,495 fires/yr=   166.5 cellday_pos=1.91e-04 cellweek_pos=1.28e-03
+ size>=  300 excl_debris=True  fires=   4,799 fires/yr=   145.4 cellday_pos=1.67e-04 cellweek_pos=1.11e-03
+ size>= 1000 excl_debris=False fires=   1,492 fires/yr=    45.2 cellday_pos=5.25e-05 cellweek_pos=3.59e-04
+ size>= 1000 excl_debris=True  fires=   1,341 fires/yr=    40.6 cellday_pos=4.72e-05 cellweek_pos=3.22e-04
+ size>= 5000 excl_debris=False fires=     280 fires/yr=     8.5 cellday_pos=1.01e-05 cellweek_pos=7.00e-05
+ size>= 5000 excl_debris=True  fires=     255 fires/yr=     7.7 cellday_pos=9.17e-06 cellweek_pos=6.37e-05
+ large(>=100ac) by cls: {'Human': 0.748, 'Natural': 0.157, 'Missing data/not specified/undetermined': 0.095}
+ large(>=100ac) months: {1: 0.051, 2: 0.134, 3: 0.237, 4: 0.135, 5: 0.075, 6: 0.071, 7: 0.055, 8: 0.053, 9: 0.045, 10: 0.045, 11: 0.071, 12: 0.028}
+ fires/yr by period: {Interval(1991, 2000, closed='right'): 36005.0, Interval(2000, 2010, closed='right'): 31845.0, Interval(2010, 2020, closed='right'): 21002.0, Interval(2020, 2024, closed='right'): 21877.0}
