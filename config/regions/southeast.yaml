@@ -5,8 +5,9 @@ region:
   lat: [24.0, 37.0]
   lon: [-95.0, -75.0]
   mask: none
-  # Needed by the Milestone 5 strain index; grouping of EPA Level III ecoregions TBD (owner).
-  subregions: []
+  # EPA Level III ecoregions grouped by dominant LANDFIRE fire-regime subclass (owner chose
+  # Option A, 2026-11-03). Per-cell assignment: data/published/southeast/cells.csv.
+  subregions: landfire_frg
   states: []                   # empty = every fire inside the bounding box
   gacc: [SACC]                 # Southern Area
 

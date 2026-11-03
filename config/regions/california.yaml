@@ -6,8 +6,11 @@ region:
   lat: [32.5, 42.0]
   lon: [-124.5, -114.0]
   mask: state_boundary
-  # Report results separately for ecoregions with different fire regimes.
-  subregions: [forest, shrub_grass]   # built from EPA Level III ecoregion groups
+  # Report results separately for areas with different fire regimes: EPA Level III ecoregions
+  # grouped by dominant LANDFIRE fire-regime subclass (Milestone 2, config `fire_regime`).
+  # Per-cell assignment: data/published/california/cells.csv (column `subregion`).
+  # Replaces the earlier placeholder [forest, shrub_grass].
+  subregions: landfire_frg
   states: [CA]                 # fire records are filtered to these states
   gacc: [ONCC, OSCC]           # North Ops, South Ops
 
