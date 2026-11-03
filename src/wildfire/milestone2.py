@@ -31,6 +31,8 @@ from wildfire.config import REPO_ROOT
 
 log = logging.getLogger(__name__)
 BASE_VARS = ["tmax", "pr", "vpd", "wind"]
+# features compared in the bias check (all derived from the four base variables)
+FEAT_VARS = ["vpd_mean_30d", "dry_streak", "pr_antecedent", "wind_p95_30d", "pr_sum_30d", "tmax_mean_7d"]
 
 
 def published_dir(config: dict):
@@ -156,7 +158,7 @@ def bias_check(config: dict, models: list[str] | None = None) -> tuple[pd.DataFr
     mask = region_mask(config)
     h0, h1 = config["periods"]["bias_adjust_overlap"]
     obs = gridmet_base(config, (h0, h1))
-    obs_feats = ft.compute_features(obs, config)
+    obs_feats = ft.compute_features(obs, config, only=FEAT_VARS)
     obs_even = {v: _sel_years(obs[v], 0) for v in BASE_VARS}
     # extreme threshold per cell: gridMET 95th percentile of 30-day mean VPD (even years)
     vpd30_obs = _masked(_sel_years(obs_feats["vpd_mean_30d"], 0).values, mask)
@@ -168,7 +170,7 @@ def bias_check(config: dict, models: list[str] | None = None) -> tuple[pd.DataFr
     obs_counts = bias.extreme_cell_counts(vpd30_obs, thr)
 
     rows, count_rows = [], []
-    feat_vars = ["vpd_mean_30d", "dry_streak", "pr_antecedent", "wind_p95_30d", "pr_sum_30d", "tmax_mean_7d"]
+    feat_vars = FEAT_VARS
     # Noise floor: how different gridMET's own odd years are from its even years. A model bias
     # smaller than this can't be distinguished from year-to-year variability (e.g. California
     # rain: odd years 1991-2013 average 13 % less than even years).
@@ -194,7 +196,7 @@ def bias_check(config: dict, models: list[str] | None = None) -> tuple[pd.DataFr
                              "units": ft.BASE_UNITS[v], **b})
         adj_ds = xr.Dataset(adjusted)
         for label, ds in [("raw", base), ("qdm", adj_ds)]:
-            f = ft.compute_features(ds, config)
+            f = ft.compute_features(ds, config, only=FEAT_VARS)
             for fv in feat_vars:
                 b = bias.distribution_bias(_masked(_sel_years(f[fv], 0).values, mask),
                                            _masked(_sel_years(obs_feats[fv], 0).values, mask))
@@ -204,6 +206,7 @@ def bias_check(config: dict, models: list[str] | None = None) -> tuple[pd.DataFr
             count_rows.append({"model": m, "version": label, "mean_cells": float(np.mean(c)),
                                "p90_cells": float(np.percentile(c, 90)), "p99_cells": float(np.percentile(c, 99)),
                                "share_days_any": float(np.mean(c > 0))})
+        del base, adjusted, adj_ds, f
         log.info("Bias check %s done (cleaning: %s)", m,
                  {k: v for k, v in cleaned.items() if not k.endswith("values") and v})
     count_rows.append({"model": "gridMET", "version": "obs", "mean_cells": float(np.mean(obs_counts)),

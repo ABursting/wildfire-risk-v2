@@ -82,3 +82,14 @@ def test_compute_features_shapes_units_and_float_days():
     # antecedent rain excludes the current day
     exp = base["pr"][n - 1 - 183:n - 1, 0, 0].sum()
     assert float(out["pr_antecedent"][-1, 0, 0]) == pytest.approx(float(exp), rel=1e-4)
+
+
+def test_compute_features_only_subset():
+    cfg = load_config("california")
+    t = pd.date_range("2000-01-01", periods=60)
+    base = xr.Dataset({v: (("time", "lat", "lon"), np.ones((60, 1, 1))) for v in ["tmax", "pr", "vpd", "wind"]},
+                      coords={"time": t, "lat": [0.0], "lon": [0.0]})
+    out = ft.compute_features(base, cfg, only=["dry_streak", "vpd_mean_30d"])
+    assert set(out.data_vars) == {"dry_streak", "vpd_mean_30d"}
+    with pytest.raises(ValueError):
+        ft.compute_features(base, cfg, only=["nope"])

@@ -161,33 +161,58 @@ def percentile_of_reference(values: np.ndarray, reference: np.ndarray) -> np.nda
 
 
 # ---------------------------------------------------------------- the feature set
-def compute_features(base: xr.Dataset, config: dict) -> xr.Dataset:
-    """All model features from base variables (tmax, pr, vpd, wind) on (time, lat, lon)."""
+def compute_features(base: xr.Dataset, config: dict, only: list[str] | None = None) -> xr.Dataset:
+    """All model features from base variables (tmax, pr, vpd, wind) on (time, lat, lon).
+
+    ``only`` restricts the output to the named features (and skips computing the others),
+    which keeps memory down for large regions.
+    """
+    if only is not None:
+        full = _feature_names(config)
+        unknown = set(only) - set(full)
+        if unknown:
+            raise ValueError(f"Unknown features: {sorted(unknown)}")
     f = config["features"]
     windows = f["rolling_windows_days"]
     ante_days = int(round(f["antecedent_precip_months"] * 30.4375))
     out = xr.Dataset(coords=base.coords)
 
-    out["vpd"] = base["vpd"]
-    out["tmax"] = base["tmax"]
-    out["wind"] = base["wind"]
+    want = (lambda name: True) if only is None else (lambda name: name in only)
+    for v in ("vpd", "tmax", "wind"):
+        if want(v):
+            out[v] = base[v]
     for w in windows:
-        out[f"vpd_mean_{w}d"] = rolling_mean(base["vpd"], w)
-        out[f"tmax_mean_{w}d"] = rolling_mean(base["tmax"], w)
-        out[f"pr_sum_{w}d"] = rolling_sum(base["pr"], w)
-    out["wind_p95_30d"] = rolling_quantile(base["wind"], 30, 0.95)
-    # Rain over the previous ~6 months, ending the day before: proxy for fine-fuel (grass) load
-    out["pr_antecedent"] = rolling_sum(base["pr"], ante_days).shift(time=1)
-    out["dry_streak"] = (("time", "lat", "lon"), dry_streak(
-        base["pr"].values, f["dry_day_threshold_mm"], f["dry_streak_cap_days"]))
+        if want(f"vpd_mean_{w}d"):
+            out[f"vpd_mean_{w}d"] = rolling_mean(base["vpd"], w)
+        if want(f"tmax_mean_{w}d"):
+            out[f"tmax_mean_{w}d"] = rolling_mean(base["tmax"], w)
+        if want(f"pr_sum_{w}d"):
+            out[f"pr_sum_{w}d"] = rolling_sum(base["pr"], w)
+    if want("wind_p95_30d"):
+        out["wind_p95_30d"] = rolling_quantile(base["wind"], 30, 0.95)
+    if want("pr_antecedent"):
+        # Rain over the previous ~6 months, ending the day before: proxy for fine-fuel (grass) load
+        out["pr_antecedent"] = rolling_sum(base["pr"], ante_days).shift(time=1)
+    if want("dry_streak"):
+        out["dry_streak"] = (("time", "lat", "lon"), dry_streak(
+            base["pr"].values, f["dry_day_threshold_mm"], f["dry_streak_cap_days"]))
 
     units = {"vpd": "kPa", "tmax": "degC", "wind": "m/s", "wind_p95_30d": "m/s",
              "pr_antecedent": "mm", "dry_streak": "days"}
     for w in windows:
         units.update({f"vpd_mean_{w}d": "kPa", f"tmax_mean_{w}d": "degC", f"pr_sum_{w}d": "mm"})
     for name, u in units.items():
-        out[name].attrs = {"units": u}
-    out["pr_antecedent"].attrs["long_name"] = f"precipitation over the {ante_days} days before"
-    out["dry_streak"].attrs["long_name"] = (
-        f"consecutive days with pr < {f['dry_day_threshold_mm']} mm, capped at {f['dry_streak_cap_days']}")
+        if name in out:
+            out[name].attrs = {"units": u}
+    if "pr_antecedent" in out:
+        out["pr_antecedent"].attrs["long_name"] = f"precipitation over the {ante_days} days before"
+    if "dry_streak" in out:
+        out["dry_streak"].attrs["long_name"] = (
+            f"consecutive days with pr < {f['dry_day_threshold_mm']} mm, capped at {f['dry_streak_cap_days']}")
     return out.astype("float32")
+
+
+def _feature_names(config: dict) -> list[str]:
+    w = config["features"]["rolling_windows_days"]
+    return (["vpd", "tmax", "wind", "wind_p95_30d", "pr_antecedent", "dry_streak"]
+            + [f"{p}_{x}d" for x in w for p in ("vpd_mean", "tmax_mean", "pr_sum")])
