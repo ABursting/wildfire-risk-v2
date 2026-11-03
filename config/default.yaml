@@ -121,6 +121,19 @@ boundaries:
   # NIFC open data; GACCs are the units fire managers move resources between.
   gacc: https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_NationalGACCBoundaries_Public/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson
 
+fire_regime:
+  # Milestone 2: Southeast (and California) subregions = EPA Level III ecoregions grouped by
+  # their dominant LANDFIRE Fire Regime Group (owner chose Option A, 2026-11-03). FRG is an
+  # independent classification (vegetation + fire-history modelling), so it can't leak FPA-FOD
+  # labels. Used for reporting and the strain index only, never as a model input.
+  source: LANDFIRE LF2016 Remap Fire Regime Groups (CONUS)
+  image_server: https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_FRG_CONUS/ImageServer/exportImage
+  # The service stores Biophysical Settings codes; this table maps each code to its FRG.
+  lookup_csv: https://landfire.gov/sites/default/files/CSV/LF2016/LF16_FRG.csv
+  sample_deg: 0.01           # ~1 km nearest-neighbour samples of the 30 m map (625 per 0.25 deg cell)
+  min_group_cells: 15        # ecoregion groups smaller than this merge into the nearest FRG class
+  min_region_fraction: 0.5   # a 0.25 deg cell belongs to the region if >= 50 % lies inside it
+
 strain_index:
   # Milestone 5 only (not built yet). Kept here so earlier stages keep what it needs.
   output_resolution: daily_per_cell

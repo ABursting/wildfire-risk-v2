@@ -635,6 +635,45 @@ def fetch_boundaries(configs: list[dict], budget: Budget) -> list[Path]:
 
 
 # --------------------------------------------------------------------------------------
+# LANDFIRE Fire Regime Groups (Milestone 2 subregions)
+# --------------------------------------------------------------------------------------
+def landfire_paths(config: dict) -> tuple[Path, Path]:
+    folder = config["paths"]["raw"] / "landfire"
+    return folder / "frg_lf2016_bps_0p01deg.tif", folder / "LF16_FRG.csv"
+
+
+def fetch_landfire_frg(configs: list[dict], budget: Budget) -> list[Path]:
+    """Sample the 30 m LANDFIRE map at ~1 km over each region's box (a 2-5 MB GeoTIFF) and
+    fetch the code -> Fire Regime Group table. The server crops and resamples, so the national
+    30 m raster is never downloaded."""
+    written = []
+    for config in configs:
+        fr, r = config["fire_regime"], config["region"]
+        tif, csv = landfire_paths(config)
+        if not is_verified(csv):
+            n = http_get(fr["lookup_csv"], csv, budget)
+            write_sidecar(csv, dataset="landfire_frg_lookup", source_url=fr["lookup_csv"],
+                          transferred_bytes=n)
+            written.append(csv)
+        if is_verified(tif):
+            continue
+        d = fr["sample_deg"]
+        width = int(round((r["lon"][1] - r["lon"][0]) / d))
+        height = int(round((r["lat"][1] - r["lat"][0]) / d))
+        params = {
+            "bbox": f"{r['lon'][0]},{r['lat'][0]},{r['lon'][1]},{r['lat'][1]}",
+            "bboxSR": 4326, "imageSR": 4326, "size": f"{width},{height}", "format": "tiff",
+            "pixelType": "S16", "interpolation": "RSP_NearestNeighbor", "f": "image",
+        }
+        url = fr["image_server"] + "?" + urllib.parse.urlencode(params)
+        n = http_get(url, tif, budget)
+        write_sidecar(tif, dataset="landfire_frg", source_url=url, transferred_bytes=n,
+                      sample_deg=d, note="pixel values are LF2016 BpS codes; map with LF16_FRG.csv")
+        written.append(tif)
+    return written
+
+
+# --------------------------------------------------------------------------------------
 # Manifest and audit
 # --------------------------------------------------------------------------------------
 def build_manifest(config: dict) -> Path:
