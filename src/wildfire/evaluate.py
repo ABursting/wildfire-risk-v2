@@ -41,10 +41,23 @@ def point_metrics(y: np.ndarray, p: np.ndarray, w: np.ndarray | None = None,
 
 
 def year_bootstrap(y, p, years, p_ref=None, n_boot: int = 300, seed: int = 0,
-                   metrics=("roc_auc", "pr_auc", "bss_vs_ref"), level: float = 0.90) -> dict:
-    """Resample whole years with replacement; return the (low, high) interval per metric."""
+                   metrics=("roc_auc", "pr_auc", "bss_vs_ref"), level: float = 0.90,
+                   neg_fraction: float = 0.05, min_rows_to_subsample: int = 200_000) -> dict:
+    """Resample whole years with replacement; return the (low, high) interval per metric.
+
+    For speed on millions of rows, the resampling runs on all positives plus a random
+    ``neg_fraction`` of negatives, re-weighted (weight 1/fraction) so every metric still
+    reflects the true base rate. Point estimates elsewhere always use every row.
+    """
     rng = np.random.default_rng(seed)
     y, p, years = np.asarray(y), np.asarray(p), np.asarray(years)
+    p_ref = None if p_ref is None else np.asarray(p_ref)
+    w = np.ones(y.size)
+    if y.size > min_rows_to_subsample:
+        keep = (y == 1) | (rng.random(y.size) < neg_fraction)
+        w = np.where(y == 1, 1.0, 1.0 / neg_fraction)[keep]
+        y, p, years = y[keep], p[keep], years[keep]
+        p_ref = None if p_ref is None else p_ref[keep]
     uniq = np.unique(years)
     idx_by_year = {yr: np.flatnonzero(years == yr) for yr in uniq}
     draws = {m: [] for m in metrics}
@@ -53,7 +66,7 @@ def year_bootstrap(y, p, years, p_ref=None, n_boot: int = 300, seed: int = 0,
         idx = np.concatenate([idx_by_year[yr] for yr in pick])
         if y[idx].min() == y[idx].max():
             continue
-        r = point_metrics(y[idx], p[idx], p_ref=None if p_ref is None else np.asarray(p_ref)[idx])
+        r = point_metrics(y[idx], p[idx], w=w[idx], p_ref=None if p_ref is None else p_ref[idx])
         for m in metrics:
             draws[m].append(r.get(m, np.nan))
     a = (1 - level) / 2
