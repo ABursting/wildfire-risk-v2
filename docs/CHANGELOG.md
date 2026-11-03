@@ -9,6 +9,19 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-03: Milestone 1 data acquisition, Phase B (PR, pending review)
+**Data.** Everything for Milestones 2–5 is downloaded, cropped to both regions, and stored in the private Hugging Face dataset `ABurstin/wildfire-risk-v2-data` so later sessions don't re-download it.
+- Transferred **38.95 GB** in total (cap 40 GB; includes the 0.84 GB test run). Stored **20.6 GB** (California 7.2 GB, Southeast 13.4 GB), 6,089 data files per region.
+- gridMET 1991–2024 (6 variables), FPA-FOD 7th edition, daily National Preparedness Level 1990–2024, state / ecoregion / GACC boundaries, and NEX-GDDP-CMIP6 for 6 models × historical + ssp245 + ssp585 × 5 variables.
+- Audits (shape, dates, NaN %, min / median / max, units) are in `data/published/<region>/audit/milestone1_audit.csv`; manifests with a checksum for every file are in `data/manifest/`.
+
+**Process / code.** The Hugging Face upload was rewritten (`src/wildfire/storage.py`). Through the cloud session's proxy, every upload commit answers "502 Bad Gateway" after ~30 s even though it succeeds, and the library kept re-sending the same files. The new upload sends only files missing on the Hub, in batches, and checks what actually arrived after each one.
+
+**Learned (for Milestone 2).** NASA's bias-corrected climate files contain a few unphysical values: single-day rainfall spikes up to ~1,300 mm/day in California desert cells, one −61 °C night, relative humidity up to ~103 %, and EC-Earth3 ssp585 maxima up to 63 °C in Florida around 2100. These come from the source files, not the download. Milestone 2 needs cleaning rules for them.
+- Decided by: the agent, carrying out the owner's instructions (stage order, 40 GB cap, Hugging Face storage). The upload fix and the data-quality flags are agent findings for the owner to review.
+
+---
+
 ## 2026-11-02: Milestone 1a data decisions (PR, pending approval)
 **Data sources and methods.** The agent researched and verified the data choices before any download (`docs/DATA_DECISIONS.md`). What changed and what was learned:
 - **Climate data:** NEX-GDDP-CMIP6 v2.0, fetched through NASA's server-side subsetting. A test request was ~170× smaller than downloading the global file.

@@ -10,7 +10,7 @@ Config files for both regions, package layout, environment, tests, README, legac
 ## ◐ Milestone 1a: Data decisions
 Research and recommend datasets, climate models, label design and storage before downloading (`docs/DATA_DECISIONS.md`), building on `docs/LITERATURE_REVIEW.md`. Notable leads from the review: FPA-FOD now has a 7th edition (1992–2024), and California's Fifth Assessment uses ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 and MIROC6. Owner approves before Milestone 1 starts.
 
-## ☐ Milestone 1: Data acquisition
+## ◐ Milestone 1: Data acquisition
 > Once approved, `docs/DATA_DECISIONS.md` and `config/` take precedence over the bullets below (e.g. FPA-FOD 7th edition, six models, `hurs` instead of `huss`, staged downloads).
 
 - `src/wildfire/download.py` and `scripts/download.py --region california`.
