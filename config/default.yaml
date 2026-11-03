@@ -111,6 +111,7 @@ data_budget:
   stop_and_report_gb: 20
   approved_overrides:
     milestone_1: 40
+    milestone_2: 40   # owner, 2026-11-03 (e.g. LANDFIRE fire-regime data)
 
 boundaries:
   # Small static files, downloaded in Milestone 1, clipped to each region, assigned to

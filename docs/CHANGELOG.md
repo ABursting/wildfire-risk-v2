@@ -20,6 +20,8 @@ How this differs from the other docs:
 **Learned (for Milestone 2).** NASA's bias-corrected climate files contain a few unphysical values: single-day rainfall spikes up to ~1,300 mm/day in California desert cells, one −61 °C night, relative humidity up to ~103 %, and EC-Earth3 ssp585 maxima up to 63 °C in Florida around 2100. These come from the source files, not the download. Milestone 2 needs cleaning rules for them.
 - Decided by: the agent, carrying out the owner's instructions (stage order, 40 GB cap, Hugging Face storage). The upload fix and the data-quality flags are agent findings for the owner to review.
 
+**Process.** The owner raised the Milestone 2 download cap from the 20 GB default to 40 GB (`data_budget.approved_overrides.milestone_2`), pre-approved the merge of this PR after the agent's own review of the data flags, and deferred the three Milestone 2 method decisions to the agent: cleaning rules, quantile delta mapping onto gridMET, and Southeast subregions from LANDFIRE fire-regime groups (Option A). Decided by: the owner.
+
 ---
 
 ## 2026-11-02: Milestone 1a data decisions (PR, pending approval)
