@@ -43,4 +43,48 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-11-02 | The Hugging Face upload stalled: each commit through the session proxy returned 502 after ~30 s although it had landed, and `upload_folder` kept re-committing the same 250 files (dozens of empty duplicate commits) | Agent, comparing the Hub's commit history with the error log | Rewrote `storage.push`: upload only files missing on the Hub (by checksum), commit in batches pinned to the current head, re-check the Hub after any 502. Tests use a fake Hub that commits and then returns 502 |
 | 2026-11-03 | The container restarted mid-download (California NEX), and later the Southeast run hit the 2-hour background-job limit | Session notices | Both resumed with the same command; verified files were skipped, so nothing was transferred twice |
 | 2026-11-03 | Audit maxima looked unphysical: California rainfall spikes up to 1,293 mm/day (single days, 0 mm either side), an MRI-ESM2-0 −61 °C night, `hurs` up to 103 %, EC-Earth3 ssp585 Florida highs of 54–63 °C in 2098, and FGOALS-g3 `tasmin` files with no `units` attribute | Agent, tracing each audit extreme to its date and cell | Confirmed they are in the source files (the downloader only crops). Flagged for Milestone 2 cleaning; nothing changed in the data |
+| 2026-11-03 | Owner pre-approved merging the Milestone 1 PR after the agent's own review of the data flags; agent quantified every flag (all ≤ 0.013 % of values), found nothing to fix at acquisition, merged PR #2 | Owner decision; agent review | Flag counts committed as `milestone1_nex_qc_flags.csv` |
+
+## v2 decision log: Milestone 2 (owner deferred these to the agent, 2026-11-03)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-03 | Cleaning: clip `hurs` to 100 %; `pr` > 300 mm/day and one-day temperature spikes > 25 K → missing; record heat kept and flagged | Agent (owner deferred) | Removes impossible values without hiding the real high-emission heat tail |
+| 2026-11-03 | Bias adjustment: quantile delta mapping onto gridMET 1991–2014, per cell and month | Agent (owner deferred) | Matches the training data's statistics while keeping each model's projected change and daily weather sequence |
+| 2026-11-03 | Subregions: EPA L3 ecoregions grouped by LANDFIRE fire-regime subclass, for reporting/strain index only | Owner chose Option A; agent chose subclass level | Independent of the fire labels (no leakage); class level put 82 % of SE cells in one group |
+| 2026-11-03 | Milestone 2 download cap raised to 40 GB (8.7 MB used) | Owner | |
+
+## Agent-side notes: Milestone 2
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-03 | The LANDFIRE "FRG" map service actually stores vegetation (BpS) codes; using pixel values directly would have produced nonsense classes | Agent, from values like 584 and 2722 instead of 1–5 | Map each code through LANDFIRE's LF16_FRG.csv lookup table |
+| 2026-11-03 | After QDM, California rain looked *more* biased on held-out years (−0.13 vs −0.05 mm/day) | Agent, refusing to report an unexplained result | gridMET's odd years are 13 % drier than its even years; added a "noise floor" row (gridMET odd vs even) to every comparison. The remaining bias is inside it |
+| 2026-11-03 | Southeast bias check was killed for lack of memory (exit 137) when run alongside California | Agent, from the exit code | Compute only the features being compared; run regions one at a time |
+| 2026-11-03 | QDM makes projected rain changes 1–7 percentage points wetter than the raw models | Agent, trend check | Expected property (QDM preserves quantile changes, not the mean); documented as a Milestone 5 caveat rather than "fixed" |
+| 2026-11-03 | The LANDFIRE lookup's description text for FRG II and IV repeats the low/mixed-severity wording | Agent, reading the table | Use the Roman-numeral class and LANDFIRE's standard definitions; noted in code |
+
+## Independent review, 2026-11-03 (`docs/reviews/2026-11-03_independent_review.md`)
+The owner commissioned a separate AI reviewer, briefed only with the objective and each step's stated purpose, after an agent mistake (the rain cap) was found. Its findings, and what was done:
+
+| Finding | Severity | Whose mistake | Action |
+| --- | --- | --- | --- |
+| A weather-only model can learn "extremely dry air = low risk" (driest air today is in fuel-poor deserts); 23–52 % of future fire-season days are drier than that cell has ever seen, < 1 % drier than anywhere in the region, so a pooled extrapolation check would miss it | High | Agent: excluded LANDFIRE as a model input on mistaken "leakage" grounds | Owner decision A: add vegetation/fuel and relative-to-normal inputs, monotonic check (Milestone 3); per-cell novelty check added (`novelty_check.csv`) |
+| Label counts ≥ 100-acre *starts*, which fell in California while burned area tripled; positives drift 27 % between train and test | High | Design (Milestone 1a, agent-proposed) | Owner decision B: add a fire-size stage; recalibrate (Milestone 3) |
+| "Beat ERC" is a low bar: the calendar month alone scores as well in California | Medium | Plan | Owner decision C: add climatology and ERC + climatology benchmarks |
+| Odd/even split-sample test can't validate a bias correction (Maraun & Widmann 2018); the PR's median hid models outside the noise floor (e.g. MRI-ESM2-0 +0.9 °C), and the PR overclaimed | Medium | Agent | Bias tables now shown per model; test relabelled a sanity check; added checks of properties QDM doesn't fit (`dependence_check.csv`) |
+| Corrected models still differ in how variables co-vary (VPD–wind) and year-to-year variability | Medium | Method limit | Milestone 5 reports changes relative to each model's own historical run |
+| Subregions (pre-settlement vegetation) don't match fire behaviour or firefighting units | Medium | Agent | Owner decision D: strain index counts GACCs / Predictive Service Areas; LANDFIRE kept for reporting and as inputs |
+| 183-day "antecedent rain" held none of last winter's rain by 31 October | Low | Agent | Replaced by water-year-to-date and last-completed-wet-season totals |
+| 300 mm/day rain cap would delete real hurricane rain (76 observed SE cell-days) | Low | Agent (found first by the owner's questions, confirmed by the review) | Per-cell cap: max(300 mm, 2 × the cell's observed record) |
+| "Models ~35 % too humid" partly reflects the VPD formula (~10 points), not the models | Low | Agent | Docs corrected |
+| Two "hot" models in the set, contrary to the literature-review claim | Low | Agent (Milestone 1a) | Literature review corrected; owner decision E: report by global warming level |
+| Software versions not locked; agent approved its own method choices and merged PR #2 | Low | Process | `requirements-lock.txt` added; owner approved A–E |
+
+## v2 decision log: owner decisions after the review
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-03 | **A.** Add static vegetation/fuel inputs (LANDFIRE) and relative-to-normal weather to the Milestone 3 model; test that risk doesn't fall as dryness rises | Owner (approved reviewer + agent recommendation) | Prevents the "desert = dry = low risk" trap in projections |
+| 2026-11-03 | **B.** Add a fire-size stage (chance a start exceeds 5,000 acres) | Owner | The climate signal is in fire size, not starts |
+| 2026-11-03 | **C.** Benchmarks: ERC, cell-month climatology, and both together | Owner | ERC alone is a low bar |
+| 2026-11-03 | **D.** Strain index counts fire-management units (GACC / PSA), not LANDFIRE groups | Owner | Matches how resources are actually shared |
+| 2026-11-03 | **E.** Results by global warming level as the main framing | Owner | Two models warm much faster than the rest |
 

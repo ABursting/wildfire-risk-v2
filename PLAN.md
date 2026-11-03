@@ -7,10 +7,10 @@ Status key: ☐ not started · ◐ in progress · ☑ merged
 ## ☑ Milestone 0: Repository skeleton
 Config files for both regions, package layout, environment, tests, README, legacy v1 material.
 
-## ◐ Milestone 1a: Data decisions
+## ☑ Milestone 1a: Data decisions
 Research and recommend datasets, climate models, label design and storage before downloading (`docs/DATA_DECISIONS.md`), building on `docs/LITERATURE_REVIEW.md`. Notable leads from the review: FPA-FOD now has a 7th edition (1992–2024), and California's Fifth Assessment uses ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 and MIROC6. Owner approves before Milestone 1 starts.
 
-## ◐ Milestone 1: Data acquisition
+## ☑ Milestone 1: Data acquisition
 > Once approved, `docs/DATA_DECISIONS.md` and `config/` take precedence over the bullets below (e.g. FPA-FOD 7th edition, six models, `hurs` instead of `huss`, staged downloads).
 
 - `src/wildfire/download.py` and `scripts/download.py --region california`.
@@ -21,16 +21,20 @@ Research and recommend datasets, climate models, label design and storage before
 - Downloads must be resumable and idempotent (skip existing, verified files). Log total size. **Stop and report before downloading more than 20 GB in total.**
 - Run for both regions. Deliverable: an audit report per dataset.
 
-## ☐ Milestone 2: Features
+## ◐ Milestone 2: Features
+> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET, checks on properties the mapping doesn't fit (dependence, per-cell novelty), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored. Revised after the independent review of 2026-11-03 (`docs/reviews/`).
+
 - `src/wildfire/features.py`: VPD (from gridMET directly; from tasmax + huss/hurs for CMIP6, documenting the formula), rolling 7/30-day means and sums, dry streak (1 mm threshold, stored as float days), antecedent wet-season precipitation, monthly wind p95, and offshore-wind indicator for California.
 - Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
 - Unit tests for each feature function on small synthetic arrays.
 
 ## ☐ Milestone 3: Observed labels and baseline model
 - `src/wildfire/labels.py`: grid FPA-FOD ignitions to cell × day; `large_fire` (≥ `min_size_acres`) and `any_fire` variants; cause filtering per region config.
-- `src/wildfire/train.py`: temporal split (train 2001–2015, validate 2016–2020), random forest + logistic regression, sigmoid calibration, saved with joblib.
-- **Benchmark:** gridMET ERC percentile alone as a predictor. The ML model must be compared against it.
-- Metrics: ROC-AUC, PR-AUC (report the base rate), Brier score, reliability curves. Expect much lower scores than v1's proxy-label results; that is the honest number.
+- `src/wildfire/train.py`: temporal split (train 1992–2014, validate 2015–2019, test 2020–2024, per `config/`), random forest + logistic regression, sigmoid calibration, saved with joblib.
+- **Inputs (owner decision A, 2026-11-03):** besides the weather features, static vegetation/fuel information per cell (LANDFIRE fire-regime shares and burnable fraction; not derived from fire records, so no leakage) and weather expressed relative to each cell's own normal (percentiles, like ERC). Enforce or test that risk never falls as dryness rises, all else equal (monotonic constraints or a partial-dependence check). *Why:* today the driest air is in deserts with little fuel, so a weather-only model can learn "extremely dry = low risk" and misread future forests.
+- **Fire size (owner decision B):** keep the ignition model, and add a second stage: given a start, the chance it exceeds 5,000 acres (literature-review idea #5). Report positive rates by period and recalibrate. *Why:* California's ≥ 100-acre starts fell while burned area tripled; the climate signal is in size.
+- **Benchmarks (owner decision C):** ERC percentile alone; each cell's monthly fire-rate climatology; and ERC + climatology together. The ML model is judged by its improvement over those, overall and within the fire season.
+- Metrics: ROC-AUC, PR-AUC (report the base rate), Brier score, reliability curves, with year-block bootstrap confidence intervals. Expect much lower scores than v1's proxy-label results; that is the honest number.
 - Run both regions.
 
 ## ☐ Milestone 4: Validation and interpretation
@@ -39,10 +43,18 @@ Research and recommend datasets, climate models, label design and storage before
 - California vs Southeast comparison: which features matter in each, and how strongly does climate explain fire in each region?
 
 ## ☐ Milestone 5: Projections
+- **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
+- **Multivariate bias correction (MBCn) check (owner request, 2026-11-03).** QDM corrects each variable separately, so it can't fix how variables move together. Milestone 2's `dependence_check.csv` shows this: in the Southeast the models link heat and dry air at 0.11–0.38 vs 0.74 observed, and VPD–wind links are too weak in both regions. Steps:
+  1. After scoring each model's own bias-adjusted historical run (the step above), compare its predicted risk with the gridMET-driven model over 1992–2014: distribution of daily risk, seasonal cycle, and the strain-index counts.
+  2. **Trigger:** if they differ by more than year-to-year variability (gridMET odd vs even years) in either region, or if relative-to-own-baseline changes still disagree in sign between QDM and raw models, re-run the adjustment with MBCn (Cannon 2018, *Climate Dynamics* 50:31; e.g. the `xclim`/`xsdba` implementation) on tmax, VPD, wind and rain jointly.
+  3. Report QDM and MBCn projections side by side, and choose with the owner.
+  4. Either way, record the comparison in `docs/AI_PROCESS.md`.
+- **Per-cell extrapolation check:** flag where a cell's future weather is outside *its own* training range, not just outside the region's pooled range (see `novelty_check.csv`).
+- **Results by global warming level as the main framing (owner decision E):** two of the six models warm much faster than the others.
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
-- **Simultaneous-fire strain index.** From the daily risk maps, count how many cells (and how many distinct subregions) reach extreme risk on the same day, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.
+- **Simultaneous-fire strain index.** From the daily risk maps, count how many fire-management units (GACCs / NIFC Predictive Service Areas; owner decision D, 2026-11-03) reach extreme risk on the same day, with "extreme" defined against each climate model's own baseline, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.
   - Validate against the historical National Preparedness Level (1–5) if daily or weekly records can be obtained. If they can't, say so and treat the index as unvalidated.
   - It measures fire-weather overlap, not actual fires or resources; state that limit wherever it appears.
   - Sources: McGinnis et al. 2023 (simultaneous large western US fires); Podschwit and colleagues (preparedness levels). Add full citations to `docs/LITERATURE_REVIEW.md` after checking them.

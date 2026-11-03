@@ -26,7 +26,7 @@ from wildfire import download as dl  # noqa: E402
 from wildfire import storage  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 
-DATASETS = ["boundaries", "npl", "fpa", "gridmet", "nex"]
+DATASETS = ["boundaries", "npl", "fpa", "gridmet", "nex", "landfire"]
 
 
 def main(argv=None) -> int:
@@ -39,6 +39,9 @@ def main(argv=None) -> int:
     p.add_argument("--workers", type=int, default=4, help="parallel NEX-GDDP requests")
     p.add_argument("--pull", action="store_true", help="restore data/raw from Hugging Face first")
     p.add_argument("--push", action="store_true", help="upload data/raw to Hugging Face at the end")
+    p.add_argument("--milestone", default="milestone_1",
+                   help="which milestone's transfer budget to count against (config data_budget)")
+    p.add_argument("--no-audit", action="store_true", help="skip the (slow) Milestone 1 audit")
     p.add_argument("--no-download", action="store_true", help="skip downloading (e.g. push/audit only)")
     args = p.parse_args(argv)
 
@@ -47,7 +50,7 @@ def main(argv=None) -> int:
     configs = [load_config(r) for r in args.region]
     for c in configs:
         c["paths"]["raw"].mkdir(parents=True, exist_ok=True)
-    budget = dl.Budget.from_config(configs[0])
+    budget = dl.Budget.from_config(configs[0], args.milestone)
     log.info("Transfer so far this milestone: %.2f GB (limit %.0f GB)", budget.total_gb, budget.limit / 1e9)
 
     if args.pull:
@@ -67,7 +70,7 @@ def main(argv=None) -> int:
             log.info("Manifest written: %s", manifest)
         log.info("Transferred this milestone: %.2f GB; elapsed %.1f min", budget.total_gb, (time.time() - t0) / 60)
 
-    for c in configs:
+    for c in configs if not args.no_audit else []:
         audit = dl.audit_region(c)
         out = dl.REPO_ROOT / "data" / "published" / c["region"]["name"] / "audit" / "milestone1_audit.csv"
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -93,6 +96,8 @@ def run_downloads(args, configs, budget, log):
             if args.years and year not in args.years:
                 continue
             log.info("gridMET %d: %d files", year, len(dl.fetch_gridmet_year(configs, year, budget)))
+    if "landfire" in args.datasets:
+        log.info("LANDFIRE fire regime groups: %d files", len(dl.fetch_landfire_frg(configs, budget)))
     if "nex" in args.datasets:
         for c in configs:
             tasks = list(dl.nex_tasks(c, args.models, args.scenarios, args.years))

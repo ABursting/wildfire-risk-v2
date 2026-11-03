@@ -1,0 +1,14 @@
+southeast positives train/val/test 12207 1942 2087 base rates 0.00073 0.00053 0.00057
+          period                                   model  ROC_AUC  PR_AUC  ROC_in_season  base_rate
+0    val 2015-19              ERC percentile (benchmark)   0.7837  0.0029         0.7539     0.0005
+1    val 2015-19                     Month only (season)   0.6525  0.0010         0.5471     0.0005
+2    val 2015-19                    Cell only (location)   0.8018  0.0029         0.8048     0.0005
+3    val 2015-19                Cell x month climatology   0.7816  0.0054         0.7736     0.0005
+4    val 2015-19         Logistic: climatology + ERC pct   0.8517  0.0106         0.8265     0.0005
+5    val 2015-19  GBM: 12 weather features (no location)   0.8478  0.0038         0.8077     0.0005
+6   test 2020-24              ERC percentile (benchmark)   0.7768  0.0022         0.7289     0.0006
+7   test 2020-24                     Month only (season)   0.6667  0.0011         0.5355     0.0006
+8   test 2020-24                    Cell only (location)   0.7859  0.0026         0.7828     0.0006
+9   test 2020-24                Cell x month climatology   0.7732  0.0051         0.7587     0.0006
+10  test 2020-24         Logistic: climatology + ERC pct   0.8468  0.0087         0.8117     0.0006
+11  test 2020-24  GBM: 12 weather features (no location)   0.8451  0.0037         0.7930     0.0006

@@ -9,6 +9,54 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-03: Independent review and Milestone 2 revisions (PR #3, pending review)
+**Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/reviews/2026-11-03_independent_review.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
+
+**Owner decisions (A–E):**
+- **A. Model inputs:** add vegetation/fuel inputs (LANDFIRE) and weather relative to each cell's normal, so the model can't learn "driest air = desert = low risk".
+- **B. Fire size:** add a fire-size stage, because California's ≥ 100-acre starts fell while burned area tripled.
+- **C. Benchmarks:** stronger baselines (cell-month fire climatology, ERC + climatology).
+- **D. Strain index units:** count fire-management units (GACCs / Predictive Service Areas).
+- **E. Framing:** report results by global warming level, since two of the six models run hot.
+
+**Methods changed in Milestone 2 (agent):**
+- **Rain cap:** now per cell, max(300 mm, 2 × the cell's observed record). It removes 57 California desert spikes and 0 Southeast values.
+- **Rain features:** the trailing 183-day rain sum became `pr_wateryear_to_date` and `pr_prev_wet_season`, because the old sum held none of last winter's rain by 31 October.
+- **New check of what the correction can't fix (`dependence_check.csv`):**
+  - VPD and wind move opposite each other in observations (−0.25 CA, −0.19 SE) but barely in the models (−0.13 to +0.02 CA).
+  - In the Southeast, models link heat and dry air far more weakly than reality (0.11–0.38 vs 0.74).
+  - QDM *increases* California's year-to-year swings in fire-season VPD (0.16–0.25 vs 0.15 observed).
+- **New per-cell novelty check:** by 2071–2100 under SSP5-8.5:
+
+  | Region | Days drier than the cell's own 1992–2014 record | Days drier than anywhere in the region |
+  |---|---|---|
+  | California | 15–52 % | ≤ 0.9 % |
+  | Southeast | 2–19 % | ≤ 2.9 % |
+
+- **Bias tables:** now per model. The odd/even test is relabelled a sanity check, because it can't validate a correction (Maraun & Widmann 2018).
+- **Docs corrected:**
+  - about a third of the raw VPD gap comes from the VPD formula, not the models;
+  - LANDFIRE can't leak labels, so it can be a model input;
+  - the model set includes two high-sensitivity ("hot") models.
+- **Reproducibility:** `requirements-lock.txt` pins the exact package versions.
+- Decided by: the owner (A–E, and the request for an independent review); the agent (the fixes and new checks).
+
+---
+
+## 2026-11-03: Milestone 2 features (PR, pending review)
+**Methods.** Observed and climate-model weather now become the same daily fire-weather features on one 25 km grid (`docs/FEATURES.md`).
+- **gridMET features, 1991–2024** (training inputs for Milestone 3): VPD, 7/30-day VPD and temperature means, 7/30-day and ~6-month rain, dry streak (float days), 30-day wind 95th percentile. Also the ERC-percentile benchmark and, for California, the offshore-wind diagnostic.
+- **Climate models** are cleaned (`clean.py`) and then mapped onto gridMET with **quantile delta mapping**, which keeps each model's projected change. Before mapping, the models' VPD was ~0.36 kPa (~30 %) too low in both regions. After mapping, the bias is inside gridMET's own year-to-year noise in split-sample tests. The count of cells extreme on the same day also went from far too few to realistic.
+- **Caveats for Milestone 5:**
+  - QDM makes projected rain changes 0.2–7 percentage points wetter than the raw models.
+  - On the most extreme California days, the models put too many cells in extreme conditions at once (their weather is spatially smoother than reality), so the strain index should count subregions, not cells.
+- **Subregions:** EPA ecoregions grouped by LANDFIRE fire-regime subclass. California has 5 subregions, the Southeast 4. They're used only for reporting and the strain index.
+- **Change from the plan:** "monthly wind p95" became a trailing 30-day p95, so the value stays daily and never uses future days. Future features aren't stored; Milestone 5 computes them on demand, saving ~20 GB of disk.
+- **Data:** LANDFIRE sample, 8.7 MB, counted against the Milestone 2 cap, which the owner raised to 40 GB.
+- Decided by: the owner deferred the cleaning, mapping and subregion methods to the agent and chose LANDFIRE (Option A); the agent chose the subclass level and the details above.
+
+---
+
 ## 2026-11-03: Milestone 1 data acquisition, Phase B (PR, pending review)
 **Data.** Everything for Milestones 2–5 is downloaded, cropped to both regions, and stored in the private Hugging Face dataset `ABurstin/wildfire-risk-v2-data` so later sessions don't re-download it.
 - Transferred **38.95 GB** in total (cap 40 GB; includes the 0.84 GB test run). Stored **20.6 GB** (California 7.2 GB, Southeast 13.4 GB), 6,089 data files per region.

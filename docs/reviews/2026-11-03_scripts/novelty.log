@@ -1,0 +1,8 @@
+ACCESS-CM2 ssp585 2071-2100, Jun-Oct cell-days:
+  vpd_mean_30d above the CELL's own 1992-2014 max: 51.5%; above the cell's own p99: 61.4%; above the REGION-wide max: 0.86%
+  tmax_mean_30d above the CELL's own max: 60.0%; above the REGION-wide max: 2.51%
+  cell-days novel for the cell in both VPD and Tmax but inside the region-wide range: 46.2%
+MPI-ESM1-2-HR ssp585 2071-2100, Jun-Oct cell-days:
+  vpd_mean_30d above the CELL's own 1992-2014 max: 23.2%; above the cell's own p99: 35.4%; above the REGION-wide max: 0.18%
+  tmax_mean_30d above the CELL's own max: 30.3%; above the REGION-wide max: 0.35%
+  cell-days novel for the cell in both VPD and Tmax but inside the region-wide range: 20.6%

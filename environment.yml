@@ -21,6 +21,7 @@ dependencies:
   - geopandas       # fire records, state / ecoregion masks
   - pyogrio
   - regionmask
+  - rasterio        # LANDFIRE fire-regime sample (Milestone 2)
   - scikit-learn>=1.4
   - shap
   - joblib
