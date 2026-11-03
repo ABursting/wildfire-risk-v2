@@ -44,6 +44,11 @@ Research and recommend datasets, climate models, label design and storage before
 
 ## ☐ Milestone 5: Projections
 - **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
+- **Multivariate bias correction (MBCn) check (owner request, 2026-11-03).** QDM corrects each variable separately, so it can't fix how variables move together. Milestone 2's `dependence_check.csv` shows this: in the Southeast the models link heat and dry air at 0.11–0.38 vs 0.74 observed, and VPD–wind links are too weak in both regions. Steps:
+  1. After scoring each model's own bias-adjusted historical run (the step above), compare its predicted risk with the gridMET-driven model over 1992–2014: distribution of daily risk, seasonal cycle, and the strain-index counts.
+  2. **Trigger:** if they differ by more than year-to-year variability (gridMET odd vs even years) in either region, or if relative-to-own-baseline changes still disagree in sign between QDM and raw models, re-run the adjustment with MBCn (Cannon 2018, *Climate Dynamics* 50:31; e.g. the `xclim`/`xsdba` implementation) on tmax, VPD, wind and rain jointly.
+  3. Report QDM and MBCn projections side by side, and choose with the owner.
+  4. Either way, record the comparison in `docs/AI_PROCESS.md`.
 - **Per-cell extrapolation check:** flag where a cell's future weather is outside *its own* training range, not just outside the region's pooled range (see `novelty_check.csv`).
 - **Results by global warming level as the main framing (owner decision E):** two of the six models warm much faster than the others.
 - Score 2021–2100 under ssp245 and ssp585.
