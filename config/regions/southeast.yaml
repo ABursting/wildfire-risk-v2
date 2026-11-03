@@ -24,3 +24,6 @@ labels:
   sensitivity:
     cause_variants:
       no_debris: {exclude_causes: ["Debris and open burning"]}
+
+model:
+  negative_sample_fraction: 0.02   # 3x more cell-days than California; keeps the table in memory

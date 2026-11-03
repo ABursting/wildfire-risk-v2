@@ -166,6 +166,19 @@ outputs:
 
 model:
   random_state: 42
-  calibration: sigmoid
+  calibration: sigmoid          # Platt scaling on the validation years (2015-2019)
   primary: random_forest
   cross_check: logistic_regression
+  # Training keeps every fire day and this fraction of non-fire days (weighted back up).
+  negative_sample_fraction: 0.05
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 50
+    max_features: sqrt
+    max_samples: 0.5
+  hgb:                          # histogram gradient boosting (added in Milestone 3)
+    learning_rate: 0.05
+    max_iter: 500
+    max_leaf_nodes: 31
+    min_samples_leaf: 200
+    l2_regularization: 1.0

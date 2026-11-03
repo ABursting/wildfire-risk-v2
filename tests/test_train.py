@@ -1,0 +1,64 @@
+"""Tests for Milestone 3 training helpers and metrics (synthetic data)."""
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from wildfire import dataset as dsm
+from wildfire import evaluate as ev
+from wildfire import train
+
+
+def test_standardized_anomaly_uses_reference_rows_only():
+    x = np.array([[1.0], [3.0], [100.0]])
+    months = np.array([7, 7, 7])
+    ref = np.array([True, True, False])          # the 100 is a "future" value
+    z = dsm.standardized_anomaly(x, months, ref)[:, 0]
+    assert z[0] == pytest.approx(-1) and z[1] == pytest.approx(1)
+    assert z[2] == pytest.approx(98)             # keeps growing beyond the observed range
+
+
+def test_climatology_shrinks_sparse_cells_toward_region_rate():
+    # cell 0: lots of exposure, 10 % rate; cell 1: one day observed, one fire
+    meta = pd.DataFrame({"cell": [0] * 100 + [1], "month": [7] * 101,
+                         "start": [1] * 10 + [0] * 90 + [1], "weight": [1.0] * 101})
+    rates = train.climatology_rates(meta, n_cells=2)
+    assert rates[0, 6] == pytest.approx(0.1, abs=0.02)
+    assert rates[1, 6] < 0.5                      # not 100 % from a single day
+
+
+def test_platt_calibration_fixes_scale():
+    rng = np.random.default_rng(0)
+    p_true = rng.uniform(0.0, 0.2, 50_000)
+    y = rng.random(50_000) < p_true
+    p_raw = np.clip(p_true * 3, 0, 0.99)          # right order, wrong scale
+    cal = train.Platt().fit(p_raw, y)
+    assert ev.point_metrics(y, cal(p_raw))["calib_ratio"] == pytest.approx(1, abs=0.03)
+
+
+def test_point_metrics_and_year_bootstrap_interval_contains_estimate():
+    rng = np.random.default_rng(1)
+    n = 20_000
+    years = np.repeat(np.arange(2000, 2010), n // 10)
+    x = rng.normal(size=n)
+    y = rng.random(n) < 1 / (1 + np.exp(-(x - 4)))
+    p = 1 / (1 + np.exp(-(x - 4)))
+    m = ev.score(y, p, years, p_ref=np.full(n, y.mean()), n_boot=100)
+    assert 0.5 < m["roc_auc"] < 1 and m["roc_auc_lo"] <= m["roc_auc"] <= m["roc_auc_hi"]
+    assert m["bss_vs_ref"] > 0
+
+
+def test_monotonic_constraint_holds_in_partial_dependence():
+    rng = np.random.default_rng(2)
+    n = 20_000
+    X = pd.DataFrame({"vpd_mean_30d": rng.uniform(0, 5, n), "burnable_fraction": rng.uniform(0, 1, n)})
+    # the "desert trap": risk falls at very high VPD because those places don't burn
+    burn = np.where(X["vpd_mean_30d"] > 3.5, 0.05, X["burnable_fraction"])
+    p = 0.02 * X["vpd_mean_30d"] * burn
+    y = rng.random(n) < p
+    cfg = {"random_state": 0, "hgb": {"learning_rate": 0.1, "max_iter": 100, "max_leaf_nodes": 15,
+                                      "min_samples_leaf": 50, "l2_regularization": 0.0}}
+    free = train.fit_model(train.make_model("hgb_free", X.columns, cfg), X, y, np.ones(n))
+    cons = train.fit_model(train.make_model("hgb", X.columns, cfg), X, y, np.ones(n))
+    assert train.partial_dependence_trend(cons, X, "vpd_mean_30d")["monotone_non_decreasing"]
+    assert not train.partial_dependence_trend(free, X, "vpd_mean_30d")["monotone_non_decreasing"]
