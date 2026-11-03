@@ -7,10 +7,10 @@ Status key: ☐ not started · ◐ in progress · ☑ merged
 ## ☑ Milestone 0: Repository skeleton
 Config files for both regions, package layout, environment, tests, README, legacy v1 material.
 
-## ◐ Milestone 1a: Data decisions
+## ☑ Milestone 1a: Data decisions
 Research and recommend datasets, climate models, label design and storage before downloading (`docs/DATA_DECISIONS.md`), building on `docs/LITERATURE_REVIEW.md`. Notable leads from the review: FPA-FOD now has a 7th edition (1992–2024), and California's Fifth Assessment uses ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3 and MIROC6. Owner approves before Milestone 1 starts.
 
-## ◐ Milestone 1: Data acquisition
+## ☑ Milestone 1: Data acquisition
 > Once approved, `docs/DATA_DECISIONS.md` and `config/` take precedence over the bullets below (e.g. FPA-FOD 7th edition, six models, `hurs` instead of `huss`, staged downloads).
 
 - `src/wildfire/download.py` and `scripts/download.py --region california`.
@@ -21,7 +21,9 @@ Research and recommend datasets, climate models, label design and storage before
 - Downloads must be resumable and idempotent (skip existing, verified files). Log total size. **Stop and report before downloading more than 20 GB in total.**
 - Run for both regions. Deliverable: an audit report per dataset.
 
-## ☐ Milestone 2: Features
+## ◐ Milestone 2: Features
+> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET (split-sample checked), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored.
+
 - `src/wildfire/features.py`: VPD (from gridMET directly; from tasmax + huss/hurs for CMIP6, documenting the formula), rolling 7/30-day means and sums, dry streak (1 mm threshold, stored as float days), antecedent wet-season precipitation, monthly wind p95, and offshore-wind indicator for California.
 - Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
 - Unit tests for each feature function on small synthetic arrays.
