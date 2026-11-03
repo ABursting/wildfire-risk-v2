@@ -83,6 +83,12 @@ labels:
   # Options: any_fire | large_fire (>= min_size_acres)
   target: large_fire
   min_size_acres: 100
+  # Second-stage label (owner decision B, 2026-11-03): given a >= 100-acre start, did it reach
+  # >= 5,000 acres? The climate signal is in fire size (literature-review idea #5).
+  size_stage_min_acres: 5000
+  # Fires in a cell that is mostly outside the region (e.g. mostly ocean) move to the nearest
+  # in-region cell within this many cells; otherwise they're dropped and counted.
+  snap_max_cells: 1
   # Values must match NWCG_GENERAL_CAUSE exactly. FPA-FOD has no "prescribed" cause.
   exclude_causes: []
   sensitivity:
