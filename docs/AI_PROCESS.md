@@ -62,3 +62,29 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-11-03 | QDM makes projected rain changes 1–7 percentage points wetter than the raw models | Agent, trend check | Expected property (QDM preserves quantile changes, not the mean); documented as a Milestone 5 caveat rather than "fixed" |
 | 2026-11-03 | The LANDFIRE lookup's description text for FRG II and IV repeats the low/mixed-severity wording | Agent, reading the table | Use the Roman-numeral class and LANDFIRE's standard definitions; noted in code |
 
+## Independent review, 2026-11-03 (`docs/reviews/2026-11-03_independent_review.md`)
+The owner commissioned a separate AI reviewer, briefed only with the objective and each step's stated purpose, after an agent mistake (the rain cap) was found. Its findings, and what was done:
+
+| Finding | Severity | Whose mistake | Action |
+| --- | --- | --- | --- |
+| A weather-only model can learn "extremely dry air = low risk" (driest air today is in fuel-poor deserts); 23–52 % of future fire-season days are drier than that cell has ever seen, < 1 % drier than anywhere in the region, so a pooled extrapolation check would miss it | High | Agent: excluded LANDFIRE as a model input on mistaken "leakage" grounds | Owner decision A: add vegetation/fuel and relative-to-normal inputs, monotonic check (Milestone 3); per-cell novelty check added (`novelty_check.csv`) |
+| Label counts ≥ 100-acre *starts*, which fell in California while burned area tripled; positives drift 27 % between train and test | High | Design (Milestone 1a, agent-proposed) | Owner decision B: add a fire-size stage; recalibrate (Milestone 3) |
+| "Beat ERC" is a low bar: the calendar month alone scores as well in California | Medium | Plan | Owner decision C: add climatology and ERC + climatology benchmarks |
+| Odd/even split-sample test can't validate a bias correction (Maraun & Widmann 2018); the PR's median hid models outside the noise floor (e.g. MRI-ESM2-0 +0.9 °C), and the PR overclaimed | Medium | Agent | Bias tables now shown per model; test relabelled a sanity check; added checks of properties QDM doesn't fit (`dependence_check.csv`) |
+| Corrected models still differ in how variables co-vary (VPD–wind) and year-to-year variability | Medium | Method limit | Milestone 5 reports changes relative to each model's own historical run |
+| Subregions (pre-settlement vegetation) don't match fire behaviour or firefighting units | Medium | Agent | Owner decision D: strain index counts GACCs / Predictive Service Areas; LANDFIRE kept for reporting and as inputs |
+| 183-day "antecedent rain" held none of last winter's rain by 31 October | Low | Agent | Replaced by water-year-to-date and last-completed-wet-season totals |
+| 300 mm/day rain cap would delete real hurricane rain (76 observed SE cell-days) | Low | Agent (found first by the owner's questions, confirmed by the review) | Per-cell cap: max(300 mm, 2 × the cell's observed record) |
+| "Models ~35 % too humid" partly reflects the VPD formula (~10 points), not the models | Low | Agent | Docs corrected |
+| Two "hot" models in the set, contrary to the literature-review claim | Low | Agent (Milestone 1a) | Literature review corrected; owner decision E: report by global warming level |
+| Software versions not locked; agent approved its own method choices and merged PR #2 | Low | Process | `requirements-lock.txt` added; owner approved A–E |
+
+## v2 decision log: owner decisions after the review
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-03 | **A.** Add static vegetation/fuel inputs (LANDFIRE) and relative-to-normal weather to the Milestone 3 model; test that risk doesn't fall as dryness rises | Owner (approved reviewer + agent recommendation) | Prevents the "desert = dry = low risk" trap in projections |
+| 2026-11-03 | **B.** Add a fire-size stage (chance a start exceeds 5,000 acres) | Owner | The climate signal is in fire size, not starts |
+| 2026-11-03 | **C.** Benchmarks: ERC, cell-month climatology, and both together | Owner | ERC alone is a low bar |
+| 2026-11-03 | **D.** Strain index counts fire-management units (GACC / PSA), not LANDFIRE groups | Owner | Matches how resources are actually shared |
+| 2026-11-03 | **E.** Results by global warming level as the main framing | Owner | Two models warm much faster than the rest |
+

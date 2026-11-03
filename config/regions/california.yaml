@@ -12,6 +12,8 @@ region:
   # Replaces the earlier placeholder [forest, shrub_grass].
   subregions: landfire_frg
   states: [CA]                 # fire records are filtered to these states
+  # Fire-season months used by Milestone 2 checks (dependence, novelty): June-October.
+  fire_season_months: [6, 7, 8, 9, 10]
   gacc: [ONCC, OSCC]           # North Ops, South Ops
 
 features:

@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from wildfire import milestone2 as m2  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 
-STEPS = ["cells", "gridmet", "bias", "trend"]
+STEPS = ["cells", "gridmet", "bias", "trend", "dependence"]
 
 
 def main(argv=None) -> int:
@@ -48,9 +48,12 @@ def main(argv=None) -> int:
             biases.to_csv(out / "bias_check.csv", index=False)
             counts.to_csv(out / "extreme_cell_counts.csv", index=False)
         if "trend" in args.steps:
-            trends, cleaned = m2.trend_check(config, args.models)
+            trends, cleaned, novelty = m2.trend_check(config, args.models)
             trends.to_csv(out / "trend_check.csv", index=False)
             cleaned.to_csv(out / "cleaning_counts.csv", index=False)
+            novelty.to_csv(out / "novelty_check.csv", index=False)
+        if "dependence" in args.steps:
+            m2.dependence_check(config, args.models).to_csv(out / "dependence_check.csv", index=False)
         log.info("%s done in %.1f min; tables in %s", region, (time.time() - t0) / 60, out)
     return 0
 

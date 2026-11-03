@@ -8,8 +8,8 @@ What the model's inputs are, how they're made, and how climate-model weather is 
   1. it's **cleaned** of a few impossible values;
   2. it's **mapped onto gridMET's statistics** with quantile delta mapping (QDM);
   3. it's turned into the **same features**.
-- **Why the mapping matters:** before it, the climate models' VPD was about 35% lower than gridMET's in California (≈ −0.36 kPa). VPD, the "thirst" of the air, is the most important fire-weather variable. Without the mapping, a model trained on gridMET would see artificially humid futures.
-- **Subregions:** every cell is assigned to a subregion with a similar natural fire regime, taken from LANDFIRE. Subregions are used for reporting and for the Milestone 5 strain index, never as a model input.
+- **Why the mapping matters:** before it, the climate models' VPD was ≈ 0.36 kPa lower than gridMET's in both regions. VPD, the "thirst" of the air, is the most important fire-weather variable. Without the mapping, a model trained on gridMET would see artificially humid futures. *Correction (review, 2026-11-03):* roughly a third of that gap comes from the VPD formula (computed from daily-mean relative humidity, it gives ~0.90× gridMET's VPD even on gridMET's own inputs), not from the models. The mapping absorbs both.
+- **Subregions:** every cell is assigned to a subregion with a similar natural fire regime, taken from LANDFIRE. They're used for reporting. The LANDFIRE shares also become static vegetation inputs in Milestone 3 (owner decision A); LANDFIRE isn't derived from fire records, so this can't leak labels. The strain index will count fire-management units instead (owner decision D).
 
 ## Features (one value per cell per day; trailing windows end on that day)
 | Feature | Meaning | Units |
@@ -18,7 +18,8 @@ What the model's inputs are, how they're made, and how climate-model weather is 
 | `vpd_mean_7d`, `vpd_mean_30d` | mean VPD over the last 7 / 30 days | kPa |
 | `tmax`, `tmax_mean_7d`, `tmax_mean_30d` | daily maximum temperature and its 7 / 30-day means | °C |
 | `pr_sum_7d`, `pr_sum_30d` | rain over the last 7 / 30 days | mm |
-| `pr_antecedent` | rain over the 183 days *before* today (~6 months): a proxy for how much grass grew (fine fuel) | mm |
+| `pr_wateryear_to_date` | rain since 1 October (start of the water year), up to yesterday: grass growing this season | mm |
+| `pr_prev_wet_season` | total rain of the most recently *completed* October–April wet season: carries last winter's grass growth through the autumn fire season | mm |
 | `dry_streak` | consecutive days with < 1 mm rain, capped at 120 | days (float) |
 | `wind`, `wind_p95_30d` | daily mean wind speed and the 95th percentile over the last 30 days | m/s |
 | `erc`, `erc_pct` | gridMET Energy Release Component and its percentile within the cell's own 1992–2014 climate: **the benchmark**, not a model input; observed only | 1 / % |
@@ -40,7 +41,7 @@ Relative humidity (`hurs`) is clipped to 100% first. NEX-GDDP corrects each vari
 | Problem in NASA's files | Rule | How often |
 |---|---|---|
 | `hurs` up to 105% | clip to 100% | ~0.01% of values |
-| `pr` > 300 mm/day (isolated desert spikes up to 1,293 mm) | set to missing | ~1 in 10 million |
+| `pr` above the cell's cap = max(300 mm, 2 × that cell's highest observed gridMET day) (catches desert spikes up to 1,293 mm, keeps hurricane rain) | set to missing | ~1 in 10 million |
 | one-day temperature spike > 25 K out and back (e.g. a −61 °C night) | set to missing | ~1 in a million |
 | `tasmax` > 56.7 °C (world record) | **kept**, counted as extrapolation | ~5 in 10 million, mostly EC-Earth3 SSP5-8.5 late-century Florida |
 | FGOALS-g3 `tasmin` has no units | set to kelvin (after a range check) | all files |
@@ -56,8 +57,10 @@ The method follows Cannon, Sobie & Murdock (2015, *J. Climate* 28, 6938–6959).
 Each day keeps its rank, so the model's own weather sequence (which days and which cells are extreme together) is preserved. Zero rain and VPD values get tiny random values before taking ratios. Afterwards, rain below 0.1 mm becomes 0.
 
 **How it was tested.** The checks are in `data/published/<region>/milestone2/` and summarised in the Milestone 2 PR.
-- `bias_check.csv` is **split-sample**: the mapping is fitted on odd years and scored on even years. The *noise floor* row shows how different gridMET's own odd and even years are. For example, California rain in odd years is 13% lower, so a remaining bias smaller than that can't be told apart from year-to-year variability.
+- `bias_check.csv` is **split-sample**, and only a sanity check of the fitting code. A climate model's historical years aren't meant to match the real years, so this test can't prove a correction is good (Maraun & Widmann 2018); per-model numbers, not just medians, are in the file. The mapping is fitted on odd years and scored on even years. The *noise floor* row shows how different gridMET's own odd and even years are. For example, California rain in odd years is 13% lower, so a remaining bias smaller than that can't be told apart from year-to-year variability.
 - `extreme_cell_counts.csv`: for each day, how many cells have 30-day VPD above their own gridMET 95th percentile. This checks that "many places extreme at once" behaves realistically, which the strain index depends on.
+- `dependence_check.csv`: properties the mapping does **not** fit, which therefore test it fairly: correlation of VPD with wind and with temperature, day-to-day persistence, and year-to-year variability, fire season only (`fire_season_months` in the region config), gridMET vs each model raw and mapped.
+- `novelty_check.csv`: share of late-century fire-season days whose 30-day VPD or temperature is above (a) that cell's own 1992–2014 maximum and (b) the region's maximum. A pooled check sees only (b).
 - `trend_check.csv`: each model's 2071–2100 change before vs after mapping.
   - Temperature change: identical.
   - VPD and wind change: within ~1 percentage point.
@@ -68,7 +71,7 @@ Each day keeps its rank, so the model's own weather sequence (which days and whi
 - **Grouping:** ecoregions are grouped by the LANDFIRE Fire Regime Group *subclass* covering most of their burnable area (LF2016; I–V = frequent/low-severity … rare fire; A/B/C = shorter/longer return interval). Groups under 15 cells merge into their nearest relative.
 - **Why subclasses:** at the coarser class level, 82% of Southeast cells fall in one group (FRG I).
 - **Limitation:** LANDFIRE describes the *pre-settlement* fire regime, not today's human ignitions or the Southeast's prescribed burning.
-- **Leakage safeguard:** subregions are a reporting unit only, so the fire labels can't leak into the model through them.
+- **Leakage:** LANDFIRE comes from vegetation and fire-history modelling, not from FPA-FOD fire records, so using its shares as model inputs (Milestone 3, owner decision A) can't leak the labels. The *groups* are a reporting unit; the strain index will use fire-management units (owner decision D).
 
 ## Outputs
 | File | Committed? |

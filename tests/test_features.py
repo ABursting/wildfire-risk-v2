@@ -77,11 +77,10 @@ def test_compute_features_shapes_units_and_float_days():
     }, coords={"time": t, "lat": [1.0, 2.0], "lon": [1.0, 2.0, 3.0]})
     out = ft.compute_features(base, cfg)
     assert out["dry_streak"].attrs["units"] == "days" and out["dry_streak"].dtype == np.float32
-    assert {"vpd_mean_7d", "vpd_mean_30d", "pr_sum_30d", "wind_p95_30d", "pr_antecedent"} <= set(out)
+    assert {"vpd_mean_7d", "vpd_mean_30d", "pr_sum_30d", "wind_p95_30d",
+            "pr_wateryear_to_date", "pr_prev_wet_season"} <= set(out)
     assert all(out[v].shape == shape for v in out.data_vars)
-    # antecedent rain excludes the current day
-    exp = base["pr"][n - 1 - 183:n - 1, 0, 0].sum()
-    assert float(out["pr_antecedent"][-1, 0, 0]) == pytest.approx(float(exp), rel=1e-4)
+    assert out["pr_prev_wet_season"].attrs["units"] == "mm"
 
 
 def test_compute_features_only_subset():
@@ -93,3 +92,25 @@ def test_compute_features_only_subset():
     assert set(out.data_vars) == {"dry_streak", "vpd_mean_30d"}
     with pytest.raises(ValueError):
         ft.compute_features(base, cfg, only=["nope"])
+
+
+def test_wateryear_to_date_resets_on_1_october_and_excludes_today():
+    t = pd.date_range("2000-09-29", "2000-10-03")
+    pr = np.array([1.0, 2.0, 4.0, 8.0, 16.0])[:, None]
+    out = ft.wateryear_to_date(pr, t, start_month=10)[:, 0]
+    # 29 Sep: 0 (record starts), 30 Sep: 1; 1 Oct resets to 0; 2 Oct: 4; 3 Oct: 4+8
+    assert out.tolist() == [0, 1, 0, 4, 12]
+
+
+def test_previous_wet_season_uses_last_completed_oct_apr_total():
+    t = pd.date_range("1999-10-01", "2001-12-31")
+    pr = np.ones((t.size, 1))
+    pr[(t.year == 2000) & (t.month <= 4), 0] = 2.0          # the 1999-2000 season is wetter
+    out = ft.previous_wet_season(pr, t)[:, 0]
+    s = pd.Series(out, index=t)
+    oct_apr_2000 = 31 + 30 + 31 + 31 * 2 + 29 * 2 + 31 * 2 + 30 * 2   # Oct-Dec 1999 at 1, Jan-Apr 2000 at 2
+    assert np.isnan(s["2000-03-15"])                         # 1998-99 season not in the record
+    assert s["2000-08-15"] == pytest.approx(oct_apr_2000)    # summer: the season that just ended
+    assert s["2000-10-31"] == pytest.approx(oct_apr_2000)    # autumn: still last winter (the old bug)
+    assert s["2001-03-15"] == pytest.approx(oct_apr_2000)    # Jan-Apr: season not finished yet
+    assert s["2001-06-01"] == pytest.approx(212)             # 2000-01 season, all 1 mm days

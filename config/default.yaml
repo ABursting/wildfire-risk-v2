@@ -49,7 +49,7 @@ reference:
   url_template: https://www.northwestknowledge.net/metdata/data/{var}_{year}.nc
   # th (wind direction) is for the offshore-wind diagnostic only.
   variables: [tmmx, pr, vpd, vs, erc, th]
-  years: [1991, 2024]           # 1991 gives antecedent rain for early 1992
+  years: [1991, 2024]           # 1991 gives the 1991-92 wet season for 1992
   target_grid: nex-gddp-0.25deg
   aggregation: area_mean        # th is averaged as a vector, weighted by vs
 
@@ -68,7 +68,10 @@ features:
   dry_day_threshold_mm: 1.0    # one threshold everywhere (v1 bug #5)
   dry_streak_cap_days: 120
   rolling_windows_days: [7, 30]
-  antecedent_precip_months: 6  # prior wet-season rain -> fine fuel (grass) load
+  # Fine-fuel (grass) load: rain since the water year began, and the last completed wet season's
+  # total. Replaced a trailing 6-month sum that missed last winter by autumn (review, 2026-11-03).
+  water_year_start_month: 10
+  wet_season_months: [10, 4]   # October through April
 
 labels:
   source: fpa-fod
@@ -124,8 +127,10 @@ boundaries:
 fire_regime:
   # Milestone 2: Southeast (and California) subregions = EPA Level III ecoregions grouped by
   # their dominant LANDFIRE Fire Regime Group (owner chose Option A, 2026-11-03). FRG is an
-  # independent classification (vegetation + fire-history modelling), so it can't leak FPA-FOD
-  # labels. Used for reporting and the strain index only, never as a model input.
+  # independent classification (vegetation + fire-history modelling), not derived from FPA-FOD,
+  # so it can't leak the labels. Uses: reporting subregions, and (owner decision A, 2026-11-03)
+  # static vegetation/fuel inputs to the Milestone 3 model. The strain index will count fire-
+  # management units (GACC / Predictive Service Areas) instead (owner decision D).
   source: LANDFIRE LF2016 Remap Fire Regime Groups (CONUS)
   image_server: https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_FRG_CONUS/ImageServer/exportImage
   # The service stores Biophysical Settings codes; this table maps each code to its FRG.

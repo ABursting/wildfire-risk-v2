@@ -8,11 +8,13 @@ not from our download. The owner deferred the cleaning rules to the agent (2026-
 Problem                                 Rule                                         Share
 =====================================  ==========================================  ==========
 ``hurs`` slightly above 100 %           clip to 100 %                                ~0.01 %
-``pr`` above 300 mm/day                 set to missing (NaN)                         ~1e-7
+``pr`` above the cell's cap (*)        set to missing (NaN)                         ~1e-7
 one-day temperature spike > 25 K        set to missing (NaN)                         ~1e-6
 ``tasmax`` above the 56.7 C record      **kept**, but counted as "extrapolation"     ~5e-7
 FGOALS-g3 ``tasmin`` has no units       set ``units = "K"`` (values are 212-322)     all files
 =====================================  ==========================================  ==========
+
+(*) cap = max(300 mm/day, 2 x that cell's highest observed gridMET day, 1991-2024).
 
 Why the hot tail is kept: those values are multi-day, late-century, high-emission heat waves
 that the bias-correction method stretched past the observed record. They are not glitches,
@@ -29,7 +31,8 @@ import pandas as pd
 import xarray as xr
 
 SECONDS_PER_DAY = 86_400.0
-PR_MAX_MM_DAY = 300.0          # well above gridMET's 0.25 deg record (266 CA, 569 SE incl. hurricanes)
+PR_MIN_CAP_MM_DAY = 300.0      # floor of the per-cell rain cap
+PR_CAP_FACTOR = 2.0            # cap = max(300 mm, 2 x the cell's own observed gridMET record)
 TEMP_SPIKE_K = 25.0            # one-day jump out and back
 TASMAX_RECORD_K = 273.15 + 56.7
 HURS_MAX = 100.0
@@ -43,9 +46,23 @@ def clip_hurs(x: np.ndarray) -> tuple[np.ndarray, dict]:
     return np.minimum(x, HURS_MAX, where=np.isfinite(x), out=x.copy()), {"hurs_clipped": n}
 
 
-def mask_pr(x_mm: np.ndarray) -> tuple[np.ndarray, dict]:
-    """Daily rain above 300 mm averaged over a 25 km cell is treated as missing."""
-    bad = x_mm > PR_MAX_MM_DAY
+def pr_cap_from_record(record_mm: np.ndarray) -> np.ndarray:
+    """Per-cell rain cap: twice the cell's observed daily record, but never below 300 mm.
+
+    A single 300 mm cap (the first version of this rule) would delete real hurricane rain:
+    observed gridMET has 76 Southeast cell-days above 300 mm (up to 569 mm). Found by the
+    independent review, 2026-11-03. Cells with no observed record get 2 x the region's record.
+    """
+    record_mm = np.asarray(record_mm, dtype="float64")
+    fallback = PR_CAP_FACTOR * np.nanmax(record_mm) if np.isfinite(record_mm).any() else np.inf
+    cap = np.where(np.isfinite(record_mm), PR_CAP_FACTOR * record_mm, fallback)
+    return np.maximum(cap, PR_MIN_CAP_MM_DAY)
+
+
+def mask_pr(x_mm: np.ndarray, cap_mm=PR_MIN_CAP_MM_DAY) -> tuple[np.ndarray, dict]:
+    """Daily rain above ``cap_mm`` (a number, or a (lat, lon) array of per-cell caps that
+    broadcasts over time) is treated as missing. See ``pr_cap_from_record``."""
+    bad = x_mm > np.asarray(cap_mm)
     out = x_mm.copy()
     out[bad] = np.nan
     return out, {"pr_masked": int(bad.sum())}
@@ -76,12 +93,12 @@ def count_record_heat(x_k: np.ndarray) -> dict:
     return {"tasmax_above_record_kept": int(np.nansum(x_k > TASMAX_RECORD_K))}
 
 
-def clean_array(var: str, x: np.ndarray) -> tuple[np.ndarray, dict]:
+def clean_array(var: str, x: np.ndarray, pr_cap=PR_MIN_CAP_MM_DAY) -> tuple[np.ndarray, dict]:
     """Apply the rule for ``var`` to a (time, lat, lon) array already in canonical units."""
     if var == "hurs":
         return clip_hurs(x)
     if var == "pr":
-        return mask_pr(x)
+        return mask_pr(x, pr_cap)
     if var in ("tasmax", "tasmin"):
         out, counts = mask_temp_spikes(x)
         if var == "tasmax":
@@ -120,8 +137,10 @@ def nex_files(config: dict, model: str, scenario: str, var: str) -> list:
 
 
 def load_nex(config: dict, model: str, scenario: str, var: str,
-             years: tuple[int, int] | None = None) -> tuple[xr.DataArray, dict]:
-    """Load one model/scenario/variable for a region, cleaned, in canonical units."""
+             years: tuple[int, int] | None = None, pr_cap=PR_MIN_CAP_MM_DAY) -> tuple[xr.DataArray, dict]:
+    """Load one model/scenario/variable for a region, cleaned, in canonical units.
+
+    ``pr_cap``: per-cell rain cap (see ``pr_cap_from_record``); pass the region's caps."""
     files = nex_files(config, model, scenario, var)
     if years:
         files = [f for f in files if years[0] <= int(f.stem.split("_")[-2]) <= years[1]]
@@ -132,7 +151,7 @@ def load_nex(config: dict, model: str, scenario: str, var: str,
         with xr.open_dataset(f, use_cftime=None) as ds:
             parts.append(normalize_time(ds[var].load()))
     da = to_canonical_units(var, xr.concat(parts, dim="time"))
-    values, counts = clean_array(var, da.values.astype("float32"))
+    values, counts = clean_array(var, da.values.astype("float32"), pr_cap)
     out = da.copy(data=values)
     out.name = var
     counts["values"] = int(np.isfinite(values).sum())

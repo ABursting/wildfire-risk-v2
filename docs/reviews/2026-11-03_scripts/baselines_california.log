@@ -1,0 +1,27 @@
+california all fires 283242 >=100ac 5991
+share of >=100ac fires in cells outside the region mask (dropped by NaN features): 0.015
+per-year >=100ac fires:
+{1992: 256, 1993: 211, 1994: 225, 1995: 209, 1996: 365, 1997: 163, 1998: 158, 1999: 235, 2000: 125, 2001: 162, 2002: 196, 2003: 245, 2004: 168, 2005: 200, 2006: 260, 2007: 194, 2008: 304, 2009: 130, 2010: 115, 2011: 152, 2012: 149, 2013: 149, 2014: 110, 2015: 153, 2016: 127, 2017: 245, 2018: 162, 2019: 113, 2020: 266, 2021: 115, 2022: 71, 2023: 95, 2024: 163}
+  mean/yr 1992-2014: 195
+  mean/yr 2015-2019: 160
+  mean/yr 2020-2024: 142
+cause share (>=100ac): {'Missing data/not specified/undetermined': 0.356, 'Natural': 0.205, 'Equipment and vehicle use': 0.194, 'Arson/incendiarism': 0.091, 'Debris and open burning': 0.047, 'Recreation and ceremony': 0.032}
+MTBS_ID present among >=100ac: 0.27; CONT_DATE missing among >=1000ac: 0.279
+cell-days train/val/test: 5637071 1225246 1225917  positives: 4133 744 652  base rates: 0.00073 0.00061 0.00053
+          period                                   model  ROC_AUC  PR_AUC  base_rate
+0    val 2015-19              ERC percentile (benchmark)   0.7607  0.0015     0.0006
+1    val 2015-19                     Month only (season)   0.7739  0.0016     0.0006
+2    val 2015-19                    Cell only (location)   0.7288  0.0016     0.0006
+3    val 2015-19                Cell x month climatology   0.7601  0.0027     0.0006
+4    val 2015-19         Logistic: climatology + ERC pct   0.8300  0.0033     0.0006
+5    val 2015-19  GBM: 12 weather features (no location)   0.8434  0.0036     0.0006
+6    val 2015-19      GBM: 12 weather features + lat/lon   0.8688  0.0045     0.0006
+7   test 2020-24              ERC percentile (benchmark)   0.7574  0.0012     0.0005
+8   test 2020-24                     Month only (season)   0.7879  0.0015     0.0005
+9   test 2020-24                    Cell only (location)   0.7077  0.0013     0.0005
+10  test 2020-24                Cell x month climatology   0.7456  0.0024     0.0005
+11  test 2020-24         Logistic: climatology + ERC pct   0.8273  0.0029     0.0005
+12  test 2020-24  GBM: 12 weather features (no location)   0.8572  0.0040     0.0005
+13  test 2020-24      GBM: 12 weather features + lat/lon   0.8805  0.0048     0.0005
+val 2015-19 within fire season only: ERC pct ROC 0.591 | cell x month clim ROC 0.688 | GBM weather ROC 0.748
+test 2020-24 within fire season only: ERC pct ROC 0.586 | cell x month clim ROC 0.684 | GBM weather ROC 0.780

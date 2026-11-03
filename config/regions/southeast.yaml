@@ -9,6 +9,8 @@ region:
   # Option A, 2026-11-03). Per-cell assignment: data/published/southeast/cells.csv.
   subregions: landfire_frg
   states: []                   # empty = every fire inside the bounding box
+  # Fire-season months used by Milestone 2 checks (dependence, novelty): spring (Feb-Apr) and autumn (Oct-Nov) peaks.
+  fire_season_months: [2, 3, 4, 10, 11]
   gacc: [SACC]                 # Southern Area
 
 features:

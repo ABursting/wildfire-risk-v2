@@ -62,3 +62,13 @@ def test_extreme_cell_counts():
     x = np.array([[[1.0, 5.0]], [[3.0, 6.0]]])
     thr = np.array([[2.0, 5.5]])
     assert bias.extreme_cell_counts(x, thr).tolist() == [0, 2]
+
+
+def test_novelty_fractions_cell_vs_region():
+    from wildfire.milestone2 import novelty_fractions
+    ref = np.array([[[1.0, 5.0]], [[2.0, 6.0]]])            # cell maxima 2 and 6; region max 6
+    fut = np.array([[[3.0, 5.0]], [[4.0, 7.0]]])
+    mask = np.array([[True, True]])
+    out = novelty_fractions(fut, ref, mask)
+    assert out["share_above_cell_max"] == 0.75               # 3, 4 (cell 1) and 7 (cell 2)
+    assert out["share_above_region_max"] == 0.25             # only 7

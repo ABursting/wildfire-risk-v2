@@ -52,3 +52,14 @@ def test_normalize_time_drops_noon_for_both_calendars():
     assert str(clean.normalize_time(std).time.values[0])[:19] == "2000-01-01T00:00:00"
     nl = xr.DataArray([1], dims="time", coords={"time": [cftime.DatetimeNoLeap(2000, 3, 1, 12)]})
     assert clean.normalize_time(nl).time.values[0].hour == 0
+
+
+def test_pr_cap_keeps_hurricane_rain_but_removes_desert_spikes():
+    record = np.array([[40.0, 569.0], [np.nan, 120.0]])     # desert cell, hurricane cell, ocean, other
+    cap = clean.pr_cap_from_record(record)
+    assert np.allclose(cap, [[300, 1138], [1138, 300]])
+    x = np.array([[[620.0, 700.0], [5.0, 280.0]]])           # one day
+    out, counts = clean.mask_pr(x, cap)
+    assert np.isnan(out[0, 0, 0])                            # 620 mm in a desert cell: removed
+    assert out[0, 0, 1] == 700.0                             # 700 mm where 569 mm was observed: kept
+    assert counts["pr_masked"] == 1
