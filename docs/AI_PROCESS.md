@@ -88,3 +88,19 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-03 | **D.** Strain index counts fire-management units (GACC / PSA), not LANDFIRE groups | Owner | Matches how resources are actually shared |
 | 2026-11-03 | **E.** Results by global warming level as the main framing | Owner | Two models warm much faster than the rest |
 
+## Agent-side notes: Milestone 3
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-03 | Year-block bootstrap recomputed scores on 1.2 M rows × 300 resamples × 28 score sets; the first California run was still scoring after 26 min (the Southeast would have taken hours) | Agent, from the stalled log | Resample all positives plus a weighted 5 % of negatives (≈ 20× faster); point estimates still use every row |
+| 2026-11-03 | Gradient boosting ranked best but had *negative* Brier skill even on its calibration years: on its top 100 days it predicted 17 % vs 4 % observed | Agent, checking a result that didn't add up | Isotonic calibration and stronger regularization |
+| 2026-11-04 | The agent first compared calibration/regularization options on the **test** years, which leaks the test set into model choice | Agent, before adopting the result | Redid the comparison on validation years only (calibrate 2015–17, score 2018–19); the choice is documented in `config/default.yaml` and disclosed here and in the PR |
+| 2026-11-04 | Logistic regression (unconstrained) has VPD/temperature effects that go the wrong way | Monotonic check | It's only a cross-check model; reported in `monotonic.csv` |
+| 2026-11-04 | Coastal fires in mostly-ocean cells would have been dropped (1.5–2.4 % of large fires, review finding) | Independent review | Moved to the nearest in-region cell within 1 cell |
+
+## v2 decision log: Milestone 3 (agent decisions within the approved plan)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-04 | Added histogram gradient boosting alongside the planned random forest and logistic regression | Agent | Fast, supports monotonic constraints; the reviewer's quick test suggested it would be strongest. **Owner to decide** whether it becomes the primary model |
+| 2026-11-04 | No latitude/longitude or calendar inputs | Agent | Keeps the model learning physical relationships rather than memorising places and dates, which would mute climate sensitivity in projections |
+| 2026-11-04 | Isotonic calibration; HGB min leaf 3,000, L2 10, learning rate 0.03 | Agent | Chosen on validation years only |
+

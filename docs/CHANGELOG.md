@@ -9,6 +9,34 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-04: Milestone 3 labels and baseline model (PR, pending review)
+**Methods.** The first fire-risk models are trained and scored in both regions (`docs/MODEL.md`).
+- **Labels:** cell-days with a ≥ 100-acre fire start. Among those, did the fire reach ≥ 5,000 acres (size stage, decision B)? Coastal fires are moved to the nearest land cell, which keeps 81 California and 429 Southeast fires that would have been dropped.
+- **Inputs (decision A):** weather, weather relative to each cell's normal, and vegetation (LANDFIRE) plus climate normals. The tree models are constrained so risk never falls as it gets drier, hotter or windier.
+- **Results on the held-out 2020–2024 years (ROC-AUC, 0.5 = guessing):**
+
+  | | California | Southeast |
+  |---|---|---|
+  | Best benchmark | 0.82 (climatology / ERC + climatology) | 0.85 (ERC + climatology) |
+  | Gradient boosting, all days | 0.88 | 0.90 |
+  | Fire season only: benchmark → model | 0.72 → 0.80 | 0.83 → 0.89 |
+
+  The top 10 % riskiest days hold about 60 % (CA) and 70 % (SE) of large-fire days.
+- **The "desert trap" the reviewer predicted is real:** unconstrained weather-only models lower their risk by about 70 % at the highest dryness, in both regions. The constraints and vegetation inputs prevent it.
+- **What we learned:**
+  - California's large-fire *starts* fell while their *size* rose (9 % → 15 % → 18 % reaching 5,000 acres). Weather explains part of that rise, not all.
+  - Southeast starts and burned area both fell.
+  - Every model over-predicts California's 2020–24 starts by about 17 %, because starts kept declining.
+- **Process changes:**
+  - **Calibration:** isotonic instead of sigmoid.
+  - **Regularization:** stronger for gradient boosting, after the first run was 3–5× overconfident on its most extreme days. The agent first compared options on the test years (a mistake), then redid the choice on validation years only.
+  - **Experiment log:** started (`data/published/experiments.csv`).
+- Decided by:
+  - the agent, within the plan the owner approved (decisions A–C);
+  - **for the owner:** whether gradient boosting replaces the random forest as the primary model.
+
+---
+
 ## 2026-11-03: Independent review and Milestone 2 revisions (PR #3, pending review)
 **Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/reviews/2026-11-03_independent_review.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
 

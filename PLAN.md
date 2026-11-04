@@ -28,7 +28,9 @@ Research and recommend datasets, climate models, label design and storage before
 - Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
 - Unit tests for each feature function on small synthetic arrays.
 
-## ☐ Milestone 3: Observed labels and baseline model
+## ◐ Milestone 3: Observed labels and baseline model
+> Done as described in `docs/MODEL.md` (PR pending). Open owner decision: whether gradient boosting (best in both regions) replaces the random forest as the primary model.
+
 - `src/wildfire/labels.py`: grid FPA-FOD ignitions to cell × day; `large_fire` (≥ `min_size_acres`) and `any_fire` variants; cause filtering per region config.
 - `src/wildfire/train.py`: temporal split (train 1992–2014, validate 2015–2019, test 2020–2024, per `config/`), random forest + logistic regression, sigmoid calibration, saved with joblib.
 - **Inputs (owner decision A, 2026-11-03):** besides the weather features, static vegetation/fuel information per cell (LANDFIRE fire-regime shares and burnable fraction; not derived from fire records, so no leakage) and weather expressed relative to each cell's own normal (percentiles, like ERC). Enforce or test that risk never falls as dryness rises, all else equal (monotonic constraints or a partial-dependence check). *Why:* today the driest air is in deserts with little fuel, so a weather-only model can learn "extremely dry = low risk" and misread future forests.
