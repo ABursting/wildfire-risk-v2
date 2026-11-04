@@ -27,3 +27,6 @@ labels:
 
 model:
   negative_sample_fraction: 0.02   # 3x more cell-days than California; keeps the table in memory
+  # Chosen by the pre-stated validation-only rule (scripts/select_calibration.py, 2026-11-04):
+  # leaf 3000 + sigmoid scored best on log-likelihood skill (0.077) with a closer top-100 tail.
+  calibration: sigmoid

@@ -166,10 +166,10 @@ outputs:
 
 model:
   random_state: 42
-  # Probability calibration on the validation years (2015-2019). isotonic, not sigmoid (Platt):
-  # Platt rescales all predictions uniformly and left gradient boosting ~3-5x overconfident on
-  # its most extreme days; isotonic fixes the tail. Chosen on validation years only
-  # (calibrate 2015-2017, score 2018-2019), 2026-11-04.
+  # Probability calibration on the validation years (2015-2019), for PRESENT-DAY probabilities
+  # only: projections use raw scores (owner decision G, 2026-11-04). Chosen per region by a rule
+  # stated before running (scripts/select_calibration.py; validation years only: calibrate
+  # 2015-2017, score 2018-2019): California isotonic, Southeast sigmoid (region file).
   calibration: isotonic
   # Owner decision 2026-11-04: gradient boosting (best in both regions in Milestone 3) is primary;
   # random forest and logistic regression stay as cross-checks.
