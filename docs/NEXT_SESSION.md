@@ -1,34 +1,39 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 00:50 UTC.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 03:30 UTC.*
 
 ## Prompt to paste into the next session
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/FEATURES.md`, `docs/audits/2026-11-03_milestones-1a-2/report.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 3 PR (branch `milestone-3-labels-model`) is merged, start **Milestone 4** (validation and interpretation) on a new branch `milestone-4-validation`, following `PLAN.md`. Otherwise, ask me about the open decision listed below. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/FEATURES.md`, `docs/audits/2026-11-03_milestones-1a-2/report.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 3 PR (branch `milestone-3-labels-model`) is merged, start **Milestone 4** (validation and interpretation) on a new branch `milestone-4-validation`, following `PLAN.md`. Otherwise, ask me about the open decision listed below (J). Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Where things stand
 - **Milestones 0, 1a, 1 and 2:** merged into `main`.
-- **Milestone 3 (labels + baseline model):** complete on branch `milestone-3-labels-model`; PR to `main` opened for owner review. See `docs/MODEL.md`.
-- **Held-out test results (2020–2024), gradient boosting:**
+- **Milestone 3:** complete on branch `milestone-3-labels-model`; PR #4 open for owner review. It was revised after the second independent audit (`docs/audits/2026-11-04_milestone-3/`). Every audit finding's status is in `docs/audits/findings.md`.
+- **Current results:** `data/published/<region>/milestone3/` (California `milestone3_v3`, Southeast `milestone3_v2`). Test 2020–2024:
 
-  | Region | ROC all days | ROC fire season | Best benchmark (all / season) |
+  | Region | Model ROC (all / fire season) | Strongest benchmark | Log-likelihood skill vs climatology |
   |---|---|---|---|
-  | CA | 0.88 | 0.80 | 0.82 / 0.72 |
-  | SE | 0.90 | 0.89 | 0.85 / 0.83 |
+  | CA | 0.877 / 0.797 | 0.835 / 0.743 | +3.6 % |
+  | SE | 0.908 / 0.893 | 0.866 / 0.843 | +8.7 % |
 
-  - **No leakage flags:** nothing above 0.95.
-  - **Desert trap confirmed:** unconstrained weather-only models drop about 70 % at the highest VPD; the constrained models are monotone.
-  - **California over-predicts 2020–24 by about 17 %:** starts kept falling.
-  - **Size stage:** ROC 0.74 (CA) and 0.85 (SE, only 27 big fires).
-- **Open owner decision:** make gradient boosting (`hgb_main`) the primary model instead of the random forest. The agent recommends yes; it's best in both regions.
+  The model wins the fire season in 10 of 10 held-out years in both regions.
+- **Owner decisions so far:**
+  - **primary model:** gradient boosting;
+  - **F:** temperature unconstrained;
+  - **G:** raw scores for projections and percentiles;
+  - **H:** weather after discovery for the size stage (M4), plus a lightning cross-check;
+  - **I:** MBCn for the SE in M5.
+- **Open owner decision J:** carry both temperature versions (constrained and free) into Milestone 5 and report a range. Warming response for +2 °C with VPD ×1.13: CA ×1.21–1.37, SE ×1.05–1.29 (`warming_test.csv`).
 - **Model files:** `models/<region>/milestone3_v<N>.joblib` (gitignored, so lost with the container). Recreate with `python scripts/train.py --region california southeast`: about 10 min CA, about 25 min SE.
 
 ## Next: Milestone 4 (from `PLAN.md`)
 - **Spatial-block cross-validation:** in addition to the temporal split.
 - **Interpretation:** permutation importance and SHAP; check effect directions are physical.
 - **Comparison:** California vs Southeast (which drivers matter where).
-- **Carry over from Milestone 3:**
-  - recalibration for drift;
-  - whether the size stage needs fuel or suppression proxies.
+- **Carry over from Milestone 3 (see `PLAN.md`):**
+  - weather after discovery for the size stage (decision H);
+  - a green-up (GSI) input for the SE;
+  - grouped importance and ALE for interpretation;
+  - recalibration for drift.
 
 ## Setup on a new machine (e.g. the owner's computer)
 1. **Code:** clone the repo (or Pull in GitHub Desktop) and check out the branch. Then:
@@ -58,7 +63,7 @@
    ```bash
    pytest
    ```
-   All tests should pass (65 as of Milestone 3).
+   All tests should pass (67 as of Milestone 3).
 
 ## Gotchas learned so far
 - **Memory:** run regions one at a time; two at once ran out of memory with 15 GB.
