@@ -62,3 +62,12 @@ def test_monotonic_constraint_holds_in_partial_dependence():
     cons = train.fit_model(train.make_model("hgb", X.columns, cfg), X, y, np.ones(n))
     assert train.partial_dependence_trend(cons, X, "vpd_mean_30d")["monotone_non_decreasing"]
     assert not train.partial_dependence_trend(free, X, "vpd_mean_30d")["monotone_non_decreasing"]
+
+
+def test_isotonic_calibration_shrinks_an_overconfident_tail():
+    rng = np.random.default_rng(3)
+    p_true = rng.uniform(0, 0.05, 100_000)
+    y = rng.random(100_000) < p_true
+    p_raw = np.where(p_true > 0.045, p_true * 8, p_true)     # only the top tail is overconfident
+    top = p_raw > 0.2
+    assert train.Isotonic().fit(p_raw, y)(p_raw)[top].mean() < 0.1

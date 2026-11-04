@@ -166,7 +166,11 @@ outputs:
 
 model:
   random_state: 42
-  calibration: sigmoid          # Platt scaling on the validation years (2015-2019)
+  # Probability calibration on the validation years (2015-2019). isotonic, not sigmoid (Platt):
+  # Platt rescales all predictions uniformly and left gradient boosting ~3-5x overconfident on
+  # its most extreme days; isotonic fixes the tail. Chosen on validation years only
+  # (calibrate 2015-2017, score 2018-2019), 2026-11-04.
+  calibration: isotonic
   primary: random_forest
   cross_check: logistic_regression
   # Training keeps every fire day and this fraction of non-fire days (weighted back up).
@@ -177,8 +181,10 @@ model:
     max_features: sqrt
     max_samples: 0.5
   hgb:                          # histogram gradient boosting (added in Milestone 3)
-    learning_rate: 0.05
+    # Strong regularization: with ~4,000 fire days, small leaves let a handful of them create
+    # extreme predictions. Chosen on validation years only (see calibration note).
+    learning_rate: 0.03
     max_iter: 500
     max_leaf_nodes: 31
-    min_samples_leaf: 200
-    l2_regularization: 1.0
+    min_samples_leaf: 3000
+    l2_regularization: 10.0

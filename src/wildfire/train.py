@@ -1,6 +1,6 @@
 """Milestone 3: benchmarks, fire-start models and the fire-size stage.
 
-Training uses 1992-2014, probabilities are calibrated on 2015-2019 (Platt / sigmoid scaling),
+Training uses 1992-2014, probabilities are calibrated on 2015-2019 (isotonic; see config),
 and 2020-2024 is the untouched final test. Models are fitted on all positives plus a random
 fraction of negatives, re-weighted so the weighted data has the true base rate.
 
@@ -105,6 +105,23 @@ def predict(model, X) -> np.ndarray:
     return model.predict_proba(X)[:, 1]
 
 
+class Isotonic:
+    """Isotonic (monotone, non-parametric) calibration fitted on validation years. Keeps the
+    ranking and can correct over-confidence in the extreme tail, which Platt can't."""
+
+    def fit(self, p_raw, y):
+        from sklearn.isotonic import IsotonicRegression
+        self.iso = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(p_raw, y)
+        return self
+
+    def __call__(self, p_raw):
+        return self.iso.predict(p_raw)
+
+
+def make_calibrator(method: str):
+    return {"isotonic": Isotonic, "sigmoid": Platt}[method]()
+
+
 class Platt:
     """Sigmoid calibration on the logit of the raw score, fitted on validation years."""
 
@@ -182,7 +199,7 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
         cols = dsm.FEATURE_SETS[fset]
         model = fit_model(make_model(kind, cols, mcfg), Xtr[cols], ytr, wtr)
         raw_va, raw_te = predict(model, Xva[cols]), predict(model, Xte[cols])
-        cal = Platt().fit(raw_va, mva["start"].to_numpy())
+        cal = make_calibrator(mcfg["calibration"]).fit(raw_va, mva["start"].to_numpy())
         name = f"{kind}_{fset}" if kind != "hgb_free" else "hgb_weather_unconstrained"
         preds[name] = (cal(raw_va), cal(raw_te))
         fitted[name] = (model, cal, cols)
@@ -244,7 +261,24 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
         "train_rows": len(Xtr), "train_positives": int(ytr.sum()), "negative_sample_fraction": frac,
     }
     return {"metrics": metrics, "reliability": reliability, "monotonic": monotonic,
-            "size_metrics": size["metrics"], "experiment": experiment}
+            "size_metrics": size["metrics"], "experiment": experiment, "labels": label_table(data, region)}
+
+
+def label_table(data, region: str) -> pd.DataFrame:
+    """Positive counts and rates per period: the base rate every score must be read against."""
+    rows = []
+    for name in ("train", "validate", "test"):
+        sel = data.period == name
+        start, big = data.start[sel], data.big[sel]
+        n_years = sel.sum() / 365.25
+        rows.append({"region": region, "period": name,
+                     "years": f"{data.dates[sel][0].year}-{data.dates[sel][-1].year}",
+                     "cells": start.shape[1], "cell_days": start.size,
+                     "start_positives": int(start.sum()), "start_rate": float(start.mean()),
+                     "starts_per_year": float(start.sum() / n_years),
+                     "big_positives": int(big.sum()), "big_share_of_starts": float(big.sum() / max(start.sum(), 1)),
+                     "acres_per_year_of_starts": float(np.nansum(data.max_acres[sel]) / n_years)})
+    return pd.DataFrame(rows)
 
 
 def size_stage(config: dict, data, medians: pd.Series, n_boot: int) -> dict:
