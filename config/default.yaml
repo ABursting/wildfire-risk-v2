@@ -47,8 +47,9 @@ reference:
   # NEX-GDDP grid, then deleted (docs/DATA_DECISIONS.md section 3).
   source: gridmet
   url_template: https://www.northwestknowledge.net/metdata/data/{var}_{year}.nc
-  # th (wind direction) is for the offshore-wind diagnostic only.
-  variables: [tmmx, pr, vpd, vs, erc, th]
+  # th (wind direction) is for the offshore-wind diagnostic only. tmmn (daily minimum
+  # temperature) was added in Milestone 4 for the Growing Season Index (Jolly et al. 2005).
+  variables: [tmmx, tmmn, pr, vpd, vs, erc, th]
   years: [1991, 2024]           # 1991 gives the 1991-92 wet season for 1992
   target_grid: nex-gddp-0.25deg
   aggregation: area_mean        # th is averaged as a vector, weighted by vs
@@ -193,3 +194,30 @@ model:
     max_leaf_nodes: 31
     min_samples_leaf: 3000
     l2_regularization: 10.0
+
+validation:
+  # Milestone 4: validation and interpretation (src/wildfire/milestone4.py).
+  # Spatial-block cross-validation (Roberts et al. 2017): whole blocks of cells are held out,
+  # trained on the training years elsewhere, and scored on 2015-2024 inside the block, so the
+  # model can't lean on having seen that place. The first block size is the primary one.
+  spatial_block_deg: [2.0, 1.0]
+  spatial_folds: 5
+  # Interpretation sample: every fire day of 2015-2024 plus this fraction of non-fire days
+  # (weighted back up), so importance and effect curves reflect the true base rate.
+  interpret_neg_fraction: 0.02
+  permutation_repeats: 5
+  shap_rows: 4000
+  ale_bins: 20
+  # Warming test (as in Milestone 3): +2 C on daily max and min temperature, VPD x1.13
+  # (~6.5 %/C at constant relative humidity); "temperature only" keeps VPD fixed.
+  warming_delta_c: 2.0
+  warming_vpd_factor: 1.13
+  # Fire-size stage (owner decision H): weather in the days after discovery.
+  size_after_days: [3, 7]
+  # Pre-stated rule for recommending the green-up input (GSI) for the primary model, fixed
+  # before running and judged on validation years (2015-2019) only:
+  #   (1) fire-season log-likelihood skill vs climatology no lower than the main model's
+  #       minus this tolerance, and
+  #   (2) the gap between its temperature-free and temperature-constrained warming responses
+  #       is smaller than the main model's gap.
+  gsi_skill_tolerance: 0.002
