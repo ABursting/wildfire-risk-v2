@@ -40,12 +40,18 @@ Research and recommend datasets, climate models, label design and storage before
 - Run both regions.
 
 ## ☐ Milestone 4: Validation and interpretation
+- **Fire-size model, weather after discovery (owner decision H, 2026-11-04):** add the weather of the days after a fire starts (e.g. the next 3–7 days' VPD, wind and temperature), since fires grow on later hot, windy days. Test whether that explains California's rise in big-fire share (9 % → 15 % → 18 %); until it does, say so plainly.
+- **Southeast "green-up" input:** add a vegetation phenology index (Growing Season Index, Jolly et al. 2005) that can be computed from climate-model output, because the Southeast's driest days fall when vegetation is green (audit 2, finding 2.4).
+- **Interpretation:** use grouped importance and ALE (accumulated local effects) rather than partial dependence, since inputs are correlated (e.g. the two water-year rain features). Examine the rain pathway by subregion.
 - Spatial-block cross-validation in addition to the temporal split.
 - Permutation importance and SHAP; check effect directions are physical (higher VPD → higher risk).
 - California vs Southeast comparison: which features matter in each, and how strongly does climate explain fire in each region?
 
 ## ☐ Milestone 5: Projections
 - **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
+- **Use raw model scores for projections (owner decision G, 2026-11-04):** projected changes and strain-index percentiles use the models' raw scores; isotonic calibration is only for present-day probabilities. Fix the calibration protocol for the all-years refit before scoring the future.
+- **MBCn for the Southeast (owner decision I, 2026-11-04):** apply MBCn to the Southeast in any case (its heat–dryness link is 0.13–0.37 vs 0.73 observed) and compare with QDM. The trigger below remains the check for California.
+- **Carry more than one fire model into projections:** the models' warming responses differ (audit 2: ×1.29–1.36 California, ×1.09–1.37 Southeast at +2 °C).
 - **Multivariate bias correction (MBCn) check (owner request, 2026-11-03).** QDM corrects each variable separately, so it can't fix how variables move together. Milestone 2's `dependence_check.csv` shows this: in the Southeast the models link heat and dry air at 0.11–0.38 vs 0.74 observed, and VPD–wind links are too weak in both regions. Steps:
   1. After scoring each model's own bias-adjusted historical run (the step above), compare its predicted risk with the gridMET-driven model over 1992–2014: distribution of daily risk, seasonal cycle, and the strain-index counts.
   2. **Trigger:** if they differ by more than year-to-year variability (gridMET odd vs even years) in either region, or if relative-to-own-baseline changes still disagree in sign between QDM and raw models, re-run the adjustment with MBCn (Cannon 2018, *Climate Dynamics* 50:31; e.g. the `xclim`/`xsdba` implementation) on tmax, VPD, wind and rain jointly.

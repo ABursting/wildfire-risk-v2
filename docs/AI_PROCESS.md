@@ -106,3 +106,12 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-04 | No latitude/longitude or calendar inputs | Agent | Keeps the model learning physical relationships rather than memorising places and dates, which would mute climate sensitivity in projections |
 | 2026-11-04 | Isotonic calibration; HGB min leaf 3,000, L2 10, learning rate 0.03 | Agent | Chosen on validation years only |
 
+## v2 decision log: owner decisions after audit 2 (2026-11-04)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-04 | **F.** Temperature is no longer constrained ("hotter never lowers risk" removed); VPD, wind, dry streak and rain constraints stay | Owner (agent recommendation, audit 2 finding 2.4) | At the same VPD, warmer air has higher RH; in the Southeast the constraint, not the data, set the sign of the temperature effect. It cost nothing in California |
+| 2026-11-04 | **G.** Projected changes and strain-index percentiles use the models' *raw* scores; isotonic calibration only for present-day probabilities. The calibration protocol for the planned all-years refit is to be fixed before Milestone 5 | Owner (finding 2.2) | Isotonic is a coarse staircase: it clips future extremes, changes warming responses and breaks per-cell percentiles |
+| 2026-11-04 | **H.** The fire-size model gets weather from the days *after* discovery (Milestone 4); until then the docs say plainly that weather doesn't yet explain the rise in big-fire share. Add a lightning-only start model as a cross-check | Owner (finding 2.1) | Fires grow on later hot, windy days; California's fall in starts is all human-caused, lightning starts are flat |
+| 2026-11-04 | **I.** MBCn is scheduled for the Southeast in Milestone 5 (not left to the trigger); the trigger stays as a check for California | Owner (finding 2.6) | The Southeast models' heat–dryness link is far too weak (0.13–0.37 vs 0.73 observed) |
+| 2026-11-04 | Agent fixes without owner input: stronger climatology; equal recalibration for all forecasts; log-likelihood skill; per-year table; smooth daily normals; versioned outputs; committed calibration-selection script with the rule stated before running; corrected PR and doc wording | Agent | Audit 2 findings 2.3, 2.5, 2.7, 2.8 |
+
