@@ -9,7 +9,11 @@ Metrics:
 - ROC-AUC: chance a random fire day is ranked above a random non-fire day (0.5 = guessing).
 - PR-AUC (average precision): how precise the top-ranked days are; compare with the base rate.
 - Brier score: mean squared error of the probabilities (lower is better), and the Brier skill
-  score against the climatology benchmark (> 0 = better than climatology).
+  score against the climatology benchmark (> 0 = better than climatology). For events this rare
+  the Brier score barely moves, so it's reported but not leaned on.
+- Log-likelihood skill vs climatology (``log_skill_vs_ref``): 1 - (log loss of the forecast /
+  log loss of climatology). It scores how much probability was put on what actually happened,
+  and is the standard proper score for rare events (Gneiting & Raftery 2007; audit 2, 2.3).
 - Calibration-in-the-large: mean predicted probability / observed rate (1 = right on average).
 - Reliability table: observed rate within bins of predicted probability.
 """
@@ -26,7 +30,8 @@ def point_metrics(y: np.ndarray, p: np.ndarray, w: np.ndarray | None = None,
     y = np.asarray(y)
     if y.min() == y.max():
         return {"roc_auc": np.nan, "pr_auc": np.nan, "brier": np.nan, "base_rate": float(y.mean()),
-                "mean_pred": float(np.mean(p)), "calib_ratio": np.nan, "bss_vs_ref": np.nan}
+                "mean_pred": float(np.mean(p)), "calib_ratio": np.nan, "bss_vs_ref": np.nan,
+                "log_skill_vs_ref": np.nan}
     out = {
         "roc_auc": roc_auc_score(y, p, sample_weight=w),
         "pr_auc": average_precision_score(y, p, sample_weight=w),
@@ -37,11 +42,20 @@ def point_metrics(y: np.ndarray, p: np.ndarray, w: np.ndarray | None = None,
     out["calib_ratio"] = out["mean_pred"] / out["base_rate"]
     if p_ref is not None:
         out["bss_vs_ref"] = 1 - out["brier"] / brier_score_loss(y, p_ref, sample_weight=w)
+        out["log_skill_vs_ref"] = 1 - log_loss_w(y, p, w) / log_loss_w(y, p_ref, w)
     return out
 
 
+def log_loss_w(y, p, w=None, eps: float = 1e-7) -> float:
+    """Mean negative log-likelihood (natural log), probabilities clipped to [eps, 1 - eps]."""
+    p = np.clip(np.asarray(p, dtype="float64"), eps, 1 - eps)
+    y = np.asarray(y)
+    ll = -(y * np.log(p) + (1 - y) * np.log(1 - p))
+    return float(np.average(ll, weights=w))
+
+
 def year_bootstrap(y, p, years, p_ref=None, n_boot: int = 300, seed: int = 0,
-                   metrics=("roc_auc", "pr_auc", "bss_vs_ref"), level: float = 0.90,
+                   metrics=("roc_auc", "pr_auc", "bss_vs_ref", "log_skill_vs_ref"), level: float = 0.90,
                    neg_fraction: float = 0.05, min_rows_to_subsample: int = 200_000) -> dict:
     """Resample whole years with replacement; return the (low, high) interval per metric.
 

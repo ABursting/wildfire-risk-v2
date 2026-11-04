@@ -30,9 +30,10 @@ def main(argv=None) -> int:
         t0 = time.time()
         config = load_config(region)
         res = train.run_region(config, n_boot=args.n_boot)
-        out = published_dir(config) / "milestone3"
-        out.mkdir(parents=True, exist_ok=True)
-        for name in ("metrics", "reliability", "monotonic", "size_metrics", "labels"):
+        # one folder per run, named after the saved model file: outputs are never overwritten
+        out = published_dir(config) / "milestone3" / res["run_name"]
+        out.mkdir(parents=True, exist_ok=False)
+        for name in ("metrics", "per_year", "reliability", "monotonic", "size_metrics", "lightning", "labels"):
             res[name].to_csv(out / f"{name}.csv", index=False)
         train.append_experiment_log(res["experiment"], res["metrics"])
         log.info("%s done in %.1f min -> %s", region, (time.time() - t0) / 60, out)

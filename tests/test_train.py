@@ -11,11 +11,24 @@ from wildfire import train
 
 def test_standardized_anomaly_uses_reference_rows_only():
     x = np.array([[1.0], [3.0], [100.0]])
-    months = np.array([7, 7, 7])
+    doy = np.array([180, 185, 182])              # all within the +/-15-day window
     ref = np.array([True, True, False])          # the 100 is a "future" value
-    z = dsm.standardized_anomaly(x, months, ref)[:, 0]
+    z = dsm.standardized_anomaly(x, doy, ref)[:, 0]
     assert z[0] == pytest.approx(-1) and z[1] == pytest.approx(1)
     assert z[2] == pytest.approx(98)             # keeps growing beyond the observed range
+
+
+def test_standardized_anomaly_is_smooth_across_month_boundaries():
+    # a seasonal cycle with no anomaly at all: z should stay near 0 on 30 June AND 1 July,
+    # where a calendar-month normal would jump
+    t = pd.date_range("2000-01-01", "2009-12-31")
+    x = (10 + 5 * np.sin(2 * np.pi * t.dayofyear / 365)).to_numpy()[:, None]
+    x = x + np.random.default_rng(0).normal(0, 1, x.shape)
+    z = dsm.standardized_anomaly(x, t.dayofyear.to_numpy(), np.ones(len(t), bool))[:, 0]
+    s = pd.Series(z, index=t)
+    late_june = s[(s.index.month == 6) & (s.index.day >= 25)].mean()
+    early_july = s[(s.index.month == 7) & (s.index.day <= 5)].mean()
+    assert abs(late_june) < 0.2 and abs(early_july) < 0.2
 
 
 def test_climatology_shrinks_sparse_cells_toward_region_rate():
@@ -71,3 +84,13 @@ def test_isotonic_calibration_shrinks_an_overconfident_tail():
     p_raw = np.where(p_true > 0.045, p_true * 8, p_true)     # only the top tail is overconfident
     top = p_raw > 0.2
     assert train.Isotonic().fit(p_raw, y)(p_raw)[top].mean() < 0.1
+
+
+def test_log_skill_rewards_probability_on_what_happened():
+    y = np.array([0] * 990 + [1] * 10)
+    ref = np.full(1000, 0.01)                         # climatology
+    good = np.where(y == 1, 0.05, 0.0096)              # more probability on the fire days
+    bad = np.where(y == 1, 0.001, 0.0101)
+    assert ev.point_metrics(y, good, p_ref=ref)["log_skill_vs_ref"] > 0
+    assert ev.point_metrics(y, bad, p_ref=ref)["log_skill_vs_ref"] < 0
+    assert ev.point_metrics(y, ref, p_ref=ref)["log_skill_vs_ref"] == pytest.approx(0)

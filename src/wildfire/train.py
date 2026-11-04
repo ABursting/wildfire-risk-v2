@@ -48,19 +48,28 @@ def logit(p):
 
 # ------------------------------------------------------------------------- benchmarks
 def climatology_rates(meta_train: pd.DataFrame, n_cells: int) -> np.ndarray:
-    """(cells, 12) large-fire rate per cell and calendar month, empirical-Bayes shrunk toward
-    the region-wide rate for that month (prior worth one expected fire)."""
+    """(cells, 12) large-fire rate per cell and calendar month from the training years:
+    the cell's own annual rate (shrunk toward the region's rate with a prior worth one fire)
+    times the region's seasonal shape for that month.
+
+    This replaces a first version that shrank each cell-month toward the region-wide rate for
+    that month, which gave a cell's own data only 4-60 % of the weight and made the benchmark
+    too weak (audit 2, finding 2.3). The new one is clearly stronger (CA fire season ROC 0.72 ->
+    0.74, SE 0.76 -> 0.80 in the reviewer's check).
+    """
     w = meta_train["weight"].to_numpy()
     y = meta_train["start"].to_numpy()
     cell = meta_train["cell"].to_numpy()
     month = meta_train["month"].to_numpy() - 1
-    events = np.zeros((n_cells, 12))
-    exposure = np.zeros((n_cells, 12))
-    np.add.at(events, (cell, month), y)
-    np.add.at(exposure, (cell, month), w)
-    prior = events.sum(axis=0) / np.maximum(exposure.sum(axis=0), 1)
-    a = 1.0 / np.maximum(prior, 1e-7)          # pseudo-exposure worth one expected event
-    return (events + 1.0) / (exposure + a)   # = (events + a*prior) / (exposure + a)
+    ev_cm = np.zeros((n_cells, 12))
+    ex_cm = np.zeros((n_cells, 12))
+    np.add.at(ev_cm, (cell, month), y)
+    np.add.at(ex_cm, (cell, month), w)
+    region_rate = ev_cm.sum() / max(ex_cm.sum(), 1)
+    shape = (ev_cm.sum(axis=0) / np.maximum(ex_cm.sum(axis=0), 1)) / max(region_rate, 1e-12)
+    a = 1.0 / max(region_rate, 1e-7)               # pseudo-exposure worth one expected event
+    cell_rate = (ev_cm.sum(axis=1) + 1.0) / (ex_cm.sum(axis=1) + a)
+    return cell_rate[:, None] * shape[None, :]
 
 
 def fit_logistic(X: np.ndarray, y: np.ndarray, w: np.ndarray) -> LogisticRegression:
@@ -180,17 +189,29 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     ytr, wtr = mtr["start"].to_numpy(), mtr["weight"].to_numpy()
     log.info("%s: train rows %d (positives %d), validate %d, test %d", region, len(Xtr), ytr.sum(), len(Xva), len(Xte))
 
-    preds = {}     # name -> (p_val, p_test) calibrated
+    preds = {}     # name -> (p_val, p_test), every forecast recalibrated the same way
+    raw = {}       # name -> (raw_val, raw_test): raw model scores, used for projections (decision G)
+    calibrators = {}
+
+    def add(name, raw_va, raw_te):
+        """Every forecast, benchmarks included, gets the same validation-year recalibration
+        (audit 2, finding 2.3: only the ML models were recalibrated before)."""
+        cal = make_calibrator(mcfg["calibration"]).fit(raw_va, mva["start"].to_numpy())
+        preds[name] = (cal(raw_va), cal(raw_te))
+        raw[name] = (raw_va, raw_te)
+        calibrators[name] = cal
+
     # --- benchmarks
     clim = climatology_rates(mtr, n_cells)
     p_clim = {k: clim[m["cell"].to_numpy(), m["month"].to_numpy() - 1] for k, m in (("tr", mtr), ("va", mva), ("te", mte))}
     erc = {k: np.nan_to_num(m["erc_pct"].to_numpy(), nan=50.0)[:, None] / 100 for k, m in (("tr", mtr), ("va", mva), ("te", mte))}
     lr_erc = fit_logistic(erc["tr"], ytr, wtr)
-    preds["benchmark_erc"] = (lr_erc.predict_proba(erc["va"])[:, 1], lr_erc.predict_proba(erc["te"])[:, 1])
-    preds["benchmark_climatology"] = (p_clim["va"], p_clim["te"])
+    add("benchmark_erc", lr_erc.predict_proba(erc["va"])[:, 1], lr_erc.predict_proba(erc["te"])[:, 1])
+    add("benchmark_climatology", p_clim["va"], p_clim["te"])
     both = {k: np.column_stack([logit(p_clim[k]), erc[k][:, 0]]) for k in ("tr", "va", "te")}
     lr_both = fit_logistic(both["tr"], ytr, wtr)
-    preds["benchmark_erc+climatology"] = (lr_both.predict_proba(both["va"])[:, 1], lr_both.predict_proba(both["te"])[:, 1])
+    add("benchmark_erc+climatology", lr_both.predict_proba(both["va"])[:, 1], lr_both.predict_proba(both["te"])[:, 1])
+    ref = {"va": preds["benchmark_climatology"][0], "te": preds["benchmark_climatology"][1]}
 
     # --- models
     fitted = {}
@@ -198,26 +219,30 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     for kind, fset in specs:
         cols = dsm.FEATURE_SETS[fset]
         model = fit_model(make_model(kind, cols, mcfg), Xtr[cols], ytr, wtr)
-        raw_va, raw_te = predict(model, Xva[cols]), predict(model, Xte[cols])
-        cal = make_calibrator(mcfg["calibration"]).fit(raw_va, mva["start"].to_numpy())
         name = f"{kind}_{fset}" if kind != "hgb_free" else "hgb_weather_unconstrained"
-        preds[name] = (cal(raw_va), cal(raw_te))
-        fitted[name] = (model, cal, cols)
+        add(name, predict(model, Xva[cols]), predict(model, Xte[cols]))
+        fitted[name] = (model, calibrators[name], cols)
         log.info("%s: fitted %s", region, name)
 
     # --- metrics
-    rows, rel_rows = [], []
+    rows, rel_rows, year_rows = [], [], []
     in_season = {"va": mva["month"].isin(season).to_numpy(), "te": mte["month"].isin(season).to_numpy()}
     for name, (pv, pt) in preds.items():
         for split, meta, p in (("validate", mva, pv), ("test", mte, pt)):
             key = "va" if split == "validate" else "te"
             y = meta["start"].to_numpy()
             years = meta["year"].to_numpy()
-            r = ev.score(y, p, years, p_ref=p_clim[key], n_boot=n_boot)
+            r = ev.score(y, p, years, p_ref=ref[key], n_boot=n_boot)
             rows.append({"region": region, "model": name, "split": split, "subset": "all days", **r})
             s = in_season[key]
-            r2 = ev.score(y[s], p[s], years[s], p_ref=p_clim[key][s], n_boot=n_boot)
+            r2 = ev.score(y[s], p[s], years[s], p_ref=ref[key][s], n_boot=n_boot)
             rows.append({"region": region, "model": name, "split": split, "subset": f"fire season {season}", **r2})
+            for yr in np.unique(years):
+                for subset, sel in (("all days", years == yr), ("fire season", (years == yr) & s)):
+                    m_ = ev.point_metrics(y[sel], p[sel], p_ref=ref[key][sel])
+                    year_rows.append({"region": region, "model": name, "split": split, "year": int(yr),
+                                      "subset": subset, "roc_auc": m_["roc_auc"], "log_skill": m_.get("log_skill_vs_ref"),
+                                      "observed": int(y[sel].sum()), "predicted": float(p[sel].sum())})
             if split == "test":
                 rel = ev.reliability(y, p)
                 rel.insert(0, "model", name)
@@ -225,6 +250,9 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     metrics = pd.DataFrame(rows)
     reliability = pd.concat(rel_rows, ignore_index=True)
     reliability.insert(0, "region", region)
+    per_year = pd.DataFrame(year_rows)
+    best = per_year[per_year["model"] == "benchmark_erc+climatology"].set_index(["split", "year", "subset"])["roc_auc"]
+    per_year["roc_auc_minus_erc+clim"] = per_year.apply(lambda r: r["roc_auc"] - best.get((r["split"], r["year"], r["subset"]), np.nan), axis=1)
 
     # --- leakage guard (CLAUDE.md: never trust ROC-AUC > 0.95)
     suspicious = metrics[(metrics["roc_auc"] > 0.95)]
@@ -242,6 +270,12 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     # --- fire-size stage: P(start grows >= 5,000 acres | a >= 100-acre start)
     size = size_stage(config, data, medians, n_boot)
 
+    # --- lightning-only cross-check (owner decision H): California's fall in large-fire starts
+    # is entirely human-caused; lightning starts are flat (audit 2, finding 2.1). A start model
+    # for lightning fires only shows whether the weather signal holds where people don't drive
+    # the trend.
+    lightning = lightning_cross_check(config, data, mcfg, medians, frac, n_boot)
+
     # --- save models (versioned, never overwritten)
     model_dir = config["paths"]["models"]
     model_dir.mkdir(parents=True, exist_ok=True)
@@ -249,6 +283,10 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     while (model_dir / f"milestone3_v{n}.joblib").exists():
         n += 1
     bundle = {"models": fitted, "benchmarks": {"erc": lr_erc, "erc+climatology": lr_both, "climatology": clim},
+              "calibrators": calibrators,
+              "projection_note": "Owner decision G (2026-11-04): projected changes and strain-index "
+                                 "percentiles use RAW model scores (predict_proba of the fitted model); "
+                                 "the isotonic calibrators are for present-day probabilities only.",
               "size_stage": size.pop("fitted"), "medians": medians, "features": dsm.FEATURE_SETS,
               "monotonic": dsm.MONOTONIC, "features_file": data.source}
     path = model_dir / f"milestone3_v{n}.joblib"
@@ -257,11 +295,70 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
 
     experiment = {
         "run_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "git_commit": git_commit(),
+        "git_dirty": git_dirty(), "config_hash": config_hash(config),
         "region": region, "features_file": data.source, "model_file": path.name,
         "train_rows": len(Xtr), "train_positives": int(ytr.sum()), "negative_sample_fraction": frac,
     }
-    return {"metrics": metrics, "reliability": reliability, "monotonic": monotonic,
-            "size_metrics": size["metrics"], "experiment": experiment, "labels": label_table(data, region)}
+    return {"metrics": metrics, "reliability": reliability, "monotonic": monotonic, "per_year": per_year,
+            "size_metrics": size["metrics"], "lightning": lightning, "experiment": experiment,
+            "labels": label_table(data, region), "run_name": path.stem}
+
+
+def lightning_cross_check(config, data, mcfg, medians, frac, n_boot) -> pd.DataFrame:
+    """Train the primary model on lightning-caused large-fire starts only and score it against
+    a lightning-only climatology, both recalibrated on validation years."""
+    import dataclasses
+    from wildfire import labels as lb
+    from wildfire.milestone2 import region_mask
+    mask = region_mask(config)
+    arrays, stats = lb.build_labels(config, mask, data.dates, include_causes=["Natural"])
+    d2 = dataclasses.replace(data, start=arrays["start"][:, mask], big=arrays["big"][:, mask],
+                             max_acres=arrays["max_acres"][:, mask])
+    Xtr, mtr = dsm.table(d2, "train", "main", neg_fraction=frac, seed=mcfg["random_state"])
+    Xva, mva = dsm.table(d2, "validate", "main")
+    Xte, mte = dsm.table(d2, "test", "main")
+    Xtr, Xva, Xte = (impute(x, medians) for x in (Xtr, Xva, Xte))
+    cols = dsm.FEATURE_SETS["main"]
+    model = fit_model(make_model("hgb", cols, mcfg), Xtr[cols], mtr["start"], mtr["weight"])
+    clim = climatology_rates(mtr, len(data.cells))
+    rows = []
+    yv = mva["start"].to_numpy()
+    for name, rv, rt in (
+        ("hgb_main", predict(model, Xva[cols]), predict(model, Xte[cols])),
+        ("benchmark_climatology", clim[mva["cell"], mva["month"] - 1], clim[mte["cell"], mte["month"] - 1]),
+    ):
+        cal = make_calibrator(mcfg["calibration"]).fit(rv, yv)
+        rows.append((name, cal(rv), cal(rt)))
+    ref = {"validate": rows[1][1], "test": rows[1][2]}
+    out = []
+    season = config["region"]["fire_season_months"]
+    for name, pv, pt in rows:
+        for split, meta, p in (("validate", mva, pv), ("test", mte, pt)):
+            y = meta["start"].to_numpy()
+            s = meta["month"].isin(season).to_numpy()
+            for subset, sel in (("all days", np.ones(len(y), bool)), ("fire season", s)):
+                r = ev.score(y[sel], p[sel], meta["year"].to_numpy()[sel], p_ref=ref[split][sel], n_boot=n_boot)
+                out.append({"region": config["region"]["name"], "label": "lightning-caused >= 100 ac starts",
+                            "model": name, "split": split, "subset": subset, "positives": int(y[sel].sum()), **r})
+    log.info("Lightning cross-check: %s", stats)
+    return pd.DataFrame(out)
+
+
+def config_hash(config: dict) -> str:
+    """Short hash of the config sections that shape a model run (for the experiment log)."""
+    import hashlib
+    keys = ["labels", "features", "model", "periods", "region"]
+    blob = json.dumps({k: config.get(k) for k in keys}, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()[:10]
+
+
+def git_dirty() -> bool:
+    try:
+        out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=REPO_ROOT,
+                             capture_output=True, text=True).stdout.strip()
+        return bool(out)
+    except Exception:
+        return False
 
 
 def label_table(data, region: str) -> pd.DataFrame:
@@ -315,9 +412,69 @@ def append_experiment_log(experiment: dict, metrics: pd.DataFrame) -> None:
     """One row per model x split (all days) in a committed table, so the project's history of
     scores can be charted later (PLAN: experiment tracking from Milestone 3 on)."""
     path = REPO_ROOT / "data" / "published" / "experiments.csv"
-    m = metrics[metrics["subset"] == "all days"][["model", "split", "roc_auc", "pr_auc", "brier",
-                                                  "bss_vs_ref", "base_rate", "calib_ratio"]]
+    cols = ["model", "split", "roc_auc", "pr_auc", "brier", "bss_vs_ref", "log_skill_vs_ref",
+            "base_rate", "calib_ratio"]
+    m = metrics[metrics["subset"] == "all days"][[c for c in cols if c in metrics.columns]]
     rows = m.assign(**experiment)
     if path.exists():
         rows = pd.concat([pd.read_csv(path), rows], ignore_index=True)
     rows.to_csv(path, index=False)
+
+
+# --------------------------------------------------------------- calibration selection
+SELECTION_CANDIDATES = [
+    # (min_samples_leaf, l2_regularization, learning_rate)
+    (200, 1.0, 0.05),
+    (1000, 10.0, 0.05),
+    (3000, 10.0, 0.03),
+]
+
+
+def select_calibration(config: dict) -> pd.DataFrame:
+    """Compare HGB regularization x calibration method using validation years only.
+
+    Rule, fixed before running (audit 2, finding 2.8c asked for a committed record):
+    - fit on the training years (1992-2014);
+    - fit the calibrator on 2015-2017 and score on 2018-2019 (the test years 2020-2024 are
+      never touched);
+    - choose the highest log-likelihood skill vs climatology on 2018-2019; if candidates are
+      within 0.005 of the best, prefer the one whose top-100-day mean prediction is closest to
+      the observed rate.
+    """
+    import copy
+    mcfg = config["model"]
+    data = dsm.load_region(config)
+    Xtr, mtr = dsm.table(data, "train", "main", neg_fraction=mcfg["negative_sample_fraction"],
+                         seed=mcfg["random_state"])
+    Xv, mv = dsm.table(data, "validate", "main")
+    med = Xtr.median()
+    Xtr, Xv = impute(Xtr, med), impute(Xv, med)
+    a = (mv["year"] <= 2017).to_numpy()
+    cols = dsm.FEATURE_SETS["main"]
+    clim = climatology_rates(mtr, len(data.cells))
+    p_clim = clim[mv["cell"].to_numpy(), mv["month"].to_numpy() - 1]
+    y = mv["start"].to_numpy()
+    ref_cal = make_calibrator("isotonic").fit(p_clim[a], y[a])
+    ref = ref_cal(p_clim[~a])
+    rows = []
+    for leaf, l2, lr in SELECTION_CANDIDATES:
+        cfg = copy.deepcopy(mcfg)
+        cfg["hgb"].update(min_samples_leaf=leaf, l2_regularization=l2, learning_rate=lr)
+        model = fit_model(make_model("hgb", cols, cfg), Xtr[cols], mtr["start"], mtr["weight"])
+        raw = predict(model, Xv[cols])
+        for method in ("sigmoid", "isotonic"):
+            p = make_calibrator(method).fit(raw[a], y[a])(raw[~a])
+            r = ev.point_metrics(y[~a], p, p_ref=ref)
+            top = np.argsort(-p)[:100]
+            rows.append({"region": config["region"]["name"], "min_samples_leaf": leaf, "l2": l2,
+                         "learning_rate": lr, "calibration": method, **{k: r[k] for k in (
+                             "roc_auc", "pr_auc", "log_skill_vs_ref", "bss_vs_ref", "calib_ratio")},
+                         "top100_pred": float(p[top].mean()), "top100_obs": float(y[~a][top].mean())})
+        log.info("selection: leaf %d done", leaf)
+    out = pd.DataFrame(rows)
+    best = out["log_skill_vs_ref"].max()
+    near = out[out["log_skill_vs_ref"] >= best - 0.005].copy()
+    near["tail_gap"] = (near["top100_pred"] - near["top100_obs"]).abs()
+    chosen = near.sort_values("tail_gap").index[0]
+    out["chosen"] = out.index == chosen
+    return out

@@ -98,10 +98,10 @@ def build_labels(config: dict, mask: np.ndarray, dates: pd.DatetimeIndex,
 
     shape = (dates.size,) + mask.shape
     n_fires = np.zeros(shape, dtype="int16")
-    max_acres = np.full(shape, np.nan, dtype="float32")
+    max_acres = np.full(shape, -np.inf, dtype="float32")
     np.add.at(n_fires, (t, i, j), 1)
-    order = np.argsort(size)                      # later (larger) writes win -> max per cell-day
-    max_acres[t[order], i[order], j[order]] = size[order]
+    np.maximum.at(max_acres, (t, i, j), size.astype("float32"))   # largest fire per cell-day
+    max_acres[np.isinf(max_acres)] = np.nan
     start = (n_fires > 0).astype("uint8")
     big = np.nan_to_num(max_acres >= big_size).astype("uint8")
     stats = {"fires": int(len(fires)), "fires_kept": int(keep.sum()),

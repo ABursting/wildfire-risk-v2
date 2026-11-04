@@ -5,7 +5,8 @@ Columns come in three groups (owner decision A, 2026-11-03):
 1. **Weather** (from ``features_gridmet_v<N>.nc``, Milestone 2): VPD, temperature, wind, rain
    windows, dry streak, water-year rain.
 2. **Weather relative to the cell's own normal**: standardized anomalies (z-scores) against that
-   cell's mean and spread for the same calendar month over the training years (1992-2014).
+   cell's mean and spread for the same time of year (a 31-day window around the date) over the
+   training years (1992-2014).
    Unlike percentiles they keep growing when the future goes beyond anything observed, so the
    model can tell "unusually dry *for this place*" from "dry because it's a desert".
 3. **Static place descriptors**: LANDFIRE fire-regime shares and burnable fraction (vegetation,
@@ -50,10 +51,12 @@ FEATURE_SETS = {
 # Physically expected direction of each input's effect on risk, all else equal.
 # +1: more of it never lowers risk; -1: never raises risk; 0: free (ambiguous physics).
 MONOTONIC = {
-    "vpd": 1, "tmax": 1, "wind": 1, "vpd_mean_7d": 1, "vpd_mean_30d": 1, "tmax_mean_7d": 1,
-    "tmax_mean_30d": 1, "wind_p95_30d": 1, "dry_streak": 1,
+    "vpd": 1, "wind": 1, "vpd_mean_7d": 1, "vpd_mean_30d": 1, "wind_p95_30d": 1, "dry_streak": 1,
     "pr_sum_7d": -1, "pr_sum_30d": -1,
-    "vpd_anom": 1, "vpd_mean_30d_anom": 1, "tmax_mean_30d_anom": 1, "wind_p95_30d_anom": 1,
+    "vpd_anom": 1, "vpd_mean_30d_anom": 1, "wind_p95_30d_anom": 1,
+    # Temperature is left FREE (owner decision F, 2026-11-04): at the same VPD, warmer air means
+    # higher relative humidity, so "hotter never lowers risk" isn't clearly physical. In the
+    # Southeast the constraint decided the sign of the temperature effect (audit 2, finding 2.4).
     # Water-year and last-season rain grow grass (more fuel) but also wet the land: left free.
 }
 
@@ -102,9 +105,9 @@ def load_region(config: dict, label_kwargs: dict | None = None) -> RegionData:
     log.info("Labels %s: %s", config["region"]["name"], stats)
 
     train = period == "train"
-    months = dates.month.to_numpy()
+    doy = dates.dayofyear.to_numpy()
     for v in ANOMALY_OF:
-        columns[f"{v}_anom"] = standardized_anomaly(columns[v], months, train)
+        columns[f"{v}_anom"] = standardized_anomaly(columns[v], doy, train)
     static = {c: cells_in[c].to_numpy(dtype="float32") for c in STATIC[:6]}
     import warnings
     with warnings.catch_warnings():
@@ -116,20 +119,32 @@ def load_region(config: dict, label_kwargs: dict | None = None) -> RegionData:
                       arrays["max_acres"][:, mask], period, str(path.name))
 
 
-def standardized_anomaly(x: np.ndarray, months: np.ndarray, ref_rows: np.ndarray) -> np.ndarray:
-    """(x - mean) / sd per cell and calendar month, with mean and sd from ``ref_rows`` only.
-    A floor on sd avoids huge values where a month barely varies (e.g. desert rain)."""
+def standardized_anomaly(x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
+                         half_window: int = 15) -> np.ndarray:
+    """(x - mean) / sd per cell and day of year, with mean and sd taken over the reference rows
+    within +/- ``half_window`` days of that date (wrapping around the new year).
+
+    A smooth daily normal, not a calendar-month one: a monthly normal jumps on the 1st, so the
+    average California day looked -1.1 sd "dry for June" on 1 June and +1.5 on 30 June
+    (audit 2, finding 2.7). Mean and sd come from ``ref_rows`` (training years) only. A floor on
+    sd avoids huge values where a date barely varies (e.g. desert rain). 29 February is treated
+    as day 59.
+    """
     out = np.full(x.shape, np.nan, dtype="float32")
+    d = np.minimum(np.asarray(doy), 365)
+    days = np.arange(1, 366)
     import warnings
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
-        for m in range(1, 13):
-            ref = x[ref_rows & (months == m)]
+        for k in days:
+            dist = np.abs(d - k)
+            near = np.minimum(dist, 365 - dist) <= half_window
+            ref = x[ref_rows & near]
             mu = np.nanmean(ref, axis=0)
             sd = np.nanstd(ref, axis=0)
             floor = 0.05 * np.nanmax(sd) if np.isfinite(sd).any() else 1.0
             sd = np.maximum(np.nan_to_num(sd, nan=floor), max(floor, 1e-6))
-            rows = months == m
+            rows = d == k
             out[rows] = (x[rows] - mu) / sd
     return out
 
