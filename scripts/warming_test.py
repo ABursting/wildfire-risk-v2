@@ -2,7 +2,7 @@
 
 +2 C warming test on the saved model: temperature +2 C, VPD x1.13 (Clausius-Clapeyron at
 constant RH, ~6.5 %/C), anomalies recomputed against the TRAINING normals. Fire-season days of
-2015-2019 in California. Raw (uncalibrated) scores, per owner decision G. Compares constrained
+2015-2019 for the region. Raw (uncalibrated) scores, per owner decision G. Compares constrained
 main HGB, the old run (v2, temperature constrained) and the unconstrained weather-only HGB, by
 subregion."""
 import sys; from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
