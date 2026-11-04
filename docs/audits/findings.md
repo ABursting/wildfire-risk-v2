@@ -11,11 +11,11 @@ Severity is the reviewer's own.
 ## Audit 1: 2026-11-03, Milestones 1a–2 ([report](2026-11-03_milestones-1a-2/report.md))
 | # | Finding (plain language) | Severity | Status | Where / how |
 |---|---|---|---|---|
-| 1.1 | A weather-only model can learn "driest air = low risk" (today's driest air is in fuel-poor deserts); a region-pooled extrapolation check would miss it | High | **Fixed** (M2–M3) | Owner decision A: vegetation (LANDFIRE) and relative-to-normal inputs, monotonic constraints (`dataset.MONOTONIC`); per-cell novelty check (`novelty_check.csv`). M3 confirmed the trap is real: unconstrained weather-only models drop about 70 % at high VPD in both regions |
-| 1.2 | The label counts fire *starts*, but the climate signal is in fire *size* | High | **Fixed** (M3) | Owner decision B: size stage P(≥ 5,000 ac \| start) in `train.size_stage`. M3 found weather explains part of California's rise in big-fire share (11–13 % predicted vs 18 % observed) |
-| 1.3 | "Beat ERC" is too low a bar (month alone does as well in California) | Medium | **Fixed** (M3) | Owner decision C: climatology and ERC + climatology benchmarks; the model is judged against the strongest, including within the fire season |
+| 1.1 | A weather-only model can learn "driest air = low risk" (today's driest air is in fuel-poor deserts); a region-pooled extrapolation check would miss it | High | **Fixed in CA; reopened for SE** (audit 2: in the SE it's a *season* trap, see 2.4) | Owner decision A: vegetation (LANDFIRE) and relative-to-normal inputs, monotonic constraints (`dataset.MONOTONIC`); per-cell novelty check (`novelty_check.csv`). M3 confirmed the trap is real: unconstrained weather-only models drop about 70 % at high VPD in both regions |
+| 1.2 | The label counts fire *starts*, but the climate signal is in fire *size* | High | **Partly addressed, not resolved** (audit 2, see 2.1) | Owner decision B: size stage P(≥ 5,000 ac \| start) in `train.size_stage`. M3 found weather explains part of California's rise in big-fire share (11–13 % predicted vs 18 % observed) |
+| 1.3 | "Beat ERC" is too low a bar (month alone does as well in California) | Medium | **Fixed for ranking; benchmarks need strengthening** (audit 2, see 2.3) | Owner decision C: climatology and ERC + climatology benchmarks; the model is judged against the strongest, including within the fire season |
 | 1.4 | The odd/even split test can't validate a bias correction; the median hid models outside the noise floor; the PR overclaimed | Medium | **Fixed** (M2) | Per-model tables; relabelled a sanity check; PR #3 description corrected |
-| 1.5 | Corrected models still differ in how variables move together, and in year-to-year variability | Medium | **Planned** (M5) | `dependence_check.csv` measures it. M5 reports changes relative to each model's own historical run; MBCn with a trigger (`PLAN.md`) |
+| 1.5 | Corrected models still differ in how variables move together, and in year-to-year variability | Medium | **Planned** (M5); audit 2 recommends MBCn for the SE now (see 2.6) | `dependence_check.csv` measures it. M5 reports changes relative to each model's own historical run; MBCn with a trigger (`PLAN.md`) |
 | 1.6 | Subregions (pre-settlement vegetation) don't match fire behaviour or firefighting units | Medium | **Planned** (M5) | Owner decision D: the strain index counts GACCs / Predictive Service Areas; LANDFIRE kept for reporting and as model inputs |
 | 1.7a | 183-day "antecedent rain" missed last winter by autumn | Low | **Fixed** (M2) | Water-year-to-date and last-completed-wet-season features |
 | 1.7b | A single 300 mm/day rain cap would delete real hurricane rain | Low | **Fixed** (M2) | Per-cell cap: max(300 mm, 2 × the cell's observed record) |
@@ -24,7 +24,24 @@ Severity is the reviewer's own.
 | 1.7e | 28–35 % of fires ≥ 1,000 acres lack containment dates | Low | **Open** (M5) | Needed for strain-index validation; not yet addressed |
 | 1.7f | Software versions not locked | Low | **Fixed** (M2) | `requirements-lock.txt` |
 | 1.7g | Agents approved their own method choices and merged a PR | Low | **Fixed** (process) | Owner approved A–E; later PRs merged by the owner after review; decisions logged in `docs/AI_PROCESS.md` |
-| 1.7h | Year-block bootstrap intervals; recalibration for drift; lagged inputs for a live model | Low (advice) | Partly fixed | Year-block bootstrap done in M3. Drift recalibration and lagged inputs are open (M8) |
+| 1.7h | Year-block bootstrap intervals; recalibration for drift; lagged inputs for a live model | Low (advice) | Partly fixed (audit 2: intervals approximate, see 2.8a) | Year-block bootstrap done in M3. Drift recalibration and lagged inputs are open (M8) |
 
-## Audit 2: 2026-11-04, decisions since audit 1
-*(Added when the report arrives.)*
+## Audit 2: 2026-11-04, decisions since audit 1 ([report](2026-11-04_milestone-3/report.md))
+Verdict: careful, honestly reported work, and the central claim holds. The model out-ranks every benchmark in all 10 held-out years in both regions, including against a stronger benchmark, with no leakage. Several conclusions are overstated, and some choices would distort Milestones 4–5.
+
+| # | Finding (plain language) | Severity | Status | Where / how |
+|---|---|---|---|---|
+| 2.1 | The size model doesn't capture California's rise in big-fire share. Its small predicted rise comes mostly from *where* fires started. The fall in starts is entirely human-caused fires; lightning starts are flat | High | **Open**, awaiting owner | Options: weather after discovery, or a burned-area / fire-growth target |
+| 2.2 | Isotonic calibration is a coarse staircase (top steps rest on 3–10 days). It clips future extremes, changes warming responses (CA ×1.96 → ×1.74; SE RF ×1.52 → ×2.25), and breaks "above the cell's 95th percentile" (5–17 % of days) | High (for M5) | **Open**, awaiting owner | Options: projections and percentiles on raw scores; smooth calibration; a protocol for the all-years refit |
+| 2.3 | The benchmark comparison is tilted. Climatology is over-shrunk (a stronger version: CA season 0.72 → 0.74, SE 0.76 → 0.80), and only the ML models were recalibrated. Fair treatment favours the SE benchmark on probability accuracy. Brier skill is near meaningless for rare events; log-likelihood skill shows the model +5 % (CA), +9 % (SE) | Medium | **Open**, awaiting owner | Stronger climatology, equal recalibration, log-likelihood skill, per-year win/loss table |
+| 2.4 | The Southeast "desert trap" is a *season* trap (92 % of its driest days fall in May–Sep). Forcing "hotter never lowers risk" decides the sign of the SE temperature response at fixed dryness (constrained +5 % vs unconstrained −9 to −22 %) | Medium | **Open**, awaiting owner | Options: green-up / Growing Season Index input; temperature unconstrained; check the projected seasonal cycle |
+| 2.5 | The model captures only part of year-to-year swings (CA ratio 0.68–2.3 by year; observed spread 3× predicted). "17 % over-prediction because starts fell" oversimplifies | Medium | **Open** | Report annual tracking; state human ignitions and suppression as non-climate drivers |
+| 2.6 | The SE climate models' heat–dryness link is far too weak (0.13–0.37 vs 0.73); the MBCn trigger will almost certainly fire | Medium (M5) | **Open**, awaiting owner | Schedule MBCn for the SE now |
+| 2.7 | "Relative to normal" inputs jump on the 1st of each month (CA: −1.1 → +1.5 sd within June). Skill is unaffected, but interpretation is misled | Medium-low | **Open** | Smooth daily normal |
+| 2.8a | Intervals rest on 5 years and one subsample; 4 SE intervals exclude their own estimate | Low | **Open** | Per-year paired table |
+| 2.8b | Vegetation inputs identify places almost uniquely, so dropping lat/lon doesn't stop place memorisation | Low | **Planned** (M4) | Spatial-block CV |
+| 2.8c | No committed record of the calibration and regularization comparison | Low | **Open** | Commit the selection script and table |
+| 2.8d | The primary-model rationale cited test years (validation agrees) | Low | **Open** | Re-cite validation numbers |
+| 2.8e | `train.py` overwrites `milestone3/*.csv`, against the versioning rule; the experiment log lacks a config hash and dirty-tree flag | Low | **Open** | Versioned outputs; config hash in the log |
+| 2.8f | `labels.py` relies on unspecified NumPy duplicate-assignment order (verified correct today) | Low | **Open** | Use `np.fmax.at` |
+| 2.8g | "No score above 0.95, so no leakage" is a non-sequitur (the conclusion still holds) | Low | **Open** | Reword |

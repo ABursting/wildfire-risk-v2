@@ -1,0 +1,12 @@
+ACCESS-CM2 days 8766
+  lag -1: corr(tmax, hurs) +0.265   corr(tmax, VPD) +0.116
+  lag +0: corr(tmax, hurs) +0.413   corr(tmax, VPD) +0.134
+  lag +1: corr(tmax, hurs) +0.239   corr(tmax, VPD) +0.206
+MPI-ESM1-2-HR days 8766
+  lag -1: corr(tmax, hurs) -0.055   corr(tmax, VPD) +0.364
+  lag +0: corr(tmax, hurs) +0.080   corr(tmax, VPD) +0.372
+  lag +1: corr(tmax, hurs) +0.045   corr(tmax, VPD) +0.281
+gridMET
+  lag -1: corr(tmax, VPD) +0.548
+  lag +0: corr(tmax, VPD) +0.725
+  lag +1: corr(tmax, VPD) +0.438

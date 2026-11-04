@@ -1,0 +1,14 @@
+(a) roc_auc: 0 of 28 rows outside; pr_auc: 2 of 28 rows outside; bss_vs_ref: 2 of 28 rows outside
+(b) full vs 5 % negative subsample (weighted), hgb_main test:
+   seed 0: AP sub 0.0089 vs full 0.0087; ROC sub 0.9018 vs full 0.9024
+   seed 1: AP sub 0.0090 vs full 0.0087; ROC sub 0.9021 vs full 0.9024
+   seed 2: AP sub 0.0090 vs full 0.0087; ROC sub 0.9026 vs full 0.9024
+(c) p_hgb_main: share of fire days in top 10 % (>= p90): 0.698; strictly above p90: 0.616; rows >= p90: 0.101
+(c) raw_hgb_main: share of fire days in top 10 % (>= p90): 0.695; strictly above p90: 0.695; rows >= p90: 0.100
+(c) p_ercclim: share of fire days in top 10 % (>= p90): 0.589; strictly above p90: 0.589; rows >= p90: 0.100
+(d) p_hgb_main: per-cell share of fire-season days >= own p95: median 0.059, 5-95 % range 0.051-0.096; distinct values per cell: median 34
+(d) raw_hgb_main: per-cell share of fire-season days >= own p95: median 0.051, 5-95 % range 0.051-0.051; distinct values per cell: median 752
+(e) warming series: mean risk ratio vs baseline (raw / calibrated); share of rows above the training max of tmax_mean_30d_anom
+   hgb_main: +1C 1.14/1.14 [anom>train max 0.000; above cell's own train max of tmax_mean_30d_anom? n/a]  +2C 1.30/1.30 [anom>train max 0.001; above cell's own train max of tmax_mean_30d_anom? n/a]  +3C 1.48/1.47 [anom>train max 0.008; above cell's own train max of tmax_mean_30d_anom? n/a]  +4C 1.67/1.66 [anom>train max 0.025; above cell's own train max of tmax_mean_30d_anom? n/a]  +5C 1.88/1.86 [anom>train max 0.054; above cell's own train max of tmax_mean_30d_anom? n/a]
+   logistic_main: +1C 1.06/1.05  +2C 1.13/1.10  +3C 1.23/1.18  +4C 1.37/1.28  +5C 1.55/1.40
+   random_forest_main: +1C 1.09/1.17  +2C 1.20/1.38  +3C 1.30/1.62  +4C 1.41/1.91  +5C 1.52/2.25

@@ -1,0 +1,41 @@
+== (a) ERC relative to its cell-month (Preisler-style) + climatology benchmark
+  coefs [logit clim, z, z^2, erc, erc^2]: [[1.057 0.278 0.183 0.061 0.072]]
+  published erc+clim         val all 0.822 season 0.700 | test all 0.821 season 0.718
+  ERC-in-cell-month + clim   val all 0.824 season 0.704 | test all 0.823 season 0.718
+  hgb_main                   val all 0.880 season 0.788 | test all 0.878 season 0.799
+
+== (c) annual counts: predicted (hgb_main, calibrated) vs observed, fire season
+      obs         hgb          wx   clim     split
+year                                              
+2015  113  107.800003  128.399994  153.4  validate
+2016  111  130.300003  117.400002  153.4  validate
+2017  193  161.600006  145.399994  153.4  validate
+2018  136  119.400002  117.599998  153.4  validate
+2019  104  115.800003  119.500000  153.4  validate
+2020  227  142.000000  141.699997  153.4      test
+2021   90  122.000000  107.900002  153.4      test
+2022   49  123.599998  122.599998  153.4      test
+2023   73  114.699997  122.300003  153.4      test
+2024  128  154.399994  133.300003  153.4      test
+  corr(obs, hgb) = 0.63; corr(obs, weather-only) = 0.74
+  CV of annual counts: observed 0.44, hgb 0.14, weather-only 0.09
+  log-log slope obs ~ pred (1 = right sensitivity, >1 = model under-responds): 1.89
+
+== (b) size stage
+   split    n  obs_share  pred_logistic  pred_hgb  pred_static_only
+   train 4186     0.0886         0.0887    0.0885            0.0886
+validate  756     0.1495         0.1005    0.0968            0.0973
+    test  664     0.1792         0.1299    0.1096            0.0941
+        n  big    obs    hgb  logistic  static
+year                                          
+2015  129   22  0.171  0.117     0.154   0.119
+2016  125   17  0.136  0.085     0.093   0.093
+2017  234   42  0.179  0.094     0.079   0.096
+2018  156   22  0.141  0.101     0.110   0.093
+2019  112   10  0.089  0.087     0.079   0.088
+2020  251   49  0.195  0.110     0.133   0.093
+2021  110   22  0.200  0.119     0.145   0.098
+2022   64   11  0.172  0.105     0.118   0.088
+2023   81   12  0.148  0.119     0.159   0.119
+2024  158   25  0.158  0.099     0.104   0.083
+  test observed share 90% year-bootstrap: [0.16  0.192]; logistic predicted: [0.116 0.142]
