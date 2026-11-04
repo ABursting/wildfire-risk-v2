@@ -1,6 +1,6 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-03 23:25 UTC.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 00:20 UTC.*
 
 ## Prompt to paste into the next session
 > Continue Milestone 3 on branch `milestone-3-labels-model` (repo `ABursting/wildfire-risk-v2`). Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/FEATURES.md`, `docs/reviews/2026-11-03_independent_review.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Do the "Setup on a new machine" steps below if the data isn't on disk. Then do "Remaining work" in order. Finish with a PR to `main`. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
@@ -32,7 +32,20 @@
   | SE | 12,502 | 1,990 | 2,145 |
 
   - California's share of starts reaching 5,000 acres rose from 9 % to 15 % to 18 % across the three periods.
-- **In progress when this was last updated:** `python scripts/train.py --region california` (first full run). If its outputs aren't in `data/published/california/milestone3/`, re-run it. It takes about 15–30 min.
+- **First California run (v1)** gave these ROC-AUCs on 2020–2024. Its GBM was 3–5× overconfident on its top days, so the setup was changed (below):
+
+  | Benchmark or model | All days | Fire season |
+  |---|---|---|
+  | ERC | 0.76 | 0.59 |
+  | Climatology | 0.82 | 0.72 |
+  | ERC + climatology | 0.82 | 0.72 |
+  | HGB main | 0.88 | 0.80 |
+
+  - **No leakage flag:** no ROC-AUC above 0.95.
+  - **Desert trap confirmed:** the unconstrained weather-only model's risk falls 71 % at high 30-day VPD. The constrained models are monotone; the logistic regression isn't (it can't be constrained).
+  - **Size stage, CA:** ROC 0.71–0.74. It predicts 13 % of 2020–24 starts reach 5,000 ac vs 18 % observed.
+- **Calibration and regularization were changed** to isotonic calibration and HGB `min_samples_leaf` 3,000, `l2` 10, `lr` 0.03. The choice was confirmed on validation years only (calibrate 2015–17, score 2018–19). The agent first compared on test years by mistake; disclose this in the PR and AI_PROCESS.
+- **In progress when this was last updated:** `scripts/train.py` for California, then the Southeast (second run, v2). The outputs go to `data/published/<region>/milestone3/` (`metrics.csv`, `reliability.csv`, `monotonic.csv`, `size_metrics.csv`, `labels.csv`) and the run appends to `data/published/experiments.csv`. If they're missing, re-run: about 10 min CA, about 30 min SE.
 
 ## Remaining work for Milestone 3
 1. Run `python scripts/train.py --region california southeast`. The Southeast is about 3× larger; it uses `negative_sample_fraction: 0.02`.
