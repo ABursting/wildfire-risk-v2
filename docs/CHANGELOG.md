@@ -9,6 +9,48 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-04: Second independent audit and Milestone 3 revisions (PR #4, pending review)
+**Process.**
+- The owner commissioned a second independent audit, scoped to decisions made since the first. Audit material now lives in `docs/audits/`: each report, the reviewer's scripts, and a findings tracker with the status of every finding.
+- **Verdict:** careful work; the central claim holds; no leakage. But several conclusions were overstated, and some choices would have distorted the projections.
+
+**Owner decisions:**
+- **Primary model:** gradient boosting.
+- **F.** Temperature is no longer constrained.
+- **G.** Projections and percentiles use raw model scores.
+- **H.** The fire-size model gets weather from the days after discovery (Milestone 4); a lightning-only cross-check is added.
+- **I.** MBCn for the Southeast in Milestone 5.
+
+**Methods changed (agent):**
+- **Fair benchmarks:** stronger climatology, with every forecast recalibrated the same way.
+- **New scores:** log-likelihood skill and a per-year win/loss table.
+- **Smooth daily normals:** they replace calendar-month normals, which jumped on the 1st of each month.
+- **Calibration:** chosen per region by a rule written down before running (California isotonic, Southeast sigmoid).
+- **Versioned output folders**, plus a config hash in the experiment log.
+
+**Results (test 2020–2024):** the model beats the strongest benchmark in the fire season in **all 10 held-out years in both regions**.
+
+| | California | Southeast |
+|---|---|---|
+| ROC-AUC (all days / fire season) | 0.877 / 0.797 | 0.908 / 0.893 |
+| Strongest benchmark | 0.835 / 0.743 | 0.866 / 0.843 |
+| Log-likelihood skill vs climatology | +3.6 % | +8.7 % |
+
+**Learned:**
+- **California's decline in large-fire starts is entirely human-caused;** lightning starts are flat. The lightning-only model still beats climatology (fire season 0.87 vs 0.82).
+- **Weather doesn't yet explain the doubling in the big-fire share.**
+- **Freeing temperature (F) sharply weakens the warming response** (+2 °C with VPD ×1.13):
+
+  | | California | Southeast |
+  |---|---|---|
+  | Temperature constrained | ×1.37 | ×1.29 |
+  | Temperature free | ×1.21 | ×1.05 |
+
+  Skill on past data is identical, so this is structural uncertainty the observations can't resolve. **Owner decision J (pending):** carry both versions into Milestone 5.
+- Decided by: the owner (F–I, primary model, the audit itself); the agent (fixes); J pending.
+
+---
+
 ## 2026-11-04: Milestone 3 labels and baseline model (PR, pending review)
 **Methods.** The first fire-risk models are trained and scored in both regions (`docs/MODEL.md`).
 - **Labels:** cell-days with a ≥ 100-acre fire start. Among those, did the fire reach ≥ 5,000 acres (size stage, decision B)? Coastal fires are moved to the nearest land cell, which keeps 81 California and 429 Southeast fires that would have been dropped.

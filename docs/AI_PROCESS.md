@@ -115,3 +115,11 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-04 | **I.** MBCn is scheduled for the Southeast in Milestone 5 (not left to the trigger); the trigger stays as a check for California | Owner (finding 2.6) | The Southeast models' heat–dryness link is far too weak (0.13–0.37 vs 0.73 observed) |
 | 2026-11-04 | Agent fixes without owner input: stronger climatology; equal recalibration for all forecasts; log-likelihood skill; per-year table; smooth daily normals; versioned outputs; committed calibration-selection script with the rule stated before running; corrected PR and doc wording | Agent | Audit 2 findings 2.3, 2.5, 2.7, 2.8 |
 
+## Agent-side notes: Milestone 3 revisions after audit 2
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-04 | The PR overstated three things: "weather explains part of the rise in big-fire share", "within the fire season, place can't do the work", and "no score above 0.95, so no leakage" | Audit 2 | Wording corrected in `docs/MODEL.md` and the PR; lightning-only cross-check added |
+| 2026-11-04 | Benchmarks were handicapped: an over-shrunk climatology, and only the ML models were recalibrated | Audit 2 | Stronger climatology, equal recalibration, log-likelihood skill, per-year table |
+| 2026-11-04 | Freeing temperature (decision F) cut the warming response sharply (CA ×1.37 → ×1.21, SE ×1.29 → ×1.05 for +2 °C) with identical skill | Agent, testing the consequence of F before reporting | Warming test committed (`scripts/warming_test.py`); raised as finding 2.9 and owner decision J |
+| 2026-11-04 | The calibration choice had been made on California only, after seeing test results | Audit 2 | Rule written before running, applied per region on validation years only (`scripts/select_calibration.py`); the Southeast now uses sigmoid |
+
