@@ -61,6 +61,12 @@ MONOTONIC = {
 }
 
 
+# Owner decision J (2026-11-04): carry a temperature-CONSTRAINED variant alongside the main
+# (temperature-free) model into projections, because the data can't choose between them and
+# their warming responses differ (CA x1.21 vs x1.37, SE x1.05 vs x1.29 for +2 C).
+TEMPERATURE_FEATURES = {"tmax": 1, "tmax_mean_7d": 1, "tmax_mean_30d": 1, "tmax_mean_30d_anom": 1}
+
+
 def latest_features_path(config: dict):
     paths = sorted(config["paths"]["processed"].glob("features_gridmet_v*.nc"),
                    key=lambda p: int(p.stem.split("_v")[-1]))

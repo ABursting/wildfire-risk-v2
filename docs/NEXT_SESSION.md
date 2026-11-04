@@ -3,7 +3,7 @@
 *Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 03:30 UTC.*
 
 ## Prompt to paste into the next session
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/FEATURES.md`, `docs/audits/2026-11-03_milestones-1a-2/report.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 3 PR (branch `milestone-3-labels-model`) is merged, start **Milestone 4** (validation and interpretation) on a new branch `milestone-4-validation`, following `PLAN.md`. Otherwise, ask me about the open decision listed below (J). Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/FEATURES.md`, `docs/audits/2026-11-03_milestones-1a-2/report.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 3 PR (branch `milestone-3-labels-model`) is merged, start **Milestone 4** (validation and interpretation) on a new branch `milestone-4-validation`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Where things stand
 - **Milestones 0, 1a, 1 and 2:** merged into `main`.
@@ -22,7 +22,7 @@
   - **G:** raw scores for projections and percentiles;
   - **H:** weather after discovery for the size stage (M4), plus a lightning cross-check;
   - **I:** MBCn for the SE in M5.
-- **Open owner decision J:** carry both temperature versions (constrained and free) into Milestone 5 and report a range. Warming response for +2 °C with VPD ×1.13: CA ×1.21–1.37, SE ×1.05–1.29 (`warming_test.csv`).
+- **Owner decision J (decided):** carry both temperature versions (constrained and free) into Milestone 5 and report a range (`model.train_temperature_constrained_variant: true` for the M5 refit). Warming response for +2 °C with VPD ×1.13: CA ×1.21–1.37, SE ×1.05–1.29 (`warming_test.csv`).
 - **Model files:** `models/<region>/milestone3_v<N>.joblib` (gitignored, so lost with the container). Recreate with `python scripts/train.py --region california southeast`: about 10 min CA, about 25 min SE.
 
 ## Next: Milestone 4 (from `PLAN.md`)
@@ -63,7 +63,7 @@
    ```bash
    pytest
    ```
-   All tests should pass (67 as of Milestone 3).
+   All tests should pass (68 as of Milestone 3).
 
 ## Gotchas learned so far
 - **Memory:** run regions one at a time; two at once ran out of memory with 15 GB.

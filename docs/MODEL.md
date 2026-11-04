@@ -110,7 +110,7 @@ No leakage was found by either audit: features look only backward, normals and b
   | **Temperature free (current, decision F)** | **× 1.21** | **× 1.05** |
   | Random forest (cross-check) | × 1.34 | × 1.22 |
 
-- **Recommendation (pending owner):** carry both versions into Milestone 5 and report a range. A green-up input in Milestone 4 may narrow it.
+- **Owner decision J (2026-11-04):** carry both versions into Milestone 5 and report projected changes as a range. A green-up input in Milestone 4 may narrow it.
 
 ## Known limitations
 - **Fire size:** weather does not yet explain California's rise in big-fire share.

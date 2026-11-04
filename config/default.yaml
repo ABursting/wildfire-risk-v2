@@ -175,6 +175,9 @@ model:
   # random forest and logistic regression stay as cross-checks.
   primary: hgb
   cross_check: [random_forest, logistic_regression]
+  # Owner decision J (2026-11-04): projections carry a temperature-constrained variant of the
+  # primary model alongside it and report the range. Set true for the Milestone 5 refit.
+  train_temperature_constrained_variant: false
   # Training keeps every fire day and this fraction of non-fire days (weighted back up).
   negative_sample_fraction: 0.05
   random_forest:

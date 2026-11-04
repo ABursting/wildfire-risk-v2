@@ -81,8 +81,11 @@ def impute(X: pd.DataFrame, medians: pd.Series) -> pd.DataFrame:
     return X.fillna(medians)
 
 
-def monotonic_vector(columns, enabled: bool = True) -> list[int]:
-    return [dsm.MONOTONIC.get(c, 0) if enabled else 0 for c in columns]
+def monotonic_vector(columns, enabled: bool = True, temperature: bool = False) -> list[int]:
+    """Direction constraints per column; ``temperature=True`` also constrains temperature
+    (the decision-J variant)."""
+    rules = dict(dsm.MONOTONIC, **(dsm.TEMPERATURE_FEATURES if temperature else {}))
+    return [rules.get(c, 0) if enabled else 0 for c in columns]
 
 
 def make_model(kind: str, columns, cfg: dict):
@@ -94,12 +97,13 @@ def make_model(kind: str, columns, cfg: dict):
         return RandomForestClassifier(n_estimators=p["n_estimators"], min_samples_leaf=p["min_samples_leaf"],
                                       max_features=p["max_features"], max_samples=p["max_samples"],
                                       monotonic_cst=monotonic_vector(columns), n_jobs=-1, random_state=rs)
-    if kind in ("hgb", "hgb_free"):
+    if kind in ("hgb", "hgb_free", "hgb_tempc"):
         p = cfg["hgb"]
         return HistGradientBoostingClassifier(
             learning_rate=p["learning_rate"], max_iter=p["max_iter"], max_leaf_nodes=p["max_leaf_nodes"],
             min_samples_leaf=p["min_samples_leaf"], l2_regularization=p["l2_regularization"],
-            monotonic_cst=monotonic_vector(columns, enabled=(kind == "hgb")),
+            monotonic_cst=monotonic_vector(columns, enabled=(kind != "hgb_free"),
+                                           temperature=(kind == "hgb_tempc")),
             early_stopping=True, validation_fraction=0.1, random_state=rs)
     raise ValueError(kind)
 
@@ -216,10 +220,13 @@ def run_region(config: dict, n_boot: int = 300) -> dict:
     # --- models
     fitted = {}
     specs = [("logistic", "main"), ("random_forest", "main"), ("hgb", "main"), ("hgb_free", "weather")]
+    if mcfg.get("train_temperature_constrained_variant"):
+        specs.append(("hgb_tempc", "main"))          # owner decision J
+    names = {"hgb_free": "hgb_weather_unconstrained", "hgb_tempc": "hgb_main_temperature_constrained"}
     for kind, fset in specs:
         cols = dsm.FEATURE_SETS[fset]
         model = fit_model(make_model(kind, cols, mcfg), Xtr[cols], ytr, wtr)
-        name = f"{kind}_{fset}" if kind != "hgb_free" else "hgb_weather_unconstrained"
+        name = names.get(kind, f"{kind}_{fset}")
         add(name, predict(model, Xva[cols]), predict(model, Xte[cols]))
         fitted[name] = (model, calibrators[name], cols)
         log.info("%s: fitted %s", region, name)

@@ -94,3 +94,12 @@ def test_log_skill_rewards_probability_on_what_happened():
     assert ev.point_metrics(y, good, p_ref=ref)["log_skill_vs_ref"] > 0
     assert ev.point_metrics(y, bad, p_ref=ref)["log_skill_vs_ref"] < 0
     assert ev.point_metrics(y, ref, p_ref=ref)["log_skill_vs_ref"] == pytest.approx(0)
+
+
+def test_temperature_constrained_variant_adds_only_temperature_rules():
+    cols = ["vpd", "tmax", "tmax_mean_30d_anom", "pr_wateryear_to_date"]
+    assert train.monotonic_vector(cols) == [1, 0, 0, 0]
+    assert train.monotonic_vector(cols, temperature=True) == [1, 1, 1, 0]
+    cfg = {"random_state": 0, "hgb": {"learning_rate": 0.1, "max_iter": 10, "max_leaf_nodes": 7,
+                                      "min_samples_leaf": 20, "l2_regularization": 0.0}}
+    assert list(train.make_model("hgb_tempc", cols, cfg).monotonic_cst) == [1, 1, 1, 0]

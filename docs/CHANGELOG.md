@@ -46,8 +46,8 @@ How this differs from the other docs:
   | Temperature constrained | ×1.37 | ×1.29 |
   | Temperature free | ×1.21 | ×1.05 |
 
-  Skill on past data is identical, so this is structural uncertainty the observations can't resolve. **Owner decision J (pending):** carry both versions into Milestone 5.
-- Decided by: the owner (F–I, primary model, the audit itself); the agent (fixes); J pending.
+  Skill on past data is identical, so this is structural uncertainty the observations can't resolve. **Owner decision J (2026-11-04):** carry both versions into Milestone 5 and report a range.
+- Decided by: the owner (F–J, primary model, the audit itself); the agent (fixes).
 
 ---
 
