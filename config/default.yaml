@@ -83,6 +83,12 @@ labels:
   # Options: any_fire | large_fire (>= min_size_acres)
   target: large_fire
   min_size_acres: 100
+  # Second-stage label (owner decision B, 2026-11-03): given a >= 100-acre start, did it reach
+  # >= 5,000 acres? The climate signal is in fire size (literature-review idea #5).
+  size_stage_min_acres: 5000
+  # Fires in a cell that is mostly outside the region (e.g. mostly ocean) move to the nearest
+  # in-region cell within this many cells; otherwise they're dropped and counted.
+  snap_max_cells: 1
   # Values must match NWCG_GENERAL_CAUSE exactly. FPA-FOD has no "prescribed" cause.
   exclude_causes: []
   sensitivity:
@@ -160,6 +166,30 @@ outputs:
 
 model:
   random_state: 42
-  calibration: sigmoid
-  primary: random_forest
-  cross_check: logistic_regression
+  # Probability calibration on the validation years (2015-2019), for PRESENT-DAY probabilities
+  # only: projections use raw scores (owner decision G, 2026-11-04). Chosen per region by a rule
+  # stated before running (scripts/select_calibration.py; validation years only: calibrate
+  # 2015-2017, score 2018-2019): California isotonic, Southeast sigmoid (region file).
+  calibration: isotonic
+  # Owner decision 2026-11-04: gradient boosting (best in both regions in Milestone 3) is primary;
+  # random forest and logistic regression stay as cross-checks.
+  primary: hgb
+  cross_check: [random_forest, logistic_regression]
+  # Owner decision J (2026-11-04): projections carry a temperature-constrained variant of the
+  # primary model alongside it and report the range. Set true for the Milestone 5 refit.
+  train_temperature_constrained_variant: false
+  # Training keeps every fire day and this fraction of non-fire days (weighted back up).
+  negative_sample_fraction: 0.05
+  random_forest:
+    n_estimators: 300
+    min_samples_leaf: 50
+    max_features: sqrt
+    max_samples: 0.5
+  hgb:                          # histogram gradient boosting (added in Milestone 3)
+    # Strong regularization: with ~4,000 fire days, small leaves let a handful of them create
+    # extreme predictions. Chosen on validation years only (see calibration note).
+    learning_rate: 0.03
+    max_iter: 500
+    max_leaf_nodes: 31
+    min_samples_leaf: 3000
+    l2_regularization: 10.0

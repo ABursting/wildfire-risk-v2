@@ -22,13 +22,15 @@ Research and recommend datasets, climate models, label design and storage before
 - Run for both regions. Deliverable: an audit report per dataset.
 
 ## ◐ Milestone 2: Features
-> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET, checks on properties the mapping doesn't fit (dependence, per-cell novelty), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored. Revised after the independent review of 2026-11-03 (`docs/reviews/`).
+> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET, checks on properties the mapping doesn't fit (dependence, per-cell novelty), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored. Revised after the independent review of 2026-11-03 (`docs/audits/`).
 
 - `src/wildfire/features.py`: VPD (from gridMET directly; from tasmax + huss/hurs for CMIP6, documenting the formula), rolling 7/30-day means and sums, dry streak (1 mm threshold, stored as float days), antecedent wet-season precipitation, monthly wind p95, and offshore-wind indicator for California.
 - Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
 - Unit tests for each feature function on small synthetic arrays.
 
-## ☐ Milestone 3: Observed labels and baseline model
+## ◐ Milestone 3: Observed labels and baseline model
+> Done as described in `docs/MODEL.md` (PR pending; second independent audit in progress, `docs/audits/`). Gradient boosting is the primary model (owner, 2026-11-04).
+
 - `src/wildfire/labels.py`: grid FPA-FOD ignitions to cell × day; `large_fire` (≥ `min_size_acres`) and `any_fire` variants; cause filtering per region config.
 - `src/wildfire/train.py`: temporal split (train 1992–2014, validate 2015–2019, test 2020–2024, per `config/`), random forest + logistic regression, sigmoid calibration, saved with joblib.
 - **Inputs (owner decision A, 2026-11-03):** besides the weather features, static vegetation/fuel information per cell (LANDFIRE fire-regime shares and burnable fraction; not derived from fire records, so no leakage) and weather expressed relative to each cell's own normal (percentiles, like ERC). Enforce or test that risk never falls as dryness rises, all else equal (monotonic constraints or a partial-dependence check). *Why:* today the driest air is in deserts with little fuel, so a weather-only model can learn "extremely dry = low risk" and misread future forests.
@@ -38,12 +40,19 @@ Research and recommend datasets, climate models, label design and storage before
 - Run both regions.
 
 ## ☐ Milestone 4: Validation and interpretation
+- **Fire-size model, weather after discovery (owner decision H, 2026-11-04):** add the weather of the days after a fire starts (e.g. the next 3–7 days' VPD, wind and temperature), since fires grow on later hot, windy days. Test whether that explains California's rise in big-fire share (9 % → 15 % → 18 %); until it does, say so plainly.
+- **Southeast "green-up" input:** add a vegetation phenology index (Growing Season Index, Jolly et al. 2005) that can be computed from climate-model output, because the Southeast's driest days fall when vegetation is green (audit 2, finding 2.4).
+- **Interpretation:** use grouped importance and ALE (accumulated local effects) rather than partial dependence, since inputs are correlated (e.g. the two water-year rain features). Examine the rain pathway by subregion.
 - Spatial-block cross-validation in addition to the temporal split.
 - Permutation importance and SHAP; check effect directions are physical (higher VPD → higher risk).
 - California vs Southeast comparison: which features matter in each, and how strongly does climate explain fire in each region?
 
 ## ☐ Milestone 5: Projections
 - **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
+- **Use raw model scores for projections (owner decision G, 2026-11-04):** projected changes and strain-index percentiles use the models' raw scores; isotonic calibration is only for present-day probabilities. Fix the calibration protocol for the all-years refit before scoring the future.
+- **MBCn for the Southeast (owner decision I, 2026-11-04):** apply MBCn to the Southeast in any case (its heat–dryness link is 0.13–0.37 vs 0.73 observed) and compare with QDM. The trigger below remains the check for California.
+- **Both temperature versions (owner decision J, 2026-11-04):** refit both the temperature-free primary model and its temperature-constrained variant (`model.train_temperature_constrained_variant: true`) and report every projected change as a range across them. Their +2 °C responses differ (CA ×1.21 vs ×1.37; SE ×1.05 vs ×1.29). The Milestone 4 green-up input may narrow the range.
+- **Carry more than one fire model into projections:** the models' warming responses differ (audit 2: ×1.29–1.36 California, ×1.09–1.37 Southeast at +2 °C).
 - **Multivariate bias correction (MBCn) check (owner request, 2026-11-03).** QDM corrects each variable separately, so it can't fix how variables move together. Milestone 2's `dependence_check.csv` shows this: in the Southeast the models link heat and dry air at 0.11–0.38 vs 0.74 observed, and VPD–wind links are too weak in both regions. Steps:
   1. After scoring each model's own bias-adjusted historical run (the step above), compare its predicted risk with the gridMET-driven model over 1992–2014: distribution of daily risk, seasonal cycle, and the strain-index counts.
   2. **Trigger:** if they differ by more than year-to-year variability (gridMET odd vs even years) in either region, or if relative-to-own-baseline changes still disagree in sign between QDM and raw models, re-run the adjustment with MBCn (Cannon 2018, *Climate Dynamics* 50:31; e.g. the `xclim`/`xsdba` implementation) on tmax, VPD, wind and rain jointly.

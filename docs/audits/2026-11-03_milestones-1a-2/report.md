@@ -4,15 +4,15 @@
 
 - **Briefing:** it got only the project's objective and each step's stated purpose, with no opinions or known issues from the building agent.
 - **Access:** read-only on the repository. It ran its own checks on the data on disk and downloaded about 21 MB.
-- **Its scripts and outputs:** [`2026-11-03_scripts/`](2026-11-03_scripts/). They were written for the session's scratch folder, so paths may need adjusting.
+- **Its scripts and outputs:** [`scripts/`](scripts/). They were written for the session's scratch folder, so paths may need adjusting.
 
 **What happened next:**
 - The owner approved recommendations A–E.
 - The agent fixed the items that belonged in the Milestone 2 PR.
 - Tracking:
-  - [`../AI_PROCESS.md`](../AI_PROCESS.md): decisions and mistakes
-  - [`../CHANGELOG.md`](../CHANGELOG.md): what changed
-  - [`../../PLAN.md`](../../PLAN.md): updated milestones
+  - [`docs/AI_PROCESS.md`](../../AI_PROCESS.md): decisions and mistakes
+  - [`docs/CHANGELOG.md`](../../CHANGELOG.md): what changed
+  - [`PLAN.md`](../../../PLAN.md): updated milestones
 
 The report is reproduced below with light formatting edits.
 

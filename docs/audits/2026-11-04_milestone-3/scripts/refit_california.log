@@ -1,0 +1,4 @@
+loaded 21
+A published setup (refit): iters 436; VAL all 0.8805 season 0.7882 | TEST all 0.8780 season 0.7987 within-cell season 0.7159 | 81 s
+B temperature features unconstrained: iters 500; VAL all 0.8775 season 0.7814 | TEST all 0.8776 season 0.7987 within-cell season 0.7131 | 174 s
+C smooth day-of-year anomaly reference: iters 323; VAL all 0.8805 season 0.7884 | TEST all 0.8786 season 0.8009 within-cell season 0.7246 | 224 s

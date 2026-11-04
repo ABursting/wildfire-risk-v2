@@ -62,7 +62,7 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-11-03 | QDM makes projected rain changes 1–7 percentage points wetter than the raw models | Agent, trend check | Expected property (QDM preserves quantile changes, not the mean); documented as a Milestone 5 caveat rather than "fixed" |
 | 2026-11-03 | The LANDFIRE lookup's description text for FRG II and IV repeats the low/mixed-severity wording | Agent, reading the table | Use the Roman-numeral class and LANDFIRE's standard definitions; noted in code |
 
-## Independent review, 2026-11-03 (`docs/reviews/2026-11-03_independent_review.md`)
+## Independent review, 2026-11-03 (`docs/audits/2026-11-03_milestones-1a-2/report.md`)
 The owner commissioned a separate AI reviewer, briefed only with the objective and each step's stated purpose, after an agent mistake (the rain cap) was found. Its findings, and what was done:
 
 | Finding | Severity | Whose mistake | Action |
@@ -87,4 +87,40 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-03 | **C.** Benchmarks: ERC, cell-month climatology, and both together | Owner | ERC alone is a low bar |
 | 2026-11-03 | **D.** Strain index counts fire-management units (GACC / PSA), not LANDFIRE groups | Owner | Matches how resources are actually shared |
 | 2026-11-03 | **E.** Results by global warming level as the main framing | Owner | Two models warm much faster than the rest |
+
+## Agent-side notes: Milestone 3
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-03 | Year-block bootstrap recomputed scores on 1.2 M rows × 300 resamples × 28 score sets; the first California run was still scoring after 26 min (the Southeast would have taken hours) | Agent, from the stalled log | Resample all positives plus a weighted 5 % of negatives (≈ 20× faster); point estimates still use every row |
+| 2026-11-03 | Gradient boosting ranked best but had *negative* Brier skill even on its calibration years: on its top 100 days it predicted 17 % vs 4 % observed | Agent, checking a result that didn't add up | Isotonic calibration and stronger regularization |
+| 2026-11-04 | The agent first compared calibration/regularization options on the **test** years, which leaks the test set into model choice | Agent, before adopting the result | Redid the comparison on validation years only (calibrate 2015–17, score 2018–19); the choice is documented in `config/default.yaml` and disclosed here and in the PR |
+| 2026-11-04 | Logistic regression (unconstrained) has VPD/temperature effects that go the wrong way | Monotonic check | It's only a cross-check model; reported in `monotonic.csv` |
+| 2026-11-04 | Coastal fires in mostly-ocean cells would have been dropped (1.5–2.4 % of large fires, review finding) | Independent review | Moved to the nearest in-region cell within 1 cell |
+
+## v2 decision log: Milestone 3 (agent decisions within the approved plan)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-04 | Added histogram gradient boosting alongside the planned random forest and logistic regression | Agent | Fast, supports monotonic constraints; the reviewer's quick test suggested it would be strongest |
+| 2026-11-04 | **Gradient boosting becomes the primary model**; random forest and logistic regression stay as cross-checks | Owner | Best in both regions on the held-out test years (ROC-AUC 0.88 vs 0.85 CA; 0.90 vs 0.84 SE) |
+| 2026-11-04 | Second independent audit commissioned before approving the Milestone 3 PR, scoped to decisions made since the first audit; audit material kept in `docs/audits/` | Owner | Independent check on new decisions; one place for all audit insight |
+| 2026-11-04 | No latitude/longitude or calendar inputs | Agent | Keeps the model learning physical relationships rather than memorising places and dates, which would mute climate sensitivity in projections |
+| 2026-11-04 | Isotonic calibration; HGB min leaf 3,000, L2 10, learning rate 0.03 | Agent | Chosen on validation years only |
+
+## v2 decision log: owner decisions after audit 2 (2026-11-04)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-04 | **F.** Temperature is no longer constrained ("hotter never lowers risk" removed); VPD, wind, dry streak and rain constraints stay | Owner (agent recommendation, audit 2 finding 2.4) | At the same VPD, warmer air has higher RH; in the Southeast the constraint, not the data, set the sign of the temperature effect. It cost nothing in California |
+| 2026-11-04 | **G.** Projected changes and strain-index percentiles use the models' *raw* scores; isotonic calibration only for present-day probabilities. The calibration protocol for the planned all-years refit is to be fixed before Milestone 5 | Owner (finding 2.2) | Isotonic is a coarse staircase: it clips future extremes, changes warming responses and breaks per-cell percentiles |
+| 2026-11-04 | **H.** The fire-size model gets weather from the days *after* discovery (Milestone 4); until then the docs say plainly that weather doesn't yet explain the rise in big-fire share. Add a lightning-only start model as a cross-check | Owner (finding 2.1) | Fires grow on later hot, windy days; California's fall in starts is all human-caused, lightning starts are flat |
+| 2026-11-04 | **I.** MBCn is scheduled for the Southeast in Milestone 5 (not left to the trigger); the trigger stays as a check for California | Owner (finding 2.6) | The Southeast models' heat–dryness link is far too weak (0.13–0.37 vs 0.73 observed) |
+| 2026-11-04 | **J.** Carry both the temperature-free (main) and temperature-constrained versions of the primary model into Milestone 5, and report projected changes as a range | Owner (agent recommendation, finding 2.9) | Identical skill on past data, but different warming responses (+2 °C with VPD ×1.13: CA ×1.21 vs ×1.37; SE ×1.05 vs ×1.29). The data can't choose, so the range is the honest answer. Implemented as `model.train_temperature_constrained_variant` (set true for the M5 refit) |
+| 2026-11-04 | Agent fixes without owner input: stronger climatology; equal recalibration for all forecasts; log-likelihood skill; per-year table; smooth daily normals; versioned outputs; committed calibration-selection script with the rule stated before running; corrected PR and doc wording | Agent | Audit 2 findings 2.3, 2.5, 2.7, 2.8 |
+
+## Agent-side notes: Milestone 3 revisions after audit 2
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-04 | The PR overstated three things: "weather explains part of the rise in big-fire share", "within the fire season, place can't do the work", and "no score above 0.95, so no leakage" | Audit 2 | Wording corrected in `docs/MODEL.md` and the PR; lightning-only cross-check added |
+| 2026-11-04 | Benchmarks were handicapped: an over-shrunk climatology, and only the ML models were recalibrated | Audit 2 | Stronger climatology, equal recalibration, log-likelihood skill, per-year table |
+| 2026-11-04 | Freeing temperature (decision F) cut the warming response sharply (CA ×1.37 → ×1.21, SE ×1.29 → ×1.05 for +2 °C) with identical skill | Agent, testing the consequence of F before reporting | Warming test committed (`scripts/warming_test.py`); raised as finding 2.9 and owner decision J |
+| 2026-11-04 | The calibration choice had been made on California only, after seeing test results | Audit 2 | Rule written before running, applied per region on validation years only (`scripts/select_calibration.py`); the Southeast now uses sigmoid |
 

@@ -9,8 +9,78 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-04: Second independent audit and Milestone 3 revisions (PR #4, pending review)
+**Process.**
+- The owner commissioned a second independent audit, scoped to decisions made since the first. Audit material now lives in `docs/audits/`: each report, the reviewer's scripts, and a findings tracker with the status of every finding.
+- **Verdict:** careful work; the central claim holds; no leakage. But several conclusions were overstated, and some choices would have distorted the projections.
+
+**Owner decisions:**
+- **Primary model:** gradient boosting.
+- **F.** Temperature is no longer constrained.
+- **G.** Projections and percentiles use raw model scores.
+- **H.** The fire-size model gets weather from the days after discovery (Milestone 4); a lightning-only cross-check is added.
+- **I.** MBCn for the Southeast in Milestone 5.
+
+**Methods changed (agent):**
+- **Fair benchmarks:** stronger climatology, with every forecast recalibrated the same way.
+- **New scores:** log-likelihood skill and a per-year win/loss table.
+- **Smooth daily normals:** they replace calendar-month normals, which jumped on the 1st of each month.
+- **Calibration:** chosen per region by a rule written down before running (California isotonic, Southeast sigmoid).
+- **Versioned output folders**, plus a config hash in the experiment log.
+
+**Results (test 2020–2024):** the model beats the strongest benchmark in the fire season in **all 10 held-out years in both regions**.
+
+| | California | Southeast |
+|---|---|---|
+| ROC-AUC (all days / fire season) | 0.877 / 0.797 | 0.908 / 0.893 |
+| Strongest benchmark | 0.835 / 0.743 | 0.866 / 0.843 |
+| Log-likelihood skill vs climatology | +3.6 % | +8.7 % |
+
+**Learned:**
+- **California's decline in large-fire starts is entirely human-caused;** lightning starts are flat. The lightning-only model still beats climatology (fire season 0.87 vs 0.82).
+- **Weather doesn't yet explain the doubling in the big-fire share.**
+- **Freeing temperature (F) sharply weakens the warming response** (+2 °C with VPD ×1.13):
+
+  | | California | Southeast |
+  |---|---|---|
+  | Temperature constrained | ×1.37 | ×1.29 |
+  | Temperature free | ×1.21 | ×1.05 |
+
+  Skill on past data is identical, so this is structural uncertainty the observations can't resolve. **Owner decision J (2026-11-04):** carry both versions into Milestone 5 and report a range.
+- Decided by: the owner (F–J, primary model, the audit itself); the agent (fixes).
+
+---
+
+## 2026-11-04: Milestone 3 labels and baseline model (PR, pending review)
+**Methods.** The first fire-risk models are trained and scored in both regions (`docs/MODEL.md`).
+- **Labels:** cell-days with a ≥ 100-acre fire start. Among those, did the fire reach ≥ 5,000 acres (size stage, decision B)? Coastal fires are moved to the nearest land cell, which keeps 81 California and 429 Southeast fires that would have been dropped.
+- **Inputs (decision A):** weather, weather relative to each cell's normal, and vegetation (LANDFIRE) plus climate normals. The tree models are constrained so risk never falls as it gets drier, hotter or windier.
+- **Results on the held-out 2020–2024 years (ROC-AUC, 0.5 = guessing):**
+
+  | | California | Southeast |
+  |---|---|---|
+  | Best benchmark | 0.82 (climatology / ERC + climatology) | 0.85 (ERC + climatology) |
+  | Gradient boosting, all days | 0.88 | 0.90 |
+  | Fire season only: benchmark → model | 0.72 → 0.80 | 0.83 → 0.89 |
+
+  The top 10 % riskiest days hold about 60 % (CA) and 70 % (SE) of large-fire days.
+- **The "desert trap" the reviewer predicted is real:** unconstrained weather-only models lower their risk by about 70 % at the highest dryness, in both regions. The constraints and vegetation inputs prevent it.
+- **What we learned:**
+  - California's large-fire *starts* fell while their *size* rose (9 % → 15 % → 18 % reaching 5,000 acres). Weather explains part of that rise, not all.
+  - Southeast starts and burned area both fell.
+  - Every model over-predicts California's 2020–24 starts by about 17 %, because starts kept declining.
+- **Process changes:**
+  - **Calibration:** isotonic instead of sigmoid.
+  - **Regularization:** stronger for gradient boosting, after the first run was 3–5× overconfident on its most extreme days. The agent first compared options on the test years (a mistake), then redid the choice on validation years only.
+  - **Experiment log:** started (`data/published/experiments.csv`).
+- Decided by:
+  - the agent, within the plan the owner approved (decisions A–C);
+  - **for the owner:** whether gradient boosting replaces the random forest as the primary model.
+
+---
+
 ## 2026-11-03: Independent review and Milestone 2 revisions (PR #3, pending review)
-**Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/reviews/2026-11-03_independent_review.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
+**Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/audits/2026-11-03_milestones-1a-2/report.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
 
 **Owner decisions (A–E):**
 - **A. Model inputs:** add vegetation/fuel inputs (LANDFIRE) and weather relative to each cell's normal, so the model can't learn "driest air = desert = low risk".
