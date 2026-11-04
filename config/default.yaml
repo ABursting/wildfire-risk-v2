@@ -171,8 +171,10 @@ model:
   # its most extreme days; isotonic fixes the tail. Chosen on validation years only
   # (calibrate 2015-2017, score 2018-2019), 2026-11-04.
   calibration: isotonic
-  primary: random_forest
-  cross_check: logistic_regression
+  # Owner decision 2026-11-04: gradient boosting (best in both regions in Milestone 3) is primary;
+  # random forest and logistic regression stay as cross-checks.
+  primary: hgb
+  cross_check: [random_forest, logistic_regression]
   # Training keeps every fire day and this fraction of non-fire days (weighted back up).
   negative_sample_fraction: 0.05
   random_forest:

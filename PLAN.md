@@ -22,14 +22,14 @@ Research and recommend datasets, climate models, label design and storage before
 - Run for both regions. Deliverable: an audit report per dataset.
 
 ## ◐ Milestone 2: Features
-> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET, checks on properties the mapping doesn't fit (dependence, per-cell novelty), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored. Revised after the independent review of 2026-11-03 (`docs/reviews/`).
+> Done as described in `docs/FEATURES.md`. Added: cleaning of NEX artefacts, quantile delta mapping of every model onto gridMET, checks on properties the mapping doesn't fit (dependence, per-cell novelty), and LANDFIRE fire-regime subregions (owner chose Option A). Future features are computed on demand in Milestone 5 rather than stored. Revised after the independent review of 2026-11-03 (`docs/audits/`).
 
 - `src/wildfire/features.py`: VPD (from gridMET directly; from tasmax + huss/hurs for CMIP6, documenting the formula), rolling 7/30-day means and sums, dry streak (1 mm threshold, stored as float days), antecedent wet-season precipitation, monthly wind p95, and offshore-wind indicator for California.
 - Compare CMIP6 historical features against gridMET over 1991–2014 (bias check). The data is pre-corrected, so differences should be small; report them.
 - Unit tests for each feature function on small synthetic arrays.
 
 ## ◐ Milestone 3: Observed labels and baseline model
-> Done as described in `docs/MODEL.md` (PR pending). Open owner decision: whether gradient boosting (best in both regions) replaces the random forest as the primary model.
+> Done as described in `docs/MODEL.md` (PR pending; second independent audit in progress, `docs/audits/`). Gradient boosting is the primary model (owner, 2026-11-04).
 
 - `src/wildfire/labels.py`: grid FPA-FOD ignitions to cell × day; `large_fire` (≥ `min_size_acres`) and `any_fire` variants; cause filtering per region config.
 - `src/wildfire/train.py`: temporal split (train 1992–2014, validate 2015–2019, test 2020–2024, per `config/`), random forest + logistic regression, sigmoid calibration, saved with joblib.

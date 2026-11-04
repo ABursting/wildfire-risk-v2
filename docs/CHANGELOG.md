@@ -38,7 +38,7 @@ How this differs from the other docs:
 ---
 
 ## 2026-11-03: Independent review and Milestone 2 revisions (PR #3, pending review)
-**Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/reviews/2026-11-03_independent_review.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
+**Process.** After an agent mistake surfaced (a rain-cleaning rule that would have deleted real hurricane rain), the owner commissioned an **independent reviewer**: a separate AI agent, briefed only with the objective and each step's stated purpose. Its report is in `docs/audits/2026-11-03_milestones-1a-2/report.md`. Verdict: the approach is sound, with no label leakage, but four issues would distort or overstate the 2100 projections.
 
 **Owner decisions (A–E):**
 - **A. Model inputs:** add vegetation/fuel inputs (LANDFIRE) and weather relative to each cell's normal, so the model can't learn "driest air = desert = low risk".

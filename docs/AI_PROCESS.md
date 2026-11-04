@@ -62,7 +62,7 @@ This log records how the work was divided: what I decided, what the AI agents bu
 | 2026-11-03 | QDM makes projected rain changes 1–7 percentage points wetter than the raw models | Agent, trend check | Expected property (QDM preserves quantile changes, not the mean); documented as a Milestone 5 caveat rather than "fixed" |
 | 2026-11-03 | The LANDFIRE lookup's description text for FRG II and IV repeats the low/mixed-severity wording | Agent, reading the table | Use the Roman-numeral class and LANDFIRE's standard definitions; noted in code |
 
-## Independent review, 2026-11-03 (`docs/reviews/2026-11-03_independent_review.md`)
+## Independent review, 2026-11-03 (`docs/audits/2026-11-03_milestones-1a-2/report.md`)
 The owner commissioned a separate AI reviewer, briefed only with the objective and each step's stated purpose, after an agent mistake (the rain cap) was found. Its findings, and what was done:
 
 | Finding | Severity | Whose mistake | Action |
@@ -100,7 +100,9 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 ## v2 decision log: Milestone 3 (agent decisions within the approved plan)
 | Date | Decision | Made by | Reasoning |
 | --- | --- | --- | --- |
-| 2026-11-04 | Added histogram gradient boosting alongside the planned random forest and logistic regression | Agent | Fast, supports monotonic constraints; the reviewer's quick test suggested it would be strongest. **Owner to decide** whether it becomes the primary model |
+| 2026-11-04 | Added histogram gradient boosting alongside the planned random forest and logistic regression | Agent | Fast, supports monotonic constraints; the reviewer's quick test suggested it would be strongest |
+| 2026-11-04 | **Gradient boosting becomes the primary model**; random forest and logistic regression stay as cross-checks | Owner | Best in both regions on the held-out test years (ROC-AUC 0.88 vs 0.85 CA; 0.90 vs 0.84 SE) |
+| 2026-11-04 | Second independent audit commissioned before approving the Milestone 3 PR, scoped to decisions made since the first audit; audit material kept in `docs/audits/` | Owner | Independent check on new decisions; one place for all audit insight |
 | 2026-11-04 | No latitude/longitude or calendar inputs | Agent | Keeps the model learning physical relationships rather than memorising places and dates, which would mute climate sensitivity in projections |
 | 2026-11-04 | Isotonic calibration; HGB min leaf 3,000, L2 10, learning rate 0.03 | Agent | Chosen on validation years only |
 

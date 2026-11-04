@@ -11,8 +11,8 @@ Benchmarks (owner decision C, 2026-11-03):
   toward the region's rate for that month where a cell has little data.
 - ``erc+climatology``: logistic regression on both.
 
-Models (owner decision A): logistic regression, random forest (the planned primary model) and
-histogram gradient boosting, all on the ``main`` inputs. The tree models are *constrained* so
+Models (owner decision A): logistic regression, random forest (cross-checks) and
+histogram gradient boosting (the primary model, owner 2026-11-04), all on the ``main`` inputs. The tree models are *constrained* so
 predicted risk never falls when dryness, heat, wind or dry streak rises, all else equal
 (``dataset.MONOTONIC``). ``hgb_weather_free`` is deliberately *un*constrained and weather-only,
 to show whether the "desert dryness = low risk" trap appears without these safeguards.

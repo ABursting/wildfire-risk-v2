@@ -58,7 +58,7 @@ Not used as inputs:
 |---|---|---|
 | `logistic_main` | Logistic regression (cross-check) | None possible. Its VPD and temperature effects can go the wrong way; see `monotonic.csv` |
 | `random_forest_main` | Random forest (the planned primary model) | Risk can't fall as VPD, temperature, wind or dry streak rise, or as rain falls |
-| `hgb_main` | Histogram gradient boosting | Same constraints. **Best in both regions** |
+| `hgb_main` | Histogram gradient boosting: **primary model** (owner, 2026-11-04) | Same constraints. Best in both regions |
 | `hgb_weather_unconstrained` | Weather only, no constraints | Kept to show the "desert trap" |
 
 - **Training data:** all positives plus 5 % (CA) or 2 % (SE) of negatives, weighted back up.
@@ -94,4 +94,4 @@ Files: `data/published/<region>/milestone3/` (`metrics.csv`, `reliability.csv`, 
 - **Over-prediction in California's test years (17 %).** Starts kept declining after the calibration years. A shifting base rate needs recalibration before any operational use (Milestone 8).
 - **Size stage: weather explains only part of the rise in big-fire share.** The California models predict 11–13 % of 2020–24 starts reaching 5,000 acres (gradient boosting 11 %, logistic 13 %), against 18 % observed. Fuel build-up, fire suppression and the extreme 2020–21 seasons aren't in the inputs. In the Southeast there are too few big fires for a confident model.
 - **Southeast probabilities:** ranking is strong, but probability accuracy on the test years isn't better than climatology. FPA-FOD reporting in the Southeast changes over time, which the model can't see [Likely].
-- **Primary model choice:** gradient boosting beat the planned random forest in both regions. Making it primary is an owner decision (proposed in the Milestone 3 PR).
+- **Primary model:** gradient boosting (owner decision, 2026-11-04), after it beat the planned random forest in both regions. The random forest and logistic regression stay as cross-checks.
