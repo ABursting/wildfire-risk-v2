@@ -390,7 +390,8 @@ EXPECTED = {"vpd": 1, "vpd_mean_7d": 1, "vpd_mean_30d": 1, "vpd_anom": 1, "vpd_m
             "pr_wateryear_to_date": 0, "pr_prev_wet_season": 0,
             "pr_wateryear_to_date_anom": 0, "pr_prev_wet_season_anom": 0}
 ALE_FEATURES = ["vpd_mean_30d", "vpd", "vpd_anom", "tmax", "tmax_mean_30d", "wind", "wind_p95_30d",
-                "dry_streak", "pr_sum_30d", "pr_wateryear_to_date", "pr_prev_wet_season", "gsi"]
+                "dry_streak", "pr_sum_30d", "pr_wateryear_to_date", "pr_prev_wet_season",
+                "pr_wateryear_to_date_anom", "pr_prev_wet_season_anom", "gsi"]
 
 
 def ale_table(config: dict, fitted: dict, X: pd.DataFrame, meta: pd.DataFrame,
@@ -429,7 +430,8 @@ def ale_table(config: dict, fitted: dict, X: pd.DataFrame, meta: pd.DataFrame,
 
 
 def ale_by_subregion(config: dict, fitted: dict, X: pd.DataFrame, meta: pd.DataFrame, cells: pd.DataFrame,
-                     features=("pr_wateryear_to_date", "pr_prev_wet_season", "vpd_mean_30d", "tmax_mean_30d", "gsi"),
+                     features=("pr_wateryear_to_date", "pr_prev_wet_season", "pr_wateryear_to_date_anom",
+                               "pr_prev_wet_season_anom", "vpd_mean_30d", "tmax_mean_30d", "gsi"),
                      model_names=("hgb_main", "hgb_main_unconstrained"), min_fire_days: int = 30) -> pd.DataFrame:
     """The rain pathway (and dryness, temperature, green-up for comparison) by subregion:
     the ALE change from each subregion's own 5th to 95th percentile, fire season, out-of-sample
@@ -461,6 +463,27 @@ def ale_by_subregion(config: dict, fitted: dict, X: pd.DataFrame, meta: pd.DataF
                 rows.append({"region": region, "model": name, "subregion": g, "feature": f,
                              "fire_days": fires, "x_p5": x5, "x_p95": x95,
                              "risk_ratio_p5_to_p95": float(np.exp(ale95 - ale5))})
+    return pd.DataFrame(rows)
+
+
+def calendar_proxy_check(config: dict, X: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
+    """How much each seasonal input tracks the date within the fire season (Spearman with day
+    of the water year, which starts on 1 October). ``pr_wateryear_to_date`` grows every day
+    from 1 October, so part of its effect can be "later in the season" rather than "wetter
+    year"; the ``_anom`` versions (relative to the same date's normal) remove that."""
+    from scipy.stats import spearmanr
+    season = config["region"]["fire_season_months"]
+    start = config["features"]["water_year_start_month"]
+    s = meta["month"].isin(season).to_numpy()
+    d = pd.DatetimeIndex(meta["date"][s])
+    wy_start = pd.to_datetime([f"{y if m >= start else y - 1}-{start:02d}-01" for y, m in zip(d.year, d.month)])
+    day_of_wy = (d - wy_start).days.to_numpy()
+    rows = []
+    for c in ("pr_wateryear_to_date", "pr_wateryear_to_date_anom", "pr_prev_wet_season",
+              "pr_prev_wet_season_anom", "gsi", "tmax_mean_30d", "vpd_mean_30d"):
+        if c in X:
+            rows.append({"region": config["region"]["name"], "feature": c,
+                         "spearman_with_day_of_water_year": float(spearmanr(X[c].to_numpy()[s], day_of_wy).statistic)})
     return pd.DataFrame(rows)
 
 

@@ -126,3 +126,17 @@ def test_after_discovery_ignores_missing_days():
 def test_groups_cover_every_main_gsi_input():
     grouped = {c for cols in dsm.GROUPS.values() for c in cols}
     assert set(dsm.FEATURE_SETS["main_gsi"]) <= grouped
+
+
+def test_experiment_log_is_append_only(tmp_path, monkeypatch):
+    from wildfire import train as tr
+    monkeypatch.setattr(tr, "REPO_ROOT", tmp_path)
+    (tmp_path / "data" / "published").mkdir(parents=True)
+    path = tmp_path / "data" / "published" / "experiments.csv"
+    path.write_text("model,split,roc_auc,region\nold,test,0.123456789012345678,ca\n")
+    before = path.read_text()
+    metrics = pd.DataFrame({"model": ["new"], "split": ["test"], "subset": ["all days"], "roc_auc": [0.9]})
+    tr.append_experiment_log({"region": "se", "unknown_col": 1}, metrics)
+    after = path.read_text()
+    assert after.startswith(before)                    # earlier rows untouched, byte for byte
+    assert after[len(before):] == "new,test,0.9,se\n"

@@ -1,0 +1,25 @@
+region,inputs,model,period,n_starts,observed_big_share,predicted_big_share
+california,discovery day (Milestone 3),logistic,train,4186,0.08862876254180602,0.08864200115203857
+california,discovery day (Milestone 3),logistic,validate,756,0.14947089947089948,0.10030669718980789
+california,discovery day (Milestone 3),logistic,test,664,0.17921686746987953,0.12824517488479614
+california,discovery day (Milestone 3),hgb,train,4186,0.08862876254180602,0.08841211684384559
+california,discovery day (Milestone 3),hgb,validate,756,0.14947089947089948,0.09542714846331961
+california,discovery day (Milestone 3),hgb,test,664,0.17921686746987953,0.1094347827388569
+california,discovery day + days after,logistic,train,4186,0.08862876254180602,0.08862710744142532
+california,discovery day + days after,logistic,validate,756,0.14947089947089948,0.10060983151197433
+california,discovery day + days after,logistic,test,664,0.17921686746987953,0.1311175376176834
+california,discovery day + days after,hgb,train,4186,0.08862876254180602,0.08830587363082935
+california,discovery day + days after,hgb,validate,756,0.14947089947089948,0.09418780959989659
+california,discovery day + days after,hgb,test,664,0.17921686746987953,0.11248778383866317
+california,days after only,logistic,train,4186,0.08862876254180602,0.08855029940605164
+california,days after only,logistic,validate,756,0.14947089947089948,0.08882682025432587
+california,days after only,logistic,test,664,0.17921686746987953,0.10137824714183807
+california,days after only,hgb,train,4186,0.08862876254180602,0.08863806266923685
+california,days after only,hgb,validate,756,0.14947089947089948,0.09017897933665138
+california,days after only,hgb,test,664,0.17921686746987953,0.1018641398730103
+california,place only,logistic,train,4186,0.08862876254180602,0.08862696588039398
+california,place only,logistic,validate,756,0.14947089947089948,0.09726370871067047
+california,place only,logistic,test,664,0.17921686746987953,0.09407676756381989
+california,place only,hgb,train,4186,0.08862876254180602,0.08704061713657685
+california,place only,hgb,validate,756,0.14947089947089948,0.0944748358740783
+california,place only,hgb,test,664,0.17921686746987953,0.09804242258526648

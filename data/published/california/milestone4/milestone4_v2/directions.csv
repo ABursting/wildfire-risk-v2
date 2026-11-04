@@ -1,0 +1,42 @@
+region,model,feature,constrained_in_model,ale_change_p5_to_p95,risk_ratio_p5_to_p95,expected_sign,physical
+california,hgb_main,vpd_mean_30d,1,0.4714452651191543,1.6023082808479305,1,True
+california,hgb_main,vpd,1,1.959192598148368,7.093597368733899,1,True
+california,hgb_main,vpd_anom,1,0.39462450548203604,1.4838269174277896,1,True
+california,hgb_main,tmax,0,0.04860793822233029,1.0498086801877895,0,n/a (physics ambiguous)
+california,hgb_main,tmax_mean_30d,0,-0.766863555720091,0.4644675627789267,0,n/a (physics ambiguous)
+california,hgb_main,wind,1,1.0935194654768359,2.9847603697363785,1,True
+california,hgb_main,wind_p95_30d,1,0.06582342084436871,1.0680381072470335,1,True
+california,hgb_main,dry_streak,1,0.05794100129933097,1.0596524757467776,1,True
+california,hgb_main,pr_sum_30d,-1,-0.37949007285540676,0.684210217633936,-1,True
+california,hgb_main,pr_wateryear_to_date,0,0.8772401319379464,2.4042551146325635,0,n/a (physics ambiguous)
+california,hgb_main,pr_prev_wet_season,0,1.429682111064586,4.177371040799168,0,n/a (physics ambiguous)
+california,hgb_main,pr_wateryear_to_date_anom,0,-0.49990011072695456,0.6065912486453537,0,n/a (physics ambiguous)
+california,hgb_main,pr_prev_wet_season_anom,0,0.6900146974775504,1.9937448360477121,0,n/a (physics ambiguous)
+california,hgb_main_gsi,vpd_mean_30d,1,0.4085717873654715,1.5046672649797865,1,True
+california,hgb_main_gsi,vpd,1,1.912370386869633,6.769115218452449,1,True
+california,hgb_main_gsi,vpd_anom,1,0.3447446597014751,1.4116294277660706,1,True
+california,hgb_main_gsi,tmax,0,0.12334719627427743,1.131277127974344,0,n/a (physics ambiguous)
+california,hgb_main_gsi,tmax_mean_30d,0,-0.5344308562984489,0.5860027150068013,0,n/a (physics ambiguous)
+california,hgb_main_gsi,wind,1,1.0823300881660147,2.951548914042866,1,True
+california,hgb_main_gsi,wind_p95_30d,1,0.05275796414874787,1.05417446622508,1,True
+california,hgb_main_gsi,dry_streak,1,0.0509322853422338,1.0522516380111662,1,True
+california,hgb_main_gsi,pr_sum_30d,-1,-0.3865532815284295,0.6793945252315347,-1,True
+california,hgb_main_gsi,pr_wateryear_to_date,0,0.7415493110615103,2.099185287375666,0,n/a (physics ambiguous)
+california,hgb_main_gsi,pr_prev_wet_season,0,1.21684309287956,3.376511557262001,0,n/a (physics ambiguous)
+california,hgb_main_gsi,pr_wateryear_to_date_anom,0,-0.4216770650722594,0.6559458330140084,0,n/a (physics ambiguous)
+california,hgb_main_gsi,pr_prev_wet_season_anom,0,0.6118293627255478,1.8438012968246313,0,n/a (physics ambiguous)
+california,hgb_main_gsi,gsi,0,0.3572055344353452,1.429329616120928,-1,False
+california,hgb_main_unconstrained,vpd_mean_30d,0,-0.012988299206747822,0.9870956847552443,1,False
+california,hgb_main_unconstrained,vpd,0,2.22846966965472,9.285645096391452,1,True
+california,hgb_main_unconstrained,vpd_anom,0,0.2282171719770382,1.2563581415887368,1,True
+california,hgb_main_unconstrained,tmax,0,0.10121091350209335,1.1065099950520365,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,tmax_mean_30d,0,-0.3927523950672706,0.6751959087278773,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,wind,0,1.115367749378478,3.0506898622216827,1,True
+california,hgb_main_unconstrained,wind_p95_30d,0,-0.2548377927426464,0.7750422052359338,1,False
+california,hgb_main_unconstrained,dry_streak,0,-0.6115462631603614,0.5425113548647154,1,False
+california,hgb_main_unconstrained,pr_sum_30d,0,-0.3752769558999839,0.6870989563268965,-1,True
+california,hgb_main_unconstrained,pr_wateryear_to_date,0,0.7056777281916886,2.0252187677734717,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,pr_prev_wet_season,0,1.1090591157758907,3.031504757173716,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,pr_wateryear_to_date_anom,0,-0.4025109645999933,0.6686390075267091,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,pr_prev_wet_season_anom,0,0.41922522625316033,1.520782836440941,0,n/a (physics ambiguous)
+california,hgb_main_unconstrained,gsi,0,0.1768088576342863,1.193402961459717,-1,False

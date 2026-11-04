@@ -1,0 +1,41 @@
+region,block_deg,forecast,split,subset,roc_auc,log_skill_vs_regional_season
+california,2.0,spatial-block CV model,validate,all days,0.8493550462494676,
+california,2.0,spatial-block CV model,validate,fire season,0.7364956968561966,
+california,2.0,spatial-block CV model,test,all days,0.8479369816456594,0.03793152545300271
+california,2.0,spatial-block CV model,test,fire season,0.7442074591093212,0.03208671045817757
+california,2.0,ordinary model (all cells),validate,all days,0.8793211662551144,
+california,2.0,ordinary model (all cells),validate,fire season,0.7864777188073548,
+california,2.0,ordinary model (all cells),test,all days,0.8779668583618516,0.06640306889155811
+california,2.0,ordinary model (all cells),test,fire season,0.7981279492073619,0.059428893350462086
+california,2.0,benchmark_erc_percentile,validate,all days,0.7584723767515175,
+california,2.0,benchmark_erc_percentile,validate,fire season,0.5866513763736843,
+california,2.0,benchmark_erc_percentile,test,all days,0.7560407016356661,-0.016643130187655064
+california,2.0,benchmark_erc_percentile,test,fire season,0.5852495016340284,-0.009613556233635911
+california,2.0,benchmark_regional_season,validate,all days,0.7745450405850859,
+california,2.0,benchmark_regional_season,validate,fire season,0.5973032389352314,
+california,2.0,benchmark_regional_season,test,all days,0.785328491020576,0.0
+california,2.0,benchmark_regional_season,test,fire season,0.6383529586109931,0.0
+california,2.0,reference_cell_climatology (has seen the place),validate,all days,0.8454210690501922,
+california,2.0,reference_cell_climatology (has seen the place),validate,fire season,0.7391972154103489,
+california,2.0,reference_cell_climatology (has seen the place),test,all days,0.8354597030410214,0.03183670032285535
+california,2.0,reference_cell_climatology (has seen the place),test,fire season,0.7433606215093418,0.035298892844460195
+california,1.0,spatial-block CV model,validate,all days,0.8624760244638724,
+california,1.0,spatial-block CV model,validate,fire season,0.7603445926991432,
+california,1.0,spatial-block CV model,test,all days,0.8606079238427069,0.04850244721252073
+california,1.0,spatial-block CV model,test,fire season,0.7645918446360378,0.04243814722599837
+california,1.0,ordinary model (all cells),validate,all days,0.8793211662551144,
+california,1.0,ordinary model (all cells),validate,fire season,0.7864777188073548,
+california,1.0,ordinary model (all cells),test,all days,0.8779668583618516,0.06640306889155811
+california,1.0,ordinary model (all cells),test,fire season,0.7981279492073619,0.059428893350462086
+california,1.0,benchmark_erc_percentile,validate,all days,0.7584723767515175,
+california,1.0,benchmark_erc_percentile,validate,fire season,0.5866513763736843,
+california,1.0,benchmark_erc_percentile,test,all days,0.7560407016356661,-0.016643130187655064
+california,1.0,benchmark_erc_percentile,test,fire season,0.5852495016340284,-0.009613556233635911
+california,1.0,benchmark_regional_season,validate,all days,0.7745450405850859,
+california,1.0,benchmark_regional_season,validate,fire season,0.5973032389352314,
+california,1.0,benchmark_regional_season,test,all days,0.785328491020576,0.0
+california,1.0,benchmark_regional_season,test,fire season,0.6383529586109931,0.0
+california,1.0,reference_cell_climatology (has seen the place),validate,all days,0.8454210690501922,
+california,1.0,reference_cell_climatology (has seen the place),validate,fire season,0.7391972154103489,
+california,1.0,reference_cell_climatology (has seen the place),test,all days,0.8354597030410214,0.03183670032285535
+california,1.0,reference_cell_climatology (has seen the place),test,fire season,0.7433606215093418,0.035298892844460195

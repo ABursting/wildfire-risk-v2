@@ -112,12 +112,19 @@ No leakage was found by either audit: features look only backward, normals and b
 
 - **Owner decision J (2026-11-04):** carry both versions into Milestone 5 and report projected changes as a range. A green-up input in Milestone 4 may narrow it.
 
+## Milestone 4 update
+Validation and interpretation are in `docs/VALIDATION.md`. In short:
+- **Reproduction:** the primary model reproduces exactly.
+- **Unseen places:** it keeps most of its skill (fire-season test ROC CA 0.744, SE 0.853 in hidden 2° blocks).
+- **Fire size:** weather after discovery does **not** explain California's rise in big fires.
+- **Green-up (GSI):** narrows the Southeast temperature range but doesn't fix the season trap (owner decisions K and L pending).
+
 ## Known limitations
 - **Fire size:** weather does not yet explain California's rise in big-fire share.
   - The size model predicts 11 % for 2020–24, against 18 % observed.
   - Actual exceeded predicted in every held-out year.
   - Most of its small predicted rise comes from where fires started, not from weather.
-  - Milestone 4 adds weather from the days *after* discovery (owner decision H).
+  - Milestone 4 added weather from the days *after* discovery (owner decision H). It doesn't help (11 % predicted vs 18 % observed; `docs/VALIDATION.md` §5).
 - **Year-to-year tracking is partial:** California predicted vs observed by year ranges from 0.6× to 2.5×. For example, 2020 had 227 fire-season fire days against 135 predicted, and 2022 had 49 against 123.
   - Observed counts swing about three times more than predicted.
   - Human ignitions and suppression (e.g. utility power shutoffs [Guessing]) are non-climate drivers the model can't see.

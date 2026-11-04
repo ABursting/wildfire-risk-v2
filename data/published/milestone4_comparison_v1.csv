@@ -1,0 +1,35 @@
+region,measure,value
+california,"importance (fire season, log-loss rise %): air dryness (VPD)",10.283868014198392
+california,"importance (fire season, log-loss rise %): temperature",2.581109040194298
+california,"importance (fire season, log-loss rise %): wind",4.660127121683928
+california,"importance (fire season, log-loss rise %): recent rain and dry streak",0.7613453942046311
+california,"importance (fire season, log-loss rise %): seasonal rain (fuel growth)",3.8069054205038766
+california,"importance (fire season, log-loss rise %): vegetation (LANDFIRE)",4.515817770765964
+california,"importance (fire season, log-loss rise %): place climate normals",2.320504724176118
+california,"importance (fire season, log-loss rise %): ALL WEATHER",25.054587046490777
+california,"importance (fire season, log-loss rise %): ALL PLACE",9.906603894979757
+california,"log-likelihood skill vs climatology (validate, all days)",0.035315173705497
+california,"log-likelihood skill vs climatology (validate, fire season)",0.0251887175798026
+california,"log-likelihood skill vs climatology (test, all days)",0.0357030354075905
+california,"log-likelihood skill vs climatology (test, fire season)",0.0250129292140549
+california,"correlation of yearly fire-season fire days, predicted vs observed (2015-2024)",0.5369991001526327
+california,"spread of yearly fire days, observed / predicted (coefficient of variation ratio)",3.0216258125238444
+california,test ROC (all days): ordinary -> spatial-block CV,0.878 -> 0.848
+california,test ROC (fire season): ordinary -> spatial-block CV,0.798 -> 0.744
+southeast,"importance (fire season, log-loss rise %): air dryness (VPD)",13.82092828310872
+southeast,"importance (fire season, log-loss rise %): temperature",11.56661585000804
+southeast,"importance (fire season, log-loss rise %): wind",1.4570268595049418
+southeast,"importance (fire season, log-loss rise %): recent rain and dry streak",9.860975192622186
+southeast,"importance (fire season, log-loss rise %): seasonal rain (fuel growth)",4.295578425287316
+southeast,"importance (fire season, log-loss rise %): vegetation (LANDFIRE)",9.53804622397333
+southeast,"importance (fire season, log-loss rise %): place climate normals",10.176158731767677
+southeast,"importance (fire season, log-loss rise %): ALL WEATHER",32.559866648582954
+southeast,"importance (fire season, log-loss rise %): ALL PLACE",17.285943081643303
+southeast,"log-likelihood skill vs climatology (validate, all days)",0.0989782023342117
+southeast,"log-likelihood skill vs climatology (validate, fire season)",0.1101036617484484
+southeast,"log-likelihood skill vs climatology (test, all days)",0.0871990060582403
+southeast,"log-likelihood skill vs climatology (test, fire season)",0.0881284565283051
+southeast,"correlation of yearly fire-season fire days, predicted vs observed (2015-2024)",0.970054519675749
+southeast,"spread of yearly fire days, observed / predicted (coefficient of variation ratio)",1.5771512111620232
+southeast,test ROC (all days): ordinary -> spatial-block CV,0.908 -> 0.876
+southeast,test ROC (fire season): ordinary -> spatial-block CV,0.893 -> 0.853

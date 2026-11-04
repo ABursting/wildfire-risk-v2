@@ -1,0 +1,42 @@
+region,model,feature,constrained_in_model,ale_change_p5_to_p95,risk_ratio_p5_to_p95,expected_sign,physical
+southeast,hgb_main,vpd_mean_30d,1,0.2274397686878717,1.2553818241824461,1,True
+southeast,hgb_main,vpd,1,1.45659322629869,4.291315058027081,1,True
+southeast,hgb_main,vpd_anom,1,0.9510825281580333,2.5885102784315843,1,True
+southeast,hgb_main,tmax,0,-0.9842523588228782,0.37371852987605036,0,n/a (physics ambiguous)
+southeast,hgb_main,tmax_mean_30d,0,-0.37102103240932105,0.6900294284247842,0,n/a (physics ambiguous)
+southeast,hgb_main,wind,1,0.9484482285807365,2.58170034054568,1,True
+southeast,hgb_main,wind_p95_30d,1,0.12626932914452174,1.134587704672135,1,True
+southeast,hgb_main,dry_streak,1,0.9862461458722064,2.6811509086709173,1,True
+southeast,hgb_main,pr_sum_30d,-1,-0.829914440204274,0.43608659620549,-1,True
+southeast,hgb_main,pr_wateryear_to_date,0,0.9112351379729737,2.487392910262112,0,n/a (physics ambiguous)
+southeast,hgb_main,pr_prev_wet_season,0,-0.17603035392201186,0.8385925283785409,0,n/a (physics ambiguous)
+southeast,hgb_main,pr_wateryear_to_date_anom,0,-0.6599005950159145,0.5169027146440582,0,n/a (physics ambiguous)
+southeast,hgb_main,pr_prev_wet_season_anom,0,0.31126158062118037,1.3651462702949475,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,vpd_mean_30d,1,0.12679903432560719,1.1351888608614134,1,True
+southeast,hgb_main_gsi,vpd,1,1.3582902857002899,3.88953761567485,1,True
+southeast,hgb_main_gsi,vpd_anom,1,1.0301044200181382,2.801358337315643,1,True
+southeast,hgb_main_gsi,tmax,0,-0.9782132498360401,0.3759822854616389,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,tmax_mean_30d,0,-0.611778409434895,0.5423854274921421,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,wind,1,0.9316845341916378,2.5387822430385167,1,True
+southeast,hgb_main_gsi,wind_p95_30d,1,0.12128762613648732,1.128949581079797,1,True
+southeast,hgb_main_gsi,dry_streak,1,0.9526491793738316,2.5925687494806064,1,True
+southeast,hgb_main_gsi,pr_sum_30d,-1,-0.8597066141967726,0.4232862502788328,-1,True
+southeast,hgb_main_gsi,pr_wateryear_to_date,0,0.7829649505703095,2.187949821006542,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,pr_prev_wet_season,0,-0.1434216555200264,0.8663886742985719,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,pr_wateryear_to_date_anom,0,-0.6391096106088614,0.5277621287024356,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,pr_prev_wet_season_anom,0,0.23944004049786488,1.270537501545943,0,n/a (physics ambiguous)
+southeast,hgb_main_gsi,gsi,0,0.14158704693851462,1.15210078674245,-1,False
+southeast,hgb_main_unconstrained,vpd_mean_30d,0,0.025018138332652262,1.0253337181998232,1,True
+southeast,hgb_main_unconstrained,vpd,0,1.5876047352773541,4.892017207407542,1,True
+southeast,hgb_main_unconstrained,vpd_anom,0,0.7868220802279868,2.1964053236526464,1,True
+southeast,hgb_main_unconstrained,tmax,0,-1.0675335143240503,0.3438555872269903,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,tmax_mean_30d,0,-0.7035130129870897,0.49484385382913293,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,wind,0,0.9538384309317999,2.5956537999920255,1,True
+southeast,hgb_main_unconstrained,wind_p95_30d,0,0.10911584418038821,1.1152915428928811,1,True
+southeast,hgb_main_unconstrained,dry_streak,0,0.9966997383325211,2.7093255742594753,1,True
+southeast,hgb_main_unconstrained,pr_sum_30d,0,-0.8817196558427506,0.41407024077400695,-1,True
+southeast,hgb_main_unconstrained,pr_wateryear_to_date,0,0.805716554172192,2.238299787381097,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,pr_prev_wet_season,0,-0.15464570635991767,0.8567186536909366,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,pr_wateryear_to_date_anom,0,-0.6559685631667189,0.5189391937074315,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,pr_prev_wet_season_anom,0,0.2336591419152102,1.2632138421657524,0,n/a (physics ambiguous)
+southeast,hgb_main_unconstrained,gsi,0,0.22306762275616454,1.2499050929055684,-1,False

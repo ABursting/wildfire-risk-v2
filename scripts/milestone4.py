@@ -64,6 +64,7 @@ def run_region(region: str, steps, n_boot: int, log) -> Path:
         curves.to_csv(out / "ale.csv", index=False)
         dirs.to_csv(out / "directions.csv", index=False)
         m4.ale_by_subregion(config, fitted, X, meta, P["data"].cells).to_csv(out / "ale_by_subregion.csv", index=False)
+        m4.calendar_proxy_check(config, X, meta).to_csv(out / "calendar_proxy.csv", index=False)
         shap_tab = pd.concat([m4.shap_summary(config, *fitted[n], X, meta, n)
                               for n in ("hgb_main", "hgb_main_gsi")], ignore_index=True)
         shap_tab.to_csv(out / "shap.csv", index=False)

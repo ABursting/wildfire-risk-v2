@@ -1,39 +1,28 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 04:00 UTC.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 23:30 UTC.*
 
 ## Prompt to paste into the next session
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md` (currently `docs/audits/2026-11-03_milestones-1a-2/report.md` and `docs/audits/2026-11-04_milestone-3/report.md`), the findings tracker `docs/audits/findings.md` (its "Planned (M4)" rows are Milestone 4 work), and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 3 PR (branch `milestone-3-labels-model`) is merged, start **Milestone 4** (validation and interpretation) on a new branch `milestone-4-validation`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 4 PR (branch `milestone-4-validation`) is merged and owner decisions K and L are recorded in `docs/AI_PROCESS.md`, start **Milestone 5** (projections) on a new branch `milestone-5-projections`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed and what I decided on K and L. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Where things stand
-- **Milestones 0, 1a, 1 and 2:** merged into `main`.
-- **Milestone 3:** complete on branch `milestone-3-labels-model`; PR #4 open for owner review. It was revised after the second independent audit (`docs/audits/2026-11-04_milestone-3/`). Every audit finding's status is in `docs/audits/findings.md`.
-- **Current results:** `data/published/<region>/milestone3/` (California `milestone3_v3`, Southeast `milestone3_v2`). Test 2020–2024:
+- **Milestones 0–3:** merged into `main`.
+- **Milestone 4:** complete on branch `milestone-4-validation`; PR open for owner review. Results in `docs/VALIDATION.md` and `data/published/<region>/milestone4/` (`milestone4_v1` full run, `milestone4_v2` interpretation with rain anomalies). Cross-region table: `data/published/milestone4_comparison_v1.csv`.
+- **Headline findings:**
+  - **Fire size:** weather after discovery doesn't explain California's big-fire rise (11 % predicted vs 18 % observed).
+  - **Green-up (GSI):** narrows the SE temperature range (×1.05–1.31 → ×1.05–1.23) but doesn't fix the season trap.
+  - **Unseen places:** fire-season test ROC in hidden 2° blocks is CA 0.744 (ordinary 0.798), SE 0.853 (0.893).
+  - **Safeguards:** they cost CA skill on past data, but the unconstrained model's extra skill comes with unphysical effect directions.
+- **Owner decisions pending:**
+  - **K:** GSI for the SE primary model?
+  - **L:** what to do about fire size?
+  - Options and the agent's recommendations are in `docs/AI_PROCESS.md`.
+- **Model files:** `models/<region>/milestone4_v<N>.joblib` (gitignored). Recreate with `python scripts/milestone4.py --region california`, then `--region southeast`: about 11 min CA, about 27 min SE.
 
-  | Region | Model ROC (all / fire season) | Strongest benchmark | Log-likelihood skill vs climatology |
-  |---|---|---|---|
-  | CA | 0.877 / 0.797 | 0.835 / 0.743 | +3.6 % |
-  | SE | 0.908 / 0.893 | 0.866 / 0.843 | +8.7 % |
-
-  The model wins the fire season in 10 of 10 held-out years in both regions.
-- **Owner decisions so far:**
-  - **primary model:** gradient boosting;
-  - **F:** temperature unconstrained;
-  - **G:** raw scores for projections and percentiles;
-  - **H:** weather after discovery for the size stage (M4), plus a lightning cross-check;
-  - **I:** MBCn for the SE in M5.
-- **Owner decision J (decided):** carry both temperature versions (constrained and free) into Milestone 5 and report a range (`model.train_temperature_constrained_variant: true` for the M5 refit). Warming response for +2 °C with VPD ×1.13: CA ×1.21–1.37, SE ×1.05–1.29 (`warming_test.csv`).
-- **Model files:** `models/<region>/milestone3_v<N>.joblib` (gitignored, so lost with the container). Recreate with `python scripts/train.py --region california southeast`: about 10 min CA, about 25 min SE.
-
-## Next: Milestone 4 (from `PLAN.md`)
-- **Spatial-block cross-validation:** in addition to the temporal split.
-- **Interpretation:** permutation importance and SHAP; check effect directions are physical.
-- **Comparison:** California vs Southeast (which drivers matter where).
-- **Carry over from Milestone 3 (see `PLAN.md`):**
-  - weather after discovery for the size stage (decision H);
-  - a green-up (GSI) input for the SE;
-  - grouped importance and ALE for interpretation;
-  - recalibration for drift.
+## Next: Milestone 5 (from `PLAN.md`)
+- Apply owner decisions K and L first.
+- **If K = yes:** QDM must also adjust `tasmin`, and GSI is computed from adjusted Tmin and VPD.
+- The rest is as listed in `PLAN.md`, Milestone 5.
 
 ## Setup on a new machine (e.g. the owner's computer)
 1. **Code:** clone the repo (or Pull in GitHub Desktop) and check out the branch. Then:
@@ -47,10 +36,12 @@
    export HF_TOKEN=hf_...
    ```
    Never commit it. Cloud sessions get it through a proxy network secret instead.
-3. **Restore raw data** (~20.6 GB; needs ~30 GB free disk):
+3. **Restore raw data.** The full set is ~20.7 GB and needs ~30 GB free disk:
    ```bash
    python scripts/download.py --region california southeast --pull --no-download --no-audit
    ```
+   Milestone 4 needed only the observed data (~0.7 GB, no climate models). It restored `raw/<region>/{boundaries,fpa_fod,gridmet,landfire,npl}` with `huggingface_hub.snapshot_download(..., allow_patterns=...)`.
+   - **Trap:** after a partial restore, any `scripts/download.py` run rebuilds `data/manifest/*.csv` from what's on disk and drops the missing files' rows. Don't commit such a manifest; add only the new rows.
 4. **Rebuild features** (~10 min):
    ```bash
    python scripts/features.py --region california southeast --steps gridmet
@@ -63,7 +54,7 @@
    ```bash
    pytest
    ```
-   All tests should pass (68 as of Milestone 3).
+   All tests should pass (80 as of Milestone 4).
 
 ## Owner decisions to respect (details in `docs/AI_PROCESS.md`)
 - **A–E (after audit 1):**
@@ -87,4 +78,5 @@
 - **New audits:** when the owner asks for one, follow `docs/audits/README.md`. Save the report and the reviewer's scripts in a new dated folder, and add its findings to `docs/audits/findings.md`.
 - **Score with the fast bootstrap:** `evaluate.year_bootstrap` already subsamples negatives. Full-size bootstraps take hours.
 - **Owner decisions** go in `docs/AI_PROCESS.md`. Each milestone ends in a PR the owner reviews; agents don't merge unless the owner explicitly pre-approves that specific merge.
+- **Git:** fetch `origin main` before branching. A container's local `main` can be stale (Milestone 4 started from Milestone 0 by mistake).
 - **Planned for Milestone 5, not now:** MBCn check (trigger in `PLAN.md`); per-cell novelty; changes relative to each model's own historical run; global-warming-level framing.

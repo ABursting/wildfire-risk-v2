@@ -1,0 +1,25 @@
+region,inputs,model,period,n_starts,observed_big_share,predicted_big_share
+southeast,discovery day (Milestone 3),logistic,train,12501,0.015518758499320055,0.015450641512870789
+southeast,discovery day (Milestone 3),logistic,validate,1990,0.02864321608040201,0.01636422611773014
+southeast,discovery day (Milestone 3),logistic,test,2145,0.012587412587412588,0.013441860675811768
+southeast,discovery day (Milestone 3),hgb,train,12501,0.015518758499320055,0.014858479210367842
+southeast,discovery day (Milestone 3),hgb,validate,1990,0.02864321608040201,0.01453260094105736
+southeast,discovery day (Milestone 3),hgb,test,2145,0.012587412587412588,0.009556377731464293
+southeast,discovery day + days after,logistic,train,12501,0.015518758499320055,0.015532530844211578
+southeast,discovery day + days after,logistic,validate,1990,0.02864321608040201,0.016472555696964264
+southeast,discovery day + days after,logistic,test,2145,0.012587412587412588,0.01379432063549757
+southeast,discovery day + days after,hgb,train,12501,0.015518758499320055,0.014882410691117008
+southeast,discovery day + days after,hgb,validate,1990,0.02864321608040201,0.014661755068223113
+southeast,discovery day + days after,hgb,test,2145,0.012587412587412588,0.010028564316584054
+southeast,days after only,logistic,train,12501,0.015518758499320055,0.015597330406308174
+southeast,days after only,logistic,validate,1990,0.02864321608040201,0.014814652502536774
+southeast,days after only,logistic,test,2145,0.012587412587412588,0.015018525533378124
+southeast,days after only,hgb,train,12501,0.015518758499320055,0.01538003580908953
+southeast,days after only,hgb,validate,1990,0.02864321608040201,0.014720913026791849
+southeast,days after only,hgb,test,2145,0.012587412587412588,0.014626782254010042
+southeast,place only,logistic,train,12501,0.015518758499320055,0.015512601472437382
+southeast,place only,logistic,validate,1990,0.02864321608040201,0.01566918008029461
+southeast,place only,logistic,test,2145,0.012587412587412588,0.011949626728892326
+southeast,place only,hgb,train,12501,0.015518758499320055,0.015342691052942099
+southeast,place only,hgb,validate,1990,0.02864321608040201,0.015910837325290007
+southeast,place only,hgb,test,2145,0.012587412587412588,0.011081085507157532
