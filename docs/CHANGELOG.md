@@ -9,6 +9,12 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-05: Milestone 5 split; Milestone 4 merged
+- **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
+  - **Why:** too large for one session.
+  - **Decided by:** the owner, on the agent's suggestion.
+- **Milestone 4 PR (#6):** merged by the agent with the owner's explicit approval.
+
 ## 2026-11-05: Owner decisions K and L
 - **K:** the Southeast primary model gains the green-up index (GSI) in Milestone 5, because it narrows the temperature range (×1.05–1.31 → ×1.05–1.23). It is not a fix for the season trap. California is unchanged. Milestone 5 also bias-adjusts climate-model minimum temperature.
 - **L:** projections cover large-fire **starts** only. Fire size is reported as not explained by weather; a burned-area model is a stretch goal.

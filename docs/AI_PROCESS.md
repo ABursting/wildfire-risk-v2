@@ -140,6 +140,9 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-05 | **K.** Add the green-up index (GSI) to the **Southeast** primary model, described as *narrowing the temperature range*, not fixing the season trap. California's primary model stays without GSI. Milestone 5 must bias-adjust climate-model minimum temperature (`tasmin`) with QDM and compute GSI from the adjusted Tmin and VPD | Owner (agent recommendation) | The pre-stated rule recommends it for the SE (range ×1.05–1.31 → ×1.05–1.23, skill unchanged) and not for CA |
 | 2026-11-05 | **L.** Milestone 5 projects the chance of large-fire **starts** only. Fire size is reported as "not explained by weather" (weather after discovery didn't explain California's rise). Modelling burned area directly (Juang et al. 2022) is a stretch goal; non-weather drivers are not added | Owner (agent recommendation) | Keeps projections a pure weather/climate attribution; avoids projecting a size model that misses the observed trend |
 
+| 2026-11-05 | Split Milestone 5 into 5a (projections) and 5b (strain index), separate sessions and PRs | Owner (agent suggestion) | Too large for one session; 5a saves daily risk to Hugging Face for 5b |
+| 2026-11-05 | Merge the Milestone 4 PR (#6) | Owner approved this specific merge; agent merged | Owner reviewed the results and decided K and L |
+
 The options considered for K and L:
 
 | Decision | Options | Agent recommendation |
