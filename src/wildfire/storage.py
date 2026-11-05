@@ -88,7 +88,16 @@ def is_same(path: Path, remote: tuple[str, str] | None) -> bool:
 
 def push(config: dict, batch_size: int | None = None, max_attempts: int = 3,
          settle_s: float = 90, poll_s: float = 10) -> str:
-    """Upload everything under data/raw/<region>/ to raw/<region>/ in the dataset repo.
+    """Upload everything under data/raw/<region>/ to raw/<region>/ in the dataset repo
+    (see ``push_folder``)."""
+    return push_folder(config, config["paths"]["raw"], remote_prefix(config), batch_size,
+                       max_attempts, settle_s, poll_s)
+
+
+def push_folder(config: dict, folder, prefix: str, batch_size: int | None = None, max_attempts: int = 3,
+                settle_s: float = 90, poll_s: float = 10) -> str:
+    """Upload everything under ``folder`` to ``prefix`` in the dataset repo. Milestone 5a uses
+    it for derived files (daily risk), under ``derived/<region>/<run>``.
 
     Only files that are missing on the Hub or differ from it (by checksum) are sent, in
     commits of ``batch_size`` files, so an interrupted push can simply be re-run.
@@ -103,10 +112,10 @@ def push(config: dict, batch_size: int | None = None, max_attempts: int = 3,
     from huggingface_hub import CommitOperationAdd, HfApi
     from huggingface_hub.errors import HfHubHTTPError
 
-    repo, prefix, name = config["storage"]["hf_repo"], remote_prefix(config), config["region"]["name"]
+    repo, name = config["storage"]["hf_repo"], config["region"]["name"]
     batch_size = batch_size or config["storage"].get("hf_commit_files", 200)
     api = HfApi(token=_token(config))
-    local = local_files(config["paths"]["raw"])
+    local = local_files(Path(folder))
     remote = remote_files(api, repo, prefix)
     todo = [rel for rel, p in local.items() if not is_same(p, remote.get(rel))]
     log.info("Push %s: %d local files, %d already on the Hub, %d to upload",
@@ -119,7 +128,7 @@ def push(config: dict, batch_size: int | None = None, max_attempts: int = 3,
                    for rel in batch]
             try:
                 api.create_commit(repo, ops, repo_type="dataset", parent_commit=head,
-                                  commit_message=f"Sync data/raw/{name} ({i + len(batch)}/{len(todo)})")
+                                  commit_message=f"Sync {prefix} ({i + len(batch)}/{len(todo)})")
             except HfHubHTTPError as err:
                 status = getattr(err.response, "status_code", None)
                 if status not in (412, 409, 502, 504):

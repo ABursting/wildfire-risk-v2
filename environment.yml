@@ -24,6 +24,8 @@ dependencies:
   - rasterio        # LANDFIRE fire-regime sample (Milestone 2)
   - scikit-learn>=1.4
   - shap
+  - treelite        # fast tree scoring for projections (Milestone 5a), with tl2cgen and a C compiler
+  - tl2cgen
   - joblib
   - matplotlib
   - cartopy         # maps

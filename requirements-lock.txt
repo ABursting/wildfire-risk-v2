@@ -25,4 +25,6 @@ scikit-learn==1.9.1
 scipy==1.18.1
 shap==0.54.1
 shapely==2.2.0
+tl2cgen==1.0.0
+treelite==4.8.1
 xarray==2026.9.0

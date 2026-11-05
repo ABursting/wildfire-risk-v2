@@ -1,0 +1,41 @@
+# Global warming level windows (20-year, first crossing of the 20-yr running mean of global
+# surface air temperature above 1850-1900) for the 6 NEX-GDDP models, ssp245 and ssp585.
+# Source: Hauser, Engelbrecht & Fischer, cmip_warming_levels, doi:10.5281/zenodo.3591806
+# (file cmip6_all_ens/csv/cmip6_warming_levels_all_ens_1850_1900.csv, executed 2025-11-07),
+# CC BY-SA 4.0. Retrieved 2026-11-05. Only the members NEX-GDDP uses; rows below 1.5 C omitted.
+model,ensemble,exp,warming_level,start_year,end_year
+ACCESS-CM2,r1i1p1f1,ssp245,1.5,2019,2038
+EC-Earth3,r1i1p1f1,ssp245,1.5,2013,2032
+FGOALS-g3,r3i1p1f1,ssp245,1.5,2018,2037
+MIROC6,r1i1p1f1,ssp245,1.5,2037,2056
+MPI-ESM1-2-HR,r1i1p1f1,ssp245,1.5,2028,2047
+MRI-ESM2-0,r1i1p1f1,ssp245,1.5,2021,2040
+ACCESS-CM2,r1i1p1f1,ssp585,1.5,2016,2035
+EC-Earth3,r1i1p1f1,ssp585,1.5,2015,2034
+FGOALS-g3,r3i1p1f1,ssp585,1.5,2016,2035
+MIROC6,r1i1p1f1,ssp585,1.5,2031,2050
+MPI-ESM1-2-HR,r1i1p1f1,ssp585,1.5,2024,2043
+MRI-ESM2-0,r1i1p1f1,ssp585,1.5,2017,2036
+ACCESS-CM2,r1i1p1f1,ssp245,2.0,2031,2050
+EC-Earth3,r1i1p1f1,ssp245,2.0,2035,2054
+FGOALS-g3,r3i1p1f1,ssp245,2.0,2064,2083
+MIROC6,r1i1p1f1,ssp245,2.0,2064,2083
+MPI-ESM1-2-HR,r1i1p1f1,ssp245,2.0,2054,2073
+MRI-ESM2-0,r1i1p1f1,ssp245,2.0,2040,2059
+ACCESS-CM2,r1i1p1f1,ssp585,2.0,2029,2048
+EC-Earth3,r1i1p1f1,ssp585,2.0,2026,2045
+FGOALS-g3,r3i1p1f1,ssp585,2.0,2038,2057
+MIROC6,r1i1p1f1,ssp585,2.0,2044,2063
+MPI-ESM1-2-HR,r1i1p1f1,ssp585,2.0,2040,2059
+MRI-ESM2-0,r1i1p1f1,ssp585,2.0,2029,2048
+ACCESS-CM2,r1i1p1f1,ssp245,3.0,2062,2081
+EC-Earth3,r1i1p1f1,ssp245,3.0,2076,2095
+ACCESS-CM2,r1i1p1f1,ssp585,3.0,2046,2065
+EC-Earth3,r1i1p1f1,ssp585,3.0,2048,2067
+FGOALS-g3,r3i1p1f1,ssp585,3.0,2065,2084
+MIROC6,r1i1p1f1,ssp585,3.0,2067,2086
+MPI-ESM1-2-HR,r1i1p1f1,ssp585,3.0,2064,2083
+MRI-ESM2-0,r1i1p1f1,ssp585,3.0,2055,2074
+ACCESS-CM2,r1i1p1f1,ssp585,4.0,2062,2081
+EC-Earth3,r1i1p1f1,ssp585,4.0,2064,2083
+MRI-ESM2-0,r1i1p1f1,ssp585,4.0,2074,2093

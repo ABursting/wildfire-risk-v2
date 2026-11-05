@@ -237,6 +237,7 @@ def compute_features(base: xr.Dataset, config: dict, only: list[str] | None = No
     wy_start = f["water_year_start_month"]
     wet = tuple(f["wet_season_months"])
     out = xr.Dataset(coords=base.coords)
+    dims = base["pr"].dims          # (time, lat, lon) or (time, cell): any layout with time first
 
     want = (lambda name: True) if only is None else (lambda name: name in only)
     for v in ("vpd", "tmax", "wind"):
@@ -254,13 +255,13 @@ def compute_features(base: xr.Dataset, config: dict, only: list[str] | None = No
     # Fine-fuel (grass) load proxies: the current water year's rain so far, and the last
     # completed wet season's total (which carries through the autumn fire season).
     if want("pr_wateryear_to_date"):
-        out["pr_wateryear_to_date"] = (("time", "lat", "lon"),
+        out["pr_wateryear_to_date"] = (dims,
                                        wateryear_to_date(base["pr"].values, base["time"], wy_start))
     if want("pr_prev_wet_season"):
-        out["pr_prev_wet_season"] = (("time", "lat", "lon"),
+        out["pr_prev_wet_season"] = (dims,
                                      previous_wet_season(base["pr"].values, base["time"], wet))
     if want("dry_streak"):
-        out["dry_streak"] = (("time", "lat", "lon"), dry_streak(
+        out["dry_streak"] = (dims, dry_streak(
             base["pr"].values, f["dry_day_threshold_mm"], f["dry_streak_cap_days"]))
 
     units = {"vpd": "kPa", "tmax": "degC", "wind": "m/s", "wind_p95_30d": "m/s",

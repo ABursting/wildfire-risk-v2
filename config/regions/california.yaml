@@ -26,3 +26,6 @@ labels:
   sensitivity:
     cause_variants:
       lightning_only: {include_causes: ["Natural"]}
+
+projections:
+  cell_chunks: 2                 # memory: MBCn needs two groups of ~335 cells on a 15 GB machine
