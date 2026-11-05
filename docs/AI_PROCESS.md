@@ -134,7 +134,14 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-04 | Spatial blocks 2° (primary) and 1° (sensitivity), 5 folds | Agent | Roberts et al. 2017: blocks should exceed the range of spatial dependence; 2° ≈ 200 km |
 | 2026-11-04 | Interpretation uses grouped permutation importance and ALE (not partial dependence), plus SHAP; the direction check uses a fully unconstrained model | Agent (PLAN) | Correlated inputs; constrained directions are forced, so only an unconstrained model tests them |
 
-## Owner decisions pending after Milestone 4
+## v2 decision log: owner decisions after Milestone 4 (2026-11-05)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-05 | **K.** Add the green-up index (GSI) to the **Southeast** primary model, described as *narrowing the temperature range*, not fixing the season trap. California's primary model stays without GSI. Milestone 5 must bias-adjust climate-model minimum temperature (`tasmin`) with QDM and compute GSI from the adjusted Tmin and VPD | Owner (agent recommendation) | The pre-stated rule recommends it for the SE (range ×1.05–1.31 → ×1.05–1.23, skill unchanged) and not for CA |
+| 2026-11-05 | **L.** Milestone 5 projects the chance of large-fire **starts** only. Fire size is reported as "not explained by weather" (weather after discovery didn't explain California's rise). Modelling burned area directly (Juang et al. 2022) is a stretch goal; non-weather drivers are not added | Owner (agent recommendation) | Keeps projections a pure weather/climate attribution; avoids projecting a size model that misses the observed trend |
+
+The options considered for K and L:
+
 | Decision | Options | Agent recommendation |
 | --- | --- | --- |
 | **K.** Add GSI to the Southeast primary model? | Yes (the rule says so: SE range ×1.05–1.31 → ×1.05–1.23) / No (it doesn't fix the season trap; its effect direction is unexpected) | Yes for the SE, labelled as narrowing the range rather than fixing the trap; no for California. Needs QDM of `tasmin` in M5 |

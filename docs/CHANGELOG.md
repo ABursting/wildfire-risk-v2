@@ -9,6 +9,14 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-05: Owner decisions K and L
+- **K:** the Southeast primary model gains the green-up index (GSI) in Milestone 5, because it narrows the temperature range (×1.05–1.31 → ×1.05–1.23). It is not a fix for the season trap. California is unchanged. Milestone 5 also bias-adjusts climate-model minimum temperature.
+- **L:** projections cover large-fire **starts** only. Fire size is reported as not explained by weather; a burned-area model is a stretch goal.
+- **Why:** Milestone 4 results (`docs/VALIDATION.md`).
+- **Decided by:** the owner, on the agent's recommendation.
+
+---
+
 ## 2026-11-04: Milestone 4 validation and interpretation (PR, pending review)
 **What was done** (`docs/VALIDATION.md`):
 - **Spatial-block cross-validation:** whole 2° (and 1°) blocks are hidden from training.

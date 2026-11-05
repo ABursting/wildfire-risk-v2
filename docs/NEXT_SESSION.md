@@ -1,9 +1,9 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-04 23:30 UTC.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-05.*
 
 ## Prompt to paste into the next session
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 4 PR (branch `milestone-4-validation`) is merged and owner decisions K and L are recorded in `docs/AI_PROCESS.md`, start **Milestone 5** (projections) on a new branch `milestone-5-projections`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed and what I decided on K and L. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 4 PR (branch `milestone-4-validation`) is merged start **Milestone 5** (projections) on a new branch `milestone-5-projections`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Where things stand
 - **Milestones 0–3:** merged into `main`.
@@ -13,15 +13,14 @@
   - **Green-up (GSI):** narrows the SE temperature range (×1.05–1.31 → ×1.05–1.23) but doesn't fix the season trap.
   - **Unseen places:** fire-season test ROC in hidden 2° blocks is CA 0.744 (ordinary 0.798), SE 0.853 (0.893).
   - **Safeguards:** they cost CA skill on past data, but the unconstrained model's extra skill comes with unphysical effect directions.
-- **Owner decisions pending:**
-  - **K:** GSI for the SE primary model?
-  - **L:** what to do about fire size?
-  - Options and the agent's recommendations are in `docs/AI_PROCESS.md`.
+- **Owner decisions after Milestone 4 (2026-11-05):**
+  - **K:** GSI joins the **Southeast** primary model (narrows the temperature range; doesn't fix the season trap). California unchanged.
+  - **L:** Milestone 5 projects large-fire **starts** only; fire size is reported as unexplained by weather; burned area is a stretch goal.
 - **Model files:** `models/<region>/milestone4_v<N>.joblib` (gitignored). Recreate with `python scripts/milestone4.py --region california`, then `--region southeast`: about 11 min CA, about 27 min SE.
 
 ## Next: Milestone 5 (from `PLAN.md`)
-- Apply owner decisions K and L first.
-- **If K = yes:** QDM must also adjust `tasmin`, and GSI is computed from adjusted Tmin and VPD.
+- **Decision K:** QDM must also adjust `tasmin`; compute GSI from adjusted Tmin and VPD; the SE primary model (and its temperature-constrained variant) use the `main_gsi` inputs.
+- **Decision L:** no fire-size projections; say so wherever results appear.
 - The rest is as listed in `PLAN.md`, Milestone 5.
 
 ## Setup on a new machine (e.g. the owner's computer)
@@ -66,9 +65,11 @@
 - **Primary model:** gradient boosting (`hgb_main`).
 - **F:** temperature unconstrained. Dryness, wind, dry-streak and rain constraints stay.
 - **G:** projections and strain-index percentiles use **raw** model scores; calibration is only for present-day probabilities.
-- **H:** the fire-size stage gets weather from the days *after* discovery (Milestone 4), plus a lightning-only cross-check (done).
+- **H:** the fire-size stage gets weather from the days *after* discovery (Milestone 4), plus a lightning-only cross-check (done; it didn't explain the size rise).
 - **I:** MBCn for the Southeast in Milestone 5.
 - **J:** carry both the temperature-free and temperature-constrained models into Milestone 5 and report a range (`model.train_temperature_constrained_variant: true` for the refit).
+- **K:** GSI in the Southeast primary model only.
+- **L:** project fire starts only; fire size reported as unexplained by weather.
 
 ## Gotchas learned so far
 - **Memory:** run regions one at a time; two at once ran out of memory with 15 GB.

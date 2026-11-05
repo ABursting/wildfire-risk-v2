@@ -117,7 +117,7 @@ Validation and interpretation are in `docs/VALIDATION.md`. In short:
 - **Reproduction:** the primary model reproduces exactly.
 - **Unseen places:** it keeps most of its skill (fire-season test ROC CA 0.744, SE 0.853 in hidden 2° blocks).
 - **Fire size:** weather after discovery does **not** explain California's rise in big fires.
-- **Green-up (GSI):** narrows the Southeast temperature range but doesn't fix the season trap (owner decisions K and L pending).
+- **Green-up (GSI):** narrows the Southeast temperature range but doesn't fix the season trap (owner decisions 2026-11-05: K adds GSI to the Southeast primary model; L limits projections to fire starts).
 
 ## Known limitations
 - **Fire size:** weather does not yet explain California's rise in big-fire share.

@@ -251,6 +251,8 @@ Risk ratio as an input moves from its 5th to its 95th percentile, others as obse
 - **The paradox:** California's best-documented climate signal is in fire *size* (burned area). This model cannot yet reproduce it from weather (section 5).
 
 ## What this changes for Milestone 5
+*Owner decisions (2026-11-05): K = add GSI to the Southeast primary model only; L = option (a), project starts only, with burned area as a stretch goal.*
+
 1. **Owner decision needed (K):** add GSI to the Southeast primary model?
    - The rule says yes: it narrows the temperature range from ×1.05–1.31 to ×1.05–1.23.
    - But GSI doesn't fix the season trap, and its effect direction is unexpected.
