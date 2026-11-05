@@ -1,0 +1,8 @@
+region,feature,spearman_with_day_of_water_year
+southeast,pr_wateryear_to_date,0.8635096306943134
+southeast,pr_wateryear_to_date_anom,0.31196572660711286
+southeast,pr_prev_wet_season,-0.011940542232939895
+southeast,pr_prev_wet_season_anom,-0.006813714848893717
+southeast,gsi,0.061262237781991524
+southeast,tmax_mean_30d,-0.35617380582589503
+southeast,vpd_mean_30d,-0.17429185512862796

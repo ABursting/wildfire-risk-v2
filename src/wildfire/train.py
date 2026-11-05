@@ -423,9 +423,17 @@ def append_experiment_log(experiment: dict, metrics: pd.DataFrame) -> None:
             "base_rate", "calib_ratio"]
     m = metrics[metrics["subset"] == "all days"][[c for c in cols if c in metrics.columns]]
     rows = m.assign(**experiment)
-    if path.exists():
-        rows = pd.concat([pd.read_csv(path), rows], ignore_index=True)
-    rows.to_csv(path, index=False)
+    if not path.exists():
+        rows.to_csv(path, index=False)
+        return
+    # Append only: earlier rows are never re-read and re-written (a read/write round trip
+    # changed their float digits, caught in Milestone 4). New columns that the file's header
+    # lacks are dropped with a warning; missing ones are left empty.
+    header = pd.read_csv(path, nrows=0).columns.tolist()
+    extra = [c for c in rows.columns if c not in header]
+    if extra:
+        log.warning("experiment log has no columns %s; not recorded", extra)
+    rows.reindex(columns=header).to_csv(path, mode="a", header=False, index=False)
 
 
 # --------------------------------------------------------------- calibration selection

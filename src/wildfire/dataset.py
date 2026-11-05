@@ -41,12 +41,37 @@ STATIC = ["frg_I_share", "frg_II_share", "frg_III_share", "frg_IV_share", "frg_V
           "burnable_fraction", "vpd_normal", "pr_normal_annual"]
 BENCHMARK_ONLY = ["erc_pct"]
 
+# Milestone 4: vegetation green-up from weather (Growing Season Index, ``phenology.gsi``), for
+# the Southeast "season trap" (audit 2, finding 2.4). Needs gridMET daily minimum temperature.
+GREENUP = ["gsi"]
+
 FEATURE_SETS = {
     # weather only: what the reviewer warned can learn "desert dryness = low risk"
     "weather": WEATHER,
     # the main model (owner decision A)
     "main": WEATHER + [f"{v}_anom" for v in ANOMALY_OF] + STATIC,
+    # Milestone 4 candidate: the main inputs plus green-up
+    "main_gsi": WEATHER + [f"{v}_anom" for v in ANOMALY_OF] + STATIC + GREENUP,
 }
+
+# Inputs grouped by physical meaning, for grouped importance (Milestone 4). Correlated inputs
+# (e.g. the 1-, 7- and 30-day VPD, or the two water-year rain totals, Spearman 0.996 in CA
+# summer) share credit unpredictably when scored one by one, so they're scored together.
+GROUPS = {
+    "air dryness (VPD)": ["vpd", "vpd_mean_7d", "vpd_mean_30d", "vpd_anom", "vpd_mean_30d_anom"],
+    "temperature": ["tmax", "tmax_mean_7d", "tmax_mean_30d", "tmax_mean_30d_anom"],
+    "wind": ["wind", "wind_p95_30d", "wind_p95_30d_anom"],
+    "recent rain and dry streak": ["pr_sum_7d", "pr_sum_30d", "dry_streak"],
+    "seasonal rain (fuel growth)": ["pr_wateryear_to_date", "pr_prev_wet_season",
+                                    "pr_wateryear_to_date_anom", "pr_prev_wet_season_anom"],
+    "green-up (GSI)": ["gsi"],
+    "vegetation (LANDFIRE)": ["frg_I_share", "frg_II_share", "frg_III_share", "frg_IV_share",
+                              "frg_V_share", "burnable_fraction"],
+    "place climate normals": ["vpd_normal", "pr_normal_annual"],
+}
+WEATHER_GROUPS = ["air dryness (VPD)", "temperature", "wind", "recent rain and dry streak",
+                  "seasonal rain (fuel growth)", "green-up (GSI)"]
+PLACE_GROUPS = ["vegetation (LANDFIRE)", "place climate normals"]
 
 # Physically expected direction of each input's effect on risk, all else equal.
 # +1: more of it never lowers risk; -1: never raises risk; 0: free (ambiguous physics).
@@ -54,6 +79,10 @@ MONOTONIC = {
     "vpd": 1, "wind": 1, "vpd_mean_7d": 1, "vpd_mean_30d": 1, "wind_p95_30d": 1, "dry_streak": 1,
     "pr_sum_7d": -1, "pr_sum_30d": -1,
     "vpd_anom": 1, "vpd_mean_30d_anom": 1, "wind_p95_30d_anom": 1,
+    # Milestone 4 size stage: weather in the days after discovery (owner decision H). Drier,
+    # windier days after a start never make it less likely to grow; rain afterwards never more.
+    "vpd_max_next3d": 1, "vpd_max_next7d": 1, "vpd_mean_next7d": 1,
+    "wind_max_next3d": 1, "wind_max_next7d": 1, "dry_streak_next7d": 1, "pr_next7d": -1,
     # Temperature is left FREE (owner decision F, 2026-11-04): at the same VPD, warmer air means
     # higher relative humidity, so "hotter never lowers risk" isn't clearly physical. In the
     # Southeast the constraint decided the sign of the temperature effect (audit 2, finding 2.4).
@@ -89,7 +118,9 @@ class RegionData:
     source: str
 
 
-def load_region(config: dict, label_kwargs: dict | None = None) -> RegionData:
+def load_region(config: dict, label_kwargs: dict | None = None, greenup: bool = False) -> RegionData:
+    """Load the modelling arrays. ``greenup=True`` also loads gridMET daily minimum temperature
+    (``tmin``, degC) and computes the Growing Season Index (``gsi``, Milestone 4)."""
     mask = region_mask(config)
     cells = pd.read_csv(published_dir(config) / "cells.csv")
     cells = cells.sort_values(["lat", "lon"]).reset_index(drop=True)
@@ -106,6 +137,20 @@ def load_region(config: dict, label_kwargs: dict | None = None) -> RegionData:
         dates = t[sel]
         for v in WEATHER + ["erc_pct"]:
             columns[v] = ds[v].values[sel][:, mask].astype("float32")
+    if greenup:
+        from wildfire import phenology
+        from wildfire.milestone2 import load_gridmet
+        tmin = load_gridmet(config, "tmmn")          # K, (time, lat, lon), 1991-2024
+        tmin = tmin.sel(time=slice(str(lo - 1), str(hi)))
+        t_all = tmin.indexes["time"]
+        tmin_c = (tmin.values[:, mask] - 273.15).astype("float32")
+        with xr.open_dataset(path) as ds:
+            vpd_all = ds["vpd"].sel(time=t_all).values[:, mask]
+        g = phenology.gsi(tmin_c, vpd_all, cells_in["lat"].to_numpy(), t_all)
+        keep = t_all.get_indexer(dates)
+        assert (keep >= 0).all(), "tmmn files don't cover the label years"
+        columns["tmin"] = tmin_c[keep]
+        columns["gsi"] = g[keep]
     period = lb.period_of(dates, config["periods"])
     arrays, stats = lb.build_labels(config, mask, dates, **(label_kwargs or {}))
     log.info("Labels %s: %s", config["region"]["name"], stats)
@@ -126,7 +171,7 @@ def load_region(config: dict, label_kwargs: dict | None = None) -> RegionData:
 
 
 def standardized_anomaly(x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
-                         half_window: int = 15) -> np.ndarray:
+                         half_window: int = 15, reference: np.ndarray | None = None) -> np.ndarray:
     """(x - mean) / sd per cell and day of year, with mean and sd taken over the reference rows
     within +/- ``half_window`` days of that date (wrapping around the new year).
 
@@ -135,7 +180,12 @@ def standardized_anomaly(x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
     (audit 2, finding 2.7). Mean and sd come from ``ref_rows`` (training years) only. A floor on
     sd avoids huge values where a date barely varies (e.g. desert rain). 29 February is treated
     as day 59.
+
+    ``reference`` (same shape as ``x``) supplies the values the normals are computed from, if
+    they differ from ``x``: e.g. warmed weather scored against the observed training normals
+    (Milestone 4 warming test).
     """
+    ref_x = x if reference is None else reference
     out = np.full(x.shape, np.nan, dtype="float32")
     d = np.minimum(np.asarray(doy), 365)
     days = np.arange(1, 366)
@@ -145,7 +195,7 @@ def standardized_anomaly(x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
         for k in days:
             dist = np.abs(d - k)
             near = np.minimum(dist, 365 - dist) <= half_window
-            ref = x[ref_rows & near]
+            ref = ref_x[ref_rows & near]
             mu = np.nanmean(ref, axis=0)
             sd = np.nanstd(ref, axis=0)
             floor = 0.05 * np.nanmax(sd) if np.isfinite(sd).any() else 1.0

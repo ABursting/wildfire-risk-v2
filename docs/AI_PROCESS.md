@@ -116,6 +116,40 @@ The owner commissioned a separate AI reviewer, briefed only with the objective a
 | 2026-11-04 | **J.** Carry both the temperature-free (main) and temperature-constrained versions of the primary model into Milestone 5, and report projected changes as a range | Owner (agent recommendation, finding 2.9) | Identical skill on past data, but different warming responses (+2 °C with VPD ×1.13: CA ×1.21 vs ×1.37; SE ×1.05 vs ×1.29). The data can't choose, so the range is the honest answer. Implemented as `model.train_temperature_constrained_variant` (set true for the M5 refit) |
 | 2026-11-04 | Agent fixes without owner input: stronger climatology; equal recalibration for all forecasts; log-likelihood skill; per-year table; smooth daily normals; versioned outputs; committed calibration-selection script with the rule stated before running; corrected PR and doc wording | Agent | Audit 2 findings 2.3, 2.5, 2.7, 2.8 |
 
+## Agent-side notes: Milestone 4
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-04 | The agent branched `milestone-4-validation` from the container's stale copy of `main` (Milestone 0), without fetching first. Only 4 tests ran, and `scripts/features.py` was missing | Agent: the test count (4 vs 68 in the handoff) didn't match | Fetched, reset the empty branch to the real `main`; 68 tests passed before any change |
+| 2026-11-04 | GSI needs daily minimum temperature, which was never downloaded | Agent, before writing the index | Added `tmmn` to the gridMET config; 4.77 GB transferred under a `milestone_4` budget (cap 20 GB); cropped files pushed to Hugging Face |
+| 2026-11-04 | The downloader rebuilds the data manifest from what's on disk. With only observed data restored (NEX left out to save 20 GB), the new manifest dropped ~12,000 climate-model rows | Agent, from the size of the manifest diff | Kept the committed manifest and added only the 68 new `tmmn` rows; verified no existing checksum changed. A partial restore + manifest rebuild remains a trap (noted in `docs/NEXT_SESSION.md`) |
+| 2026-11-04 | `append_experiment_log` re-read and re-wrote the whole log, silently changing earlier rows' float digits | Agent, from deletions in the diff of a file that should only grow | Append-only writes, plus a test |
+| 2026-11-04 | First reading of the rain effects ("more rain since 1 October → more risk") was misleading: that total grows every day, so it tracks the date (Spearman 0.48 CA, 0.86 SE) | Agent, from SHAP signs disagreeing between the raw total and its anomaly | Re-ran interpretation with the anomaly versions and a calendar-proxy check (`milestone4_v2`); reported the date-relative effects |
+| 2026-11-04 | A day-length test expected 15 h at 40° N on the solstice; the geometric value is 14.85 h (15 h includes refraction) | Failing test | Test corrected; the code was right |
+
+## v2 decision log: Milestone 4 (agent decisions within the plan)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-04 | Restore only observed data (0.67 GB) from Hugging Face, not the 19.9 GB of climate-model files | Agent | Milestone 4 uses no climate-model data |
+| 2026-11-04 | Rule for recommending GSI, written in `config/default.yaml` before running (validation years only): fire-season log skill within 0.002, and a narrower warming gap between temperature versions | Agent | Avoids choosing after seeing results. The recommendation still goes to the owner (K) |
+| 2026-11-04 | Spatial blocks 2° (primary) and 1° (sensitivity), 5 folds | Agent | Roberts et al. 2017: blocks should exceed the range of spatial dependence; 2° ≈ 200 km |
+| 2026-11-04 | Interpretation uses grouped permutation importance and ALE (not partial dependence), plus SHAP; the direction check uses a fully unconstrained model | Agent (PLAN) | Correlated inputs; constrained directions are forced, so only an unconstrained model tests them |
+
+## v2 decision log: owner decisions after Milestone 4 (2026-11-05)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-05 | **K.** Add the green-up index (GSI) to the **Southeast** primary model, described as *narrowing the temperature range*, not fixing the season trap. California's primary model stays without GSI. Milestone 5 must bias-adjust climate-model minimum temperature (`tasmin`) with QDM and compute GSI from the adjusted Tmin and VPD | Owner (agent recommendation) | The pre-stated rule recommends it for the SE (range ×1.05–1.31 → ×1.05–1.23, skill unchanged) and not for CA |
+| 2026-11-05 | **L.** Milestone 5 projects the chance of large-fire **starts** only. Fire size is reported as "not explained by weather" (weather after discovery didn't explain California's rise). Modelling burned area directly (Juang et al. 2022) is a stretch goal; non-weather drivers are not added | Owner (agent recommendation) | Keeps projections a pure weather/climate attribution; avoids projecting a size model that misses the observed trend |
+
+| 2026-11-05 | Split Milestone 5 into 5a (projections) and 5b (strain index), separate sessions and PRs | Owner (agent suggestion) | Too large for one session; 5a saves daily risk to Hugging Face for 5b |
+| 2026-11-05 | Merge the Milestone 4 PR (#6) | Owner approved this specific merge; agent merged | Owner reviewed the results and decided K and L |
+
+The options considered for K and L:
+
+| Decision | Options | Agent recommendation |
+| --- | --- | --- |
+| **K.** Add GSI to the Southeast primary model? | Yes (the rule says so: SE range ×1.05–1.31 → ×1.05–1.23) / No (it doesn't fix the season trap; its effect direction is unexpected) | Yes for the SE, labelled as narrowing the range rather than fixing the trap; no for California. Needs QDM of `tasmin` in M5 |
+| **L.** Fire size, now that weather after discovery doesn't explain it | (a) Project start risk only and report size as unexplained; (b) model burned area directly (Juang et al. 2022); (c) add non-weather drivers | (a) for Milestone 5, with (b) as a stretch. (c) mixes climate with non-climate trends |
+
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
 | --- | --- | --- | --- |

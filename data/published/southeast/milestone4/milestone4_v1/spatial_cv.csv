@@ -1,0 +1,41 @@
+region,block_deg,forecast,split,subset,roc_auc,log_skill_vs_regional_season
+southeast,2.0,spatial-block CV model,validate,all days,0.8808599663100007,
+southeast,2.0,spatial-block CV model,validate,fire season,0.8683532479014247,
+southeast,2.0,spatial-block CV model,test,all days,0.8761529632816462,0.10102558993402633
+southeast,2.0,spatial-block CV model,test,fire season,0.8534683767240181,0.09119617952543635
+southeast,2.0,ordinary model (all cells),validate,all days,0.9125571099113299,
+southeast,2.0,ordinary model (all cells),validate,fire season,0.9009386588730574,
+southeast,2.0,ordinary model (all cells),test,all days,0.90810968880415,0.1553875552254501
+southeast,2.0,ordinary model (all cells),test,fire season,0.8934104136421008,0.15415726989251732
+southeast,2.0,benchmark_erc_percentile,validate,all days,0.7823004492031078,
+southeast,2.0,benchmark_erc_percentile,validate,fire season,0.8006736251089135,
+southeast,2.0,benchmark_erc_percentile,test,all days,0.7771390722090865,0.027361021368880967
+southeast,2.0,benchmark_erc_percentile,test,fire season,0.7511815261147922,0.021007513121154675
+southeast,2.0,benchmark_regional_season,validate,all days,0.651047111617142,
+southeast,2.0,benchmark_regional_season,validate,fire season,0.5880197415209282,
+southeast,2.0,benchmark_regional_season,test,all days,0.6646066552662694,0.0
+southeast,2.0,benchmark_regional_season,test,fire season,0.6189152530566557,0.0
+southeast,2.0,reference_cell_climatology (has seen the place),validate,all days,0.8241933900409459,
+southeast,2.0,reference_cell_climatology (has seen the place),validate,fire season,0.7906502633106146,
+southeast,2.0,reference_cell_climatology (has seen the place),test,all days,0.8200065986632799,0.07470253606183119
+southeast,2.0,reference_cell_climatology (has seen the place),test,fire season,0.796886655220552,0.07241021373781009
+southeast,1.0,spatial-block CV model,validate,all days,0.8815686836779192,
+southeast,1.0,spatial-block CV model,validate,fire season,0.8721084503436096,
+southeast,1.0,spatial-block CV model,test,all days,0.8836051546680715,0.11780573833594277
+southeast,1.0,spatial-block CV model,test,fire season,0.8647876404126758,0.1123946020433445
+southeast,1.0,ordinary model (all cells),validate,all days,0.9125571099113299,
+southeast,1.0,ordinary model (all cells),validate,fire season,0.9009386588730574,
+southeast,1.0,ordinary model (all cells),test,all days,0.90810968880415,0.1553875552254501
+southeast,1.0,ordinary model (all cells),test,fire season,0.8934104136421008,0.15415726989251732
+southeast,1.0,benchmark_erc_percentile,validate,all days,0.7823004492031078,
+southeast,1.0,benchmark_erc_percentile,validate,fire season,0.8006736251089135,
+southeast,1.0,benchmark_erc_percentile,test,all days,0.7771390722090865,0.027361021368880967
+southeast,1.0,benchmark_erc_percentile,test,fire season,0.7511815261147922,0.021007513121154675
+southeast,1.0,benchmark_regional_season,validate,all days,0.651047111617142,
+southeast,1.0,benchmark_regional_season,validate,fire season,0.5880197415209282,
+southeast,1.0,benchmark_regional_season,test,all days,0.6646066552662694,0.0
+southeast,1.0,benchmark_regional_season,test,fire season,0.6189152530566557,0.0
+southeast,1.0,reference_cell_climatology (has seen the place),validate,all days,0.8241933900409459,
+southeast,1.0,reference_cell_climatology (has seen the place),validate,fire season,0.7906502633106146,
+southeast,1.0,reference_cell_climatology (has seen the place),test,all days,0.8200065986632799,0.07470253606183119
+southeast,1.0,reference_cell_climatology (has seen the place),test,fire season,0.796886655220552,0.07241021373781009

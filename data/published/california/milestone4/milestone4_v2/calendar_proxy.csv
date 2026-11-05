@@ -1,0 +1,8 @@
+region,feature,spearman_with_day_of_water_year
+california,pr_wateryear_to_date,0.4810749608870984
+california,pr_wateryear_to_date_anom,0.16690676163434834
+california,pr_prev_wet_season,0.002886753562995014
+california,pr_prev_wet_season_anom,-0.003047096806067589
+california,gsi,-0.17010483510063434
+california,tmax_mean_30d,0.3558111918135317
+california,vpd_mean_30d,0.30834943537947634

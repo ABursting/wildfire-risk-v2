@@ -1,0 +1,2 @@
+region,val_season_log_skill_main,val_season_log_skill_gsi,rule1_skill_not_worse,warming_gap_main,warming_gap_gsi,rule2_gap_narrower,recommend_gsi
+southeast,0.11010366174844843,0.1117511294802781,True,0.2664052855989578,0.1813165967995003,True,True

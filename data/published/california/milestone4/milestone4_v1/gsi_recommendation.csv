@@ -1,0 +1,2 @@
+region,val_season_log_skill_main,val_season_log_skill_gsi,rule1_skill_not_worse,warming_gap_main,warming_gap_gsi,rule2_gap_narrower,recommend_gsi
+california,0.025188717579802677,0.02456607344814521,True,0.11380726985337408,0.12596289855094578,False,False

@@ -30,6 +30,16 @@ Notes:
 - A missing day restarts `dry_streak` rather than counting as dry.
 - The plan's "monthly wind p95" became a **trailing 30-day** p95, so the value stays daily and never uses future days.
 
+## Added in Milestone 4: green-up (`phenology.py`)
+| Feature | Meaning | Units |
+|---|---|---|
+| `tmin` | gridMET daily minimum temperature (`tmmn`, downloaded in Milestone 4) | °C |
+| `gsi` | Growing Season Index (Jolly et al. 2005): trailing 21-day mean of iTmin × iVPD × iPhoto | 0–1 |
+
+- **Where it's computed:** in `dataset.load_region(..., greenup=True)`, not stored in the feature file.
+- **Where it's used:** only by the `main_gsi` feature set; the primary model doesn't use it unless the owner adopts it (decision K).
+- **Day length:** astronomical, from latitude and date.
+
 ## VPD for climate models
 gridMET provides VPD directly. NEX-GDDP doesn't, so it's computed with FAO-56 (Allen et al. 1998, eq. 11–12):
 

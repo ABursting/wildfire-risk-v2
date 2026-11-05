@@ -9,6 +9,43 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-05: Milestone 5 split; Milestone 4 merged
+- **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
+  - **Why:** too large for one session.
+  - **Decided by:** the owner, on the agent's suggestion.
+- **Milestone 4 PR (#6):** merged by the agent with the owner's explicit approval.
+
+## 2026-11-05: Owner decisions K and L
+- **K:** the Southeast primary model gains the green-up index (GSI) in Milestone 5, because it narrows the temperature range (×1.05–1.31 → ×1.05–1.23). It is not a fix for the season trap. California is unchanged. Milestone 5 also bias-adjusts climate-model minimum temperature.
+- **L:** projections cover large-fire **starts** only. Fire size is reported as not explained by weather; a burned-area model is a stretch goal.
+- **Why:** Milestone 4 results (`docs/VALIDATION.md`).
+- **Decided by:** the owner, on the agent's recommendation.
+
+---
+
+## 2026-11-04: Milestone 4 validation and interpretation (PR, pending review)
+**What was done** (`docs/VALIDATION.md`):
+- **Spatial-block cross-validation:** whole 2° (and 1°) blocks are hidden from training.
+- **Grouped permutation importance, ALE and SHAP** for interpretation.
+- **Green-up input:** the Growing Season Index (GSI), which needed gridMET minimum temperature (4.77 GB transferred).
+- **Fire size:** the fire-size stage gets the weather of the days after discovery (owner decision H).
+- **California vs Southeast** comparison table.
+- **Reproduction:** the Milestone 3 primary model was refitted and reproduces exactly (test ROC CA 0.877 / 0.797, SE 0.908 / 0.893).
+
+**Learned (problems first):**
+- **Fire size is still unexplained:** weather after discovery doesn't explain California's rise in big fires. It predicts 11 % for 2020–24 vs 18 % observed, with no ranking gain. The weather fires met after starting barely changed between periods.
+- **GSI doesn't fix the Southeast season trap:** with temperature free, +2 °C at fixed dryness still lowers SE risk (×0.75). By the pre-stated rule it is still recommended for the SE, because it narrows the temperature range (×1.05–1.31 → ×1.05–1.23). It doesn't help California.
+- **The safeguards cost California skill on past data** (fire-season ROC 0.820 unconstrained vs 0.797), but the unconstrained model gets there with unphysical directions (longer dry streak → lower risk).
+- **Part of California's skill is place knowledge:** in unseen 2° blocks, fire-season ROC falls from 0.798 to 0.744, equal to a climatology that knows the place. Southeast: 0.893 → 0.853, still above that climatology (0.797).
+- **Rain works through two opposite channels in both regions:** a wetter last winter raises risk (fuel growth); a wetter year so far lowers it. The raw "rain since 1 October" total mostly tracked the calendar.
+
+**Process:**
+- **Experiment log:** `experiments.csv` is now append-only. A read-rewrite had silently changed earlier rows' float digits.
+
+**Decided by:** the agent, within `PLAN.md`. The GSI rule was written in `config/` before running. **For the owner:** decisions K (GSI for the SE) and L (fire size).
+
+---
+
 ## 2026-11-04: Second independent audit and Milestone 3 revisions (PR #4, pending review)
 **Process.**
 - The owner commissioned a second independent audit, scoped to decisions made since the first. Audit material now lives in `docs/audits/`: each report, the reviewer's scripts, and a findings tracker with the status of every finding.
