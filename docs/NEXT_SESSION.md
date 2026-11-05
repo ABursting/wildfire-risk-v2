@@ -2,12 +2,18 @@
 
 *Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-05.*
 
-## Prompt to paste into the next session
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. If the Milestone 4 PR (branch `milestone-4-validation`) is merged start **Milestone 5** (projections) on a new branch `milestone-5-projections`, following `PLAN.md`. Otherwise, ask me whether it's been reviewed. Do the "Setup on a new machine" steps if the data isn't on disk. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+## Prompts for the next two sessions
+Milestone 5 is split in two (owner, 2026-11-05). Paste **5a** first. Paste **5b** only after the 5a PR is merged.
+
+**Session 5a: projections**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main` before branching. If the Milestone 4 PR is merged, start **Milestone 5a** (projections) on a new branch `milestone-5a-projections`, following `PLAN.md` and owner decisions G, I, J, K and L. Do only 5a: the strain index is 5b, a separate session. Do the "Setup on a new machine" steps; this milestone needs the full data restore including the climate models. Report the size of the daily risk files before pushing them to Hugging Face. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+
+**Session 5b: strain index**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, the Milestone 5a write-up, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main` before branching. If the Milestone 5a PR is merged, start **Milestone 5b** (simultaneous-fire strain index) on a new branch `milestone-5b-strain-index`, following `PLAN.md`. Restore only what 5b needs (5a's daily risk files, fire records, boundaries, Preparedness Levels), not the climate-model weather. Otherwise, ask me whether 5a has been reviewed. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Where things stand
-- **Milestones 0–3:** merged into `main`.
-- **Milestone 4:** complete on branch `milestone-4-validation`; PR open for owner review. Results in `docs/VALIDATION.md` and `data/published/<region>/milestone4/` (`milestone4_v1` full run, `milestone4_v2` interpretation with rain anomalies). Cross-region table: `data/published/milestone4_comparison_v1.csv`.
+- **Milestones 0–4:** merged into `main` (Milestone 4 as PR #6, 2026-11-05).
+- **Milestone 4:** Results in `docs/VALIDATION.md` and `data/published/<region>/milestone4/` (`milestone4_v1` full run, `milestone4_v2` interpretation with rain anomalies). Cross-region table: `data/published/milestone4_comparison_v1.csv`.
 - **Headline findings:**
   - **Fire size:** weather after discovery doesn't explain California's big-fire rise (11 % predicted vs 18 % observed).
   - **Green-up (GSI):** narrows the SE temperature range (×1.05–1.31 → ×1.05–1.23) but doesn't fix the season trap.
@@ -18,10 +24,11 @@
   - **L:** Milestone 5 projects large-fire **starts** only; fire size is reported as unexplained by weather; burned area is a stretch goal.
 - **Model files:** `models/<region>/milestone4_v<N>.joblib` (gitignored). Recreate with `python scripts/milestone4.py --region california`, then `--region southeast`: about 11 min CA, about 27 min SE.
 
-## Next: Milestone 5 (from `PLAN.md`)
+## Next: Milestone 5a, then 5b (from `PLAN.md`)
 - **Decision K:** QDM must also adjust `tasmin`; compute GSI from adjusted Tmin and VPD; the SE primary model (and its temperature-constrained variant) use the `main_gsi` inputs.
 - **Decision L:** no fire-size projections; say so wherever results appear.
-- The rest is as listed in `PLAN.md`, Milestone 5.
+- The rest is as listed in `PLAN.md`, Milestones 5a and 5b.
+- **Disk:** 5a needs the full restore (~20.7 GB) plus room for daily risk files (a few GB). The owner's computer has 100+ GB, which is ample. A cloud container had ~28 GB free with the observed data restored, which is tight but workable if nothing global is kept [Likely].
 
 ## Setup on a new machine (e.g. the owner's computer)
 1. **Code:** clone the repo (or Pull in GitHub Desktop) and check out the branch. Then:
