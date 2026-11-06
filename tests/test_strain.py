@@ -180,14 +180,32 @@ def test_cell_thresholds_use_baseline_only_and_flags_are_strict():
     assert not flags.any()                                   # equal is not above; NaN is not extreme
 
 
-def test_units_at_extreme_uses_share_of_cells():
-    flags = np.array([[True, False, True, True, False],
-                      [True, True, False, False, False]])
-    units = ["A", "A", "B", "B", ""]
-    out = st.units_at_extreme(flags, units, 0.5)
-    assert out.columns.tolist() == ["A", "B"]
-    assert out.to_numpy().tolist() == [[True, True], [True, False]]
-    assert st.units_at_extreme(flags, units, 0.75).to_numpy().tolist() == [[False, True], [True, False]]
+def test_unit_load_thresholds_and_extremes():
+    risk = np.array([[0.1, 0.2, 0.05, np.nan],
+                     [0.3, 0.3, 0.00, 0.5]])
+    load = st.unit_expected_starts(risk, ["A", "A", "B", ""])
+    assert load.columns.tolist() == ["A", "B"]
+    assert np.allclose(load["A"], [0.3, 0.6]) and np.allclose(load["B"], [0.05, 0.0])
+    ext = st.unit_extreme(load, pd.Series({"A": 0.35, "B": 0.0}))
+    assert ext.to_numpy().tolist() == [[False, True], [True, False]]      # strictly above
+
+
+def test_weights_follow_fire_load_on_extreme_days():
+    times = pd.date_range("2000-01-01", periods=4)
+    load = pd.DataFrame({"forest": [1.0, 3.0, 0.5, 5.0], "desert": [0.01, 0.02, 0.01, 0.03]})
+    ext = pd.DataFrame({"forest": [False, True, False, True], "desert": [False, False, True, True]})
+    w = st.unit_weights(load, ext, times, (2000, 2000))
+    assert np.isclose(w.sum(), 1)
+    assert np.isclose(w["forest"] / w["desert"], 4.0 / 0.02)                # mean load on extreme days
+    idx = st.weighted_index(ext, w)
+    assert np.allclose(idx, [0, w["forest"], w["desert"], 1.0])
+
+
+def test_high_day_threshold_never_zero():
+    assert st.high_day_threshold(np.zeros(10), 0.95) == np.inf
+    x = np.r_[np.zeros(98), 0.2, 0.9]
+    assert st.high_day_threshold(x, 0.95) == 0.2                              # smallest positive
+    assert st.high_day_threshold(np.linspace(0, 1, 101), 0.95) == pytest.approx(0.95)
 
 
 def test_high_threshold_at_least_one():
@@ -210,32 +228,50 @@ def test_season_summary_span_core_and_runs():
     assert s["season_span_days"].dtype == float
 
 
-def test_strain_index_end_to_end_on_synthetic_risk(tmp_path):
-    """Two units of 4 cells. Unit A's cells share one weather signal; unit B's are independent.
-    In 2021 a heatwave lifts every cell for 20 days: both units should go extreme together, and
-    the high-simultaneity days should be those 20 days (plus rare baseline-like days)."""
+def _synthetic_run(tmp_path, desert_wave=False):
+    """A forest unit (high risk, 4 cells sharing one weather signal) and a desert unit (very low
+    risk, 4 cells, its own signal). Optional heatwaves in 2021: forest days 200-219, desert
+    days 100-119."""
     rng = np.random.default_rng(0)
     times = pd.date_range("1991-01-01", "2021-12-31", freq="D")
-    common = rng.normal(size=(len(times), 1))
-    a = common + 0.2 * rng.normal(size=(len(times), 4))
-    b = rng.normal(size=(len(times), 4))
-    logit = np.hstack([a, b]) - 3
-    wave = (times.year == 2021) & (times.dayofyear >= 200) & (times.dayofyear < 220)
-    logit[wave] += 6
+    f = rng.normal(size=(len(times), 1)) + 0.2 * rng.normal(size=(len(times), 4)) - 3
+    d = rng.normal(size=(len(times), 1)) + 0.2 * rng.normal(size=(len(times), 4)) - 7
+    logit = np.hstack([f, d])
+    doy = times.dayofyear
+    logit[(times.year == 2021) & (doy >= 200) & (doy < 220), :4] += 4
+    if desert_wave:
+        logit[(times.year == 2021) & (doy >= 100) & (doy < 120), 4:] += 4
     path = st.write_daily_risk(tmp_path / "r.nc", logit, times, np.arange(8.0), np.arange(8.0))
     ds = st.read_daily_risk(path)
-    si = {"extreme_percentile": 95, "unit_extreme_fraction": 0.5, "high_simultaneity_quantile": 0.95,
-          "season_core_fraction": [0.1, 0.9]}
-    res = st.strain_index(ds["risk"].values, ds["time"].values, ["A"] * 4 + ["B"] * 4, si, (1991, 2020))
-    assert res["units"].shape == (len(times), 2)
-    # unit A (correlated cells) is extreme on ~5 % of baseline days; B (independent) far less
+    si = {"extreme_percentile": 95, "high_simultaneity_quantile": 0.95, "season_core_fraction": [0.1, 0.9]}
+    return times, st.strain_index(ds["risk"].values, ds["time"].values, ["F"] * 4 + ["D"] * 4, si,
+                                  (1991, 2020), weight_periods={"late": (2021, 2021)})
+
+
+def test_strain_index_weights_forest_over_desert(tmp_path):
+    times, res = _synthetic_run(tmp_path, desert_wave=True)
+    w = res["weights"]
+    assert w["F"] > 0.9 and w["D"] < 0.1                     # desert extremes bring little fire
     share = res["unit_baseline_extreme_share"]
-    assert 0.03 < share["A"] < 0.07 and share["B"] < share["A"]
-    assert res["count"][wave].eq(2).all()
-    assert res["high_threshold_units"] >= 1
+    assert 0.04 < share["F"] < 0.06 and 0.04 < share["D"] < 0.06   # both extreme ~5 % of baseline days
+    doy = times.dayofyear
+    forest_wave = (times.year == 2021) & (doy >= 200) & (doy < 220)
+    desert_wave = (times.year == 2021) & (doy >= 100) & (doy < 120)
+    assert res["index"][forest_wave].min() > 0.9             # forest wave = almost all the threat
+    assert res["index"][desert_wave].median() < 0.1          # desert wave barely registers
+    assert res["extreme"].loc[desert_wave, "D"].all()       # ...though the desert is extreme
+    assert res["count"][desert_wave].ge(1).all()            # and the plain count sees it
     season = res["season"].set_index("year")
-    assert season.loc[2021, "high_days"] >= 20 and season.loc[2021, "longest_run_days"] >= 20
-    assert 0 < res["baseline_high_share"] < 0.2
+    assert season.loc[2021, "longest_run_days"] >= 20
+    assert 0 < res["baseline_high_share"] <= 0.1
+    assert np.isclose(res["alt_weights"]["late"].sum(), 1) and "late" in res["alt_index"]
+
+
+def test_strain_index_counts_overlap(tmp_path):
+    times, res = _synthetic_run(tmp_path, desert_wave=False)
+    wave = (times.year == 2021) & (times.dayofyear >= 200) & (times.dayofyear < 220)
+    assert res["extreme"].loc[wave, "F"].all()
+    assert res["count"].max() <= 2 and res["count_high_threshold"] >= 1
 
 
 def test_audit_table_lists_numeric_columns():

@@ -15,7 +15,7 @@
 2. **The fill can't be fully checked.** The masking test (section 2) shows the fill is unbiased when gaps depend on things we can see: size, year, cause, owner. If fires lack dates *because* they burned for unusually long (e.g. long-managed lightning fires), no test on this data can detect it. [Certain that this is untestable here]
 3. **Single years are uncertain even after filling.** [Certain, masking test] The overall totals are right to within ~2 %, but individual years can be off by 37 % (CA) to 115 % (SE, few-fire years). Validation must use the low/high scenarios, not just the central fill.
 4. **The Southeast will barely validate against the national Preparedness Level.** [Likely] Even *actual* Southeast large-fire activity hardly tracks it (rank correlation 0.09–0.19 across years, against 0.55–0.58 for California). The national PL is driven by the West. The regional fire-count test (6.2) is the meaningful one for the Southeast.
-5. **The "extreme unit" and "high-simultaneity day" rules are agent proposals** (`config/default.yaml`, `strain_index`). They need owner sign-off before 5b runs on projections (decision N below).
+5. **The first index design was flawed, and the owner caught it.** Counting each area's own top-5 % days equally made a desert's worst day count as much as a forest's. The index is now weighted by how much fire each area's extreme days bring (owner decision N, section 5).
 6. **The 5a file format comes from the 5b brief, not from 5a.** `docs/NEXT_SESSION.md` on `main` doesn't document it. The reader enforces that layout and fails loudly if 5a's files differ. [Certain that it's unverified against real 5a output]
 7. **The Southern Area's daily data are reported mostly by states.** In the Southeast, missing dates fall from 63 % (1992–2002) to 11 % (2003–2013) [Certain], which looks like a reporting change. Treat Southeast trends in simultaneous fires before 2003 with care.
 
@@ -26,7 +26,7 @@ The strain index asks: *on how many firefighting areas is the fire weather extre
 2. **Fire durations:** many large fires lack a containment date, so we can't tell how long they were active. We filled the gaps by borrowing real durations from similar fires, many times over, to show the uncertainty.
 3. **Observed simultaneous large fires:** for every day 1992–2024, how many fires ≥ 1,000 acres were burning at once, per region, per GACC and per Predictive Service Area.
 4. **Firefighting units:** every grid cell now belongs to a Predictive Service Area (PSA), the smaller units inside GACCs that fire managers forecast for.
-5. **Index code:** finished and tested on made-up data, ready to run once 5a's daily risk files exist.
+5. **Index code:** finished and tested on made-up data, ready to run once 5a's daily risk files exist. It reports the share of the region's fire threat that is under extreme conditions each day.
 6. **Validation plan:** written now, before any projected risk is seen, so it can't be bent to fit the results.
 
 ---
@@ -124,7 +124,10 @@ Copying real durations keeps the data's long tail; the model only decides who co
 - **California:** the choice changes the *level* (±25 %) and moves 2017 into the top five, but barely changes the year-to-year pattern.
 - **Southeast:** the choice also reorders the early years (1998–2002), where most dates are missing.
 
-### Options for the owner (decision M)
+### Owner decision M (2026-11-06): option B
+**Plan:** recover real containment dates from other fire records first, then fill only the remainder with the method above. The work starts with a feasibility check: which sources, what they cover, how they link to FPA-FOD, and what they cost in downloads.
+
+### Options that were considered
 | Option | What | Pros | Cons |
 |---|---|---|---|
 | **A (recommended)** | Use `central` as the primary series; report every validation statistic also under `low` and `high`, and call a result robust only if it holds in all three | Unbiased in the masking test; uncertainty is explicit; no new data | Can't detect gaps caused by long durations themselves |
@@ -172,32 +175,44 @@ Figure: `figures/strain_prep_containment_v1.png`.
 - **Files:** `cells_psa.csv` (lat, lon, in_region, gacc, psa, psa_name, psa_gacc, psa_share) and `psa_units.csv`. The committed `cells.csv` is untouched.
 - **Caveat** [Likely]: PSAs differ a lot in size (5 to 132 cells). The index uses a *share* of each unit's cells (section 5), so big units don't look extreme more often, but small units (≤ 7 cells) are noisier.
 
-## 5. The strain index (code ready; synthetic tests only)
+## 5. The strain index (owner decision N; code ready; synthetic tests only)
+**The design is the owner's (2026-11-06).** It replaces the agent's first proposal (a unit is extreme when ≥ 50 % of its cells are above their own 95th percentile, and every unit counts the same).
+
+**What was wrong with the first proposal** (raised by the owner): "extreme for that place" isn't "dangerous". A desert's worst day brings far less fire than a forest's worst day, yet each counted as one. In California, the five desert PSAs hold 24 % of the grid cells (163 of 671) but 1.5 % of large-fire activity (574 of 37,122 fire-days, central fill). The Eastern Deserts PSA had ~3 fire-days in 33 years; Northwestern Mountains had ~9,500. [Certain]
+
 **What the code does** (`strain.strain_index`, for one run: one climate model × scenario, or observed weather):
 1. **Read** a daily risk file (`read_daily_risk`): `risk_logit`, int16, CF `scale_factor` 0.0005, fill −32768, dims (time, cell), per-cell `lat`/`lon`; risk = 1 / (1 + e^−logit), raw scores (decision G).
-2. **Per cell:** the 95th percentile of its own risk over the baseline years (1991–2020) of *that same run*. A day is extreme for that cell when risk is strictly above it.
-3. **Per unit (PSA or GACC):** extreme on a day when **≥ 50 %** of its cells are extreme *(proposal)*.
-4. **Daily count** of units at extreme risk.
-5. **High-simultaneity day:** the count reaches the **95th percentile** of that run's own baseline daily counts (at least 1 unit) *(proposal)*. The realised baseline share is reported, because whole-number counts make it inexact.
-6. **Per year:** number of high days; first and last day; season span; **core season length** (10 %–90 % of the year's high days, so one stray day doesn't stretch it); longest run of consecutive high days. All lengths are float days.
+2. **Fire load per unit (PSA or GACC):** each day, the sum of the unit's cell risks, i.e. the expected number of large-fire starts there (`unit_expected_starts`).
+3. **Extreme day per unit:** the load is strictly above the unit's own 95th percentile over the baseline years (1991–2020) of *that same run*. Each climate model is compared with itself, so its own bias cancels out.
+4. **Weight per unit:** the unit's mean load on its own extreme baseline days, scaled so the weights sum to 1 (`unit_weights`). A forest's extreme day therefore counts far more than a desert's.
+   - The weights come from the **model**, not from the fire record. Using the fire record would be circular, because the index is validated against those same fires.
+   - They're computed per run, which keeps the bias protection. A shared scale error in the raw scores cancels, because only ratios between units matter.
+5. **Headline index:** the daily **weighted share of the region's fire threat under extreme conditions**, from 0 to 1 (`weighted_index`).
+6. **High-simultaneity day:** the index reaches the 95th percentile of the run's own baseline values, and never on a day with no extreme unit. The realised baseline share is reported, because the index takes few distinct values.
+7. **Per year:** number of high days; first and last day; season span; **core season length** (10 %–90 % of the year's high days, so one stray day doesn't stretch it); longest run of consecutive high days. All lengths are float days.
+8. **Also reported:**
+   - **Plain count** of extreme units, with its own high days and season. It shows *how many places at once*, which the weighted index hides when a few units dominate. In California, three mountain PSAs (Northwestern Mtn, Southern Sierra, Central Sierra) hold about half of observed large-fire activity.
+   - **Re-weighted index:** the index with weights re-estimated from each future period (`weight_periods`), in case the geography of fire shifts. Fixed baseline weights would miss, say, more fire in higher-elevation forest or in invasive-grass desert.
 
-**Tests** (`tests/test_strain.py`, 19 tests, synthetic data):
+**Deserts:** kept, at no cost. The weights make their extreme days count for very little; dropping them would make "share of the region's threat" incomplete. No desert-specific analysis.
+
+**Tests** (`tests/test_strain.py`, 22 tests, synthetic data):
 - file round trip: int16, scale factor, fill → NaN;
 - wrong layout rejected;
-- baseline-only thresholds; "equal" isn't "above";
-- the share-of-cells rule;
+- unit load and strict "above" rule;
+- weights equal the mean load on extreme days;
+- the threshold is never zero;
 - season span and core vs a stray day;
-- end-to-end check: a synthetic 20-day heatwave over two units comes out as 20 consecutive high-simultaneity days, and a unit of correlated cells is extreme on ~5 % of baseline days while a unit of independent cells is extreme far less often.
+- end-to-end: a synthetic forest unit and desert unit are each extreme on ~5 % of baseline days, but the forest gets > 90 % of the weight. A forest heatwave drives the index above 0.9; a desert heatwave makes the desert extreme yet barely moves the index, while the plain count still sees it.
 
-### Proposals for the owner (decision N)
-| Choice | Proposal | Alternatives | Why |
+### Other settings (agent, within the plan)
+| Choice | Setting | Alternatives | Why |
 |---|---|---|---|
-| When is a unit "at extreme risk"? | ≥ 50 % of its cells above their own 95th percentile (sensitivity 25 % / 75 %) | Any one cell; the unit's average risk above its own 95th percentile | "Any cell" makes big units extreme far more often. Unit-average is reasonable but blurs local extremes |
-| When is a day "high simultaneity"? | Count ≥ the run's own baseline 95th percentile | A fixed share of units (e.g. ≥ 25 % of PSAs) | Baseline-relative matches "extreme against each model's own baseline" and works for regions with 26 vs 44 PSAs |
+| When is a day "high simultaneity"? | Index ≥ the run's own baseline 95th percentile | A fixed share of the region's threat (e.g. ≥ 50 %) | Consistent with "extreme against each model's own baseline" |
 | Season length | 10 %–90 % core span (plus full span and longest run reported) | First-to-last only | Robust to one stray day |
 | Calendar | Calendar years | Fire years (e.g. Oct–Sep) | Both regions' seasons fall within a calendar year (CA Jun–Nov; SE Feb–Apr and Oct–Nov) |
 
-**One consequence to know:** because thresholds are relative to each run's own baseline, the baseline share of high days is about 5 % in *every* run by construction. What differs between runs, and what the future change measures, is the departure from that 5 %. Baseline differences show up in *how many units* it takes to reach the threshold, and in the season timing and run lengths (test 6.3).
+**One consequence to know:** because thresholds are relative to each run's own baseline, the baseline share of high days is about 5 % in *every* run by construction. What differs between runs, and what the future change measures, is the departure from that 5 %. Baseline differences show up in the weights, in how spatially coherent extremes are, and in season timing and run lengths (test 6.3).
 
 ## 6. Validation design (written 2026-11-06, before any projected or hindcast risk was seen)
 **Two kinds of risk series will exist:**
@@ -205,7 +220,7 @@ Figure: `figures/strain_prep_containment_v1.png`.
 - **P, climate-model runs:** NEX-GDDP historical 1992–2014. Their days are simulated weather, not real days, so they can only be compared with H **as distributions**.
 
 **Shared settings:**
-- Index = daily count of extreme **PSAs**, as a **trailing 7-day mean**, because PL and active fires build up over days.
+- Index = the daily **weighted share of fire threat under extreme conditions** across **PSAs** (section 5), as a **trailing 7-day mean**, because PL and active fires build up over days. *(Amended 2026-11-06 from "count of extreme PSAs" after owner decision N, still before any risk series was seen.)* The plain count is tested the same way as a secondary.
   - Same-day and 14-day versions are reported as sensitivities, never used to declare success.
 - Baseline for H = 1992–2020.
 - Intervals = 90 % **year-block bootstrap** (resample whole years, 2,000 times), because days within a year aren't independent.
@@ -233,7 +248,7 @@ Figure: `figures/strain_prep_containment_v1.png`.
 
 ### 6.3 Climate-model realism (P vs H, 1992–2014, per model)
 Same-years comparison of:
-- **(a)** the number of units needed for a high day (the threshold itself; this measures how spatially coherent extremes are);
+- **(a)** the unit weights (does the model put the fire threat in the same places as the hindcast?) and the index value needed for a high day;
 - **(b)** the distribution of the daily count of extreme units (share of days with ≥ 25 % and ≥ 50 % of PSAs extreme);
 - **(c)** the month-of-year distribution of high days;
 - **(d)** mean core season length and longest run.

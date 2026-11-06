@@ -175,3 +175,18 @@ The options considered for K and L:
 | 2026-11-06 | Validation design fixed before any risk was seen: day-by-day tests only on the observed-weather hindcast; primary fire test on 2015–2024 (out of sample); every result repeated under low/high fills | Agent; owner to approve | Avoids choosing tests after seeing results; climate-model days don't match real days |
 | 2026-11-06 | The 5a daily risk file layout is taken from the 5b brief, because `docs/NEXT_SESSION.md` on main doesn't document it; the reader fails loudly on any other layout | Agent | 5a isn't merged; the reader must be checked against real 5a files in 5b proper |
 
+## v2 decision log: owner decisions on the strain index (2026-11-06)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | **N.** Index = per-unit extremes (expected large-fire starts above the unit's own baseline 95th percentile), **weighted** by the fire load of each unit's extreme days. Headline: the weighted share of the region's fire threat under extreme conditions. Agent additions: model-based weights (not the fire record); plain count as a secondary; future-period weights as a sensitivity; deserts kept at low weight | **Owner** (overruled the agent's equal-weight proposal; designed the replacement) | A desert's extreme day isn't a forest's: CA's desert PSAs hold 24 % of cells but 1.5 % of large-fire activity. Relative thresholds keep each climate model's bias in check |
+| 2026-11-06 | **M.** Recover real containment dates from other fire records before filling; fill only the remainder (PMM with low/high scenarios) | **Owner** (chose option B over the agent's recommended A) | Real records beat statistical proxies where they exist |
+| 2026-11-06 | Start a private decision story log outside the public repository; future sessions propose entries, and the owner approves each one | Owner | For interviews and professional storytelling; must stay private when the repo is published |
+
+The options considered for N:
+
+| Option | Raised by | Strength | Weakness |
+| --- | --- | --- | --- |
+| Equal-weight count of units with ≥ 50 % of cells above their own 95th percentile | Agent (first proposal) | Cancels climate-model bias; size-neutral | Counts a desert's worst day the same as a forest's |
+| Absolute expected fire load with one fixed threshold | Agent (after the owner's critique) | Reflects real fire demand | Gives up bias cancellation; needs well-calibrated absolute risk |
+| **Relative extremes, weighted by fire load (chosen)** | **Owner** | Keeps bias cancellation and reflects where fire comes from | Weights frozen at baseline (sensitivity added); a few units dominate (plain count kept) |
+

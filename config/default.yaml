@@ -154,13 +154,16 @@ strain_index:
   # Owner decision D (2026-11-03): count firefighting units. psa = NIFC Predictive Service Areas.
   # cells and ecoregions are kept as diagnostics only.
   count_units: [psa, gacc, cells, ecoregions]
-  # --- Agent proposals (2026-11-06), for the owner to confirm before 5b runs on projections ---
-  # A unit is "at extreme risk" on a day when at least this share of its cells is above their
-  # own 95th percentile (so big units don't look extreme just for having more cells).
-  unit_extreme_fraction: 0.5
-  unit_extreme_fraction_sensitivity: [0.25, 0.75]
-  # A day is "high simultaneity" when the count of extreme units reaches this quantile of the
-  # same run's baseline daily counts (at least 1 unit).
+  # --- Owner decision N (2026-11-06; replaces the agent's share-of-cells proposal) ---
+  # Each unit's daily expected large-fire starts (sum of its cells' raw risk). A unit is extreme
+  # above its own baseline percentile (extreme_percentile) in the same run. Units are weighted by
+  # the expected starts their extreme days bring (from the model, not the fire record). Headline
+  # = weighted share of the region's fire threat under extreme conditions; also report the plain
+  # count of extreme units and the index with weights re-estimated from each future period.
+  index: weighted_unit_extremes
+  weight_source: model_expected_starts_on_extreme_days
+  # A day is "high simultaneity" when the index reaches this quantile of the same run's
+  # baseline values (never on a day with no extreme unit).
   high_simultaneity_quantile: 0.95
   # Season length = days between 10 % and 90 % of the year's cumulative high days.
   season_core_fraction: [0.1, 0.9]

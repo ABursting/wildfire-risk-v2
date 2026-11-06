@@ -13,9 +13,11 @@ What is here, in plain English
    were active at once (discovery to containment), per region, GACC and Predictive Service Area.
 4. **Firefighting units.** Each 0.25 deg cell gets the NIFC Predictive Service Area (PSA) that
    covers most of it, the same way Milestone 2 assigned GACCs.
-5. **Strain index.** From a (days x cells) daily risk array: flag cells above their own baseline
-   95th percentile, count the units at extreme risk each day, and summarise how often
-   high-simultaneity days happen and how long that season lasts. Tested on synthetic data only.
+5. **Strain index** (owner decision N). From a (days x cells) daily risk array: each unit's
+   expected large-fire starts; a unit is extreme above its own baseline 95th percentile; each
+   unit is weighted by how much fire its extreme days bring; the headline is the weighted share
+   of the region's fire threat under extreme conditions, with high-simultaneity days and season
+   length. Tested on synthetic data only.
 
 Limit, stated wherever the index appears: it measures **fire-weather overlap**, not actual
 fires or firefighting resources.
@@ -525,23 +527,70 @@ def extreme_flags(risk: np.ndarray, thresholds: np.ndarray) -> np.ndarray:
         return risk > thresholds[None, :]
 
 
-def units_at_extreme(flags: np.ndarray, unit_of_cell, min_fraction: float) -> pd.DataFrame:
-    """(days x units) True where at least ``min_fraction`` of a unit's cells are extreme.
+def baseline_mask(times, years: tuple[int, int]) -> np.ndarray:
+    times = pd.DatetimeIndex(times)
+    mask = (times.year >= years[0]) & (times.year <= years[1])
+    if not mask.any():
+        raise ValueError(f"no days in {years}")
+    return mask
 
-    Requiring a share of the unit, rather than any one cell, stops large units from looking
-    extreme more often just because they have more cells. Cells with no unit ('' or NaN) are
-    ignored.
+
+def unit_expected_starts(risk: np.ndarray, unit_of_cell) -> pd.DataFrame:
+    """(days x units) sum of the unit's cell risks: the expected number of large-fire starts in
+    the unit that day. Cells with no unit ('' or NaN) and NaN days are ignored.
+
+    Risk is the model's raw score (owner decision G), so this is an approximate count. The
+    index only compares units *within one run*, so a common scale error cancels out.
     """
     units = pd.Series(unit_of_cell).fillna("").astype(str).to_numpy()
     names = sorted(set(units) - {""})
-    share = np.column_stack([flags[:, units == u].mean(axis=1) for u in names])
-    return pd.DataFrame(share >= min_fraction - 1e-12, columns=names)
+    risk = np.asarray(risk, float)
+    return pd.DataFrame(np.column_stack([np.nansum(risk[:, units == u], axis=1) for u in names]),
+                        columns=names)
+
+
+def unit_thresholds(load: pd.DataFrame, times, baseline_years: tuple[int, int], percentile: float) -> pd.Series:
+    """Each unit's own ``percentile`` of its daily expected starts over the baseline years."""
+    return load[baseline_mask(times, baseline_years)].quantile(percentile / 100)
+
+
+def unit_extreme(load: pd.DataFrame, thresholds: pd.Series) -> pd.DataFrame:
+    """True where a unit's expected starts are strictly above its own threshold."""
+    return load.gt(thresholds, axis=1)
+
+
+def unit_weights(load: pd.DataFrame, extreme: pd.DataFrame, times, years: tuple[int, int]) -> pd.Series:
+    """How much fire threat an extreme day in each unit brings: the unit's mean expected starts
+    on its own extreme days in ``years``, scaled so the weights sum to 1 (owner decision N).
+
+    Taken from the model, not from the fire record, so the index isn't built from the same
+    fires it is validated against. A unit with no extreme day in ``years`` gets weight 0.
+    """
+    sel = baseline_mask(times, years)
+    w = load[sel].where(extreme[sel]).mean().fillna(0.0)
+    if w.sum() <= 0:
+        raise ValueError("no extreme days in any unit; can't weight")
+    return w / w.sum()
+
+
+def weighted_index(extreme: pd.DataFrame, weights: pd.Series) -> pd.Series:
+    """Daily share (0-1) of the region's fire threat that is under extreme conditions: the sum
+    of the weights of the units that are extreme that day."""
+    return extreme[weights.index].astype(float).mul(weights, axis=1).sum(axis=1)
+
+
+def high_day_threshold(index_baseline: np.ndarray, quantile: float) -> float:
+    """A day is "high simultaneity" when the weighted index reaches this value: the baseline
+    ``quantile`` of the index, and never 0 (a day with no extreme unit is never high). The
+    index takes few distinct values, so report the realised baseline share of high days."""
+    x = np.asarray(index_baseline, float)
+    q = float(np.quantile(x, quantile))
+    return q if q > 0 else float(x[x > 0].min()) if (x > 0).any() else np.inf
 
 
 def high_simultaneity_threshold(counts_baseline: np.ndarray, quantile: float) -> int:
-    """Smallest number of units that makes a day "high simultaneity": the baseline ``quantile``
-    of the daily count of extreme units, and at least 1. Because counts are whole numbers the
-    realised baseline share of high days can differ from 1 - quantile; report it."""
+    """For the plain count of extreme units (secondary): the baseline ``quantile`` of the daily
+    count, and at least 1 unit."""
     return max(1, int(np.ceil(np.quantile(np.asarray(counts_baseline), quantile))))
 
 
@@ -577,27 +626,50 @@ def season_summary(dates: pd.DatetimeIndex, high: np.ndarray, core: tuple[float,
     return pd.DataFrame(rows)
 
 
-def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years: tuple[int, int]) -> dict:
+def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years: tuple[int, int],
+                 weight_periods: dict[str, tuple[int, int]] | None = None) -> dict:
     """The whole index for one model run (one climate model x scenario, or observed weather).
 
-    Returns the per-cell thresholds, the (days x units) extreme table, the daily count of units
-    at extreme risk, the high-simultaneity threshold and its realised baseline share, and the
-    per-year season summary. "Extreme" is always relative to *this run's own* baseline.
+    Owner decision N (2026-11-06):
+    1. Each unit's daily expected large-fire starts (sum of its cells' risk).
+    2. A unit is extreme on a day when that is above the unit's own baseline 95th percentile,
+       in *this run* (so a climate model's own bias cancels out).
+    3. Each unit is weighted by the expected starts its extreme days bring (``unit_weights``),
+       so a forest's extreme day counts far more than a desert's.
+    4. Headline: the weighted share of the region's fire threat under extreme conditions
+       (0-1); a day is high simultaneity when it reaches the baseline 95th percentile.
+    5. Also reported: the plain count of extreme units (spread across many places), and the
+       index with weights re-estimated from other periods (``weight_periods``), in case the
+       geography of fire shifts.
     """
     times = pd.DatetimeIndex(times)
-    thr = cell_thresholds(risk, times, baseline_years, si["extreme_percentile"])
-    flags = extreme_flags(risk, thr)
-    units = units_at_extreme(flags, unit_of_cell, si["unit_extreme_fraction"])
-    counts = units.sum(axis=1).to_numpy()
-    base = (times.year >= baseline_years[0]) & (times.year <= baseline_years[1])
+    base = baseline_mask(times, baseline_years)
+    load = unit_expected_starts(risk, unit_of_cell)
+    thr = unit_thresholds(load, times, baseline_years, si["extreme_percentile"])
+    extreme = unit_extreme(load, thr)
+    weights = unit_weights(load, extreme, times, baseline_years)
+    index = weighted_index(extreme, weights)
+    h = high_day_threshold(index.to_numpy()[base], si["high_simultaneity_quantile"])
+    high = index.to_numpy() >= h
+    counts = extreme.sum(axis=1).to_numpy()
     k = high_simultaneity_threshold(counts[base], si["high_simultaneity_quantile"])
-    high = counts >= k
-    return {
-        "thresholds": thr, "units": units, "count": pd.Series(counts, index=times, name="units_extreme"),
-        "high_threshold_units": k, "baseline_high_share": float(high[base].mean()),
-        "unit_baseline_extreme_share": units[base].mean(axis=0),
-        "season": season_summary(times, high, tuple(si["season_core_fraction"])),
+    core = tuple(si["season_core_fraction"])
+    out = {
+        "unit_load": load, "unit_thresholds": thr, "extreme": extreme, "weights": weights,
+        "index": pd.Series(index.to_numpy(), index=times, name="weighted_extreme_share"),
+        "high_threshold": h, "baseline_high_share": float(high[base].mean()),
+        "season": season_summary(times, high, core),
+        "count": pd.Series(counts, index=times, name="units_extreme"),
+        "count_high_threshold": k, "count_baseline_high_share": float((counts >= k)[base].mean()),
+        "count_season": season_summary(times, counts >= k, core),
+        "unit_baseline_extreme_share": extreme[base].mean(axis=0),
+        "alt_weights": {}, "alt_index": {},
     }
+    for name, years in (weight_periods or {}).items():
+        w = unit_weights(load, extreme, times, tuple(years))
+        out["alt_weights"][name] = w
+        out["alt_index"][name] = pd.Series(weighted_index(extreme, w).to_numpy(), index=times)
+    return out
 
 
 # ======================================================================================

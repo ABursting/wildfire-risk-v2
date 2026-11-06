@@ -9,6 +9,17 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-06: Owner decisions M and N (strain index)
+- **N (index design):** the owner rejected the agent's equal-weight design, because a desert's worst day isn't as dangerous as a forest's. The owner then proposed the replacement:
+  - a unit is extreme when its expected large-fire starts are above its own baseline 95th percentile;
+  - each unit is weighted by how much fire its extreme days bring;
+  - the headline is the weighted share of the region's fire threat under extreme conditions.
+  - The agent added: weights taken from the model (not the fire record, to avoid circularity); the plain count of extreme units kept as a secondary measure; weights re-estimated from future periods as a sensitivity check. Deserts are kept at low weight.
+  - The validation design was amended to match, before any risk series was seen.
+- **M (missing containment dates):** option B. First recover real containment dates from other fire records (e.g. ICS-209-PLUS incident reports, NIFC's WFIGS incident records); fill only what remains, using predictive mean matching with low/high scenarios.
+- **Decided by:** the owner (N proposed by the owner; M chosen over the agent's recommended option A).
+- **Process:** a private decision "story log" is started, kept outside this repository (`CLAUDE.md`, "Decision story log").
+
 ## 2026-11-06: Milestone 5b preparation (PR "Milestone 5b prep", pending review)
 **What was done** (`docs/STRAIN_INDEX.md`), without any projected risk (5a is still running):
 - **Daily national Preparedness Level 1992–2024:** audited. No gaps; matches the NICC report's yearly table exactly for 1992–2014 and 2024, within 4 days otherwise. The change-date rebuild reproduces the spreadsheet on 99–100 % of overlap days.
@@ -23,7 +34,7 @@ How this differs from the other docs:
 - **The fill is unbiased in the masking test, but can't be checked** against gaps caused by long durations themselves.
 - **Southeast large-fire activity barely tracks the national PL** (rank correlation ≈ 0.16 vs 0.58 for CA), so the national-PL test is secondary for the SE.
 
-**Decided by:** the agent, within `PLAN.md`. **For the owner:** M (how to handle missing containment dates) and N (the extreme-unit and high-simultaneity rules), plus approval of the validation design.
+**Decided by:** the agent, within `PLAN.md`. **For the owner:** M (how to handle missing containment dates) and N (the extreme-unit and high-simultaneity rules), plus approval of the validation design. *(M and N decided the same day; see the entry above.)*
 
 ## 2026-11-05: Milestone 5 split; Milestone 4 merged
 - **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
