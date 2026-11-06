@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-06: Containment dates recovered from incident records (decision M = B)
+- **What:** undated fires ≥ 1,000 acres were linked, by IDs FPA-FOD publishes, to ICS-209-PLUS incident reports (1999–2020) and NIFC WFIGS incident records. Real records now back 38 % (CA) and 34 % (SE) of undated fires, including 83 % of CA 2008, 50 % of 2017 and 60 % of 2020.
+- **Method:** the report's first "100 % contained" date feeds a *report-anchored* fill rather than being used raw. Raw report dates come weeks early for long federal fires and would undercount CA fire-days by 28 %. Cross-validated, the anchored fill halves the per-fire error and keeps totals unbiased.
+- **Learned:**
+  - WFIGS is the same source as FPA-FOD's recent dates, so it adds almost nothing.
+  - Nothing covers 1992–1998, and ICS-209-PLUS isn't yet published for 2021–2024.
+  - Totals barely changed (CA +0.3 %, SE +4.5 %), so the earlier fill was right on average; timing per fire and the uncertainty band improved.
+- **Outputs:** `strain_prep_v2` (v1 kept). Data transferred this milestone: 0.59 GB (budget 20 GB).
+- **Decided by:** the owner (option B); method details by the agent, tested before use.
+
 ## 2026-11-06: Owner decisions M and N (strain index)
 - **N (index design):** the owner rejected the agent's equal-weight design, because a desert's worst day isn't as dangerous as a forest's. The owner then proposed the replacement:
   - a unit is extreme when its expected large-fire starts are above its own baseline 95th percentile;

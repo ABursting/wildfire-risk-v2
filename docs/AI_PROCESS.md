@@ -190,3 +190,18 @@ The options considered for N:
 | Absolute expected fire load with one fixed threshold | Agent (after the owner's critique) | Reflects real fire demand | Gives up bias cancellation; needs well-calibrated absolute risk |
 | **Relative extremes, weighted by fire load (chosen)** | **Owner** | Keeps bias cancellation and reflects where fire comes from | Weights frozen at baseline (sensitivity added); a few units dominate (plain count kept) |
 
+## Agent-side notes: containment-date recovery (2026-11-06)
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-06 | ICS-209-PLUS mixes two date formats in one column. pandas guessed one and silently blanked ~95 % of dates, which first made the reports look nearly useless (50 of 771 fires dated) | Agent, from an implausibly low match count | Explicit mixed-format parsing (`containment.parse_dates`), plus a test |
+| 2026-11-06 | WFIGS looked like an independent second source, but its containment dates equal FPA-FOD's on 99–100 % of fires: it is where FPA-FOD's recent dates come from | Agent, from the exact agreement | Used only for the 5 fires it dates; reported as not independent |
+| 2026-11-06 | Raw ICS-209 "100 % contained" dates would have undercounted CA fire-days by 28 %: for long federal fires, FPA-FOD's date falls weeks after the last report | Agent, comparing totals as well as per-fire agreement | Report-anchored fill (copies FPA-FOD durations of fires with both dates), chosen by 5-fold cross-validation |
+| 2026-11-06 | WFIGS stores times in UTC, so evening containments would land on the next day | Agent, before comparing dates | Converted to local dates by state time zone, plus a test |
+
+## v2 decision log: containment-date recovery (agent decisions within decision M)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | Link only by published IDs (`ICS_209_PLUS_INCIDENT_JOIN_ID`; InFORM's national fire ID); no name, date or location matching | Agent | Exact links can't create false matches |
+| 2026-11-06 | Order of evidence: WFIGS date as is > report-anchored fill > plain fill; every fire labelled `cont_source` | Agent | Cross-validation: the anchored fill halves per-fire error and stays unbiased; raw report dates are biased for long fires |
+| 2026-11-06 | Keep 10 donors (3/5/10 gave the same accuracy) | Agent | Avoids tuning on noise |
+

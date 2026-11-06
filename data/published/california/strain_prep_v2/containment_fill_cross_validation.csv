@@ -1,0 +1,4 @@
+method,fires,pct_within_1d,pct_within_3d,pct_within_7d,median_abs_err_days,fire_days_ratio
+raw_report,660,47.879,62.121,73.333,2.0,0.717
+plain_fill,660,16.061,35.455,57.273,6.0,1.157
+report_anchored_fill,660,27.121,51.364,67.424,3.0,1.001

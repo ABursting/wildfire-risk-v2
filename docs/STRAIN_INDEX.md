@@ -1,6 +1,6 @@
 # Simultaneous-fire strain index: Milestone 5b preparation
 
-*Branch `milestone-5b-prep`, 2026-11-06. Code: `src/wildfire/strain.py`, `scripts/strain_prep.py`, `tests/test_strain.py`. Outputs: `data/published/national/strain_prep_v1/`, `data/published/<region>/strain_prep_v1/`, `figures/strain_prep_containment_v1.png`.*
+*Branch `milestone-5b-prep`, 2026-11-06. Code: `src/wildfire/strain.py`, `scripts/strain_prep.py`, `tests/test_strain.py`. Outputs: `data/published/national/strain_prep_v1/`, `data/published/<region>/strain_prep_v2/` (v1 = before date recovery), `figures/strain_prep_containment_v2.png`.*
 
 **What this session did NOT do:** compute the index on any projected or hindcast risk. Milestone 5a's daily risk files don't exist yet, and the owner hasn't chosen between QDM and MBCn. No 5a file was read or changed. The validation design in section 6 was written before any risk series was seen.
 
@@ -12,7 +12,7 @@
    - California 2020 is 55 % missing, 2017 is 44 %. Southeast 1998–2002 is 67–78 % missing.
    - Records with no listed owner are 61 % (CA) and 75 % (SE) missing.
    - **Consequence:** dropping these fires undercounts fire-days by about a quarter overall. In California 2017 and 2020 it undercounts them by about **half** (2017: 1,248 vs 2,399 filled; 2020: 2,392 vs 4,157).
-2. **The fill can't be fully checked.** The masking test (section 2) shows the fill is unbiased when gaps depend on things we can see: size, year, cause, owner. If fires lack dates *because* they burned for unusually long (e.g. long-managed lightning fires), no test on this data can detect it. [Certain that this is untestable here]
+2. **Two-thirds of the gaps still need filling.** Real dates were recovered from incident reports for 38 % (CA) and 34 % (SE) of undated fires (section 2b). Nothing exists for 1992–1998 or, yet, for 2021–2024. For the rest, the statistical fill is unbiased when gaps depend on things we can see, but if fires lack dates *because* they burned unusually long, no test on this data can detect it. [Certain that this is untestable here]
 3. **Single years are uncertain even after filling.** [Certain, masking test] The overall totals are right to within ~2 %, but individual years can be off by 37 % (CA) to 115 % (SE, few-fire years). Validation must use the low/high scenarios, not just the central fill.
 4. **The Southeast will barely validate against the national Preparedness Level.** [Likely] Even *actual* Southeast large-fire activity hardly tracks it (rank correlation 0.09–0.19 across years, against 0.55–0.58 for California). The national PL is driven by the West. The regional fire-count test (6.2) is the meaningful one for the Southeast.
 5. **The first index design was flawed, and the owner caught it.** Counting each area's own top-5 % days equally made a desert's worst day count as much as a forest's. The index is now weighted by how much fire each area's extreme days bring (owner decision N, section 5).
@@ -124,8 +124,8 @@ Copying real durations keeps the data's long tail; the model only decides who co
 - **California:** the choice changes the *level* (±25 %) and moves 2017 into the top five, but barely changes the year-to-year pattern.
 - **Southeast:** the choice also reorders the early years (1998–2002), where most dates are missing.
 
-### Owner decision M (2026-11-06): option B
-**Plan:** recover real containment dates from other fire records first, then fill only the remainder with the method above. The work starts with a feasibility check: which sources, what they cover, how they link to FPA-FOD, and what they cost in downloads.
+### Owner decision M (2026-11-06): option B, done (section 2b)
+Real containment dates are now recovered from other fire records first, and only the remainder is filled with the method above.
 
 ### Options that were considered
 | Option | What | Pros | Cons |
@@ -134,25 +134,91 @@ Copying real durations keeps the data's long tail; the model only decides who co
 | B | A, plus first recover real dates by linking to ICS-209-PLUS (St. Denis et al. 2023; incident reports 1999–2020) and NIFC's WFIGS incident records (2020 on) | Real dates for many of the worst years (2017, 2020) [Guessing at the recovery rate] | More downloads (< 1 GB [Guessing]); fuzzy name/date/location matching; new failure modes. Needs a check of these sources first |
 | C | Drop fires without dates | Simple | Undercounts by ~25 % overall and ~50 % in CA 2017 and 2020; biased toward federal fires |
 
+## 2b. Recovering real containment dates from other records (decision M = B)
+*Code: `src/wildfire/containment.py`; tests: `tests/test_containment.py`. Outputs: `data/published/<region>/strain_prep_v2/containment_*.csv`. Raw linked records: `data/raw/<region>/fire_links/` (on Hugging Face).*
+
+### In plain English
+Before guessing a fire's end date from similar fires, we looked for the real date in two other official records:
+- **ICS-209-PLUS:** daily status reports that incident teams file on large fires. These were published by St. Denis et al. (2023) for 1999–2020. Each report says what percent of the fire is contained, so the first report at 100 % is a containment date.
+- **NIFC's WFIGS incident records:** the national incident database, 2014 onward.
+
+Both are linked to our fire records by **ID numbers that FPA-FOD itself publishes**: `ICS_209_PLUS_INCIDENT_JOIN_ID`, and the national fire ID inside InFORM records' `FPA_ID`. No matching on names or places was needed. [Certain]
+
+### What each record could give
+| | California | Southeast |
+|---|---|---|
+| Undated fires ≥ 1,000 acres | 474 | 520 |
+| …with a published link to an incident report | 291 (61 %) | 266 (51 %) |
+| …whose report reaches 100 % contained | 180 | 174 |
+| …with a WFIGS containment date | 1 | 4 |
+| **Undated fires now backed by a real record** | **181 (38 %)** | **178 (34 %)** |
+| Key years (share of that year's undated fires backed by a record) | 2008: 83 %, 2017: 50 %, 2020: 60 % | 2000: 33 %, 2001: 66 % |
+| Not recoverable | 1992–1998 (no incident reports before 1999); 2021–2024 (reports not yet published; WFIGS has no date either) | same |
+
+### How good are the other records' dates? (fires that have a date in both; `containment_source_agreement.csv`)
+| Record | Fires | Same day | Within 1 day | Within 7 days | Total fire-days vs FPA-FOD |
+|---|---|---|---|---|---|
+| **WFIGS containment**, CA / SE | 107 / 69 | 99 % / 100 % | 100 % / 100 % | 100 % / 100 % | 1.00 / 1.00 |
+| **ICS-209 first 100 % report**, CA / SE | 660 / 598 | 29 % / 32 % | 48 % / 52 % | 73 % / 83 % | **0.72** / 0.96 |
+
+- **WFIGS is the same source FPA-FOD copied from**, not an independent record. That's why the dates match and why it fills almost nothing: fires undated in one are undated in the other. Its later "control" and "fire out" dates run a median 7–44 days after containment, so they are not used. [Certain]
+- **ICS-209 reports usually agree, but not for long federal fires.** For long, often lightning-caused Forest Service and Interior fires, the FPA-FOD date falls a median **24 days after** the last incident report. The two systems define "contained" differently for long, managed fires [Likely]. Used raw, report dates would undercount California fire-days by 28 %.
+
+### The fix: use the report as evidence, not as the answer
+The **report-anchored fill** adds "how long until the report said 100 %" to the matching model. It then copies the FPA-FOD duration from the most similar fires that have **both** dates. Every recovered date is therefore on FPA-FOD's definition of containment, so the series isn't a mix of two definitions.
+
+**5-fold cross-validation** (`containment_fill_cross_validation.csv`): hide the FPA-FOD date of fires that have both dates, estimate it, compare.
+
+| Method | CA: within 3 days | CA: median error | CA: fire-days ratio | SE: within 3 days | SE: median error | SE: fire-days ratio |
+|---|---|---|---|---|---|---|
+| Raw report date | 62 % | 2 days | **0.72** | 71 % | 1 day | 0.96 |
+| Plain fill (before) | 35 % | 6 days | 1.16 | 55 % | 3 days | 0.96 |
+| **Report-anchored fill (used)** | **51 %** | **3 days** | **1.00** | **67 %** | **2 days** | **0.96** |
+
+The number of donor fires (3, 5 or 10) barely changed this; the existing setting of 10 was kept, not tuned.
+
+### Order of evidence for each undated fire (`containment_sources.csv`, column `cont_source`)
+1. `wfigs`: WFIGS containment date, used as is (CA 1, SE 4 fires).
+2. `ics209_anchored`: report-anchored fill (CA 180, SE 174).
+3. `imputed`: plain fill (CA 293, SE 342), including all of 1992–1998 and 2021–2024.
+
+### What changed in the results (`containment_sensitivity.csv`, v2 vs v1)
+| | California | Southeast |
+|---|---|---|
+| Total fire-days, central | 37,566 (was 37,461; +0.3 %) | 14,178 (was 13,563; +4.5 %) |
+| 2017 / 2020 fire-days (CA) or 2001 (SE), central | 2,383 / 4,103 (were 2,399 / 4,157) | 876 (was 761) |
+| High scenario, CA 2020 | 5,507 (was 5,981): narrower uncertainty | — |
+| Year ranking vs before | rank correlation 0.998 | 0.986 |
+
+**Reading this:**
+- The earlier plain fill was right **on average**. The recovery mainly fixes **which days** each fire burned (per-fire error roughly halved), which matters for day-by-day comparisons.
+- It also narrows the uncertainty band.
+- The Southeast's 2001, one of the worst-documented years, rose by 15 %.
+
+### Still open [Likely]
+- **2021–2024:** dates could come from the ICS-209 reports for those years once a newer ICS-209-PLUS release is published. FPA-FOD already carries link IDs for them.
+- **1992–1998:** stays fully statistical. No incident-report archive covers those years.
+- **The "definition gap" in long federal fires is a finding in itself:** what counts as "contained" differs between systems by weeks for managed fires. That uncertainty is real, and the low/high scenarios carry it.
+
 ## 3. Observed simultaneous large fires, 1992–2024
 For each day, this counts fires ≥ 1,000 acres active from discovery to containment (inclusive). A fire contained on its discovery day counts for one day. Each fire is assigned to the GACC and PSA polygon it lies in (points just off a coastline snap to the nearest polygon within 0.1°).
 
 | | California | Southeast |
 |---|---|---|
 | Days | 12,054 (1992-01-01 to 2024-12-31), no NaN | same |
-| Region peak active (central / drop / high) | 86 / 65 / 92 (23 June 2008, the lightning siege) | 23 / 22 / 26 (20 June 2011) |
+| Region peak active (central / drop / high) | 86 / 65 / 90 (23 June 2008, the lightning siege) | 23 / 22 / 27 (20 June 2011) |
 | Fires per GACC | OSCC 1,010, ONCC 657, GBCC 26, SWCC 6, NWCC 2 | SACC 1,475, EACC 17 |
 | Fires per PSA | 31 PSAs (26 with cells in the region; 5 border PSAs hold 17 fires) | 42 PSAs |
-| Days with ≥ 5 large fires active (central) | 2020: 169, 2008: 162, 2017: 144, 2021: 139 | 2011: 151, 2007: 83, 2017: 66 |
+| Days with ≥ 5 large fires active (central) | 2020: 163, 2008: 158, 2017: 150, 2018: 149 | 2011: 151, 2007: 83, 2017: 68, 2001: 64 |
 
-**Files** (in `data/published/<region>/strain_prep_v1/`):
+**Files** (in `data/published/<region>/strain_prep_v2/`, which uses the recovered dates; `strain_prep_v1/` is the earlier plain-fill version, kept unchanged):
 - `simultaneous_fires_daily.csv`: region and per GACC. Columns: `drop`, `low`, `central`, `central_p05`, `central_p95`, `high`; units = fires active.
 - `simultaneous_fires_daily_psa.csv.gz`: per PSA.
 - `simultaneous_fires_annual.csv`: fire-days, peak, and days with ≥ 5 fires, per scenario.
-- `imputed_durations.csv`: each filled fire's median and 10th–90th percentile duration.
+- `containment_sources.csv`: each undated fire's source (`cont_source`) and its median and 10th–90th percentile duration.
 - `audit.txt`: full audit.
 
-Figure: `figures/strain_prep_containment_v1.png`.
+Figure: `figures/strain_prep_containment_v2.png`. The left panels split each year's undated fires into "recovered from records" and "still filled".
 
 **Limits** [Likely]:
 - Containment isn't "out", and fires still use resources after containment.

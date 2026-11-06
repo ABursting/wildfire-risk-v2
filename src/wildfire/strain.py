@@ -166,7 +166,8 @@ def duration_covariates(big: pd.DataFrame) -> np.ndarray:
 
 
 def impute_durations(big: pd.DataFrame, n_draws: int, k_donors: int, rng: np.random.Generator,
-                     missing: np.ndarray | None = None) -> np.ndarray:
+                     missing: np.ndarray | None = None, X: np.ndarray | None = None,
+                     donors_mask: np.ndarray | None = None, targets_mask: np.ndarray | None = None) -> np.ndarray:
     """(fires x n_draws) durations in float days: known durations repeated, missing ones filled
     by predictive mean matching (PMM; van Buuren 2018, ch. 3.4).
 
@@ -179,12 +180,15 @@ def impute_durations(big: pd.DataFrame, n_draws: int, k_donors: int, rng: np.ran
     who counts as similar.
 
     ``missing`` overrides which fires are treated as missing (used by the masking test).
+    ``X`` replaces the covariates; ``donors_mask`` / ``targets_mask`` restrict which known fires
+    may be copied and which missing fires are filled here (others stay NaN). Both are used by the
+    report-anchored fill in ``containment.py``.
     """
     missing = big["cont_missing"].to_numpy() if missing is None else np.asarray(missing, bool)
     dur = big["duration_days"].to_numpy(float)
-    X = duration_covariates(big)
-    donors = np.flatnonzero(~missing)
-    targets = np.flatnonzero(missing)
+    X = duration_covariates(big) if X is None else np.asarray(X, float)
+    donors = np.flatnonzero(~missing & (True if donors_mask is None else np.asarray(donors_mask, bool)))
+    targets = np.flatnonzero(missing & (True if targets_mask is None else np.asarray(targets_mask, bool)))
     if len(donors) < k_donors:
         raise ValueError(f"only {len(donors)} fires with known duration; need >= {k_donors}")
     y = np.log1p(dur[donors])

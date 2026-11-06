@@ -174,7 +174,17 @@ strain_index:
   # Audit finding 1.7e: filling missing containment dates (predictive mean matching).
   containment_fill: {n_draws: 50, k_donors: 10, high_quantile: 0.9, random_state: 42,
                      masking_repeats: 20, masking_draws: 20}
-  many_fires: 5                   # "many fires at once" = at least this many active >= 1,000-acre fires
+  # Owner decision M = B (2026-11-06): recover real containment dates before filling
+  # (src/wildfire/containment.py). Links use IDs the records publish, never names or places.
+  containment_recovery:
+    ics209plus:                   # St. Denis et al. 2023, CC BY 4.0, 1999-2020
+      url: https://ndownloader.figshare.com/files/38766504
+      doi: https://doi.org/10.6084/m9.figshare.19858927.v3
+      sitreps_file: ics209-plus-wf_sitreps_1999to2020.csv
+      incidents_file: ics209-plus-wf_incidents_1999to2020.csv
+    wfigs_incidents: https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Incident_Locations/FeatureServer/0
+    cv_folds: 5
+  many_fires: 5                  # "many fires at once" = at least this many active >= 1,000-acre fires
   validation:
     national_pl_daily: https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx   # 1990-2022
     national_pl_change_dates:      # rebuild daily PL for years missing from the spreadsheet

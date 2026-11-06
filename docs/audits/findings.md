@@ -21,7 +21,7 @@ Severity is the reviewer's own.
 | 1.7b | A single 300 mm/day rain cap would delete real hurricane rain | Low | **Fixed** (M2) | Per-cell cap: max(300 mm, 2 × the cell's observed record) |
 | 1.7c | About 10 points of the "models too humid" VPD gap come from the formula, not the models | Low | **Fixed** (M2 docs) | `docs/FEATURES.md` corrected |
 | 1.7d | Two "hot" models in the set | Low | **Planned** (M5) | Owner decision E: report by global warming level; literature review corrected |
-| 1.7e | 28–35 % of fires ≥ 1,000 acres lack containment dates | Low | **In progress** (owner decision M = B: recover real dates, then fill) | Gaps quantified (not random: worst in CA 2017/2020 and SE 1998–2002); predictive-mean-matching fill with drop/low/high scenarios, masking test and sensitivity check (`docs/STRAIN_INDEX.md` §2) |
+| 1.7e | 28–35 % of fires ≥ 1,000 acres lack containment dates | Low | **Addressed** (M5b prep; owner decision M = B) | Real dates recovered from incident records for 38 % (CA) / 34 % (SE) of undated fires; the rest filled by a tested method with low/high scenarios (`docs/STRAIN_INDEX.md` §2–2b). 1992–1998 and 2021–2024 remain statistical |
 | 1.7f | Software versions not locked | Low | **Fixed** (M2) | `requirements-lock.txt` |
 | 1.7g | Agents approved their own method choices and merged a PR | Low | **Fixed** (process) | Owner approved A–E; later PRs merged by the owner after review; decisions logged in `docs/AI_PROCESS.md` |
 | 1.7h | Year-block bootstrap intervals; recalibration for drift; lagged inputs for a live model | Low (advice) | Partly fixed (audit 2: intervals approximate, see 2.8a) | Year-block bootstrap done in M3. Drift recalibration and lagged inputs are open (M8) |
