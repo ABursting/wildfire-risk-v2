@@ -147,16 +147,41 @@ fire_regime:
   min_region_fraction: 0.5   # a 0.25 deg cell belongs to the region if >= 50 % lies inside it
 
 strain_index:
-  # Milestone 5 only (not built yet). Kept here so earlier stages keep what it needs.
+  # Milestone 5b (src/wildfire/strain.py, docs/STRAIN_INDEX.md). The prep parts (PL, fire gaps,
+  # observed simultaneous fires, PSAs, index code) run without projected risk.
   output_resolution: daily_per_cell
-  extreme_percentile: 95          # per cell, relative to its own 1991-2020 risk
-  count_units: [cells, ecoregions, gacc]
+  extreme_percentile: 95          # per cell, relative to its own 1991-2020 risk (periods.baseline)
+  # Owner decision D (2026-11-03): count firefighting units. psa = NIFC Predictive Service Areas.
+  # cells and ecoregions are kept as diagnostics only.
+  count_units: [psa, gacc, cells, ecoregions]
+  # --- Agent proposals (2026-11-06), for the owner to confirm before 5b runs on projections ---
+  # A unit is "at extreme risk" on a day when at least this share of its cells is above their
+  # own 95th percentile (so big units don't look extreme just for having more cells).
+  unit_extreme_fraction: 0.5
+  unit_extreme_fraction_sensitivity: [0.25, 0.75]
+  # A day is "high simultaneity" when the count of extreme units reaches this quantile of the
+  # same run's baseline daily counts (at least 1 unit).
+  high_simultaneity_quantile: 0.95
+  # Season length = days between 10 % and 90 % of the year's cumulative high days.
+  season_core_fraction: [0.1, 0.9]
+  # 5a daily risk file layout (as specified to 5b on 2026-11-06; check against 5a's write-up).
+  daily_risk: {variable: risk_logit, dtype: int16, scale_factor: 0.0005, fill_value: -32768, dims: [time, cell]}
+  # NIFC Predictive Service Areas (open data, same publisher as the GACC layer).
+  psa_boundaries: https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/DMP_Predictive_Service_Area__PSA_Boundaries_Public/FeatureServer/0
+  # Audit finding 1.7e: filling missing containment dates (predictive mean matching).
+  containment_fill: {n_draws: 50, k_donors: 10, high_quantile: 0.9, random_state: 42,
+                     masking_repeats: 20, masking_draws: 20}
+  many_fires: 5                   # "many fires at once" = at least this many active >= 1,000-acre fires
   validation:
     national_pl_daily: https://www.nifc.gov/sites/default/files/2020-09/PreparednessLevels.xlsx   # 1990-2022
     national_pl_change_dates:      # rebuild daily PL for years missing from the spreadsheet
       2023: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2023/annual_report_2023_0.pdf
       2024: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf
     simultaneous_fires: {source: fpa-fod, min_size_acres: 1000, active_from: DISCOVERY_DATE, active_to: CONT_DATE}
+    # NICC annual report whose "National Preparedness Levels" table (days at each level per
+    # year, 1990 on) is used to cross-check the daily series.
+    pl_level_table_report: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf
+    years: [1992, 2024]
 
 outputs:
   # For the later website milestone (nothing is built yet).

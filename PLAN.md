@@ -80,6 +80,7 @@ Research and recommend datasets, climate models, label design and storage before
   - It measures fire-weather overlap, not actual fires or resources; state that limit wherever it appears.
   - Sources: McGinnis et al. 2023 (simultaneous large western US fires); Podschwit and colleagues (preparedness levels). Add full citations to `docs/LITERATURE_REVIEW.md` after checking them.
   - Website: a "strain calendar" view in Milestone 9.
+  - **Prep done before 5a merged (branch `milestone-5b-prep`, 2026-11-06):** daily PL audit, finding 1.7e (missing containment dates), observed simultaneous fires, PSA assignment, tested index code, and a validation design written in advance (`docs/STRAIN_INDEX.md`). Owner decisions M and N pending.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
 - Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.

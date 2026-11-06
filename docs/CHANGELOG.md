@@ -9,6 +9,22 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-06: Milestone 5b preparation (PR "Milestone 5b prep", pending review)
+**What was done** (`docs/STRAIN_INDEX.md`), without any projected risk (5a is still running):
+- **Daily national Preparedness Level 1992–2024:** audited. No gaps; matches the NICC report's yearly table exactly for 1992–2014 and 2024, within 4 days otherwise. The change-date rebuild reproduces the spreadsheet on 99–100 % of overlap days.
+- **Missing containment dates (audit finding 1.7e):** quantified by year, size, owner, cause and GACC. Filled by predictive mean matching (50 draws) with drop/low/high scenarios, a masking test and a sensitivity check.
+- **Observed simultaneous fires ≥ 1,000 acres:** daily counts per region, GACC and PSA, 1992–2024.
+- **Predictive Service Areas:** assigned to every cell (owner decision D). 100 % coverage; 26 PSAs in CA, 44 in the SE.
+- **Strain-index code and reader** for 5a's daily risk files, tested on synthetic data only.
+- **Validation design written before any risk series was seen.**
+
+**Learned (problems first):**
+- **The gaps aren't random.** They're worst in CA 2020 (55 %) and 2017 (44 %), and in SE 1998–2002 (67–78 %). Dropping undated fires halves CA fire-days in 2017 and 2020.
+- **The fill is unbiased in the masking test, but can't be checked** against gaps caused by long durations themselves.
+- **Southeast large-fire activity barely tracks the national PL** (rank correlation ≈ 0.16 vs 0.58 for CA), so the national-PL test is secondary for the SE.
+
+**Decided by:** the agent, within `PLAN.md`. **For the owner:** M (how to handle missing containment dates) and N (the extreme-unit and high-simultaneity rules), plus approval of the validation design.
+
 ## 2026-11-05: Milestone 5 split; Milestone 4 merged
 - **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
   - **Why:** too large for one session.

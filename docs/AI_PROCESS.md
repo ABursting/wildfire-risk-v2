@@ -158,3 +158,20 @@ The options considered for K and L:
 | 2026-11-04 | Freeing temperature (decision F) cut the warming response sharply (CA ×1.37 → ×1.21, SE ×1.29 → ×1.05 for +2 °C) with identical skill | Agent, testing the consequence of F before reporting | Warming test committed (`scripts/warming_test.py`); raised as finding 2.9 and owner decision J |
 | 2026-11-04 | The calibration choice had been made on California only, after seeing test results | Audit 2 | Rule written before running, applied per region on validation years only (`scripts/select_calibration.py`); the Southeast now uses sigmoid |
 
+## Agent-side notes: Milestone 5b preparation (2026-11-06)
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-06 | The PSA-to-GACC agreement check read 2.3 % for the Southeast: the code took the last 4 letters of the GACC unit ID, but the Southern Area's ID is `USGASAC` while cells use `SACC` | Agent, from an implausible number in its own output | IDs translated through the GACC layer, which has both columns; agreement is 100 % in both regions |
+| 2026-11-06 | The parser for the NICC report's yearly PL table silently dropped the 2023 row, because the report's row doesn't add up (364 days) | Agent, noticing 2023 missing from the comparison | Inconsistent rows are kept and flagged (`consistent` column), never dropped |
+| 2026-11-06 | A synthetic test produced a negative fire duration, which would break the fill | A pytest warning (log of zero) | Containment before discovery is now treated as a missing date and counted (`cont_invalid`); real data has none |
+| 2026-11-06 | The brief said to "rebuild 2023–2024 from the NICC change dates", but Milestone 1 had already done it | Agent, reading `download.py` before writing new code | Audited and cross-checked the existing file instead of duplicating the parser |
+
+## v2 decision log: Milestone 5b preparation (agent decisions within the plan)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | Restore only boundaries, FPA-FOD and PL from Hugging Face (53 MB); download the PSA layer and NICC reports (27 MB transferred) | Agent (owner's brief) | Nothing else is needed without projected risk |
+| 2026-11-06 | Fill missing durations by predictive mean matching (size, year, season, cause, owner), 50 draws, with drop/low/high scenarios carried into every output | Agent; **owner decides (M)** | Durations depend strongly on all of these; copying real durations keeps the long tail; the masking test shows no bias |
+| 2026-11-06 | Proposed: a unit is extreme when ≥ 50 % of its cells are; a day is high-simultaneity at the run's own baseline 95th percentile of the count | Agent; **owner decides (N)** | Size-neutral across PSAs of 5–132 cells; consistent with "extreme relative to each model's own baseline" |
+| 2026-11-06 | Validation design fixed before any risk was seen: day-by-day tests only on the observed-weather hindcast; primary fire test on 2015–2024 (out of sample); every result repeated under low/high fills | Agent; owner to approve | Avoids choosing tests after seeing results; climate-model days don't match real days |
+| 2026-11-06 | The 5a daily risk file layout is taken from the 5b brief, because `docs/NEXT_SESSION.md` on main doesn't document it; the reader fails loudly on any other layout | Agent | 5a isn't merged; the reader must be checked against real 5a files in 5b proper |
+

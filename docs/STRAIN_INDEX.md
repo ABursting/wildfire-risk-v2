@@ -1,0 +1,258 @@
+# Simultaneous-fire strain index: Milestone 5b preparation
+
+*Branch `milestone-5b-prep`, 2026-11-06. Code: `src/wildfire/strain.py`, `scripts/strain_prep.py`, `tests/test_strain.py`. Outputs: `data/published/national/strain_prep_v1/`, `data/published/<region>/strain_prep_v1/`, `figures/strain_prep_containment_v1.png`.*
+
+**What this session did NOT do:** compute the index on any projected or hindcast risk. Milestone 5a's daily risk files don't exist yet, and the owner hasn't chosen between QDM and MBCn. No 5a file was read or changed. The validation design in section 6 was written before any risk series was seen.
+
+**The index's limit, stated wherever it appears:** it measures **fire-weather overlap**, not actual fires or firefighting resources.
+
+## Problems first
+1. **Missing containment dates are not random, and they hit the most important years hardest.** [Certain, from the data]
+   - 28 % of California's fires ≥ 1,000 acres and 35 % of the Southeast's have no containment date.
+   - California 2020 is 55 % missing, 2017 is 44 %. Southeast 1998–2002 is 67–78 % missing.
+   - Records with no listed owner are 61 % (CA) and 75 % (SE) missing.
+   - **Consequence:** dropping these fires undercounts fire-days by about a quarter overall. In California 2017 and 2020 it undercounts them by about **half** (2017: 1,248 vs 2,399 filled; 2020: 2,392 vs 4,157).
+2. **The fill can't be fully checked.** The masking test (section 2) shows the fill is unbiased when gaps depend on things we can see: size, year, cause, owner. If fires lack dates *because* they burned for unusually long (e.g. long-managed lightning fires), no test on this data can detect it. [Certain that this is untestable here]
+3. **Single years are uncertain even after filling.** [Certain, masking test] The overall totals are right to within ~2 %, but individual years can be off by 37 % (CA) to 115 % (SE, few-fire years). Validation must use the low/high scenarios, not just the central fill.
+4. **The Southeast will barely validate against the national Preparedness Level.** [Likely] Even *actual* Southeast large-fire activity hardly tracks it (rank correlation 0.09–0.19 across years, against 0.55–0.58 for California). The national PL is driven by the West. The regional fire-count test (6.2) is the meaningful one for the Southeast.
+5. **The "extreme unit" and "high-simultaneity day" rules are agent proposals** (`config/default.yaml`, `strain_index`). They need owner sign-off before 5b runs on projections (decision N below).
+6. **The 5a file format comes from the 5b brief, not from 5a.** `docs/NEXT_SESSION.md` on `main` doesn't document it. The reader enforces that layout and fails loudly if 5a's files differ. [Certain that it's unverified against real 5a output]
+7. **The Southern Area's daily data are reported mostly by states.** In the Southeast, missing dates fall from 63 % (1992–2002) to 11 % (2003–2013) [Certain], which looks like a reporting change. Treat Southeast trends in simultaneous fires before 2003 with care.
+
+## In plain English
+The strain index asks: *on how many firefighting areas is the fire weather extreme on the same day?* When many areas are extreme at once, they compete for the same crews and aircraft. To trust the index, we need real records of strain to compare it with. This session prepared those records and the index code:
+
+1. **National Preparedness Level (PL):** the national fire managers' own daily 1–5 rating of how stretched resources are. We now have a complete, checked daily series for 1992–2024.
+2. **Fire durations:** many large fires lack a containment date, so we can't tell how long they were active. We filled the gaps by borrowing real durations from similar fires, many times over, to show the uncertainty.
+3. **Observed simultaneous large fires:** for every day 1992–2024, how many fires ≥ 1,000 acres were burning at once, per region, per GACC and per Predictive Service Area.
+4. **Firefighting units:** every grid cell now belongs to a Predictive Service Area (PSA), the smaller units inside GACCs that fire managers forecast for.
+5. **Index code:** finished and tested on made-up data, ready to run once 5a's daily risk files exist.
+6. **Validation plan:** written now, before any projected risk is seen, so it can't be bent to fit the results.
+
+---
+
+## 1. National Preparedness Level, 1992–2024
+**What was done.** Milestone 1 built a daily national PL file. Its sources are NIFC's spreadsheet for 1990–2022 and NICC annual-report change dates for 2023–2024; the spreadsheet is incomplete for 2023. This session audited that file instead of rebuilding it, in three ways.
+
+| Check | Result | Confidence |
+|---|---|---|
+| Coverage | **12,054 of 12,054 days** 1992–2024 have a PL; **no gaps**; all values 1–5 | [Certain] |
+| Against the NICC 2024 report's own "days at each level per year" table (1990–2024) | 1992–2014 and 2024: **exact match**. 2015–2023: differences of **≤ 4 days** at any level and **≤ 2 days at PL 4–5** per year | [Certain] |
+| Does rebuilding from change dates reproduce the spreadsheet? (overlap years) | 2021: 99.2 % of days agree; 2022: 99.5 %; 2023 (the 145 days the spreadsheet has): 100 %. Every disagreement is a **1-day shift** at a change date | [Certain] |
+| 2024 rebuild | 14 changes parsed; 59 days at PL 5, 96 at PL 4–5, both matching the report | [Certain] |
+
+- **A typo in the report:** its 2023 row adds up to 364 days, not 365, and its PL 1 + PL 2 doesn't equal its own "PL 1&2" column. The code flags such rows rather than silently dropping them.
+- **Why 1-day shifts don't matter:** the validation in section 6 uses days at PL ≥ 4 per year and day-by-day comparisons with a 7-day window, so a one-day offset at a change date has almost no effect. [Likely]
+- **Files:**
+  - `data/published/national/strain_prep_v1/pl_daily.csv`: the daily series.
+  - `pl_coverage.csv`: per year, days, gaps and days at each level.
+  - `pl_report_table.csv` and `pl_report_check.csv`: the report's table and our differences from it.
+  - `audit.txt`.
+
+Years with zero PL ≥ 4 days: 1993, 1995, 1997, 2004, 2009, 2010, 2019. Most: 2021 (99), 2024 (96), 2002 (88).
+
+## 2. Missing containment dates (audit finding 1.7e)
+### Where the gaps are (`containment_gaps.csv`)
+| | California | Southeast |
+|---|---|---|
+| Fires ≥ 1,000 acres, 1992–2024 | 1,701 | 1,492 |
+| Without a containment date | **474 (27.9 %)** | **520 (34.9 %)** |
+| By size: 1–5k / 5–10k / 10–50k / 50k+ acres | 32 / 23 / 19 / 19 % | 36 / 30 / 30 / 15 % |
+| By era: 1992–2002 / 2003–13 / 2014–24 | 27 / 22 / **35 %** | **63** / 11 / 27 % |
+| Owner "missing / not specified" | **61 %** (of 413) | **75 %** (of 406) |
+| Owner USFS / BLM | 15 % / 2 % | 11 % (USFS) |
+| Cause unknown | 64 % | 48 % |
+| No MTBS perimeter ID | 59 % | 44 % |
+| Worst years | 2020 (55 %), 1998 (50 %), 2017 (44 %), 2022 (43 %) | 1998 (78 %), 2001 (76 %), 2000 (70 %), 2002 (67 %) |
+| By GACC | ONCC 28 %, OSCC 29 % | SACC 35 %, EACC 6 % (17 fires) |
+
+**In plain English:** gaps cluster in records with poor metadata (no owner, unknown cause), which are mostly non-federal reports. Federal land managers (BLM, USFS) almost always record containment. So the gaps are not random, but they follow things we *can* see. That makes filling them from similar fires reasonable.
+
+### What predicts how long a fire lasts (fires with dates; `known_durations_by_size_era.csv`)
+- **Size:** bigger fires last longer (CA median 4 days for 1–5k acres, 44 days for 50k+; rank correlation 0.41 CA, 0.33 SE).
+- **Era:** CA durations rose sharply (median 4 days in 1992–2002 → 18 days in 2014–2024).
+- **Cause:** CA lightning fires last much longer (median 24.5 days vs 5 for human-caused).
+- **Owner:** fires with no listed owner are shorter (CA median 3 vs 9 days).
+- **Season:** CA fire-season starts last longer (9 vs 3 days).
+
+So "similar fire" must mean similar on all of these, not just size. [Certain that these differences exist; Likely that they're enough]
+
+### The fill: predictive mean matching (`strain.impute_durations`)
+**How it works:**
+1. **Model:** among fires with dates, fit a simple model of log(1 + duration) from size, year, fire-season start, lightning cause, unknown cause and unknown owner.
+2. **Match:** for each fire without a date, find the 10 dated fires whose *predicted* duration is closest to its own.
+3. **Copy:** take the *actual* duration of one of those 10, chosen at random.
+4. **Repeat 50 times:** each time, refit the model on a resample of the dated fires, so model uncertainty shows up as spread.
+
+Copying real durations keeps the data's long tail; the model only decides who counts as similar. This is a standard multiple-imputation method (van Buuren 2018, *Flexible Imputation of Missing Data*, 2nd ed., §3.4; Little 1988). [Certain it's standard; Likely it suits this data]
+
+**Four ways of handling a missing date**, all carried into the outputs:
+
+| Scenario | Missing fire is active for… | Role |
+|---|---|---|
+| `drop` | not counted | What a naive count does |
+| `low` | its discovery day only | Floor |
+| `central` | the 50 imputed durations (mean, plus 5th–95th percentile of daily counts) | **Recommended** |
+| `high` | the 90th percentile of its own imputed durations | Plausible upper scenario (every missing fire long at once), not a hard maximum |
+
+### Does the fill work? Masking test (`masking_test_summary.csv`)
+**How the test works:** take fires that *do* have dates, hide them at the region's real missing rate, fill them, and compare with the truth. This is repeated 20 times, two ways:
+- **random:** any fire equally likely to be hidden;
+- **like_real:** fires hidden with the probability that fires like them are really missing (from a model of the real gaps).
+
+| Scenario | CA: fire-days vs truth | CA: daily correlation | SE: fire-days vs truth | SE: daily correlation |
+|---|---|---|---|---|
+| drop | 0.72–0.73 | 0.98 | 0.65–0.72 | 0.94–0.96 |
+| low | 0.73–0.74 | 0.98 | 0.69–0.75 | 0.94–0.96 |
+| **central** | **1.00** | **0.99** | **0.99–1.02** | **0.97** |
+| high | 1.29–1.31 | 0.98 | 1.42–1.43 | 0.93–0.94 |
+
+- Truth lies between `low` and `high` on **97.5–98 %** of days.
+- Ranking years by fire-days: central 0.97–0.99 rank correlation with truth.
+- **Worst single year:** off by 37–39 % (CA) and 59–115 % (SE). Treat individual years with care.
+- **Caveat:** the "like_real" hiding uses the same covariates as the fill, so it is a *favourable* test. It shows the fill handles gaps that depend on what we can see, not gaps that depend on the unknown duration itself (problem 2).
+
+### Sensitivity: does the choice change conclusions? (`containment_sensitivity.csv`)
+| | CA drop | CA central | CA high | SE drop | SE central | SE high |
+|---|---|---|---|---|---|---|
+| Total fire-days, relative to central | 0.76 | 1 | 1.28 | 0.74 | 1 | 1.34 |
+| Rank correlation of years with central | 0.99 | 1 | 0.99 | 0.86 | 1 | 0.94 |
+| Rank correlation of yearly fire-days with yearly PL ≥ 4 days | 0.55 | 0.58 | 0.58 | 0.09 | 0.16 | 0.19 |
+| Top 5 years | 2008, 2020, 2015, 2021, 2006 | 2008, 2020, **2017**, 2015, 2021 | same as central | 2011, 2007, 2017, 2023, 2008 | 2011, 2007, **2001**, 2017, 2023 | 2011, 2001, 2000, 2007, 1998 |
+
+**Reading this:**
+- **California:** the choice changes the *level* (±25 %) and moves 2017 into the top five, but barely changes the year-to-year pattern.
+- **Southeast:** the choice also reorders the early years (1998–2002), where most dates are missing.
+
+### Options for the owner (decision M)
+| Option | What | Pros | Cons |
+|---|---|---|---|
+| **A (recommended)** | Use `central` as the primary series; report every validation statistic also under `low` and `high`, and call a result robust only if it holds in all three | Unbiased in the masking test; uncertainty is explicit; no new data | Can't detect gaps caused by long durations themselves |
+| B | A, plus first recover real dates by linking to ICS-209-PLUS (St. Denis et al. 2023; incident reports 1999–2020) and NIFC's WFIGS incident records (2020 on) | Real dates for many of the worst years (2017, 2020) [Guessing at the recovery rate] | More downloads (< 1 GB [Guessing]); fuzzy name/date/location matching; new failure modes. Needs a check of these sources first |
+| C | Drop fires without dates | Simple | Undercounts by ~25 % overall and ~50 % in CA 2017 and 2020; biased toward federal fires |
+
+## 3. Observed simultaneous large fires, 1992–2024
+For each day, this counts fires ≥ 1,000 acres active from discovery to containment (inclusive). A fire contained on its discovery day counts for one day. Each fire is assigned to the GACC and PSA polygon it lies in (points just off a coastline snap to the nearest polygon within 0.1°).
+
+| | California | Southeast |
+|---|---|---|
+| Days | 12,054 (1992-01-01 to 2024-12-31), no NaN | same |
+| Region peak active (central / drop / high) | 86 / 65 / 92 (23 June 2008, the lightning siege) | 23 / 22 / 26 (20 June 2011) |
+| Fires per GACC | OSCC 1,010, ONCC 657, GBCC 26, SWCC 6, NWCC 2 | SACC 1,475, EACC 17 |
+| Fires per PSA | 31 PSAs (26 with cells in the region; 5 border PSAs hold 17 fires) | 42 PSAs |
+| Days with ≥ 5 large fires active (central) | 2020: 169, 2008: 162, 2017: 144, 2021: 139 | 2011: 151, 2007: 83, 2017: 66 |
+
+**Files** (in `data/published/<region>/strain_prep_v1/`):
+- `simultaneous_fires_daily.csv`: region and per GACC. Columns: `drop`, `low`, `central`, `central_p05`, `central_p95`, `high`; units = fires active.
+- `simultaneous_fires_daily_psa.csv.gz`: per PSA.
+- `simultaneous_fires_annual.csv`: fire-days, peak, and days with ≥ 5 fires, per scenario.
+- `imputed_durations.csv`: each filled fire's median and 10th–90th percentile duration.
+- `audit.txt`: full audit.
+
+Figure: `figures/strain_prep_containment_v1.png`.
+
+**Limits** [Likely]:
+- Containment isn't "out", and fires still use resources after containment.
+- Complexes may be split or merged differently across agencies.
+- The FPA-FOD files are **regional** subsets (CA by state, SE by bounding box), so GACC counts cover only the part of each GACC inside the region. Whole-GACC or national counts would need the national FPA-FOD again (0.23 GB, not kept).
+
+## 4. Firefighting units: Predictive Service Areas (owner decision D)
+**Source:** NIFC's authoritative `DMP_Predictive_Service_Area__PSA_Boundaries_Public` layer, the same publisher as the GACC layer. Only polygons touching each region's box were downloaded (27 MB transferred in total this session, including the PL reports). Snapshots are pushed to Hugging Face (`raw/<region>/boundaries/psa.gpkg`), with one new manifest row per region.
+
+**Method:** identical to the Milestone 2 GACC assignment. The polygons are sampled at ~1 km, only points inside the region's states count, and each 0.25° cell takes the PSA covering most of them.
+
+| | California | Southeast |
+|---|---|---|
+| In-region cells with a PSA | **671 / 671 (100 %)** | **2,002 / 2,002 (100 %)** |
+| Number of PSAs | 26 | 44 |
+| Cells per PSA (min / median / max) | 5 / 22.5 / 63 | 7 / 36.5 / 132 |
+| PSA's GACC agrees with the cell's GACC | 100 % | 100 % |
+| Cells where the chosen PSA covers < 50 % of the cell | 1.3 % | 0.45 % |
+
+- **Files:** `cells_psa.csv` (lat, lon, in_region, gacc, psa, psa_name, psa_gacc, psa_share) and `psa_units.csv`. The committed `cells.csv` is untouched.
+- **Caveat** [Likely]: PSAs differ a lot in size (5 to 132 cells). The index uses a *share* of each unit's cells (section 5), so big units don't look extreme more often, but small units (≤ 7 cells) are noisier.
+
+## 5. The strain index (code ready; synthetic tests only)
+**What the code does** (`strain.strain_index`, for one run: one climate model × scenario, or observed weather):
+1. **Read** a daily risk file (`read_daily_risk`): `risk_logit`, int16, CF `scale_factor` 0.0005, fill −32768, dims (time, cell), per-cell `lat`/`lon`; risk = 1 / (1 + e^−logit), raw scores (decision G).
+2. **Per cell:** the 95th percentile of its own risk over the baseline years (1991–2020) of *that same run*. A day is extreme for that cell when risk is strictly above it.
+3. **Per unit (PSA or GACC):** extreme on a day when **≥ 50 %** of its cells are extreme *(proposal)*.
+4. **Daily count** of units at extreme risk.
+5. **High-simultaneity day:** the count reaches the **95th percentile** of that run's own baseline daily counts (at least 1 unit) *(proposal)*. The realised baseline share is reported, because whole-number counts make it inexact.
+6. **Per year:** number of high days; first and last day; season span; **core season length** (10 %–90 % of the year's high days, so one stray day doesn't stretch it); longest run of consecutive high days. All lengths are float days.
+
+**Tests** (`tests/test_strain.py`, 19 tests, synthetic data):
+- file round trip: int16, scale factor, fill → NaN;
+- wrong layout rejected;
+- baseline-only thresholds; "equal" isn't "above";
+- the share-of-cells rule;
+- season span and core vs a stray day;
+- end-to-end check: a synthetic 20-day heatwave over two units comes out as 20 consecutive high-simultaneity days, and a unit of correlated cells is extreme on ~5 % of baseline days while a unit of independent cells is extreme far less often.
+
+### Proposals for the owner (decision N)
+| Choice | Proposal | Alternatives | Why |
+|---|---|---|---|
+| When is a unit "at extreme risk"? | ≥ 50 % of its cells above their own 95th percentile (sensitivity 25 % / 75 %) | Any one cell; the unit's average risk above its own 95th percentile | "Any cell" makes big units extreme far more often. Unit-average is reasonable but blurs local extremes |
+| When is a day "high simultaneity"? | Count ≥ the run's own baseline 95th percentile | A fixed share of units (e.g. ≥ 25 % of PSAs) | Baseline-relative matches "extreme against each model's own baseline" and works for regions with 26 vs 44 PSAs |
+| Season length | 10 %–90 % core span (plus full span and longest run reported) | First-to-last only | Robust to one stray day |
+| Calendar | Calendar years | Fire years (e.g. Oct–Sep) | Both regions' seasons fall within a calendar year (CA Jun–Nov; SE Feb–Apr and Oct–Nov) |
+
+**One consequence to know:** because thresholds are relative to each run's own baseline, the baseline share of high days is about 5 % in *every* run by construction. What differs between runs, and what the future change measures, is the departure from that 5 %. Baseline differences show up in *how many units* it takes to reach the threshold, and in the season timing and run lengths (test 6.3).
+
+## 6. Validation design (written 2026-11-06, before any projected or hindcast risk was seen)
+**Two kinds of risk series will exist:**
+- **H, hindcast:** the primary model's raw daily scores on **observed weather (gridMET)**, 1992–2024. This is the only series whose days line up with real days, so it is the **only** one that can be compared day by day with PL and fires. *It still has to be produced: the Milestone 4 model scored on the existing gridMET features (5b proper).*
+- **P, climate-model runs:** NEX-GDDP historical 1992–2014. Their days are simulated weather, not real days, so they can only be compared with H **as distributions**.
+
+**Shared settings:**
+- Index = daily count of extreme **PSAs**, as a **trailing 7-day mean**, because PL and active fires build up over days.
+  - Same-day and 14-day versions are reported as sensitivities, never used to declare success.
+- Baseline for H = 1992–2020.
+- Intervals = 90 % **year-block bootstrap** (resample whole years, 2,000 times), because days within a year aren't independent.
+- California and the Southeast are judged separately.
+
+### 6.1 Against the national Preparedness Level (H only; all years 1992–2024; PL was never used in training)
+| | Statistic | Benchmark | Pass if |
+|---|---|---|---|
+| **Primary (annual)** | Spearman ρ between yearly high-simultaneity days and yearly days at PL ≥ 4 (n = 33) | — | ρ > 0 and its 90 % interval excludes 0 |
+| **Primary (daily)** | ROC-AUC of the daily index for PL ≥ 4 days | Day-of-year climatology of PL ≥ 4 (share of *other* years at PL ≥ 4 on that date, 31-day smoothed) | AUC(index) − AUC(climatology) > 0, with the interval excluding 0 |
+| Reference ceiling | Same annual ρ using *observed* regional fire-days | — | Not a test; it shows how well even real regional fires track national PL: **0.58 CA, 0.16 SE** (section 2) |
+
+**Expected outcome, stated now:**
+- **Southeast:** the national-PL test is expected to be weak (reference ceiling 0.16), so it is **secondary for the Southeast**. Failing it means "not testable", not "index wrong".
+- **California:** the test is primary.
+
+### 6.2 Against observed simultaneous large fires in the same region (H only)
+- **Years:**
+  - **Primary 2015–2024.** The risk model was never fitted on these years; 2015–2019 were used only for tuning.
+  - **Secondary 1992–2014**, labelled **in-sample**, because the training labels include these same large fires as ≥ 100-acre starts.
+- **Primary (daily):** Spearman ρ between the daily index and the daily count of active ≥ 1,000-acre fires (`central`), both expressed as anomalies from their own day-of-year climatology, on fire-season days (`region.fire_season_months`). **Pass if** ρ > 0 and its interval excludes 0.
+- **Primary (annual):** Spearman ρ between yearly high-simultaneity days and yearly days with ≥ 5 large fires active (`many_fires`). Reported; with only 10 primary years it's indicative, not a pass/fail test.
+- **Unit level (secondary):** for each PSA-day, the AUC of "PSA extreme in the trailing 7 days" for "≥ 1 large fire discovered in that PSA in the next 7 days".
+- **Robustness:** every statistic is repeated with the `low` and `high` fills. A result counts as **robust** only if its sign and pass/fail hold in all three.
+
+### 6.3 Climate-model realism (P vs H, 1992–2014, per model)
+Same-years comparison of:
+- **(a)** the number of units needed for a high day (the threshold itself; this measures how spatially coherent extremes are);
+- **(b)** the distribution of the daily count of extreme units (share of days with ≥ 25 % and ≥ 50 % of PSAs extreme);
+- **(c)** the month-of-year distribution of high days;
+- **(d)** mean core season length and longest run.
+
+**Flag** a model if its (b) or (d) value falls outside H's 90 % year-block interval. Flagged models stay in the ensemble but are named wherever results appear. *Bias correction can't fix the spatial pattern of extremes (DATA_DECISIONS §8.1), so this test checks whether the projections' simultaneity can be believed at all.*
+
+### 6.4 What will not be done
+- No choice of threshold, smoothing window, lag or years after seeing these statistics. Any change is reported as a deviation from this plan, with both results.
+- No calibration of the index to PL.
+- No GACC-level PL validation: no clean historical GACC PL archive exists (DATA_DECISIONS §8.2).
+
+## 7. What remains for Milestone 5b proper (after 5a is merged and the owner picks QDM / MBCn)
+1. **Confirm the format:** check 5a's daily risk file against `strain.read_daily_risk` (fix the reader, not the files, if they differ).
+2. **Produce H:** the gridMET hindcast of raw daily risk, 1992–2024.
+3. **Run validation 6.1–6.3** exactly as written.
+4. **Run the index for each model × scenario:** high-simultaneity day frequency and season length per period (baseline, mid-century, late century) and by global-warming level (decision E).
+5. **Citations:** add McGinnis et al. 2023 [D7] and Podschwit & Cullen 2020 [D8] (already in `DATA_DECISIONS.md`), plus van Buuren 2018 and St. Denis et al. 2023 if option B is chosen, to `docs/LITERATURE_REVIEW.md` after checking them.
+
+## References added here
+- Little, R. J. A. (1988). Missing-data adjustments in large surveys. *Journal of Business & Economic Statistics*, 6(3), 287–296. https://doi.org/10.1080/07350015.1988.10509663 *(origin of predictive mean matching; not re-checked this session)*
+- van Buuren, S. (2018). *Flexible Imputation of Missing Data* (2nd ed.). CRC Press. https://stefvanbuuren.name/fimd/ (§3.4, predictive mean matching) *(not re-checked this session)*
+- St. Denis, L. A., Short, K. C., McConnell, K., Cook, M. C., Mietkiewicz, N. P., Buckland, M., & Balch, J. K. (2023). All-hazards dataset mined from the US National Incident Management System 1999–2020. *Scientific Data*, 10, 112. https://doi.org/10.1038/s41597-023-01955-0 *(ICS-209-PLUS; for option B; not re-checked this session)*

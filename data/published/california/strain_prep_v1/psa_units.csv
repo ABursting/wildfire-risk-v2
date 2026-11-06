@@ -1,0 +1,27 @@
+psa,psa_name,psa_gacc,cells,median_share
+GB11,Southern Sierra Front,GBCC,7,0.677
+NC01,North Coast,ONCC,14,0.984
+NC02,Mid Coast To Mendocino,ONCC,38,1.0
+NC03A,Bay Marine,ONCC,12,0.8614999999999999
+NC03B,Diablo-Santa Cruz Mtns,ONCC,9,0.936
+NC04,Northwestern Mtn,ONCC,44,0.992
+NC05,Sac Valley/Foothills,ONCC,48,1.0
+NC06,NE California,ONCC,31,1.0
+NC07,Northern Sierras,ONCC,47,1.0
+NC08,Far Eastside,ONCC,19,0.973
+SC01,Eastern Sierra,OSCC,7,0.938
+SC02,Central Sierra,OSCC,18,0.9464999999999999
+SC03,Southern Sierra,OSCC,27,0.976
+SC04,Sierra Foothills,OSCC,23,0.914
+SC05,Central Valley,OSCC,47,0.984
+SC06,Central Coast Interior,OSCC,29,0.984
+SC07,Central Coast,OSCC,21,1.0
+SC08,South Coast,OSCC,31,1.0
+SC09,Western Mountains,OSCC,16,0.9065000000000001
+SC10,Eastern Mountains,OSCC,5,0.704
+SC11,Southern Mountains,OSCC,15,0.837
+SC12,Lower Deserts,OSCC,16,0.943
+SC13,Eastern Deserts,OSCC,24,0.938
+SC14,Central Mojave,OSCC,63,1.0
+SC15,Upper Deserts,OSCC,22,0.978
+SC16,Northern Deserts,OSCC,38,1.0
