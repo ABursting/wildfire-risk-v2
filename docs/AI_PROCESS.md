@@ -150,6 +150,29 @@ The options considered for K and L:
 | **K.** Add GSI to the Southeast primary model? | Yes (the rule says so: SE range ×1.05–1.31 → ×1.05–1.23) / No (it doesn't fix the season trap; its effect direction is unexpected) | Yes for the SE, labelled as narrowing the range rather than fixing the trap; no for California. Needs QDM of `tasmin` in M5 |
 | **L.** Fire size, now that weather after discovery doesn't explain it | (a) Project start risk only and report size as unexplained; (b) model burned area directly (Juang et al. 2022); (c) add non-weather drivers | (a) for Milestone 5, with (b) as a stretch. (c) mixes climate with non-climate trends |
 
+## Agent-side notes: Milestone 5a
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-05 | scikit-learn scored the gradient-boosting model at ~30,000 rows/s (500 trees, average depth 12). The projections need ~2 billion cell-days, i.e. days of computing | Agent, timing one climate model before the full run | Trees compiled to native code (treelite + tl2cgen): ~6x faster, identical scores (1e-13), re-checked against scikit-learn on every run (`pipeline_consistency.csv`) |
+| 2026-11-05 | The first daily-risk file write crashed: the int16 values were packed by hand *and* given xarray's packing option | Agent, from the crash after the first full climate model | Packing declared as an attribute only; save-and-reload test added |
+| 2026-11-05 | The agent ran a memory-heavy MBCn benchmark next to the running California MBCn job; the kernel killed the job (out of memory). A second attempt with 4 parallel threads ran out of memory by itself | Agent, from the kernel's out-of-memory notices | Partial files of the killed run deleted, run restarted; MBCn in float32, 2 threads, California in 2 cell groups. Rule: no benchmarks next to a long job |
+| 2026-11-05 | A full restore rewrote both data manifests (the trap noted in `NEXT_SESSION.md`) | Agent, before committing | Same 6,125 rows and checksums per region, only the row order changed: reverted. This also confirmed the restore matches the manifest exactly |
+| 2026-11-05 | Daily risk starts on 1 May 1992, not 1991: "last wet season's rain" needs a complete October-April season, and the first in the record ends April 1992 | Agent, auditing the missing-value share (1.2 % instead of the expected 0.3 %) | Documented. The 1991-2020 baseline is effectively May 1992-2020; training never saw 1991 either |
+| 2026-11-05 | California's MBCn trigger fired, but MBCn didn't fix what triggered it (counts of cells at extreme risk on the same day fell further). An own-threshold check showed clustering is about right in both methods; the trigger had picked up a level difference | Agent, checking whether the remedy fixed the failure before reporting it | `clustering_check.csv` added to every run; both methods reported |
+
+## v2 decision log: Milestone 5a (agent decisions within the plan, for the owner to confirm)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-05 | Projection models refit on all fire years 1992-2024 (owner's 2026-11-02 decision "refit on all years before projecting"); no calibration for them (decision G: raw scores) | Agent, applying owner decisions | More fire data, including 2020-21. Calibration protocol for the refit: none needed, since projections use raw scores; present-day probabilities stay with the 1992-2014 models calibrated on 2015-2019. Side effect: California's temperature-free warming response falls (+2 C test: x1.21 -> x1.15) |
+| 2026-11-05 | Projections reported as changes relative to each climate model's own 1991-2020 run (the same scenario's 2015-2020 completes the baseline) | Agent | Plan item; shared distortions cancel. Using the same scenario keeps each series continuous; the two scenarios barely differ before 2020 |
+| 2026-11-05 | MBCn implemented in the project (vectorised Cannon 2018: 20 random rotations, per cell and calendar month, historical run + 30-year future blocks), not with `xsdba` | Agent | `xsdba` isn't installed and its dask implementation would take far longer at this size; the final values are exactly QDM's, only reordered, so it is easy to test (`tests/test_projections.py`) |
+| 2026-11-05 | MBCn trigger rule written in `config/default.yaml` before any projection ran: >= 3 of 6 models exceeding year-to-year noise on any of 4 statistics, or a sign disagreement between QDM and raw weather | Agent | The PLAN's trigger was under-specified (audit 2, B9) |
+| 2026-11-05 | Global-warming-level windows from Hauser et al. (IPCC AR6 method, 20-year windows) | Agent | Needs global temperature, which our regional files don't have. The published table uses each model's own global mean |
+| 2026-11-05 | "Fire-season length" = days per year at or above the cell's own baseline 75th percentile of risk; "extreme fire-weather days" = at or above its 95th percentile | Agent | Defined before running; relative to each climate model's own baseline, like the strain index |
+| 2026-11-05 | Daily risk stored as int16 logit(risk) in NetCDF (relative precision ~0.05 %) | Agent | Half of float32's size; float16 loses precision at the small values that dominate |
+| 2026-11-05 | Southeast skips the raw-weather sign check | Agent | The PLAN makes the trigger California's check; the SE gets MBCn regardless (decision I). Saves ~1/8 of the computing |
+| 2026-11-05 | Binned residuals by predictor added (`binned_residuals.csv`) | Owner question, agent implementation | No residual check by input existed. California shows the model is too steep in 30-day dryness, dry streak and wind |
+
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
 | --- | --- | --- | --- |

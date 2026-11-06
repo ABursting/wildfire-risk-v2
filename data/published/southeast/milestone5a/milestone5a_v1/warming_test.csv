@@ -1,0 +1,9 @@
+region,scenario,model,risk_ratio
+southeast,"+2C, VPD x1.13",tfree_1992-2024,1.0476451198466958
+southeast,"+2C, VPD x1.13",tcons_1992-2024,1.238823799422187
+southeast,"+2C, VPD x1.13",tfree_1992-2014,1.0492472773423833
+southeast,"+2C, VPD x1.13",tcons_1992-2014,1.2305638741418836
+southeast,"+2C, VPD unchanged",tfree_1992-2024,0.7264518757868177
+southeast,"+2C, VPD unchanged",tcons_1992-2024,0.9617373290621669
+southeast,"+2C, VPD unchanged",tfree_1992-2014,0.7455561383111289
+southeast,"+2C, VPD unchanged",tcons_1992-2014,0.9787804783831248

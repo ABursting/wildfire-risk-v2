@@ -791,3 +791,38 @@ def trigger(config: dict, out) -> pd.DataFrame:
     df["region_models_failing"] = n_fail
     df["region_trigger_fires"] = fires
     return df
+
+
+def clustering_check(config: dict, bundle: dict, risk_dir) -> pd.DataFrame:
+    """How strongly extremes cluster in space, with "extreme" defined against each run's OWN
+    95th percentile (the 5b strain-index definition): daily count of cells above their own
+    threshold on fire-season days of 1993-2014, for the gridMET-driven model and each climate
+    model's historical run (both bias-adjustment methods). Level biases cancel by construction;
+    only co-occurrence is compared."""
+    ctx = observed_context(config)
+    ctx["obs_t"], ctx["obs"] = obs_cells(config)
+    scorer = Scorer(config, bundle, ctx["normals"], ctx["static"], ctx["lat"], ctx["cell_max"])
+    cells = np.arange(len(ctx["data"].cells))
+    obs_risk = scorer.risk(scorer.features(ctx["obs_t"], ctx["obs"], cells), cells, bundle["models"])
+    pc = config["projections"]
+    season = config["region"]["fire_season_months"]
+
+    def stats(t, x):
+        yrs = _years(t)
+        sel = (yrs >= 1993) & (yrs <= 2014) & np.isin(_months(t), season)
+        x = x[sel]
+        c = (x > np.nanpercentile(x, pc["extreme_percentile"], axis=0)).sum(1)
+        n = x.shape[1]
+        return {"count_p50": float(np.percentile(c, 50)), "count_p90": float(np.percentile(c, 90)),
+                "count_p99": float(np.percentile(c, 99)), "share_days_over_15pct_cells": float((c >= 0.15 * n).mean())}
+
+    rows = []
+    for ver, r in obs_risk.items():
+        rows.append({"climate_model": "gridMET", "method": "obs", "version": ver, **stats(ctx["obs_t"], r)})
+    for f in sorted(risk_dir.glob("risk_*_ssp245_*.nc")):
+        _, model, _, method, ver = f.stem.split("_")
+        with xr.open_dataset(f) as ds:
+            t = ds.indexes["time"]
+            x = ds["risk_logit"].values
+        rows.append({"climate_model": model, "method": method, "version": ver, **stats(t, x)})
+    return pd.DataFrame(rows)

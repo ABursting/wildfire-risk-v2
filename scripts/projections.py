@@ -56,7 +56,7 @@ def audit_risk_files(folder: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def run_region(region: str, steps, models, log, methods=None) -> None:
+def run_region(region: str, steps, models, log, methods=None, resume=False) -> None:
     t0 = time.time()
     config = load_config(region)
     # --methods: add bias-adjustment methods to an existing run without redoing the others (e.g.
@@ -81,9 +81,14 @@ def run_region(region: str, steps, models, log, methods=None) -> None:
     if "project" in steps:
         bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
         out.mkdir(parents=True, exist_ok=True)
-        risk_dir.mkdir(parents=True, exist_ok=bool(methods))  # never overwrite a run's risk files
-        if methods and any(risk_dir.glob(f"risk_*_{methods[0]}_*.nc")):
-            raise FileExistsError(f"{risk_dir} already has {methods} risk files")
+        # Resumable: each finished climate model is saved to parts/; a restarted run (--resume)
+        # skips those and never rewrites their risk files.
+        parts = risk_dir / f"parts{sfx}"
+        if not resume:
+            risk_dir.mkdir(parents=True, exist_ok=bool(methods))  # never overwrite a run's risk files
+            if methods and any(risk_dir.glob(f"risk_*_{methods[0]}_*.nc")):
+                raise FileExistsError(f"{risk_dir} already has {methods} risk files")
+        parts.mkdir(parents=True, exist_ok=True)
         ctx = pj.observed_context(config)
         ctx["obs_t"], ctx["obs"] = pj.obs_cells(config)
         scorer = pj.Scorer(config, bundle, ctx["normals"], ctx["static"], ctx["lat"], ctx["cell_max"])
@@ -95,10 +100,27 @@ def run_region(region: str, steps, models, log, methods=None) -> None:
         log.info("Pipeline consistency (projection path vs training table on gridMET):\n%s", consistency.to_string())
         pj.observed_by_month(config, ctx, {v: (ctx["obs_t"], r) for v, r in obs_risk.items()}).to_csv(
             out / f"observed_vs_predicted_by_month{sfx}.csv", index=False)
+        # Free what the checks above needed (~4.5 GB in the Southeast): the observed feature table
+        # and the training-table columns. Normals, maxima and static inputs are kept in ctx.
+        del cols
+        ctx["data"].columns.clear()
+        import gc
+        gc.collect()
         yearly, monthly, counts, raw_check, mstats, diags = [], [], [], [], [], {}
         names = models or [m["name"] for m in config["climate"]["models"]]
         for m in names:
-            res = pj.project_model(config, ctx, bundle, m, out, risk_dir, config["projections"]["cell_chunks"])
+            part = parts / f"{m}.joblib"
+            if part.exists():
+                res = joblib.load(part)
+                log.info("%s: loaded from %s (finished before a restart)", m, part)
+            else:
+                stale = [f for f in risk_dir.glob(f"risk_{m}_*.nc")
+                         if any(f"_{me}_" in f.name for me in config["projections"]["bias_methods"])]
+                for f in stale:            # written by a run that died before saving its part
+                    log.warning("Removing %s from an interrupted run", f.name)
+                    f.unlink()
+                res = pj.project_model(config, ctx, bundle, m, out, risk_dir, config["projections"]["cell_chunks"])
+                joblib.dump(res, part)
             yearly += res["yearly"]
             monthly += res["monthly"]
             counts.append(res["counts"])
@@ -137,6 +159,8 @@ def run_region(region: str, steps, models, log, methods=None) -> None:
             plots5a.change_maps(cell_med, cells_df, config["region"]["label"], method,
                                 fig_dir / f"{run}_change_map_{method}.png")
         plots5a.gwl_chart(changes, config["region"]["label"], fig_dir / f"{run}_warming_levels.png")
+        bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
+        pj.clustering_check(config, bundle, risk_dir).to_csv(out / "clustering_check.csv", index=False)
         trig = pj.trigger(config, out)
         trig.to_csv(out / "mbcn_trigger.csv", index=False)
         log.info("Trigger:\n%s", trig.to_string())
@@ -151,6 +175,7 @@ def main(argv=None) -> int:
     p.add_argument("--region", nargs="+", required=True)
     p.add_argument("--steps", nargs="+", default=["train", "project", "summarize"], choices=STEPS)
     p.add_argument("--models", nargs="+", help="climate models (default: all six from config)")
+    p.add_argument("--resume", action="store_true", help="continue an interrupted project step")
     p.add_argument("--methods", nargs="+", choices=["qdm", "mbcn"],
                    help="only these bias-adjustment methods, added to the latest run")
     args = p.parse_args(argv)
@@ -158,7 +183,7 @@ def main(argv=None) -> int:
     logging.getLogger("httpx").setLevel(logging.WARNING)
     log = logging.getLogger("projections")
     for r in args.region:
-        run_region(r, args.steps, args.models, log, args.methods)
+        run_region(r, args.steps, args.models, log, args.methods, args.resume)
     return 0
 
 
