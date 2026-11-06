@@ -772,8 +772,10 @@ def trigger(config: dict, out) -> pd.DataFrame:
     raw_path = out / "raw_weather_late_change.csv"
     raw = pd.read_csv(raw_path) if raw_path.exists() else pd.DataFrame()
     ch = pd.read_csv(out / "changes.csv")
+    # raw_sign_check: null (the Southeast, where MBCn was planned anyway) -> no sign check
+    sign_scn = (pc.get("raw_sign_check") or {}).get("scenario", "ssp585")
     ch = ch[(ch["method"] == "qdm") & (ch["version"] == pc["primary_version"]) & (ch["window"] == "late_century")
-            & (ch["scenario"] == pc["raw_sign_check"]["scenario"])]
+            & (ch["scenario"] == sign_scn)]
     for _, r in hc.iterrows():
         q = ch.loc[ch["climate_model"] == r["climate_model"], "risk_season_mean_ratio"]
         rr = raw.loc[(raw["climate_model"] == r["climate_model"]) & (raw["version"] == pc["primary_version"]),

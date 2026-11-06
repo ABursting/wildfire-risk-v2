@@ -195,3 +195,19 @@ def test_tilt_by_year_flags_a_too_steep_model():
     assert t["rel_high"] < 0.85 and t["rel_high_ci"][1] < 1 and t["rel_low"] > 1
     right = residuals.tilt_by_year(x, y, 0.01 + 0.01 * x, years, n_boot=200)
     assert 0.9 < right["rel_high"] < 1.1
+
+
+def test_trigger_without_sign_check(tmp_path):
+    """Regions with raw_sign_check: null (the Southeast) still get a trigger table."""
+    import pandas as pd
+    from wildfire import projections as pj
+    pd.DataFrame({"method": "qdm", "version": "tfree", "climate_model": ["A", "B", "C"],
+                  "n_exceed": [1, 1, 0], "exceeds_noise": ["p90", "p90", None]}).to_csv(
+        tmp_path / "historical_check.csv", index=False)
+    pd.DataFrame({"method": "qdm", "version": "tfree", "window": "late_century", "scenario": "ssp585",
+                  "climate_model": ["A", "B", "C"], "risk_season_mean_ratio": [1.2, 1.1, 1.3]}).to_csv(
+        tmp_path / "changes.csv", index=False)
+    cfg = {"projections": {"primary_version": "tfree", "raw_sign_check": None, "trigger_min_models": 3}}
+    df = pj.trigger(cfg, tmp_path)
+    assert len(df) == 3 and not df["sign_disagrees"].any()
+    assert int(df["region_models_failing"].iloc[0]) == 2 and not bool(df["region_trigger_fires"].iloc[0])
