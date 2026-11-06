@@ -263,4 +263,12 @@ projections:
   #     or if the late-century ssp585 change in fire-season risk disagrees in sign between QDM and
   #     the unadjusted (raw) weather for any model.
   trigger_min_models: 3
+  # Follow-up residual checks (owner request 2026-11-06; residuals.follow_up_checks), rule fixed
+  # before running: an input is "tilted" in a check if the fire rate in its top 15 % of days,
+  # relative to the overall observed/predicted ratio, is below 0.85 AND the 90 % year-block
+  # bootstrap interval stays below 1. Reading: tilt in check A (1992-2003 -> 2004-2014, before
+  # power shutoffs) or B (lightning only) -> the model is too steep; tilt only in 2015-2024 ->
+  # recent non-weather change. Check C: tilt in the primary but not the unconstrained model ->
+  # the safeguards cause it.
+  residual_checks: {tail_share: 0.15, tilt_threshold: 0.85}
   raw_sign_check: {scenario: ssp585}

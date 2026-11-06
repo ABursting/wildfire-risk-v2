@@ -181,3 +181,17 @@ def test_binned_residuals_detect_tilt():
     flat = residuals.binned_table(x, y, np.full(len(x), p_true.mean()), 10)   # misses the slope
     assert good["z"].abs().max() < 4
     assert flat["relative_to_overall"].iloc[-1] > 1.4 and flat["relative_to_overall"].iloc[0] < 0.6
+
+
+def test_tilt_by_year_flags_a_too_steep_model():
+    from wildfire import residuals
+    rng = np.random.default_rng(1)
+    n = 300_000
+    x = rng.uniform(0, 1, n)
+    years = rng.integers(2000, 2010, n)
+    y = (rng.random(n) < 0.01 + 0.01 * x).astype(int)          # true: doubles across x
+    steep = 0.005 + 0.04 * x                                  # model: x9 across x
+    t = residuals.tilt_by_year(x, y, steep, years, n_boot=200)
+    assert t["rel_high"] < 0.85 and t["rel_high_ci"][1] < 1 and t["rel_low"] > 1
+    right = residuals.tilt_by_year(x, y, 0.01 + 0.01 * x, years, n_boot=200)
+    assert 0.9 < right["rel_high"] < 1.1

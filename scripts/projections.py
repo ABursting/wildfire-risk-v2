@@ -31,7 +31,7 @@ from wildfire import storage  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 from wildfire.milestone2 import published_dir, versioned_path  # noqa: E402
 
-STEPS = ["train", "project", "summarize", "push"]
+STEPS = ["train", "project", "summarize", "residual_checks", "push"]
 
 
 def latest_run(config) -> str:
@@ -164,6 +164,11 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         trig = pj.trigger(config, out)
         trig.to_csv(out / "mbcn_trigger.csv", index=False)
         log.info("Trigger:\n%s", trig.to_string())
+    if "residual_checks" in steps:
+        from wildfire import residuals
+        rc = residuals.follow_up_checks(config)
+        rc.to_csv(out / "residual_checks.csv", index=False)
+        log.info("Residual follow-up checks:\n%s", rc.drop(columns="rel_top_by_year").round(3).to_string())
     if "push" in steps:
         remote = storage.push_folder(config, risk_dir, f"derived/{region}/{run}")
         log.info("Pushed %s -> %s", risk_dir, remote)

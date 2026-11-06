@@ -87,3 +87,118 @@ def summarize(tab: pd.DataFrame) -> pd.DataFrame:
                     "relative_high_3_bins": float(hi["observed"].sum() / hi["predicted"].sum() / (g["observed"].sum() / g["predicted"].sum())),
                     "observed_in_high_3_bins": int(hi["observed"].sum())})
     return pd.DataFrame(out)
+
+
+# ============================================================================ follow-up checks
+# Owner request 2026-11-06: tell apart two explanations of California's tilt (the model is too
+# steep in 30-day VPD, dry streak and wind on held-out 2015-2024):
+#   (1) the model is too steep (e.g. forced by the monotonic safeguards), or
+#   (2) ignitions on the driest, windiest days fell in recent years for non-weather reasons
+#       (e.g. utility power shutoffs since 2019, falling human-caused starts).
+# Three checks, each scored with the same tilt-by-year table:
+#   A. earlier period: fit 1992-2003, test 2004-2014 (before power shutoffs);
+#   B. lightning-caused starts only (fit 1992-2014, test 2015-2024);
+#   C. a fully unconstrained model on the same held-out days as the primary model.
+# Decision rule, fixed before running (config projections.residual_checks): an input is
+# "tilted" in a check if the pooled high-end ratio (top 15 %, relative to the overall ratio)
+# is below `tilt_threshold` AND its year-block bootstrap 90 % interval stays below 1.
+
+CHECK_FEATURES = ["vpd_mean_30d", "dry_streak", "wind", "vpd", "tmax"]
+
+
+def tilt_by_year(x: np.ndarray, y: np.ndarray, p: np.ndarray, years: np.ndarray, q: float = 0.15,
+                 n_boot: int = 1000, seed: int = 0) -> dict:
+    """Observed/predicted in the top and bottom ``q`` of ``x``, relative to the overall ratio,
+    per year and pooled, with a year-block bootstrap interval for the pooled values."""
+    ok = np.isfinite(x)
+    x, y, p, years = x[ok], y[ok], p[ok], years[ok]
+    lo_t, hi_t = np.quantile(x, [q, 1 - q])
+    lo, hi = x <= lo_t, x >= hi_t
+    yrs = np.unique(years)
+    # per-year sums so the bootstrap is cheap
+    S = {k: np.array([v[years == yy].sum() for yy in yrs]) for k, v in
+         {"y": y, "p": p, "yl": y * lo, "pl": p * lo, "yh": y * hi, "ph": p * hi}.items()}
+
+    def rel(idx):
+        ov = S["y"][idx].sum() / S["p"][idx].sum()
+        return (S["yl"][idx].sum() / S["pl"][idx].sum()) / ov, (S["yh"][idx].sum() / S["ph"][idx].sum()) / ov
+
+    with np.errstate(divide="ignore", invalid="ignore"):
+        per_year = [rel(np.array([i])) for i in range(len(yrs))]
+        pooled = rel(np.arange(len(yrs)))
+        rng = np.random.default_rng(seed)
+        boot = np.array([rel(rng.integers(0, len(yrs), len(yrs))) for _ in range(n_boot)])
+    return {"years": yrs, "rel_low_by_year": np.array([r[0] for r in per_year]),
+            "rel_high_by_year": np.array([r[1] for r in per_year]),
+            "rel_low": pooled[0], "rel_high": pooled[1],
+            "rel_high_ci": tuple(np.nanpercentile(boot[:, 1], [5, 95])),
+            "rel_low_ci": tuple(np.nanpercentile(boot[:, 0], [5, 95])),
+            "fires_high": int(S["yh"].sum()), "fires_low": int(S["yl"].sum()), "fires": int(S["y"].sum())}
+
+
+def _tilt_rows(check: str, model_name: str, X: pd.DataFrame, meta: pd.DataFrame, p: np.ndarray,
+               config: dict) -> list[dict]:
+    rc = config["projections"]["residual_checks"]
+    rows = []
+    for f in CHECK_FEATURES:
+        t = tilt_by_year(X[f].to_numpy(dtype="float64"), meta["start"].to_numpy(), p, meta["year"].to_numpy(),
+                         q=rc["tail_share"])
+        tilted = (t["rel_high"] < rc["tilt_threshold"]) and (t["rel_high_ci"][1] < 1)
+        rows.append({"region": config["region"]["name"], "check": check, "model": model_name, "feature": f,
+                     "test_years": f"{t['years'].min()}-{t['years'].max()}", "fires": t["fires"],
+                     "fires_top": t["fires_high"], "fires_bottom": t["fires_low"],
+                     "rel_top": t["rel_high"], "rel_top_ci_lo": t["rel_high_ci"][0], "rel_top_ci_hi": t["rel_high_ci"][1],
+                     "rel_bottom": t["rel_low"], "rel_bottom_ci_lo": t["rel_low_ci"][0],
+                     "rel_bottom_ci_hi": t["rel_low_ci"][1],
+                     "years_top_overpredicted": int(np.nansum(t["rel_high_by_year"] < 1)),
+                     "years_bottom_underpredicted": int(np.nansum(t["rel_low_by_year"] > 1)),
+                     "n_years": len(t["years"]), "tilted_top": bool(tilted),
+                     "rel_top_by_year": " ".join(f"{v:.2f}" for v in t["rel_high_by_year"])})
+    return rows
+
+
+def follow_up_checks(config: dict) -> pd.DataFrame:
+    """Checks A-C plus the reference (primary model, 1992-2014 -> 2015-2024), fire season."""
+    import dataclasses
+
+    from wildfire import labels as lb
+    from wildfire.milestone2 import region_mask
+    from wildfire.projections import fast_predict
+    mcfg = config["model"]
+    season = config["region"]["fire_season_months"]
+    fs = config["projections"]["feature_set"]
+    cols = dsm.FEATURE_SETS[fs]
+    data = dsm.load_region(config, greenup=True)
+    rows = []
+
+    def fit_score(d, kind, train_period, test_periods):
+        Xtr, mtr = dsm.table(d, train_period, "main_gsi", neg_fraction=mcfg["negative_sample_fraction"],
+                             seed=mcfg["random_state"])
+        parts = [dsm.table(d, tp, "main_gsi", season_months=season) for tp in test_periods]
+        Xte = pd.concat([q[0] for q in parts], ignore_index=True)
+        mte = pd.concat([q[1] for q in parts], ignore_index=True)
+        med = Xtr.median()
+        model = tr.fit_model(tr.make_model(kind, cols, mcfg), tr.impute(Xtr, med)[cols],
+                             mtr["start"].to_numpy(), mtr["weight"].to_numpy())
+        p = fast_predict(model, tr.impute(Xte, med)[cols].to_numpy(dtype="float32")).astype("float64")
+        return Xte, mte, p
+
+    # reference and check C: 1992-2014 -> 2015-2024, constrained (primary) vs fully unconstrained
+    for kind, name in (("hgb", "primary (temperature free)"), ("hgb_free", "fully unconstrained")):
+        X, m, p = fit_score(data, kind, "train", ("validate", "test"))
+        rows += _tilt_rows("reference" if kind == "hgb" else "C: unconstrained", name, X, m, p, config)
+    # check A: 1992-2003 -> 2004-2014
+    yrs = data.dates.year.to_numpy()
+    per = np.where((yrs >= 1992) & (yrs <= 2003), "train", np.where((yrs >= 2004) & (yrs <= 2014), "test", ""))
+    dA = dataclasses.replace(data, period=per.astype(object))
+    for kind, name in (("hgb", "primary (temperature free)"), ("hgb_free", "fully unconstrained")):
+        X, m, p = fit_score(dA, kind, "train", ("test",))
+        rows += _tilt_rows("A: earlier period", name, X, m, p, config)
+    # check B: lightning-caused starts only
+    mask = region_mask(config)
+    arrays, _ = lb.build_labels(config, mask, data.dates, include_causes=["Natural"])
+    dB = dataclasses.replace(data, start=arrays["start"][:, mask], big=arrays["big"][:, mask],
+                             max_acres=arrays["max_acres"][:, mask])
+    X, m, p = fit_score(dB, "hgb", "train", ("validate", "test"))
+    rows += _tilt_rows("B: lightning only", "primary (temperature free)", X, m, p, config)
+    return pd.DataFrame(rows)
