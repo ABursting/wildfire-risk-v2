@@ -676,6 +676,31 @@ def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years
     return out
 
 
+def grade(value: float, bands: tuple[float, float]) -> str:
+    """'weak', 'moderate' or 'strong' by the pre-stated bands (owner decision O). A value equal
+    to a band edge gets the higher grade; NaN -> 'not computed'."""
+    if value is None or np.isnan(value):
+        return "not computed"
+    moderate, strong = bands
+    return "strong" if value >= strong else "moderate" if value >= moderate else "weak"
+
+
+def validation_verdict(value: float, interval: tuple[float, float], no_skill: float,
+                       bands: tuple[float, float]) -> dict:
+    """Pass/grade/validated for one statistic.
+
+    - ``passes``: the 90 % interval lies entirely above ``no_skill`` (0 for a correlation or an
+      AUC gain, 0.5 for an AUC).
+    - ``grade``: by the point estimate.
+    - ``validated``: passes AND graded at least moderate. Only this may be called "validated"
+      in public results; a weak pass is reported as "weakly related".
+    """
+    g = grade(value, bands)
+    passes = bool(interval[0] > no_skill)
+    return {"value": value, "interval_low": interval[0], "interval_high": interval[1],
+            "passes": passes, "grade": g, "validated": passes and g in ("moderate", "strong")}
+
+
 # ======================================================================================
 # Audit helper (CLAUDE.md: shapes, time range, NaN %, min / median / max, units)
 # ======================================================================================

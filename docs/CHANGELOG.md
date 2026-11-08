@@ -9,6 +9,11 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-08: Owner decision O (how strict "validated" is)
+- **What:** every strain-index validation statistic is graded weak / moderate / strong by bands fixed in advance (ρ 0.2 / 0.4; AUC gain over the calendar benchmark 0.02 / 0.05; area-level AUC 0.6 / 0.7). Public results may call the index "validated" only if a test passes *and* is at least moderate; a weak pass is "weakly related". The validation design (`docs/STRAIN_INDEX.md` §6) is approved with this addition.
+- **Why:** the original pass rule (reliably above zero) could be met by a barely related index.
+- **Decided by:** the owner, choosing the agent's recommended option B (of A: pass/fail only; B: add grades; C: require matching real fires' agreement with PL).
+
 ## 2026-11-06: Containment dates recovered from incident records (decision M = B)
 - **What:** undated fires ≥ 1,000 acres were linked, by IDs FPA-FOD publishes, to ICS-209-PLUS incident reports (1999–2020) and NIFC WFIGS incident records. Real records now back 38 % (CA) and 34 % (SE) of undated fires, including 83 % of CA 2008, 50 % of 2017 and 60 % of 2020.
 - **Method:** the report's first "100 % contained" date feeds a *report-anchored* fill rather than being used raw. Raw report dates come weeks early for long federal fires and would undercount CA fire-days by 28 %. Cross-validated, the anchored fill halves the per-fire error and keeps totals unbiased.

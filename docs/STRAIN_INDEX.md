@@ -291,6 +291,17 @@ Figure: `figures/strain_prep_containment_v2.png`. The left panels split each yea
 - Baseline for H = 1992–2020.
 - Intervals = 90 % **year-block bootstrap** (resample whole years, 2,000 times), because days within a year aren't independent.
 - California and the Southeast are judged separately.
+- **Grading (owner decision O, 2026-11-08):** every statistic gets a pass/fail *and* a grade from its point estimate, using bands fixed now (`strain_index.validation.grading`; `strain.validation_verdict`).
+
+  | Statistic | Weak | Moderate | Strong | "No skill" for the pass test |
+  |---|---|---|---|---|
+  | Spearman ρ (annual; daily anomalies) | < 0.2 | 0.2–0.4 | ≥ 0.4 | 0 |
+  | AUC gain over the calendar-only benchmark | < 0.02 | 0.02–0.05 | ≥ 0.05 | 0 |
+  | AUC on its own (area-level secondary test) | < 0.6 | 0.6–0.7 | ≥ 0.7 | 0.5 |
+
+  - **"Validated" (the only word allowed in public results) = passes AND at least moderate.**
+  - A pass graded weak is reported as "weakly related".
+  - The bands are conventional rules of thumb, not derived from this data. They were fixed before any risk series existed and will not be moved.
 
 ### 6.1 Against the national Preparedness Level (H only; all years 1992–2024; PL was never used in training)
 | | Statistic | Benchmark | Pass if |
@@ -322,6 +333,7 @@ Same-years comparison of:
 **Flag** a model if its (b) or (d) value falls outside H's 90 % year-block interval. Flagged models stay in the ensemble but are named wherever results appear. *Bias correction can't fix the spatial pattern of extremes (DATA_DECISIONS §8.1), so this test checks whether the projections' simultaneity can be believed at all.*
 
 ### 6.4 What will not be done
+- No change to the grade bands after results are seen.
 - No choice of threshold, smoothing window, lag or years after seeing these statistics. Any change is reported as a deviation from this plan, with both results.
 - No calibration of the index to PL.
 - No GACC-level PL validation: no clean historical GACC PL archive exists (DATA_DECISIONS §8.2).

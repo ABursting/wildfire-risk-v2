@@ -195,6 +195,13 @@ strain_index:
     # year, 1990 on) is used to cross-check the daily series.
     pl_level_table_report: https://www.nifc.gov/sites/default/files/NICC/2-Predictive%20Services/Intelligence/Annual%20Reports/2024/annual_report_2024.pdf
     years: [1992, 2024]
+    # Owner decision O (2026-11-08): grade every validation statistic weak / moderate / strong by
+    # these bands (lower edge of moderate, lower edge of strong), fixed before any results exist.
+    # "Validated" in public results = passes (90 % interval excludes no-skill) AND at least moderate.
+    grading:
+      spearman: [0.2, 0.4]        # rank correlation (annual and daily-anomaly tests)
+      auc_gain: [0.02, 0.05]      # ROC-AUC of the index minus the calendar-only benchmark
+      auc: [0.6, 0.7]             # ROC-AUC on its own (area-level secondary test)
 
 outputs:
   # For the later website milestone (nothing is built yet).

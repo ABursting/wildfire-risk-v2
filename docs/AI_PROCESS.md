@@ -205,3 +205,8 @@ The options considered for N:
 | 2026-11-06 | Order of evidence: WFIGS date as is > report-anchored fill > plain fill; every fire labelled `cont_source` | Agent | Cross-validation: the anchored fill halves per-fire error and stays unbiased; raw report dates are biased for long fires |
 | 2026-11-06 | Keep 10 donors (3/5/10 gave the same accuracy) | Agent | Avoids tuning on noise |
 
+## v2 decision log: owner decision O (2026-11-08)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-08 | **O.** Approve the strain-index validation design, adding pre-stated weak/moderate/strong grades; "validated" requires a pass and at least a moderate grade | Owner (agent recommendation B) | A "correlation above zero" pass can be met by a barely related index; grading prevents overselling without adding tests |
+

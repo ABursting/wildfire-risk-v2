@@ -278,3 +278,17 @@ def test_audit_table_lists_numeric_columns():
     df = pd.DataFrame({"date": pd.date_range("2000-01-01", periods=3), "x": [1.0, np.nan, 3.0], "s": list("abc")})
     text = st.audit_table(df, "demo", {"x": "days"})
     assert "3 rows" in text and "2000-01-01 to 2000-01-03" in text and "33.33" in text and "days" in text
+
+
+def test_grade_bands_and_verdict():
+    assert st.grade(0.1, (0.2, 0.4)) == "weak" and st.grade(0.2, (0.2, 0.4)) == "moderate"
+    assert st.grade(0.45, (0.2, 0.4)) == "strong" and st.grade(np.nan, (0.2, 0.4)) == "not computed"
+    weak_pass = st.validation_verdict(0.12, (0.05, 0.2), 0.0, (0.2, 0.4))
+    assert weak_pass["passes"] and weak_pass["grade"] == "weak" and not weak_pass["validated"]
+    good = st.validation_verdict(0.35, (0.1, 0.5), 0.0, (0.2, 0.4))
+    assert good["validated"]
+    no_pass = st.validation_verdict(0.3, (-0.05, 0.6), 0.0, (0.2, 0.4))
+    assert not no_pass["passes"] and not no_pass["validated"]
+    auc = st.validation_verdict(0.66, (0.52, 0.75), 0.5, (0.6, 0.7))
+    assert auc["validated"] and auc["grade"] == "moderate"
+
