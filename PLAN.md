@@ -81,7 +81,7 @@ Research and recommend datasets, climate models, label design and storage before
 - the in-house MBCn (`src/wildfire/mbcn.py`) against a reference implementation (e.g. `xsdba`) on a few cells;
 - whether any projection choice (e.g. MBCn for California, the trigger statistics) was made after its results were seen.
 
-🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.7 await the owner.
+🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 awaits the owner.
 
 ### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
@@ -93,7 +93,13 @@ Research and recommend datasets, climate models, label design and storage before
   - Website: a "strain calendar" view in Milestone 9.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
-- Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.
+- Add 3–5 more NEX-GDDP models. Report the ensemble median and spread, and where models agree on the sign of change.
+- **How the models are chosen (design check 2026-11-10, finding 3.7; fixed before any download):**
+  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
+  2. **Screen on historical runs only** (~0.4 GB per model for both regions) with the project's own checks after bias adjustment (5a's historical check and clustering check).
+  3. **Choose 3–5 that pass**, keeping the spread of projected warming (not only the best scorers; McSweeney et al. 2015).
+  4. **Only then download their futures** (~3 GB per model, ~15 GB in all, within the 20 GB budget).
+- **Ensemble rules (fixed before results):** one vote per climate model (pool scenarios within a model before taking the median); "models agree" means ≥ 80 % share the sign of change; report how much of the spread comes from the climate model, the fire model (temperature versions) and the scenario.
 
 🔍 **Audit, ☐ results audit of Milestones 5b–6** (before the website shows any numbers): the final ensemble results, the strain index and their stated limits.
 

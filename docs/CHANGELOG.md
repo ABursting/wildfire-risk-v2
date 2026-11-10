@@ -9,6 +9,15 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Design check findings adopted
+- **What:** the owner adopted every design-check change the reviewer and the agent agreed on:
+  - **strain-index design:** findings 3.1–3.3, 3.5 and 3.6, on branch `milestone-5b-prep`;
+  - **Milestone 6:** a fixed rule for choosing the extra climate models and for combining the ensemble (3.7, `PLAN.md`).
+- **Still open:** unit weights, starts vs firefighting demand (3.4).
+- **Decided by:** the owner.
+
+---
+
 ## 2026-11-10: Audit instructions and planned audits
 - **Added** `docs/audits/INSTRUCTIONS.md`: two audit types, a **design check** (before expensive runs or new rules; reads the plan) and a **results audit** (before outputs feed later work or go public; runs sampled checks). It says when to use each, and has the reviewer first check that the requested type fits, asking the owner to confirm or switch if not.
 - **Added** planned audits to `PLAN.md`:
