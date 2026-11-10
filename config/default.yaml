@@ -216,6 +216,17 @@ strain_index:
     #   10 % of the time at most. If more than half the models are flagged on a statistic, that
     #   quantity is reported only as change against each model's own baseline, with the caveat.
     realism: {level: 0.975, n_boot: 2000, majority_caveat: 0.5}
+  # Owner decision P (2026-11-10, design check finding 3.4 = option c). Three indexes, each
+  # validated and reported with its own verdict (none may borrow another's):
+  # - starts: unit weight = expected >= 100-acre starts on its extreme days (decision N): how
+  #   many crews must be sent out;
+  # - duration: x the unit's observed fire-days of >= 1,000-acre fires (central containment
+  #   fill) per >= 100-acre start: how long crews stay busy;
+  # - acres: x the unit's observed acres burned by >= 100-acre fires per start: the scale.
+  # Scales from 1992-2014 only, shrunk toward the regional ratio by shrink_starts pseudo-starts.
+  # They are fixed, so future changes come only from projected starts (decision L).
+  weightings: [starts, duration, acres]
+  weighting_scale: {years: [1992, 2014], shrink_starts: 10, duration_fill: central}
 
 outputs:
   # For the later website milestone (nothing is built yet).

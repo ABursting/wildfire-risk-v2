@@ -631,7 +631,8 @@ def season_summary(dates: pd.DatetimeIndex, high: np.ndarray, core: tuple[float,
 
 
 def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years: tuple[int, int],
-                 weight_periods: dict[str, tuple[int, int]] | None = None) -> dict:
+                 weight_periods: dict[str, tuple[int, int]] | None = None,
+                 unit_scales: dict[str, pd.Series] | None = None) -> dict:
     """The whole index for one model run (one climate model x scenario, or observed weather).
 
     Owner decision N (2026-11-06):
@@ -691,7 +692,44 @@ def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years
         w = unit_weights(load, extreme, times, tuple(years))
         out["alt_weights"][name] = w
         out["alt_index"][name] = pd.Series(weighted_index(extreme, w).to_numpy(), index=times)
+    # Owner decision P (2026-11-10, finding 3.4 = option c): besides the starts-weighted index
+    # (how many crews must be sent), indexes whose unit weights also count how long fires there
+    # burn (crew-time) and how many acres they burn (scale). One entry per ``unit_scales``.
+    out["scaled"] = {}
+    for name, scale in (unit_scales or {}).items():
+        w = scaled_weights(weights, scale)
+        idx = weighted_index(extreme, w).to_numpy()
+        hs = high_day_threshold(idx[base], si["high_simultaneity_quantile"])
+        out["scaled"][name] = {"weights": w, "index": pd.Series(idx, index=times, name=f"weighted_extreme_share_{name}"),
+                               "high_threshold": hs, "baseline_high_share": float((idx >= hs)[base].mean()),
+                               "season": season_summary(times, idx >= hs, core),
+                               "high_by_month": high_days_by_month(times, idx >= hs)}
     return out
+
+
+def unit_fire_scale(value_sum: pd.Series, starts: pd.Series, shrink_starts: float) -> pd.Series:
+    """Per unit, an observed amount per large-fire start (e.g. fire-days or acres burned per
+    >= 100-acre start), from the fire record of the model's training years only (1992-2014), so
+    the validation years 2015-2024 stay unseen. Owner decision P (2026-11-10).
+
+    Units with few starts are pulled toward the regional ratio R:
+    (value_sum + k * R) / (starts + k), with k = ``shrink_starts``. A unit with no starts gets R.
+    The scales are fixed at their past values, so any *future* change in the scaled indexes
+    still comes only from projected changes in starts (decision L): fire duration and size are
+    not projected.
+    """
+    v = value_sum.astype(float)
+    n = starts.reindex(v.index).fillna(0).astype(float)
+    r = v.sum() / n.sum()
+    return (v + shrink_starts * r) / (n + shrink_starts)
+
+
+def scaled_weights(weights: pd.Series, scale: pd.Series) -> pd.Series:
+    """Unit weights (expected starts on extreme days) times a per-unit scale, summing to 1.
+    Units missing from ``scale`` get the mean scale."""
+    sc = scale.reindex(weights.index)
+    w = weights * sc.fillna(sc.mean())
+    return w / w.sum()
 
 
 def high_days_by_month(times, high: np.ndarray) -> pd.Series:

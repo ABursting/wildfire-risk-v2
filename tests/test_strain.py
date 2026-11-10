@@ -335,3 +335,30 @@ def test_southeast_overall_rule_is_fires_only():
     from wildfire.config import load_config
     assert load_config("southeast")["strain_index"]["validation"]["overall_required"] == ["fires_daily"]
     assert load_config("california")["strain_index"]["validation"]["overall_required"] == ["pl_daily", "fires_daily"]
+
+
+def test_unit_fire_scale_shrinks_sparse_units():
+    from wildfire import strain
+    v = pd.Series({"mtn": 900.0, "valley": 10.0, "desert": 0.0})
+    n = pd.Series({"mtn": 100, "valley": 100, "desert": 0})
+    sc = strain.unit_fire_scale(v, n, 10)
+    r = 910 / 200
+    assert sc["desert"] == pytest.approx(r)
+    assert sc["mtn"] > sc["valley"]
+    w = strain.scaled_weights(pd.Series({"mtn": 0.2, "valley": 0.8}), sc)
+    assert w.sum() == pytest.approx(1) and w["mtn"] > 0.2
+
+
+def test_scaled_index_moves_weight_to_long_fire_units():
+    from wildfire import strain
+    rng = np.random.default_rng(3)
+    times = pd.date_range("1991-01-01", "2000-12-31")
+    risk = rng.gamma(1.0, 1e-3, (len(times), 4))
+    risk[:, 2:] *= 3                                   # "valley" has more starts
+    si = {"extreme_percentile": 95, "high_simultaneity_quantile": 0.95, "season_core_fraction": [0.1, 0.9]}
+    scale = pd.Series({"mtn": 20.0, "valley": 1.0})    # mountain fires burn far longer
+    out = strain.strain_index(risk, times, ["mtn", "mtn", "valley", "valley"], si, (1991, 2000),
+                              unit_scales={"duration": scale})
+    assert out["weights"]["valley"] > out["weights"]["mtn"]
+    assert out["scaled"]["duration"]["weights"]["mtn"] > out["scaled"]["duration"]["weights"]["valley"]
+    assert 0.03 < out["scaled"]["duration"]["baseline_high_share"] < 0.2

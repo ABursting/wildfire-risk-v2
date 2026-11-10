@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Owner decision P (strain-index weightings)
+- **What:** three strain indexes instead of one, each with its own validation verdict:
+  - weighted by expected fire **starts** (decision N: crews sent out);
+  - by starts × typical fire **duration** (crews tied up);
+  - by starts × typical **acres** burned (scale).
+- **Why:** the design check found the starts weights favour valley grass-fire areas over mountain areas, whose long fires tie up resources (finding 3.4). The owner wants both sides measured, and noted that starts alone reflect the need to deploy, not the size of the job.
+- **Decided by:** the owner (option c), 2026-11-10, before any strain-index results.
+
+---
+
 ## 2026-11-10: Strain-index design amended after the independent design check
 - **What changed** (`docs/STRAIN_INDEX.md` §6, `config/`, `src/wildfire/strain.py`), before any risk series was seen:
   - **validation hindcast:** uses the projection setup fitted on 1992–2014 (finding 3.1);

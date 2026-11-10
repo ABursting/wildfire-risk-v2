@@ -343,7 +343,12 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
 - **Regional total next to the index** (finding 3.5): the region's daily total expected starts, and the share of high-index days that are also top-5 % total days, are reported with every result. The plain count of extreme units is presented as the "how many places at once" measure.
 - **High days by month** (finding 3.6c): reported per run, because the Southeast season length could jump if an autumn season appears.
 - **2021–2024** (finding 3.6b): these primary test years rely entirely on filled containment dates; say so with the 6.2 results.
-- **Still the owner's decision** (finding 3.4): whether the unit weights count starts (now) or firefighting demand (e.g. weighted by typical fire duration), or both.
+- **Three weightings (owner decision P, 2026-11-10; finding 3.4, option c).** Each is validated and reported with its own verdict:
+  - **starts** (decision N, unchanged): how many fire starts an area's extreme day brings, i.e. how many crews must be *sent out*;
+  - **duration:** the same, times how many days large fires in that area have typically burned per start, i.e. how long crews stay *tied up*;
+  - **acres:** the same, times the acres typically burned per start, i.e. the *scale* of the fires.
+  - The duration and acres factors come from the 1992–2014 fire record only, with sparse areas pulled toward the regional average (`strain.unit_fire_scale`).
+  - They are fixed at their past values, so future changes in all three still come only from projected changes in starts (decision L). Say so wherever these indexes appear.
 
 ### 6.6 What will not be done
 - No change to the grade bands after results are seen.
