@@ -9,6 +9,18 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Audit instructions and planned audits
+- **Added** `docs/audits/INSTRUCTIONS.md`: two audit types, a **design check** (before expensive runs or new rules; reads the plan) and a **results audit** (before outputs feed later work or go public; runs sampled checks). It says when to use each, and has the reviewer first check that the requested type fits, asking the owner to confirm or switch if not.
+- **Added** planned audits to `PLAN.md`:
+  - a results audit of Milestones 4–5a before the 5a merge;
+  - a design check of 5b and the Milestone 6 model choice;
+  - a results audit after Milestone 6;
+  - a claims-only audit before going public.
+- **Why:** Milestones 4 and 5a had not been audited, and later milestones consume their outputs. Design checks are cheaper, and would have caught 5a's lightning-only residual check, which could not answer its question.
+- **Decided by:** the owner, on the agent's suggestion.
+
+---
+
 ## 2026-11-05: Milestone 5 split; Milestone 4 merged
 - **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
   - **Why:** too large for one session.

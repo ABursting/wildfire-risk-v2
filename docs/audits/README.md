@@ -3,17 +3,9 @@
 Everything learned from independent reviews of this project lives here. Each audit is done by a separate AI agent acting as an impartial senior reviewer (ML for environmental risk, climate-model data, wildfire science), commissioned by the owner.
 
 ## How an audit is run
-1. **Briefing.** The reviewer gets a neutral brief: the objective, each decision and its *stated purpose*, and where the files are. It gets none of the building agent's opinions, reasoning or known issues.
-2. **Access.** It works read-only on the repository, may run its own checks on the data on disk, and may look up published practice. It has resource limits (download cap, memory).
-3. **Evidence.** Every claim says how it's known (file, analysis, source), with a confidence label: Certain / Likely / Guessing. Findings must be candid, without softening, and no problems may be invented to seem thorough.
-4. **Report, in two parts:**
-   - Part A, for the owner: a plain-language verdict, then each limitation (what it is, why it matters, severity, what a professional would do), plus what's done well.
-   - Part B: a technical appendix with the evidence.
-5. **Scope.** Later audits cover only decisions made since the previous audit. They don't re-review what an earlier audit already covered.
-6. **Afterwards:**
-   - the owner decides what to act on;
-   - each finding's status is tracked in [`findings.md`](findings.md);
-   - decisions go in `docs/AI_PROCESS.md`, changes in `docs/CHANGELOG.md`.
+Full instructions, including the two audit types (**design check** vs **results audit**), when to use each, and the request check the reviewer does first: [`INSTRUCTIONS.md`](INSTRUCTIONS.md). Planned audits are listed in `PLAN.md` under each milestone.
+
+In short: a separate agent gets a neutral brief, works read-only, labels every claim Certain / Likely / Guessing, covers only what changed since the previous audit, and writes a two-part report (plain language for the owner, technical appendix). The owner decides what to act on; findings are tracked in [`findings.md`](findings.md).
 
 ## Audits
 | Date | Folder | Scope | Verdict | Owner decisions |

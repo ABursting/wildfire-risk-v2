@@ -4,6 +4,8 @@ Each milestone is sized for one agent session (local or cloud) and ends with a *
 
 Status key: ☐ not started · ◐ in progress · ☑ merged
 
+**Planned audits** (lines starting "🔍 Audit") are done by a **separate reviewer agent** following `docs/audits/INSTRUCTIONS.md`, started by the owner. Building agents skip them, but don't start a milestone whose preceding audit is still ☐ unless the owner says so.
+
 ## ☑ Milestone 0: Repository skeleton
 Config files for both regions, package layout, environment, tests, README, legacy v1 material.
 
@@ -72,6 +74,15 @@ Research and recommend datasets, climate models, label design and storage before
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
+🔍 **Audit, ☐ results audit of Milestones 4–5a** (before the 5a PR merges and before the risk files are pushed to Hugging Face; 5b and 6 consume them). Questions:
+- the refit on all fire years (1992–2024) before projecting;
+- the binned-residual tilt (dry streak, 30-day VPD, wind) and the safeguards behind it (`residual_checks.csv`);
+- the Southeast temperature split: the temperature-free model barely rises (×1.02 at +2 °C) while the constrained one rises (×1.14);
+- the in-house MBCn (`src/wildfire/mbcn.py`) against a reference implementation (e.g. `xsdba`) on a few cells;
+- whether any projection choice (e.g. MBCn for California, the trigger statistics) was made after its results were seen.
+
+🔍 **Audit, ☐ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen.
+
 ### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
 - Also addresses audit finding 1.7e (28–35 % of fires ≥ 1,000 acres lack containment dates), which the validation against simultaneous fires needs.
@@ -83,6 +94,8 @@ Research and recommend datasets, climate models, label design and storage before
 
 ## ☐ Milestone 6: Ensemble and uncertainty
 - Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.
+
+🔍 **Audit, ☐ results audit of Milestones 5b–6** (before the website shows any numbers): the final ensemble results, the strain index and their stated limits.
 
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).
@@ -112,6 +125,8 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 
 ### ☐ Milestone 11 (stretch): "Ask the map"
 - A chat box where a visitor asks about a location and Claude answers from that location's model outputs (risk, drivers, emergence year). Needs a small serverless function to keep the API key off the public site, plus a rate limit and cost cap. Only if time and budget allow.
+
+🔍 **Audit, ☐ results audit of public claims only** (before the website and README go public; text against the published tables, no compute). No audits are planned for Milestones 8, 10 and 11 or the engineering hygiene work: they are engineering, and tests and failure alerts check them more cheaply.
 
 ## ☐ Milestone 12: Portfolio polish
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
