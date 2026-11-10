@@ -9,6 +9,17 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Owner decisions after the Milestones 4–5a results audit
+- **What changed:**
+  - Southeast results will be reported for both fire models with month-by-month and whole-year changes, not only the fire-season ratio, because the season lengthens into summer.
+  - The Southeast bias-correction headline changed from MBCn to QDM and MBCn side by side. QDM is the main input to 5b, because MBCn loosens the clustering of extremes that 5b counts.
+  - The dry-spell safeguards stay and their effect is documented.
+  - The refit's effect on the projections will be measured on all 6 climate models in both regions.
+  - A check of why Southeast March risk barely rises was added.
+  - Audit instructions now require one report, sent once.
+- **Why:** findings 4.1–4.6 of the [results audit](audits/2026-11-10_milestones-4-5a/report.md).
+- **Who decided:** the owner. The rules for the follow-up checks were written by the agent and committed before running.
+
 ## 2026-11-10: Milestone 5a owner decisions (tentative), decision P, and the upload
 - **Uploaded:** the daily risk files, as version 1 (8.3 GB) on Hugging Face.
 - **Tentative, to confirm after the results audit of Milestones 4–5a:**

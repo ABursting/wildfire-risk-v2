@@ -59,6 +59,7 @@ Push back only on the type, timing or scope. Don't refuse because you'd prefer a
 6. **Evidence.** Every claim says how it's known (file and line, analysis script, or published source) and carries **Certain / Likely / Guessing**.
 7. **Candour.** State problems plainly and lead with the most serious. Don't invent problems to seem thorough; "this is sound" is a valid finding.
 8. **Severity:** High (would change a headline result or a decision), Medium (would change a number noticeably), Low (presentation or advice).
+9. **One report, sent once.** Run every check to completion (in the foreground, or wait for background jobs) before writing the report, and don't leave jobs running when you hand it back. Send the full report exactly once. If something changes afterwards, send only the change, never a rewritten copy. (Added 2026-11-10: the Milestones 4–5a reviewer left a background job running, woke when it finished, and sent the report three times, costing about 30,000 extra reviewer tokens plus the copies in the building agent's context.) The building agent stops the reviewer once the report is saved.
 
 ### Process checklist (always cover)
 - **Self-designed checks:** were the checks and pass/fail rules designed by the same agent that built the work? Could any of them have failed?
