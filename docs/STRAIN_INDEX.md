@@ -282,7 +282,7 @@ Figure: `figures/strain_prep_containment_v2.png`. The left panels split each yea
 
 ## 6. Validation design (written 2026-11-06, before any projected or hindcast risk was seen)
 **Two kinds of risk series will exist:**
-- **H, hindcast:** the primary model's raw daily scores on **observed weather (gridMET)**, 1992–2024. This is the only series whose days line up with real days, so it is the **only** one that can be compared day by day with PL and fires. *It still has to be produced: the Milestone 4 model scored on the existing gridMET features (5b proper).*
+- **H, hindcast:** the primary model's raw daily scores on **observed weather (gridMET)**, 1992–2024. This is the only series whose days line up with real days, so it is the **only** one that can be compared day by day with PL and fires. *It still has to be produced (5b proper).* **Amended 2026-11-10 (design check, finding 3.1):** H uses the **same setup as the projections** (5a's inputs, both temperature versions; the Southeast with green-up), fitted on **1992–2014 only**, so 2015–2024 stay unseen. 5a already saves these fits (`models_1992_2014` in `models/<region>/milestone5a_v1.joblib`). A second hindcast, **H-all**, from the all-years refit that drives the projections, is used for test 6.3 only.
 - **P, climate-model runs:** NEX-GDDP historical 1992–2014. Their days are simulated weather, not real days, so they can only be compared with H **as distributions**.
 
 **Shared settings:**
@@ -330,9 +330,22 @@ Same-years comparison of:
 - **(c)** the month-of-year distribution of high days;
 - **(d)** mean core season length and longest run.
 
-**Flag** a model if its (b) or (d) value falls outside H's 90 % year-block interval. Flagged models stay in the ensemble but are named wherever results appear. *Bias correction can't fix the spatial pattern of extremes (DATA_DECISIONS §8.1), so this test checks whether the projections' simultaneity can be believed at all.*
+**Flag** a model if the 97.5 % interval of its *difference from H-all* (years resampled separately in each series) excludes zero, on (b) or (d) (`strain.realism_flag`). *Amended 2026-11-10 (finding 3.2): the original rule compared the model with H's interval only, ignoring the model's own noise, and would flag a perfect model on at least one statistic 54–76 % of the time. The 97.5 % level keeps that near 10 % across the four statistics.* **If more than half the models are flagged on a statistic,** that quantity is reported only as change against each model's own baseline, with a caveat that the climate models don't reproduce the observed pattern. Flagged models stay in the ensemble but are named wherever results appear. *Bias correction can't fix the spatial pattern of extremes (DATA_DECISIONS §8.1), so this test checks whether the projections' simultaneity can be believed at all.*
 
-### 6.4 What will not be done
+### 6.4 One overall verdict per region (amended 2026-11-10, finding 3.3)
+About 20 statistics per region get graded, so one could pass by chance. Fixed now, before any results:
+- **California is "validated"** only if **both** the daily PL test (6.1) **and** the daily active-fires test (6.2) are validated (pass and at least moderate) for the headline index (7-day mean), **under all three containment fills**.
+- **The Southeast** is judged on the daily active-fires test alone (PL is secondary there, see 6.1), under all three fills.
+- Every other statistic is reported but can't change the verdict (`strain.region_verdict`; config `overall_required`, `overall_fills`).
+
+### 6.5 Other amendments from the design check (2026-11-10)
+- **Missing days** (finding 3.6a): days with no risk at all (5a's files before 1 May 1992) are dropped, not counted as zero load.
+- **Regional total next to the index** (finding 3.5): the region's daily total expected starts, and the share of high-index days that are also top-5 % total days, are reported with every result. The plain count of extreme units is presented as the "how many places at once" measure.
+- **High days by month** (finding 3.6c): reported per run, because the Southeast season length could jump if an autumn season appears.
+- **2021–2024** (finding 3.6b): these primary test years rely entirely on filled containment dates; say so with the 6.2 results.
+- **Still the owner's decision** (finding 3.4): whether the unit weights count starts (now) or firefighting demand (e.g. weighted by typical fire duration), or both.
+
+### 6.6 What will not be done
 - No change to the grade bands after results are seen.
 - No choice of threshold, smoothing window, lag or years after seeing these statistics. Any change is reported as a deviation from this plan, with both results.
 - No calibration of the index to PL.
@@ -340,7 +353,7 @@ Same-years comparison of:
 
 ## 7. What remains for Milestone 5b proper (after 5a is merged and the owner picks QDM / MBCn)
 1. **Confirm the format:** check 5a's daily risk file against `strain.read_daily_risk` (fix the reader, not the files, if they differ).
-2. **Produce H:** the gridMET hindcast of raw daily risk, 1992–2024.
+2. **Produce H and H-all:** gridMET hindcasts of raw daily risk, 1992–2024, from 5a's 1992–2014 fits (H, both temperature versions) and from the all-years refit (H-all), as amended in section 6.
 3. **Run validation 6.1–6.3** exactly as written.
 4. **Run the index for each model × scenario:** high-simultaneity day frequency and season length per period (baseline, mid-century, late century) and by global-warming level (decision E).
 5. **Citations:** add McGinnis et al. 2023 [D7] and Podschwit & Cullen 2020 [D8] (already in `DATA_DECISIONS.md`), plus van Buuren 2018 and St. Denis et al. 2023 if option B is chosen, to `docs/LITERATURE_REVIEW.md` after checking them.

@@ -30,3 +30,9 @@ model:
   # Chosen by the pre-stated validation-only rule (scripts/select_calibration.py, 2026-11-04):
   # leaf 3000 + sigmoid scored best on log-likelihood skill (0.077) with a closer top-100 tail.
   calibration: sigmoid
+
+strain_index:
+  validation:
+    # Design check 2026-11-10 (finding 3.3): the national Preparedness Level test is secondary
+    # for the Southeast (STRAIN_INDEX.md 6.1), so its overall verdict rests on the fires test.
+    overall_required: [fires_daily]

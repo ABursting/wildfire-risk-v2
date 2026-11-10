@@ -647,6 +647,12 @@ def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years
        geography of fire shifts.
     """
     times = pd.DatetimeIndex(times)
+    # Days with no risk at all (5a files: before 1 May 1992) are dropped, not read as zero load
+    # (design check 2026-11-10, finding 3.6a).
+    risk = np.asarray(risk, float)
+    ok = np.isfinite(risk).any(axis=1)
+    n_dropped = int((~ok).sum())
+    risk, times = risk[ok], times[ok]
     base = baseline_mask(times, baseline_years)
     load = unit_expected_starts(risk, unit_of_cell)
     thr = unit_thresholds(load, times, baseline_years, si["extreme_percentile"])
@@ -668,12 +674,67 @@ def strain_index(risk: np.ndarray, times, unit_of_cell, si: dict, baseline_years
         "count_season": season_summary(times, counts >= k, core),
         "unit_baseline_extreme_share": extreme[base].mean(axis=0),
         "alt_weights": {}, "alt_index": {},
+        "days_dropped_missing": n_dropped,
+        # Finding 3.6c: when in the year high days fall (season length can jump if a second
+        # season appears, e.g. Southeast autumn).
+        "high_by_month": high_days_by_month(times, high),
     }
+    # Finding 3.5: the region's total expected starts, reported next to the index, and how many
+    # high-index days are also top days of that total (the index adds "where", not "how much").
+    total = load.sum(axis=1).to_numpy()
+    t_thr = float(np.quantile(total[base], si["high_simultaneity_quantile"]))
+    t_high = total >= t_thr
+    out.update(regional_total=pd.Series(total, index=times, name="expected_starts_region"),
+               regional_total_high_threshold=t_thr,
+               high_overlap_with_total=float((high & t_high).sum() / max((high | t_high).sum(), 1)))
     for name, years in (weight_periods or {}).items():
         w = unit_weights(load, extreme, times, tuple(years))
         out["alt_weights"][name] = w
         out["alt_index"][name] = pd.Series(weighted_index(extreme, w).to_numpy(), index=times)
     return out
+
+
+def high_days_by_month(times, high: np.ndarray) -> pd.Series:
+    """Number of high days in each calendar month (1-12), all years together."""
+    m = pd.DatetimeIndex(times).month
+    return pd.Series(np.asarray(high, bool), index=m).groupby(level=0).sum().reindex(range(1, 13), fill_value=0)
+
+
+def realism_flag(model_by_year: np.ndarray, hindcast_by_year: np.ndarray, level: float,
+                 n_boot: int, rng: np.random.Generator) -> dict:
+    """Test 6.3, as amended after the design check (2026-11-10, finding 3.2).
+
+    Compares a climate model's mean yearly value with the hindcast's over the same years. The
+    interval is for the *difference* (model minus hindcast), resampling whole years of each
+    series separately, so both series' year-to-year noise counts. The original rule (model
+    value outside the hindcast's interval) ignored the model's own noise and flagged a perfect
+    model on at least one of four statistics 54-76 % of the time.
+    Flag when the ``level`` interval of the difference excludes 0.
+    """
+    a = np.asarray(model_by_year, float)
+    b = np.asarray(hindcast_by_year, float)
+    a, b = a[np.isfinite(a)], b[np.isfinite(b)]
+    diffs = (rng.choice(a, (n_boot, a.size)).mean(1) - rng.choice(b, (n_boot, b.size)).mean(1))
+    lo, hi = np.quantile(diffs, [(1 - level) / 2, (1 + level) / 2])
+    return {"difference": float(a.mean() - b.mean()), "interval_low": float(lo),
+            "interval_high": float(hi), "flagged": bool(lo > 0 or hi < 0)}
+
+
+def region_verdict(verdicts: dict, required: list[str], fills: list[str]) -> dict:
+    """The one overall verdict per region (design check 2026-11-10, finding 3.3), fixed before
+    any results exist.
+
+    ``verdicts``: {(test, fill): validation_verdict dict} for the headline index (trailing
+    7-day mean). The region is "validated" only if every ``required`` test is validated under
+    every containment fill in ``fills``. Every other statistic (secondary tests, sensitivities,
+    plain count) is reported but can never change this verdict.
+    """
+    missing = [(t, f) for t in required for f in fills if (t, f) not in verdicts]
+    if missing:
+        return {"validated": False, "reason": f"not computed: {missing}"}
+    failed = [(t, f) for t in required for f in fills if not verdicts[(t, f)]["validated"]]
+    return {"validated": not failed,
+            "reason": "all required tests validated under every fill" if not failed else f"not validated: {failed}"}
 
 
 def grade(value: float, bands: tuple[float, float]) -> str:

@@ -292,3 +292,46 @@ def test_grade_bands_and_verdict():
     auc = st.validation_verdict(0.66, (0.52, 0.75), 0.5, (0.6, 0.7))
     assert auc["validated"] and auc["grade"] == "moderate"
 
+
+
+# --- Design check 2026-11-10 amendments -------------------------------------------------
+def test_missing_days_are_dropped_not_zero():
+    from wildfire import strain
+    rng = np.random.default_rng(0)
+    times = pd.date_range("1991-01-01", "2000-12-31")
+    risk = rng.gamma(1.0, 1e-3, (len(times), 4))
+    risk[:400] = np.nan                       # like 5a's files before May 1992
+    si = {"extreme_percentile": 95, "high_simultaneity_quantile": 0.95, "season_core_fraction": [0.1, 0.9]}
+    out = strain.strain_index(risk, times, ["a", "a", "b", "b"], si, (1991, 2000))
+    assert out["days_dropped_missing"] == 400
+    assert out["index"].index[0] == times[400]
+    assert out["high_by_month"].sum() == (out["index"] >= out["high_threshold"]).sum()
+    assert 0 <= out["high_overlap_with_total"] <= 1
+
+
+def test_realism_flag_rarely_flags_a_perfect_model():
+    from wildfire import strain
+    rng = np.random.default_rng(1)
+    flags = [strain.realism_flag(rng.gamma(2, 1, 23), rng.gamma(2, 1, 23), 0.975, 500, rng)["flagged"]
+             for _ in range(300)]
+    assert np.mean(flags) < 0.06              # ~2.5 % expected per statistic
+    assert strain.realism_flag(np.full(23, 5.0) + rng.normal(0, .1, 23), rng.gamma(2, 1, 23), 0.975, 500, rng)["flagged"]
+
+
+def test_region_verdict_needs_every_required_test_and_fill():
+    from wildfire import strain
+    ok = {"validated": True}
+    bad = {"validated": False}
+    fills = ["low", "central", "high"]
+    v = {(t, f): ok for t in ["pl_daily", "fires_daily"] for f in fills}
+    assert strain.region_verdict(v, ["pl_daily", "fires_daily"], fills)["validated"]
+    v[("fires_daily", "high")] = bad
+    assert not strain.region_verdict(v, ["pl_daily", "fires_daily"], fills)["validated"]
+    assert strain.region_verdict(v, ["pl_daily"], fills)["validated"]
+    assert not strain.region_verdict({}, ["fires_daily"], fills)["validated"]
+
+
+def test_southeast_overall_rule_is_fires_only():
+    from wildfire.config import load_config
+    assert load_config("southeast")["strain_index"]["validation"]["overall_required"] == ["fires_daily"]
+    assert load_config("california")["strain_index"]["validation"]["overall_required"] == ["pl_daily", "fires_daily"]

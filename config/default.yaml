@@ -202,6 +202,20 @@ strain_index:
       spearman: [0.2, 0.4]        # rank correlation (annual and daily-anomaly tests)
       auc_gain: [0.02, 0.05]      # ROC-AUC of the index minus the calendar-only benchmark
       auc: [0.6, 0.7]             # ROC-AUC on its own (area-level secondary test)
+    # Design check 2026-11-10 (docs/audits/2026-11-10_milestone-5b-design), fixed before any
+    # risk series was seen:
+    # - hindcast (finding 3.1): the 5a projection setup (same inputs, both temperature
+    #   versions) fitted on 1992-2014 only, for tests 6.1-6.2; the all-years refit for 6.3.
+    hindcast: {validation_fit_years: [1992, 2014], realism_fit_years: [1992, 2024], versions: [tfree, tcons]}
+    # - one overall verdict per region (finding 3.3): every test listed is "validated" under
+    #   every containment fill, for the headline index (7-day mean). Southeast: fires only.
+    overall_required: [pl_daily, fires_daily]
+    overall_fills: [low, central, high]
+    # - climate-model realism (finding 3.2): interval on the model-minus-hindcast difference.
+    #   97.5 % per statistic, so a realistic model is flagged on any of the 4 statistics about
+    #   10 % of the time at most. If more than half the models are flagged on a statistic, that
+    #   quantity is reported only as change against each model's own baseline, with the caveat.
+    realism: {level: 0.975, n_boot: 2000, majority_caveat: 0.5}
 
 outputs:
   # For the later website milestone (nothing is built yet).

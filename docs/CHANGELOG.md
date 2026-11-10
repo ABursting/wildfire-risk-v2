@@ -9,6 +9,17 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Strain-index design amended after the independent design check
+- **What changed** (`docs/STRAIN_INDEX.md` §6, `config/`, `src/wildfire/strain.py`), before any risk series was seen:
+  - **validation hindcast:** uses the projection setup fitted on 1992–2014 (finding 3.1);
+  - **climate-model realism flag:** fixed, so it no longer flags realistic models most of the time (3.2);
+  - **overall rule:** one "validated" rule per region (3.3);
+  - **reporting:** the regional total and high days by month are reported, and missing days are dropped (3.5, 3.6).
+- **Why:** design check of 2026-11-10 (`docs/audits/2026-11-10_milestone-5b-design/`).
+- **Decided by:** the owner approved every change the reviewer and the agent agreed on. Still open for the owner: unit weights, starts vs firefighting demand (3.4).
+
+---
+
 ## 2026-11-08: Owner decision O (how strict "validated" is)
 - **What:** every strain-index validation statistic is graded weak / moderate / strong by bands fixed in advance (ρ 0.2 / 0.4; AUC gain over the calendar benchmark 0.02 / 0.05; area-level AUC 0.6 / 0.7). Public results may call the index "validated" only if a test passes *and* is at least moderate; a weak pass is "weakly related". The validation design (`docs/STRAIN_INDEX.md` §6) is approved with this addition.
 - **Why:** the original pass rule (reliably above zero) could be met by a barely related index.
