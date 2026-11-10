@@ -9,6 +9,23 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Milestone 5a owner decisions (tentative), decision P, and the upload
+- **Uploaded:** the daily risk files, as version 1 (8.3 GB) on Hugging Face.
+- **Tentative, to confirm after the results audit of Milestones 4–5a:**
+  - size the dry-spell safeguard's effect on California first;
+  - show both Southeast fire models;
+  - headline weather correction: QDM for California, MBCn for the Southeast.
+- **Owner decision P (design-check finding 3.4, option c):** three strain-index weightings, each with its own validation verdict:
+  - by expected fire starts (crews sent out);
+  - by starts × typical fire duration (crews tied up);
+  - by starts × typical acres burned (scale).
+
+  Implemented on branch `milestone-5b-prep`.
+- **Idea for later:** a Southeast drought input, e.g. the Keetch–Byram Drought Index (`PLAN.md`).
+- **Decided by:** the owner.
+
+---
+
 ## 2026-11-10: Design check findings adopted
 - **What:** the owner adopted every design-check change the reviewer and the agent agreed on:
   - **strain-index design:** findings 3.1–3.3, 3.5 and 3.6, on branch `milestone-5b-prep`;
