@@ -74,7 +74,7 @@ Research and recommend datasets, climate models, label design and storage before
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
-🔍 **Audit, ☐ results audit of Milestones 4–5a** (before the 5a PR merges and before the risk files are pushed to Hugging Face; 5b and 6 consume them). Questions:
+🔍 **Audit, ☑ results audit of Milestones 4–5a** (done 2026-11-10, after the v1 upload; [report](docs/audits/2026-11-10_milestones-4-5a/report.md), findings 4.1–4.7) (before the 5a PR merges and before the risk files are pushed to Hugging Face; 5b and 6 consume them). Questions:
 - the refit on all fire years (1992–2024) before projecting;
 - the binned-residual tilt (dry streak, 30-day VPD, wind) and the safeguards behind it (`residual_checks.csv`);
 - the Southeast temperature split: the temperature-free model barely rises (×1.02 at +2 °C) while the constrained one rises (×1.14);
