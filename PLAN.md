@@ -81,7 +81,7 @@ Research and recommend datasets, climate models, label design and storage before
 - the in-house MBCn (`src/wildfire/mbcn.py`) against a reference implementation (e.g. `xsdba`) on a few cells;
 - whether any projection choice (e.g. MBCn for California, the trigger statistics) was made after its results were seen.
 
-🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 awaits the owner.
+🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 settled by owner decision P (three weightings).
 
 ### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
@@ -100,6 +100,8 @@ Research and recommend datasets, climate models, label design and storage before
   3. **Choose 3–5 that pass**, keeping the spread of projected warming (not only the best scorers; McSweeney et al. 2015).
   4. **Only then download their futures** (~3 GB per model, ~15 GB in all, within the 20 GB budget).
 - **Ensemble rules (fixed before results):** one vote per climate model (pool scenarios within a model before taking the median); "models agree" means ≥ 80 % share the sign of change; report how much of the spread comes from the climate model, the fire model (temperature versions) and the scenario.
+
+- **Candidate after the 4–5a audit (owner idea, 2026-11-10):** a drought / fuel-dryness input for the Southeast (e.g. the Keetch–Byram Drought Index, computable from climate-model temperature and rain), to test whether it resolves the split between the two temperature versions. Needs refits and a rerun of the Southeast projections.
 
 🔍 **Audit, ☐ results audit of Milestones 5b–6** (before the website shows any numbers): the final ensemble results, the strain index and their stated limits.
 

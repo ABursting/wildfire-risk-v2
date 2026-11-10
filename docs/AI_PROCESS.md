@@ -173,6 +173,10 @@ The options considered for K and L:
 | 2026-11-05 | Daily risk stored as int16 logit(risk) in NetCDF (relative precision ~0.05 %) | Agent | Half of float32's size; float16 loses precision at the small values that dominate |
 | 2026-11-05 | Southeast skips the raw-weather sign check | Agent | The PLAN makes the trigger California's check; the SE gets MBCn regardless (decision I). Saves ~1/8 of the computing |
 | 2026-11-05 | Binned residuals by predictor added (`binned_residuals.csv`) | Owner question, agent implementation | No residual check by input existed. California shows the model is too steep in 30-day dryness, dry streak and wind |
+| 2026-11-10 | **Owner, tentative (to confirm after the Milestones 4–5a results audit):** (2) size the dry-spell safeguard's effect before deciding; (3) present both Southeast fire models, saying the direction is uncertain; (4) QDM headline for California, MBCn headline for the Southeast, the other alongside | Owner | Agent recommendations accepted, pending the audit |
+| 2026-11-10 | Sizing test for (2) changed before running: the +2 °C warming test leaves dry spells unchanged, so it can't show the dry-spell safeguard's effect. Instead, California's real projected weather (QDM, 6 models) is scored with a temperature-free model refit with the dry_streak and 30-day VPD safeguards off | Agent | The agent's first proposal was flawed; caught before running |
+| 2026-11-10 | Daily risk files uploaded as version 1 (`derived/<region>/milestone5a_v1/` on Hugging Face) before the audit | Owner | They existed only on a temporary machine; versions are never overwritten, so any rerun becomes v2 |
+| 2026-11-10 | Owner idea for later: a rainfall / drought variable (e.g. the Keetch–Byram Drought Index, built for the Southeast from temperature and rain) might resolve the Southeast temperature split by letting the model see fuel dryness directly | Owner | Recorded as a candidate after the audit (`PLAN.md`) |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
