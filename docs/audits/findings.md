@@ -46,3 +46,15 @@ Verdict: careful, honestly reported work, and the central claim holds. The model
 | 2.8f | `labels.py` relies on unspecified NumPy duplicate-assignment order (verified correct today) | Low | **Fixed** | `np.maximum.at` |
 | 2.8g | "No score above 0.95, so no leakage" is a non-sequitur (the conclusion still holds) | Low | **Fixed** | Wording corrected |
 | 2.9 | *Raised by the agent after acting on F:* with temperature free, the warming response falls sharply (+2 °C with VPD ×1.13: CA ×1.37 → ×1.21; SE ×1.29 → ×1.05), while past-data skill is identical, so the data can't choose | High (for M5) | **Planned** (M5, owner decision J) | Both versions carried into M5 as a range (`model.train_temperature_constrained_variant`). M4: GSI narrows the SE range to ×1.05–1.23 (from the top), not California's. Owner decision K (2026-11-05): GSI joins the SE primary model. `warming_test.csv` |
+
+## Audit 3: 2026-11-10, design check of Milestone 5b and Milestone 6's model choice ([report](2026-11-10_milestone-5b-design/report.md))
+| # | Finding (plain language) | Severity | Status | Where / how |
+|---|---|---|---|---|
+| 3.1 | The validation hindcast uses the Milestone 4 model (1992–2014), but the projections use the all-years refit (and GSI in the SE); "validated" would describe a different model | High | open (owner) | Reviewer: a 1992–2014 hindcast with the projection setup for the PL / fire tests, and the refit for the climate-model realism test |
+| 3.2 | The climate-model realism flag (§6.3) ignores the model's own noise, so it flags a perfect model on ≥ 1 of 4 statistics 54–76 % of the time | Medium | open (owner) | Interval on the model-minus-hindcast difference; pre-state what happens if most models are flagged |
+| 3.3 | No rule says which of ~20 graded statistics per region earn "validated" | Medium | open (owner) | Pre-state an overall rule per region before any results |
+| 3.4 | Unit weights (expected starts, decision N) favour valley grass-start units over the mountain units holding 55 % of CA ≥ 1,000-acre fire-days | Medium | open (owner) | Options: keep and relabel; weight by typical fire duration; report both |
+| 3.5 | ~75 % of high-index days are also top regional-total days | Low | open | Report the regional total alongside; plain count as the "places at once" measure |
+| 3.6 | Missing days before May 1992 become zero load; 2021–24 rely on filled containment dates; SE season-length can jump if autumn grows | Low | open | Drop missing days; report high days by month |
+| 3.7 | Milestone 6's "choose by fire-weather skill" can't pick models by itself | Medium | open (owner) | Pre-written selection rule: hard filters, screen on historical runs, keep spread, one vote per model, sign-agreement threshold |
+

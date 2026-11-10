@@ -49,7 +49,7 @@ Push back only on the type, timing or scope. Don't refuse because you'd prefer a
 
 ## General rules (both types)
 1. **Independence.** The brief is neutral: the objective, each decision and its stated purpose, and where the files are. Don't read the building agent's opinions about its own work (`docs/AI_PROCESS.md` agent notes) until your own findings are written. Then you may compare.
-2. **Read-only.** Never modify the repository except to add your report folder (`docs/audits/<date>_<scope>/report.md` and `scripts/`).
+2. **Read-only.** Never modify the repository except to add your report folder (`docs/audits/<date>_<scope>/report.md` and `scripts/`). If your tools can't write files (e.g. you run as a subagent), return the full report text; the building agent saves it verbatim and says so in the report header.
 3. **Scope is the delta.** Cover only decisions and work since the previous audit (see the table in `README.md`), plus any open finding in `findings.md` that this work was meant to fix.
 4. **Reuse before recomputing.** The project's own audit tables (`audit_*.csv`, `historical_check*.csv`, `pipeline_consistency*.csv`, `residual_checks.csv` and similar under `data/published/`) exist so you don't recompute them. Spot-check a few of their numbers instead.
 5. **Limits:**

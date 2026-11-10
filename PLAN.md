@@ -81,7 +81,7 @@ Research and recommend datasets, climate models, label design and storage before
 - the in-house MBCn (`src/wildfire/mbcn.py`) against a reference implementation (e.g. `xsdba`) on a few cells;
 - whether any projection choice (e.g. MBCn for California, the trigger statistics) was made after its results were seen.
 
-🔍 **Audit, ☐ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen.
+🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.7 await the owner.
 
 ### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
