@@ -317,7 +317,7 @@ Podschwit & Cullen (2020) [D8] found that counts of simultaneous fires track the
 | 2 | Sixth model | **MRI-ESM2-0** (default accepted) |
 | 3 | Offshore wind | **Diagnostic only** |
 | 4 | Labels: ≥ 100 acres, cell-day, all causes | Default accepted |
-| 5 | Split 1992–2014 / 2015–2019 / 2020–2024 | Default accepted. *Still open:* refit on all years before projecting? (recommended: yes) |
+| 5 | Split 1992–2014 / 2015–2019 / 2020–2024 | Default accepted. Refit on all years 1992–2024 before projecting (owner, 2026-11-02). Its effect on the projections, measured on all 6 climate models (2026-11-11), is a sensitivity row in `docs/PROJECTIONS.md` |
 | 6 | Storage between sessions | **Open.** Recommended: a **private Hugging Face dataset** (free up to 100 GB), with finished outputs made public later (§6.1). Alternatives: Cloudflare R2 (~$0.23/month), the owner's computer, or re-download each session. Supabase doesn't fit (§6.1) |
 | 7 | Strain-index subregions (§8.1) | **Open.** Recommended: EPA Level III ecoregions plus GACC areas |
 
