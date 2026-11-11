@@ -141,18 +141,20 @@ for cm in [x["name"] for x in config["climate"]["models"]]:
             for v, r in risks.items():
                 yearly[(s, v)].append((chunk, pj.yearly_summary(t, r, cols, ctx["cell_max"], chunk, config)))
                 monthly[(s, v)].append((len(chunk), pj.monthly_regional(t, r)))
-            del risks
             if DECOMPOSE and s == "ssp585":
                 y = pj._years(t)
                 bsel = (y >= 1991) & (y <= 2020)
                 fsel = (y >= 2071) & (y <= 2100)
-                for g, names in [("full", []), *GROUPS.items()]:
-                    c2 = remove_shift(cols, t, names, bsel, fsel) if names else cols
-                    rr = scorer.risk(c2, chunk, DEC_MODELS)
+                first = int(np.argmax(fsel))     # only the late-century days change; score just those
+                for v in DEC_MODELS:
+                    dec[("full", v)].append((len(chunk), pj.monthly_regional(t, risks[v])))
+                for g, names in GROUPS.items():
+                    c2 = remove_shift(cols, t, names, bsel, fsel)
+                    rr = scorer.risk(c2, chunk, DEC_MODELS, first_day=first)
                     for v, r in rr.items():
                         dec[(g, v)].append((len(chunk), pj.monthly_regional(t, r)))
                     del rr, c2
-            del cols, base
+            del cols, base, risks
         log.info("%s: chunk of %d cells (%.1f min)", cm, len(chunk), (time.time() - t0) / 60)
     for (s, v), parts in yearly.items():
         years = parts[0][1]["years"]
