@@ -379,6 +379,10 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
    - **Daily active ≥ 1,000-acre fires (6.2), 2015–2024:** ρ = 0.09–0.17, graded weak, and every interval includes zero.
    - **What does point the right way:** the annual link with PL (ρ 0.18–0.30, moderate for some variants) and the unit-level test (AUC 0.59–0.60, weak but above chance). None of these counts toward the verdict.
    - **Bug check:** I re-derived the AUCs, the index's seasonal cycle and the raw correlation by hand before accepting this (`AI_PROCESS.md`). No bug was found.
+   - **Post-hoc exploration (2026-11-11, after the verdict; it can't change it):** California's index tracks *newly discovered* large fires better than *active* ones.
+     - Against ≥ 1,000-acre fires discovered in the trailing 7 days, the fire-season anomaly ρ for 2015–2024 is 0.33 (temperature free), against 0.16 for active fires. In the Southeast the two are similar (0.52 vs 0.47).
+     - California's large fires last longer (median 8 days vs 3), so active-fire counts carry weeks of past burning that today's weather can't explain [Likely].
+     - This test was chosen after seeing results, so it is not evidence of validity. Any new test must be pre-stated and checked on data not yet seen (e.g. the 2025 season).
    - **Consequence:** California's projected strain numbers below are reported as **"not validated"**. They show how often California's fire *weather* is extreme in many places at once, but there is no evidence that this tracks real strain.
 2. **The Southeast's index is validated, but only against fires in the same region** [Certain]. The daily active-fires test passes and is graded strong for 2015–2024, under all three containment fills, for both fire models and all weightings:
    - ρ = 0.39–0.47 (intervals 0.19–0.59);
