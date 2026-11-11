@@ -9,6 +9,24 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-11: Milestone 5a complete (projections of fire-start risk)
+- **What changed:**
+  - **Projections:** daily fire-start risk was projected to 2100 for California and the Southeast:
+    - 6 climate models × 2 emission scenarios;
+    - QDM and MBCn bias correction;
+    - the temperature-free and temperature-constrained fire models.
+
+    Write-up in `docs/PROJECTIONS.md`; daily risk files on Hugging Face.
+  - **Follow-up checks on all 6 climate models** (rules committed before running):
+    - *refit sensitivity:* the rule fired only for the Southeast at +4 °C and for its temperature-free model in the late century under ssp585, where both fits now form the range;
+    - *dry-spell safeguards:* they produce most of the gap between the two fire models in both regions. The owner treated this near-tie as an escalation; the "safeguards off" numbers are shown as sensitivity rows;
+    - *Southeast March:* the flat March risk is mostly the temperature-free model's learned "hot means summer" shortcut, a suspected artefact. The summer rise is driven by air dryness, in both fire models.
+- **What was learned:**
+  - **California:** at +2 °C, fire-season risk rises ×1.19–1.33.
+  - **Southeast:** the season changes shape. Its fire-season months rise ×1.02–1.14 at +2 °C and the whole year ×1.09–1.28, while May–October rise ×1.8–3.0 by late century under ssp585.
+  - **The width of every range** (free vs constrained) rests mostly on the dry-spell safeguards.
+- **Who decided:** the owner (decisions G, I–L, P; post-audit 1a, 2b, 3b, 4a+b, 5; escalation and pre-approval of the merge, 2026-11-11). The checks and their rules were written by the agent.
+
 ## 2026-11-10: Owner decisions after the Milestones 4–5a results audit
 - **What changed:**
   - Southeast results will be reported for both fire models with month-by-month and whole-year changes, not only the fire-season ratio, because the season lengthens into summer.

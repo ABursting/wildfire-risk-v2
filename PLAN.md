@@ -54,7 +54,8 @@ Research and recommend datasets, climate models, label design and storage before
 ## ☐ Milestone 5: Projections
 > Split into two sessions and two PRs (owner, 2026-11-05): **5a** projections of daily fire-start risk, **5b** the simultaneous-fire strain index built from 5a's daily risk. Everything above the strain-index bullet is 5a.
 
-### ☐ Milestone 5a: Projections (branch `milestone-5a-projections`)
+### ☑ Milestone 5a: Projections (branch `milestone-5a-projections`)
+> Done as described in `docs/PROJECTIONS.md` (2026-11-11). Both regions projected with QDM and MBCn, both fire models, 6 climate models × 2 scenarios. Daily risk files (8.3 GB) on Hugging Face under `derived/<region>/milestone5a_v1/`. After the results audit: Southeast reported by month and whole year, QDM is 5b's main input, refit and safeguard sensitivities measured on all 6 models.
 - **Hand-off to 5b:** save each model × scenario × temperature version's daily raw risk per cell (1991–2100) as compact files (e.g. float16 Zarr or NetCDF) and push them to Hugging Face, so 5b doesn't recompute them. Report their size first. CA ≈ 2 GB and SE ≈ 6 GB at float32 [Likely]; float16 halves that.
 - **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
 - **Use raw model scores for projections (owner decision G, 2026-11-04):** projected changes and strain-index percentiles use the models' raw scores; isotonic calibration is only for present-day probabilities. Fix the calibration protocol for the all-years refit before scoring the future.
