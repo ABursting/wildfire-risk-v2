@@ -1,0 +1,243 @@
+test,weighting,smoothing_days,fill,years,statistic,n,value,interval_low,interval_high,passes,grade,validated,version
+pl_annual,starts,7,n/a,1992-2024,spearman,33,0.03366164782815019,-0.2596201151617004,0.3299376940146154,False,weak,False,tfree
+pl_daily,starts,7,n/a,1992-2024,auc_gain,11927,-0.5393081864928815,-0.596562960793156,-0.473355666946516,False,weak,False,tfree
+fires_daily,starts,7,low,2015-2024,spearman,1503,0.4132323988140558,0.26403178723210874,0.5469339631740014,True,strong,True,tfree
+fires_annual,starts,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.2492412729088265,,,,moderate,,tfree
+fires_daily,starts,7,low,1992-2014 in-sample,spearman,3366,0.44004110296659776,0.37847973761490844,0.49765535009064754,True,strong,True,tfree
+fires_annual,starts,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.4262621080879439,,,,strong,,tfree
+fires_daily,starts,7,central,2015-2024,spearman,1503,0.4658139080848408,0.31163523496648354,0.5905504359030502,True,strong,True,tfree
+fires_annual,starts,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.41337576970244394,,,,strong,,tfree
+fires_daily,starts,7,central,1992-2014 in-sample,spearman,3366,0.4309918625798307,0.3437110419002803,0.5087848595686115,True,strong,True,tfree
+fires_annual,starts,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.40146140361737265,,,,strong,,tfree
+fires_daily,starts,7,high,2015-2024,spearman,1503,0.45933920140392903,0.3106575768940575,0.5830121155576771,True,strong,True,tfree
+fires_annual,starts,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.6930123197952736,,,,strong,,tfree
+fires_daily,starts,7,high,1992-2014 in-sample,spearman,3366,0.41401157052818494,0.32594783508353614,0.4991581818150684,True,strong,True,tfree
+fires_annual,starts,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.3473348381358312,,,,moderate,,tfree
+pl_annual,starts,1,n/a,1992-2024,spearman,33,0.08582056853219772,-0.20600611501072708,0.3798297976955401,False,weak,False,tfree
+pl_daily,starts,1,n/a,1992-2024,auc_gain,11933,-0.49290668639600477,-0.5343799273135454,-0.44725023648858003,False,weak,False,tfree
+fires_daily,starts,1,low,2015-2024,spearman,1503,0.3295712887718425,0.22061025559300557,0.43224017909415446,True,moderate,True,tfree
+fires_daily,starts,1,low,1992-2014 in-sample,spearman,3366,0.3688456203129457,0.31864462214399003,0.41454118302503135,True,moderate,True,tfree
+fires_daily,starts,1,central,2015-2024,spearman,1503,0.35910042150306276,0.24085932779815192,0.46726510176827274,True,moderate,True,tfree
+fires_daily,starts,1,central,1992-2014 in-sample,spearman,3366,0.37104415694741194,0.3058173632803726,0.4324903407060807,True,moderate,True,tfree
+fires_daily,starts,1,high,2015-2024,spearman,1503,0.3451828906200016,0.22826091772981122,0.4474015703569726,True,moderate,True,tfree
+fires_daily,starts,1,high,1992-2014 in-sample,spearman,3366,0.35827197803552474,0.2827360952089067,0.4242985536670205,True,moderate,True,tfree
+pl_annual,starts,14,n/a,1992-2024,spearman,33,0.13936425927426624,-0.14759437737783224,0.4102296039013826,False,weak,False,tfree
+pl_daily,starts,14,n/a,1992-2024,auc_gain,11920,-0.5517638475529101,-0.6197331287215738,-0.47252235563983397,False,weak,False,tfree
+fires_daily,starts,14,low,2015-2024,spearman,1503,0.4594400496108867,0.3028406582567946,0.6038205471667504,True,strong,True,tfree
+fires_daily,starts,14,low,1992-2014 in-sample,spearman,3366,0.4444773891229591,0.371763142480259,0.5070054810009771,True,strong,True,tfree
+fires_daily,starts,14,central,2015-2024,spearman,1503,0.5160408336083011,0.3546946596386293,0.6446932970626795,True,strong,True,tfree
+fires_daily,starts,14,central,1992-2014 in-sample,spearman,3366,0.4273186807617767,0.3381026330117725,0.5114948295794295,True,strong,True,tfree
+fires_daily,starts,14,high,2015-2024,spearman,1503,0.5364721456571658,0.3901994365656373,0.6575237756150211,True,strong,True,tfree
+fires_daily,starts,14,high,1992-2014 in-sample,spearman,3366,0.400636839696579,0.2965510706787781,0.48902393014030826,True,strong,True,tfree
+pl_annual,duration,7,n/a,1992-2024,spearman,33,0.21154259149099308,-0.1095988271477053,0.498139908734351,False,moderate,False,tfree
+pl_daily,duration,7,n/a,1992-2024,auc_gain,11927,-0.5490401393276845,-0.6035843517484896,-0.48336831851741857,False,weak,False,tfree
+fires_daily,duration,7,low,2015-2024,spearman,1503,0.39851896844084556,0.23964778624143937,0.5416085740711493,True,moderate,True,tfree
+fires_annual,duration,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.06154574548966636,,,,weak,,tfree
+fires_daily,duration,7,low,1992-2014 in-sample,spearman,3366,0.45806610949265775,0.3954441775660916,0.5115570704780257,True,strong,True,tfree
+fires_annual,duration,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.6517364917128204,,,,strong,,tfree
+fires_daily,duration,7,central,2015-2024,spearman,1503,0.4363263459403616,0.28102176615044794,0.5732560769951953,True,strong,True,tfree
+fires_annual,duration,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.20925553466486566,,,,moderate,,tfree
+fires_daily,duration,7,central,1992-2014 in-sample,spearman,3366,0.4584944582974733,0.3781986743692214,0.5323654451048244,True,strong,True,tfree
+fires_annual,duration,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.6216643226441302,,,,strong,,tfree
+fires_daily,duration,7,high,2015-2024,spearman,1503,0.4350413222649374,0.2587924221297206,0.5662754225180391,True,strong,True,tfree
+fires_annual,duration,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.4862113893683642,,,,strong,,tfree
+fires_daily,duration,7,high,1992-2014 in-sample,spearman,3366,0.438250358648466,0.35191282482883185,0.5184680308447944,True,strong,True,tfree
+fires_annual,duration,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.5935342490948032,,,,strong,,tfree
+pl_annual,duration,1,n/a,1992-2024,spearman,33,0.20472634786758476,-0.11242349885340694,0.499843180509948,False,moderate,False,tfree
+pl_daily,duration,1,n/a,1992-2024,auc_gain,11933,-0.49881665257428226,-0.5379702677431124,-0.45348644744783173,False,weak,False,tfree
+fires_daily,duration,1,low,2015-2024,spearman,1503,0.33616549886694597,0.22692512946007523,0.44005802760559903,True,moderate,True,tfree
+fires_daily,duration,1,low,1992-2014 in-sample,spearman,3366,0.3919720534017601,0.33383729280280316,0.44686894164614904,True,moderate,True,tfree
+fires_daily,duration,1,central,2015-2024,spearman,1503,0.3624776539269536,0.2512561644538178,0.46670497335196354,True,moderate,True,tfree
+fires_daily,duration,1,central,1992-2014 in-sample,spearman,3366,0.39586019677401874,0.31775828728894445,0.46389736378471735,True,moderate,True,tfree
+fires_daily,duration,1,high,2015-2024,spearman,1503,0.35028722453726235,0.23159192331510978,0.45806924640283014,True,moderate,True,tfree
+fires_daily,duration,1,high,1992-2014 in-sample,spearman,3366,0.38381230492516244,0.30719376455572645,0.4564721879574459,True,moderate,True,tfree
+pl_annual,duration,14,n/a,1992-2024,spearman,33,0.15662904565739275,-0.1597349147561736,0.44188310335745984,False,weak,False,tfree
+pl_daily,duration,14,n/a,1992-2024,auc_gain,11920,-0.5611349619708995,-0.6254841573804611,-0.4924110876771105,False,weak,False,tfree
+fires_daily,duration,14,low,2015-2024,spearman,1503,0.42413636898915746,0.2688058466240624,0.574584208665367,True,strong,True,tfree
+fires_daily,duration,14,low,1992-2014 in-sample,spearman,3366,0.47407146111980086,0.3966772674059743,0.5409886658002834,True,strong,True,tfree
+fires_daily,duration,14,central,2015-2024,spearman,1503,0.4639179582804065,0.2987505695073482,0.5987366103172423,True,strong,True,tfree
+fires_daily,duration,14,central,1992-2014 in-sample,spearman,3366,0.4668125510602281,0.37003380674815767,0.5487260488337924,True,strong,True,tfree
+fires_daily,duration,14,high,2015-2024,spearman,1503,0.48400386809188584,0.31017162370984297,0.615033352221517,True,strong,True,tfree
+fires_daily,duration,14,high,1992-2014 in-sample,spearman,3366,0.43328256440414353,0.33918943346473246,0.522359799835889,True,strong,True,tfree
+pl_annual,acres,7,n/a,1992-2024,spearman,33,0.1911858363366134,-0.128634420661407,0.4704264307748349,False,weak,False,tfree
+pl_daily,acres,7,n/a,1992-2024,auc_gain,11927,-0.5435631997779217,-0.6024346663000878,-0.47963038360543614,False,weak,False,tfree
+fires_daily,acres,7,low,2015-2024,spearman,1503,0.4024007150219169,0.24073739635407015,0.54952522515548,True,strong,True,tfree
+fires_annual,acres,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.024618298195866545,,,,weak,,tfree
+fires_daily,acres,7,low,1992-2014 in-sample,spearman,3366,0.46271524536803643,0.3961736980927336,0.5207393132189252,True,strong,True,tfree
+fires_annual,acres,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.6179854046150197,,,,strong,,tfree
+fires_daily,acres,7,central,2015-2024,spearman,1503,0.4432555774186647,0.2885227381814155,0.5881242038659695,True,strong,True,tfree
+fires_annual,acres,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.16001893827313254,,,,weak,,tfree
+fires_daily,acres,7,central,1992-2014 in-sample,spearman,3366,0.4621974100281877,0.3829321994161218,0.5347930113680244,True,strong,True,tfree
+fires_annual,acres,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.5858553458425827,,,,strong,,tfree
+fires_daily,acres,7,high,2015-2024,spearman,1503,0.44134506318434313,0.2657031569477773,0.578392205067646,True,strong,True,tfree
+fires_annual,acres,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.43697479297663117,,,,strong,,tfree
+fires_daily,acres,7,high,1992-2014 in-sample,spearman,3366,0.44041923212312545,0.3475291736590145,0.5235820104188345,True,strong,True,tfree
+fires_annual,acres,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.5824608234423854,,,,strong,,tfree
+pl_annual,acres,1,n/a,1992-2024,spearman,33,0.2211312542964537,-0.08774443810104794,0.49916586180558886,False,moderate,False,tfree
+pl_daily,acres,1,n/a,1992-2024,auc_gain,11933,-0.4960939873961237,-0.5360339515967637,-0.4507241589709485,False,weak,False,tfree
+fires_daily,acres,1,low,2015-2024,spearman,1503,0.330790523830335,0.21048386978124528,0.4299886436158333,True,moderate,True,tfree
+fires_daily,acres,1,low,1992-2014 in-sample,spearman,3366,0.39172578359536325,0.33233752942593553,0.4441847365337435,True,moderate,True,tfree
+fires_daily,acres,1,central,2015-2024,spearman,1503,0.35587207610268196,0.23359686514939304,0.4619347899436219,True,moderate,True,tfree
+fires_daily,acres,1,central,1992-2014 in-sample,spearman,3366,0.39694166855056795,0.322137601987768,0.463236761146196,True,moderate,True,tfree
+fires_daily,acres,1,high,2015-2024,spearman,1503,0.34082437856776737,0.22240760687743344,0.457283344841913,True,moderate,True,tfree
+fires_daily,acres,1,high,1992-2014 in-sample,spearman,3366,0.38339095257050015,0.3047493478983615,0.4593162965138793,True,moderate,True,tfree
+pl_annual,acres,14,n/a,1992-2024,spearman,33,0.18384303954341397,-0.13095303194742505,0.46523140499931204,False,weak,False,tfree
+pl_daily,acres,14,n/a,1992-2024,auc_gain,11920,-0.5543516865079365,-0.6226831171417648,-0.48139889917337864,False,weak,False,tfree
+fires_daily,acres,14,low,2015-2024,spearman,1503,0.4318646218262318,0.26712445209139074,0.5770695458044751,True,strong,True,tfree
+fires_daily,acres,14,low,1992-2014 in-sample,spearman,3366,0.46759726753587644,0.39304021391818283,0.5308766890274919,True,strong,True,tfree
+fires_daily,acres,14,central,2015-2024,spearman,1503,0.47380463611121343,0.3070129644185094,0.6203777657650248,True,strong,True,tfree
+fires_daily,acres,14,central,1992-2014 in-sample,spearman,3366,0.4628541535632189,0.370099088381348,0.5482652773532648,True,strong,True,tfree
+fires_daily,acres,14,high,2015-2024,spearman,1503,0.49145455899650325,0.3221541781050617,0.6354642072336533,True,strong,True,tfree
+fires_daily,acres,14,high,1992-2014 in-sample,spearman,3366,0.4338475338157668,0.33507560551913373,0.5214603600802387,True,strong,True,tfree
+pl_annual,count,7,n/a,1992-2024,spearman,33,0.09223395837328831,-0.21622153004709033,0.385949957169541,False,weak,False,tfree
+pl_daily,count,7,n/a,1992-2024,auc_gain,11927,-0.5288529094898808,-0.5882282595396617,-0.4593103920106913,False,weak,False,tfree
+fires_daily,count,7,low,2015-2024,spearman,1503,0.3927852919631253,0.26672357668203756,0.504184036372438,True,moderate,True,tfree
+fires_annual,count,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.3619904402925108,,,,moderate,,tfree
+fires_daily,count,7,low,1992-2014 in-sample,spearman,3366,0.4252703566424238,0.3602057653643788,0.47943772333232987,True,strong,True,tfree
+fires_annual,count,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.36235082776615507,,,,moderate,,tfree
+fires_daily,count,7,central,2015-2024,spearman,1503,0.4504993953404671,0.3254358705072416,0.5548525397730163,True,strong,True,tfree
+fires_annual,count,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.5092407888860745,,,,strong,,tfree
+fires_daily,count,7,central,1992-2014 in-sample,spearman,3366,0.42262665892226026,0.3402759719853092,0.49472951707472385,True,strong,True,tfree
+fires_annual,count,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.372158043902276,,,,moderate,,tfree
+fires_daily,count,7,high,2015-2024,spearman,1503,0.4470171079756354,0.31126497445500073,0.5629744036139623,True,strong,True,tfree
+fires_annual,count,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.717845449393623,,,,strong,,tfree
+fires_daily,count,7,high,1992-2014 in-sample,spearman,3366,0.41119071486392844,0.3234116538040147,0.49385974420874346,True,strong,True,tfree
+fires_annual,count,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.35447960712788446,,,,moderate,,tfree
+pl_annual,count,1,n/a,1992-2024,spearman,33,0.11406318462114819,-0.17543814081334236,0.39323200421995186,False,weak,False,tfree
+pl_daily,count,1,n/a,1992-2024,auc_gain,11933,-0.4890446436828685,-0.5287872865647449,-0.44045854162839,False,weak,False,tfree
+fires_daily,count,1,low,2015-2024,spearman,1503,0.3175935561430467,0.21649464287125889,0.40309805711523666,True,moderate,True,tfree
+fires_daily,count,1,low,1992-2014 in-sample,spearman,3366,0.3483515297913152,0.2963454015547946,0.3956560039385052,True,moderate,True,tfree
+fires_daily,count,1,central,2015-2024,spearman,1503,0.34928320359698867,0.24052769517983458,0.4484463282896772,True,moderate,True,tfree
+fires_daily,count,1,central,1992-2014 in-sample,spearman,3366,0.3550858331902488,0.2871302667640325,0.4155443836150086,True,moderate,True,tfree
+fires_daily,count,1,high,2015-2024,spearman,1503,0.3359364076294585,0.2226092564592679,0.4361781367872234,True,moderate,True,tfree
+fires_daily,count,1,high,1992-2014 in-sample,spearman,3366,0.3478457911951254,0.2704306247883023,0.41615587418033934,True,moderate,True,tfree
+pl_annual,count,14,n/a,1992-2024,spearman,33,0.11924162695367767,-0.17817939225300597,0.40936525779051625,False,weak,False,tfree
+pl_daily,count,14,n/a,1992-2024,auc_gain,11920,-0.5380430720899472,-0.6065353698052803,-0.4580349087624939,False,weak,False,tfree
+fires_daily,count,14,low,2015-2024,spearman,1503,0.4590834084052589,0.3150644580269609,0.5779016352249754,True,strong,True,tfree
+fires_daily,count,14,low,1992-2014 in-sample,spearman,3366,0.44360731594422587,0.36409854159999594,0.5071043240724308,True,strong,True,tfree
+fires_daily,count,14,central,2015-2024,spearman,1503,0.5213322494426734,0.37169881205540617,0.6427200496488306,True,strong,True,tfree
+fires_daily,count,14,central,1992-2014 in-sample,spearman,3366,0.4289294953142434,0.32973115005285125,0.5118741643343077,True,strong,True,tfree
+fires_daily,count,14,high,2015-2024,spearman,1503,0.5404603842933197,0.3903115809847407,0.6559833765853552,True,strong,True,tfree
+fires_daily,count,14,high,1992-2014 in-sample,spearman,3366,0.40431165634269783,0.30212885111643445,0.49415111904017167,True,strong,True,tfree
+unit_auc,starts,7,n/a,2015-2024,auc,66132,0.6316502600923956,0.5862216201431342,0.6632597079008423,True,moderate,True,tfree
+pl_annual,starts,7,n/a,1992-2024,spearman,33,0.16144268126132053,-0.15941110334661582,0.4420433702496726,False,weak,False,tcons
+pl_daily,starts,7,n/a,1992-2024,auc_gain,11927,-0.543231156393343,-0.6022491770752549,-0.47925021572105736,False,weak,False,tcons
+fires_daily,starts,7,low,2015-2024,spearman,1503,0.39401997646861703,0.1909372058103566,0.5464142386157143,True,moderate,True,tcons
+fires_annual,starts,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.6280604563186774,,,,strong,,tcons
+fires_daily,starts,7,low,1992-2014 in-sample,spearman,3366,0.4214287086302042,0.35563357409457447,0.4780368899286013,True,strong,True,tcons
+fires_annual,starts,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.572819715987086,,,,strong,,tcons
+fires_daily,starts,7,central,2015-2024,spearman,1503,0.4325243501724039,0.2496615439049431,0.5825998815286886,True,strong,True,tcons
+fires_annual,starts,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.737818594316116,,,,strong,,tcons
+fires_daily,starts,7,central,1992-2014 in-sample,spearman,3366,0.4144829747882462,0.32304074318095605,0.48629897803055155,True,strong,True,tcons
+fires_annual,starts,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.556261241812211,,,,strong,,tcons
+fires_daily,starts,7,high,2015-2024,spearman,1503,0.428125364711905,0.23556039306496226,0.5860707293218363,True,strong,True,tcons
+fires_annual,starts,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.8048930119812175,,,,strong,,tcons
+fires_daily,starts,7,high,1992-2014 in-sample,spearman,3366,0.3989429658182726,0.3010289126041293,0.4867147645790245,True,moderate,True,tcons
+fires_annual,starts,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.48299030289918415,,,,strong,,tcons
+pl_annual,starts,1,n/a,1992-2024,spearman,33,0.24865748502639576,-0.06164750572270412,0.5259487671753954,False,moderate,False,tcons
+pl_daily,starts,1,n/a,1992-2024,auc_gain,11933,-0.4939432198015616,-0.5350215746952842,-0.4480099216023292,False,weak,False,tcons
+fires_daily,starts,1,low,2015-2024,spearman,1503,0.3444695513696594,0.19905547653262062,0.4675251423798136,True,moderate,True,tcons
+fires_daily,starts,1,low,1992-2014 in-sample,spearman,3366,0.3546584744041112,0.3027661331757988,0.4027238829542656,True,moderate,True,tcons
+fires_daily,starts,1,central,2015-2024,spearman,1503,0.3676485054704286,0.2215255599450794,0.4922776243107531,True,moderate,True,tcons
+fires_daily,starts,1,central,1992-2014 in-sample,spearman,3366,0.35865678914419813,0.28612187253504523,0.42663961209945445,True,moderate,True,tcons
+fires_daily,starts,1,high,2015-2024,spearman,1503,0.35183243296608696,0.19766625597639556,0.4724556315073512,True,moderate,True,tcons
+fires_daily,starts,1,high,1992-2014 in-sample,spearman,3366,0.3512837595970384,0.26507080496244506,0.43025712143569556,True,moderate,True,tcons
+pl_annual,starts,14,n/a,1992-2024,spearman,33,0.2020397521920415,-0.11122238049289716,0.47262932794208473,False,moderate,False,tcons
+pl_daily,starts,14,n/a,1992-2024,auc_gain,11920,-0.5532123842592593,-0.6181485916406724,-0.4772044884377178,False,weak,False,tcons
+fires_daily,starts,14,low,2015-2024,spearman,1503,0.44189184698352196,0.2520757359457103,0.5975138087925677,True,strong,True,tcons
+fires_daily,starts,14,low,1992-2014 in-sample,spearman,3366,0.4412347893146961,0.3722252481063003,0.5035087002192402,True,strong,True,tcons
+fires_daily,starts,14,central,2015-2024,spearman,1503,0.4839467103669599,0.30411257291398514,0.631693929224664,True,strong,True,tcons
+fires_daily,starts,14,central,1992-2014 in-sample,spearman,3366,0.42509647861652095,0.3257370432087631,0.5089944070330799,True,strong,True,tcons
+fires_daily,starts,14,high,2015-2024,spearman,1503,0.5028161975388531,0.3210992946099918,0.6447202758857732,True,strong,True,tcons
+fires_daily,starts,14,high,1992-2014 in-sample,spearman,3366,0.396974680164822,0.2924801464328618,0.49641610058645164,True,moderate,True,tcons
+pl_annual,duration,7,n/a,1992-2024,spearman,33,0.29312228269448865,-0.018802486756230242,0.5557008249944114,False,moderate,False,tcons
+pl_daily,duration,7,n/a,1992-2024,auc_gain,11927,-0.5513862542796335,-0.6098119190394821,-0.48275832408469654,False,weak,False,tcons
+fires_daily,duration,7,low,2015-2024,spearman,1503,0.3804126689807714,0.19330769039293205,0.5415894150174405,True,moderate,True,tcons
+fires_annual,duration,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.3129069907613229,,,,moderate,,tcons
+fires_daily,duration,7,low,1992-2014 in-sample,spearman,3366,0.44513368032977996,0.37098851677105593,0.5107749247813955,True,strong,True,tcons
+fires_annual,duration,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.7491208832650454,,,,strong,,tcons
+fires_daily,duration,7,central,2015-2024,spearman,1503,0.4067002369974756,0.21333919813919278,0.5715890840004919,True,strong,True,tcons
+fires_annual,duration,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.41107388982369863,,,,strong,,tcons
+fires_daily,duration,7,central,1992-2014 in-sample,spearman,3366,0.4598265547473706,0.3733354918596498,0.536034703586642,True,strong,True,tcons
+fires_annual,duration,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.7161574377274778,,,,strong,,tcons
+fires_daily,duration,7,high,2015-2024,spearman,1503,0.40582636518179477,0.20508345083756743,0.5717819069337752,True,strong,True,tcons
+fires_annual,duration,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.5092407888860745,,,,strong,,tcons
+fires_daily,duration,7,high,1992-2014 in-sample,spearman,3366,0.4403226018631319,0.34104235524447185,0.5255080791320382,True,strong,True,tcons
+fires_annual,duration,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.7348757240474162,,,,strong,,tcons
+pl_annual,duration,1,n/a,1992-2024,spearman,33,0.32321725741368207,0.007513694297451897,0.6112378505063556,True,moderate,True,tcons
+pl_daily,duration,1,n/a,1992-2024,auc_gain,11933,-0.4994081198557292,-0.5373174002291031,-0.45516521298988716,False,weak,False,tcons
+fires_daily,duration,1,low,2015-2024,spearman,1503,0.3339473551085506,0.1817604091186904,0.46881029342708685,True,moderate,True,tcons
+fires_daily,duration,1,low,1992-2014 in-sample,spearman,3366,0.3794984107794355,0.3135333361760871,0.44202216050099635,True,moderate,True,tcons
+fires_daily,duration,1,central,2015-2024,spearman,1503,0.34582557673594866,0.19878924254390787,0.48669524922883917,True,moderate,True,tcons
+fires_daily,duration,1,central,1992-2014 in-sample,spearman,3366,0.38749383975007373,0.3080804151016892,0.4664554969180249,True,moderate,True,tcons
+fires_daily,duration,1,high,2015-2024,spearman,1503,0.3279665935752041,0.16095837312416308,0.4743598377745238,True,moderate,True,tcons
+fires_daily,duration,1,high,1992-2014 in-sample,spearman,3366,0.38063442201151504,0.28413496807316285,0.4654477252151529,True,moderate,True,tcons
+pl_annual,duration,14,n/a,1992-2024,spearman,33,0.2746282150590131,-0.015152413026606078,0.5379206905259868,False,moderate,False,tcons
+pl_daily,duration,14,n/a,1992-2024,auc_gain,11920,-0.5596137152777778,-0.6232528907825264,-0.48625225401314837,False,weak,False,tcons
+fires_daily,duration,14,low,2015-2024,spearman,1503,0.41532975027535796,0.22527391446284775,0.5847098560468884,True,strong,True,tcons
+fires_daily,duration,14,low,1992-2014 in-sample,spearman,3366,0.4776933991374938,0.40258289191392943,0.5403239968081988,True,strong,True,tcons
+fires_daily,duration,14,central,2015-2024,spearman,1503,0.4463097885247167,0.25954925861994455,0.6115387481160854,True,strong,True,tcons
+fires_daily,duration,14,central,1992-2014 in-sample,spearman,3366,0.477589936379617,0.38890310919594423,0.5562741739760033,True,strong,True,tcons
+fires_daily,duration,14,high,2015-2024,spearman,1503,0.4624936900883098,0.2635269710505523,0.623510928386017,True,strong,True,tcons
+fires_daily,duration,14,high,1992-2014 in-sample,spearman,3366,0.43992256570743293,0.3336639193237478,0.5329598763851058,True,strong,True,tcons
+pl_annual,acres,7,n/a,1992-2024,spearman,33,0.3215301082556287,0.022445586242039087,0.5893738361172998,True,moderate,True,tcons
+pl_daily,acres,7,n/a,1992-2024,auc_gain,11927,-0.546529902906846,-0.6042889317863105,-0.47494220178567476,False,weak,False,tcons
+fires_daily,acres,7,low,2015-2024,spearman,1503,0.3878166762027242,0.19320615488940382,0.5460167703470991,True,moderate,True,tcons
+fires_annual,acres,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.26382354123013496,,,,moderate,,tcons
+fires_daily,acres,7,low,1992-2014 in-sample,spearman,3366,0.44378798463721325,0.374536429517381,0.508873395636538,True,strong,True,tcons
+fires_annual,acres,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.719300131164477,,,,strong,,tcons
+fires_daily,acres,7,central,2015-2024,spearman,1503,0.4167314885394909,0.2192729255209701,0.5674506174582117,True,strong,True,tcons
+fires_annual,acres,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.3865321650581048,,,,moderate,,tcons
+fires_daily,acres,7,central,1992-2014 in-sample,spearman,3366,0.45530195352772157,0.3689098685286167,0.5324012039370686,True,strong,True,tcons
+fires_annual,acres,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.6855993929547212,,,,strong,,tcons
+fires_daily,acres,7,high,2015-2024,spearman,1503,0.417160491535895,0.20881591632385102,0.5718898583189521,True,strong,True,tcons
+fires_annual,acres,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.5583242384172624,,,,strong,,tcons
+fires_daily,acres,7,high,1992-2014 in-sample,spearman,3366,0.4352793615178965,0.3421853701447497,0.530130498855387,True,strong,True,tcons
+fires_annual,acres,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.7069515769996781,,,,strong,,tcons
+pl_annual,acres,1,n/a,1992-2024,spearman,33,0.2750998168755574,-0.03488029845531075,0.5442137384506155,False,moderate,False,tcons
+pl_daily,acres,1,n/a,1992-2024,auc_gain,11933,-0.4966355808484496,-0.5363089001224695,-0.44880985207785573,False,weak,False,tcons
+fires_daily,acres,1,low,2015-2024,spearman,1503,0.32620688326696984,0.16332338632505114,0.45736753415531045,True,moderate,True,tcons
+fires_daily,acres,1,low,1992-2014 in-sample,spearman,3366,0.37758643613927595,0.31413969722807134,0.43692735199019367,True,moderate,True,tcons
+fires_daily,acres,1,central,2015-2024,spearman,1503,0.3422712877795184,0.18370256320182707,0.48371932644373594,True,moderate,True,tcons
+fires_daily,acres,1,central,1992-2014 in-sample,spearman,3366,0.38354864500505725,0.30405431761161944,0.45512137621128246,True,moderate,True,tcons
+fires_daily,acres,1,high,2015-2024,spearman,1503,0.32496855302807787,0.1582973776019025,0.47526853736725877,True,moderate,True,tcons
+fires_daily,acres,1,high,1992-2014 in-sample,spearman,3366,0.3755879228280109,0.28410842180874124,0.4615847676161083,True,moderate,True,tcons
+pl_annual,acres,14,n/a,1992-2024,spearman,33,0.2726952098028693,-0.04866608099229535,0.5439255376992795,False,moderate,False,tcons
+pl_daily,acres,14,n/a,1992-2024,auc_gain,11920,-0.5543169642857144,-0.617601296485212,-0.47718070315311,False,weak,False,tcons
+fires_daily,acres,14,low,2015-2024,spearman,1503,0.4317005032436683,0.24028786734064111,0.5983583155813406,True,strong,True,tcons
+fires_daily,acres,14,low,1992-2014 in-sample,spearman,3366,0.46887261148699627,0.391525351499744,0.5367190339439277,True,strong,True,tcons
+fires_daily,acres,14,central,2015-2024,spearman,1503,0.46625438120776436,0.2824812280728964,0.6237932664192882,True,strong,True,tcons
+fires_daily,acres,14,central,1992-2014 in-sample,spearman,3366,0.46598070951332027,0.36217032267397503,0.5497229323722072,True,strong,True,tcons
+fires_daily,acres,14,high,2015-2024,spearman,1503,0.4850835871221708,0.28760307174567956,0.6418945666661161,True,strong,True,tcons
+fires_daily,acres,14,high,1992-2014 in-sample,spearman,3366,0.4301049084143202,0.3225708228017609,0.5285217145572292,True,strong,True,tcons
+pl_annual,count,7,n/a,1992-2024,spearman,33,0.17576845205556618,-0.12530837303371034,0.46503644058191557,False,weak,False,tcons
+pl_daily,count,7,n/a,1992-2024,auc_gain,11927,-0.5309021351901545,-0.5928182378194453,-0.46237859747041576,False,weak,False,tcons
+fires_daily,count,7,low,2015-2024,spearman,1503,0.40910212883494146,0.26720344956183706,0.528443629397183,True,strong,True,tcons
+fires_annual,count,7,low,2015-2024,"spearman (indicative, not pass/fail)",10,0.498482545817653,,,,strong,,tcons
+fires_daily,count,7,low,1992-2014 in-sample,spearman,3366,0.4056999771745572,0.3432482663668655,0.46433644264632484,True,strong,True,tcons
+fires_annual,count,7,low,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.47137929409548046,,,,strong,,tcons
+fires_daily,count,7,central,2015-2024,spearman,1503,0.45582035049556535,0.3160848358373558,0.564779668588717,True,strong,True,tcons
+fires_annual,count,7,central,2015-2024,"spearman (indicative, not pass/fail)",10,0.6261427099904666,,,,strong,,tcons
+fires_daily,count,7,central,1992-2014 in-sample,spearman,3366,0.4061961297428875,0.3197023235800003,0.4873179548604753,True,strong,True,tcons
+fires_annual,count,7,central,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.47809115699059684,,,,strong,,tcons
+fires_daily,count,7,high,2015-2024,spearman,1503,0.452680086174923,0.30304917851892427,0.5647735696745231,True,strong,True,tcons
+fires_annual,count,7,high,2015-2024,"spearman (indicative, not pass/fail)",10,0.7538028741632801,,,,strong,,tcons
+fires_daily,count,7,high,1992-2014 in-sample,spearman,3366,0.39675202308679924,0.29776259981499864,0.4843104071446259,True,moderate,True,tcons
+fires_annual,count,7,high,1992-2014 in-sample,"spearman (indicative, not pass/fail)",23,0.4684285144987368,,,,strong,,tcons
+pl_annual,count,1,n/a,1992-2024,spearman,33,0.20232135989911842,-0.09673226371057701,0.47611517715414015,False,moderate,False,tcons
+pl_daily,count,1,n/a,1992-2024,auc_gain,11933,-0.4894610571270032,-0.5325431982818479,-0.4433041604385053,False,weak,False,tcons
+fires_daily,count,1,low,2015-2024,spearman,1503,0.3260841162151038,0.2100245221144988,0.4253840398808391,True,moderate,True,tcons
+fires_daily,count,1,low,1992-2014 in-sample,spearman,3366,0.3433767344444532,0.2877315044674354,0.393818055617114,True,moderate,True,tcons
+fires_daily,count,1,central,2015-2024,spearman,1503,0.3550346351539724,0.23177708639733283,0.4578451420730881,True,moderate,True,tcons
+fires_daily,count,1,central,1992-2014 in-sample,spearman,3366,0.35199021457031626,0.27285688613195,0.4240039988262159,True,moderate,True,tcons
+fires_daily,count,1,high,2015-2024,spearman,1503,0.33947143587733836,0.2113961552936397,0.43532599288171675,True,moderate,True,tcons
+fires_daily,count,1,high,1992-2014 in-sample,spearman,3366,0.35245672346790397,0.2704631078918754,0.4329002976804883,True,moderate,True,tcons
+pl_annual,count,14,n/a,1992-2024,spearman,33,0.22132000201752564,-0.07938170506043332,0.4874570861442188,False,moderate,False,tcons
+pl_daily,count,14,n/a,1992-2024,auc_gain,11920,-0.5368192791005292,-0.6116410743403575,-0.4545964435096828,False,weak,False,tcons
+fires_daily,count,14,low,2015-2024,spearman,1503,0.47368118058517134,0.3312943992527228,0.5934292309911039,True,strong,True,tcons
+fires_daily,count,14,low,1992-2014 in-sample,spearman,3366,0.42967310883204085,0.3547271997445744,0.48966980686686007,True,strong,True,tcons
+fires_daily,count,14,central,2015-2024,spearman,1503,0.525300415625896,0.3767231381645817,0.6320810426571782,True,strong,True,tcons
+fires_daily,count,14,central,1992-2014 in-sample,spearman,3366,0.420485043900322,0.32186266697807453,0.508249850527716,True,strong,True,tcons
+fires_daily,count,14,high,2015-2024,spearman,1503,0.5441450112696441,0.39942894734497486,0.643685680697882,True,strong,True,tcons
+fires_daily,count,14,high,1992-2014 in-sample,spearman,3366,0.3946000706196387,0.28648389740973645,0.49416443495693696,True,moderate,True,tcons
+unit_auc,starts,7,n/a,2015-2024,auc,66132,0.6420246961898705,0.6099002000613357,0.6663241037433663,True,moderate,True,tcons
