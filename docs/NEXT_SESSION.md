@@ -3,12 +3,17 @@
 *Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-11.*
 
 ## Prompt for the next session
-Milestone 5a is complete (merged with the owner's pre-approval, 2026-11-11). Milestone 5b builds on it and on the 5b prep work (PR #7, branch `milestone-5b-prep`), which the 5b branch brings in.
+Milestone 5b is done on branch `milestone-5b-strain-index` (PR pending owner review, 2026-11-11). Results: `docs/STRAIN_INDEX.md` §8.
 
-**Session 5b: strain index**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/STRAIN_INDEX.md`, `docs/PROJECTIONS.md`, `docs/MODEL.md`, `docs/VALIDATION.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main`. Continue **Milestone 5b** (simultaneous-fire strain index) on branch `milestone-5b-strain-index`, following `PLAN.md`. Restore only what 5b needs (5a's daily risk files, fire records, boundaries, Preparedness Levels), not the climate-model weather. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+**Before Milestone 6, the owner decides:**
+1. Review and merge the 5b PR. It contains the 5b prep (PR #7); close #7 once 5b merges.
+2. **Southeast MBCn hybrid:** the pre-stated rule fired (MBCn's strain increase is 26–110 % above QDM's). Building it re-downloads the SE climate weather (13 GB) and reruns the SE MBCn projections. Recommended before any public Southeast strain numbers.
+3. **California strain index is not validated.** Options: report it as unvalidated fire-weather overlap; or design (as a new design check, before running) a California-specific test, e.g. against the California GACCs' own records if any can be found.
 
-## Inputs 5b takes from 5a
+**Session 6 prompt (after those):**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Start Milestone 6 on a new branch following `PLAN.md` and the owner's decisions above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+
+## Inputs from 5a (used by 5b; kept for reference)
 - **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.
   - Variable `risk_logit` (int16; xarray decodes it), risk = 1/(1 + e^(−logit)); dims time × cell.
   - Missing before May 1992 (the first full wet season).

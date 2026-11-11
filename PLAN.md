@@ -84,7 +84,8 @@ Research and recommend datasets, climate models, label design and storage before
 
 🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 settled by owner decision P (three weightings).
 
-### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
+### ☑ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
+> Done 2026-11-11 (PR pending owner review), as described in `docs/STRAIN_INDEX.md` §8. The Southeast index is validated against same-region fires; California's is not validated. Open for the owner: the Southeast MBCn hybrid (its pre-stated rule fired).
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
 - Also addresses audit finding 1.7e (28–35 % of fires ≥ 1,000 acres lack containment dates), which the validation against simultaneous fires needs.
 - **Simultaneous-fire strain index.** From the daily risk maps, count how many fire-management units (GACCs / NIFC Predictive Service Areas; owner decision D, 2026-11-03) reach extreme risk on the same day, with "extreme" defined against each climate model's own baseline, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.

@@ -9,6 +9,19 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-11: Milestone 5b, the simultaneous-fire strain index (PR pending owner review)
+- **What changed:**
+  - **Index computed:** for every 5a run (6 models × 2 scenarios × QDM/MBCn × both fire models), and for gridMET hindcasts from the 1992–2014 fits and from the refit.
+  - **Validation:** run exactly as designed in `docs/STRAIN_INDEX.md` §6. Details left open were committed before running (`docs/analysis/m5b_rules.md`).
+- **What was learned:**
+  - **California's index is not validated.** It doesn't track the national PL better than the calendar does, or track same-region active fires.
+  - **The Southeast's index is validated** against same-region active fires (strong).
+  - **High-strain days per year** (baseline about 18):
+    - California: +17 to +26 at +2 °C;
+    - Southeast: +3 to +10 at +2 °C, and +11 to +31 at +3 °C.
+  - **The pre-stated MBCn-hybrid rule fired for the Southeast.**
+- **Who decided:** the agent ran the owner's design (decisions D, M–P), with rules fixed in advance. Building the hybrid is the owner's decision.
+
 ## 2026-11-11: Milestone 5a complete (projections of fire-start risk)
 - **What changed:**
   - **Projections:** daily fire-start risk was projected to 2100 for California and the Southeast:

@@ -1,8 +1,10 @@
 # Simultaneous-fire strain index: Milestone 5b preparation
 
-*Branch `milestone-5b-prep`, 2026-11-06. Code: `src/wildfire/strain.py`, `scripts/strain_prep.py`, `tests/test_strain.py`. Outputs: `data/published/national/strain_prep_v1/`, `data/published/<region>/strain_prep_v2/` (v1 = before date recovery), `figures/strain_prep_containment_v2.png`.*
+*Prep on branch `milestone-5b-prep`, 2026-11-06; **results in section 8** (Milestone 5b proper, 2026-11-11). Code: `src/wildfire/strain.py`, `scripts/strain_prep.py`, `tests/test_strain.py`. Outputs: `data/published/national/strain_prep_v1/`, `data/published/<region>/strain_prep_v2/` (v1 = before date recovery), `figures/strain_prep_containment_v2.png`.*
 
-**What this session did NOT do:** compute the index on any projected or hindcast risk. Milestone 5a's daily risk files don't exist yet, and the owner hasn't chosen between QDM and MBCn. No 5a file was read or changed. The validation design in section 6 was written before any risk series was seen.
+**Headline (2026-11-11, section 8):** the Southeast index is validated against same-region fires (strong); California's is not validated. Projected high-strain days rise in both regions, much more in California.
+
+**What the prep session did NOT do:** compute the index on any projected or hindcast risk. Milestone 5a's daily risk files don't exist yet, and the owner hasn't chosen between QDM and MBCn. No 5a file was read or changed. The validation design in section 6 was written before any risk series was seen.
 
 **The index's limit, stated wherever it appears:** it measures **fire-weather overlap**, not actual fires or firefighting resources.
 
@@ -362,6 +364,88 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
 3. **Run validation 6.1–6.3** exactly as written.
 4. **Run the index for each model × scenario:** high-simultaneity day frequency and season length per period (baseline, mid-century, late century) and by global-warming level (decision E).
 5. **Citations:** add McGinnis et al. 2023 [D7] and Podschwit & Cullen 2020 [D8] (already in `DATA_DECISIONS.md`), plus van Buuren 2018 and St. Denis et al. 2023 if option B is chosen, to `docs/LITERATURE_REVIEW.md` after checking them.
+
+## 8. Results (Milestone 5b proper, 2026-11-11)
+*Code: `src/wildfire/strain_run.py`, `scripts/strain_index.py`. Choices §6 left open were committed before running: `docs/analysis/m5b_rules.md`. Tables: `data/published/<region>/milestone5b/milestone5b_v1/`. Hindcast risk files: `data/processed/<region>/milestone5b_v1/` (not committed).*
+
+**The index measures fire-weather overlap, not actual fires or firefighting resources.**
+
+### Problems first
+1. **California's strain index is not validated** [Certain, by the pre-stated rule §6.4]. Both required tests fail, for both fire models and all three weightings:
+   - **Daily national PL (6.1):** the calendar alone predicts PL ≥ 4 days better than the index does. AUC gain −0.06 to −0.08, interval below zero.
+     - Overall AUC is 0.85 for the index vs 0.92 for the calendar.
+     - Within July–September only, it's 0.59 vs 0.66.
+     - The index peaks in July. National PL 4–5 peaks in August and reflects fire across the whole West, not only California [Likely].
+   - **Daily active ≥ 1,000-acre fires (6.2), 2015–2024:** ρ = 0.09–0.17, graded weak, and every interval includes zero.
+   - **What does point the right way:** the annual link with PL (ρ 0.18–0.30, moderate for some variants) and the unit-level test (AUC 0.59–0.60, weak but above chance). None of these counts toward the verdict.
+   - **Bug check:** I re-derived the AUCs, the index's seasonal cycle and the raw correlation by hand before accepting this (`AI_PROCESS.md`). No bug was found.
+   - **Consequence:** California's projected strain numbers below are reported as **"not validated"**. They show how often California's fire *weather* is extreme in many places at once, but there is no evidence that this tracks real strain.
+2. **The Southeast's index is validated, but only against fires in the same region** [Certain]. The daily active-fires test passes and is graded strong for 2015–2024, under all three containment fills, for both fire models and all weightings:
+   - ρ = 0.39–0.47 (intervals 0.19–0.59);
+   - in-sample 1992–2014: 0.40–0.44.
+
+   The national PL test is strongly negative (AUC gain −0.54). That was expected and stated in advance: the national PL follows the West's August peak, while the Southeast peaks in spring. It is secondary by design.
+3. **The rule for building the MBCn hybrid fired for the Southeast** (rule committed before running).
+   - In the Southeast, MBCn's projected increase in high-strain days exceeds QDM's by more than 25 % in all four cases (+2 °C and late ssp585, both fire models):
+
+     | | QDM | MBCn | Difference |
+     |---|---|---|---|
+     | +2 °C, free | +2.9 days/yr | +6.1 days/yr | +110 % |
+     | +2 °C, constrained | +9.5 | +14.6 | +54 % |
+     | Late ssp585, free | +19.8 | +28.5 | +44 % |
+     | Late ssp585, constrained | +40.9 | +51.7 | +26 % |
+
+     The +2 °C free case is a small number, so the relative difference is unstable.
+   - In California the differences are 10–16 %, so no.
+   - In the Southeast, MBCn also gets the season length of high-strain days wrong more often (realism flags in 4 of 12 runs vs 1 of 12 under QDM).
+   - **Recommendation:** build the rain-preserving hybrid for the Southeast before the strain index is used publicly. QDM stays the main input meanwhile.
+   - This is the **owner's decision**. It needs the Southeast climate-model weather again (13 GB). This milestone has already downloaded 13 GB, so the 20 GB budget would be exceeded.
+4. **The width of the range rests on the dry-spell safeguards** (`PROJECTIONS.md` problem 1). The temperature-constrained model gives about 1.5–2× the temperature-free increase in high-strain days.
+5. **Thresholds are relative to each run's own baseline.** Every run has about 18 high days per year in 1991–2020 by construction (5 % of days). Changes are departures from that.
+
+### Climate-model realism (6.3; P = each climate model's 1992–2014 vs H-all) [Certain]
+- **QDM:** 2 of 24 model × version comparisons are flagged, both on core season length (CA MRI-ESM2-0 constrained; SE MIROC6 constrained). No statistic has a majority flagged, so no caveat is triggered.
+- **MBCn, Southeast:** 4 of 12 are flagged, all on season length (models' core season ~63–68 days vs ~87–103 in the hindcast).
+- **Unit weights:** where the models put the region's fire threat matches the hindcast (rank correlation 0.99).
+- **California MBCn** wasn't included in this test (config lists QDM only for California's realism loop) [Certain]. It's a small gap: California's QDM–MBCn differences are small.
+
+### Projected change in high-strain days per year (starts weighting, QDM; median of runs, range) [Certain]
+Baseline: about 18 days per year by construction.
+
+| | California, free | California, constrained | Southeast, free | Southeast, constrained |
+|---|---|---|---|---|
+| Validation verdict | **not validated** | **not validated** | **validated** | **validated** |
+| +1.5 °C | +9 (2 to 18) | +16 (3 to 28) | +3 (0 to 11) | +7 (2 to 16) |
+| **+2 °C** | **+17 (2 to 25)** | **+26 (4 to 44)** | **+3 (−6 to 9)** | **+10 (−4 to 18)** |
+| +3 °C | +29 (11 to 43) | +47 (17 to 68) | +11 (−2 to 26) | +31 (11 to 47) |
+| +4 °C (3 runs) | +36 | +51 | +12 | +35 |
+| Mid-century ssp245 / ssp585 | +13 / +24 | +23 / +41 | +6 / +6 | +11 / +16 |
+| Late century ssp245 / ssp585 | +16 / +33 | +29 / +59 | +8 / +20 | +15 / +41 |
+
+- **California:** every run rises at every warming level. At +2 °C, high-strain days roughly double (×1.9–2.4); by late century under ssp585, they roughly triple to quadruple.
+  - Longest run of high days: about 6 days today, +5 to +6 at +2 °C.
+  - The core season lengthens by 11–16 days at +2 °C.
+- **Southeast:** at +2 °C the change is small and not consistent (10–11 of 12 runs rise). Clear increases appear from +3 °C.
+- **By month:**
+  - California's high days stay in June–September and become 3–4× more frequent.
+  - In the Southeast they spread from the March peak into May–June and September–November, and March itself barely changes. This matches the 5a season shift (`PROJECTIONS.md`).
+
+  Late ssp585, QDM, constrained: May 1.4 → 11.6 days, June 1.5 → 9.0, March 5.9 → 6.9 (`high_days_by_month.csv`).
+- **Other weightings and variants:**
+  - The duration and acres weightings give similar changes: within about ±25 % of the starts weighting in California and 0–30 % lower in the Southeast.
+  - The plain count of extreme units rises about as much as, or a little more than, the weighted index.
+  - Weights re-estimated from 2071–2100 change results by under 3 days per year, so a shift in the geography of fire doesn't alter the conclusion.
+- **Regional expected starts** rise ×1.22–1.35 (CA) and ×1.09–1.28 (SE) at +2 °C. High-strain days rise proportionally more, because simultaneity grows faster than the mean.
+
+### Files
+| File | What |
+|---|---|
+| `audit_hindcast.csv` | Shapes, time range, NaN % (3.9–4.0 %: before May 1992), min / median / max of the 4 hindcast risk files per region |
+| `validation.csv`, `verdict.csv` | Every 6.1–6.2 statistic (1-, 7- and 14-day smoothing, three fills, three weightings plus the count) and the region verdicts |
+| `realism.csv` | Test 6.3 per climate model, method and version |
+| `yearly_runs.csv.gz`, `months_runs.csv.gz` | Per run and year: high days, season spans, longest run, regional expected starts; high days by month |
+| `changes.csv`, `ensemble_summary.csv`, `high_days_by_month.csv` | Changes by window, ensemble medians and ranges, monthly pattern |
+| `unit_scales.csv`, `unit_weights_runs.csv` | Decision P factors (1992–2014) and each run's unit weights |
 
 ## References added here
 - Little, R. J. A. (1988). Missing-data adjustments in large surveys. *Journal of Business & Economic Statistics*, 6(3), 287–296. https://doi.org/10.1080/07350015.1988.10509663 *(origin of predictive mean matching; not re-checked this session)*
