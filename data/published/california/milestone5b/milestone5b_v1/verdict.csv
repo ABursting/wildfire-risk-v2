@@ -1,0 +1,9 @@
+version,weighting,validated,reason
+tfree,starts,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tfree,duration,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tfree,acres,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tfree,count,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tcons,starts,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tcons,duration,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tcons,acres,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
+tcons,count,False,"not validated: [('pl_daily', 'low'), ('pl_daily', 'central'), ('pl_daily', 'high'), ('fires_daily', 'low'), ('fires_daily', 'central'), ('fires_daily', 'high')]"
