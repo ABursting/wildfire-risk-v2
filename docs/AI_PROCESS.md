@@ -192,3 +192,55 @@ The options considered for K and L:
 | 2026-11-04 | Freeing temperature (decision F) cut the warming response sharply (CA ×1.37 → ×1.21, SE ×1.29 → ×1.05 for +2 °C) with identical skill | Agent, testing the consequence of F before reporting | Warming test committed (`scripts/warming_test.py`); raised as finding 2.9 and owner decision J |
 | 2026-11-04 | The calibration choice had been made on California only, after seeing test results | Audit 2 | Rule written before running, applied per region on validation years only (`scripts/select_calibration.py`); the Southeast now uses sigmoid |
 
+## Agent-side notes: Milestone 5b preparation (2026-11-06)
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-06 | The PSA-to-GACC agreement check read 2.3 % for the Southeast: the code took the last 4 letters of the GACC unit ID, but the Southern Area's ID is `USGASAC` while cells use `SACC` | Agent, from an implausible number in its own output | IDs translated through the GACC layer, which has both columns; agreement is 100 % in both regions |
+| 2026-11-06 | The parser for the NICC report's yearly PL table silently dropped the 2023 row, because the report's row doesn't add up (364 days) | Agent, noticing 2023 missing from the comparison | Inconsistent rows are kept and flagged (`consistent` column), never dropped |
+| 2026-11-06 | A synthetic test produced a negative fire duration, which would break the fill | A pytest warning (log of zero) | Containment before discovery is now treated as a missing date and counted (`cont_invalid`); real data has none |
+| 2026-11-06 | The brief said to "rebuild 2023–2024 from the NICC change dates", but Milestone 1 had already done it | Agent, reading `download.py` before writing new code | Audited and cross-checked the existing file instead of duplicating the parser |
+
+## v2 decision log: Milestone 5b preparation (agent decisions within the plan)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | Restore only boundaries, FPA-FOD and PL from Hugging Face (53 MB); download the PSA layer and NICC reports (27 MB transferred) | Agent (owner's brief) | Nothing else is needed without projected risk |
+| 2026-11-06 | Fill missing durations by predictive mean matching (size, year, season, cause, owner), 50 draws, with drop/low/high scenarios carried into every output | Agent; **owner decides (M)** | Durations depend strongly on all of these; copying real durations keeps the long tail; the masking test shows no bias |
+| 2026-11-06 | Proposed: a unit is extreme when ≥ 50 % of its cells are; a day is high-simultaneity at the run's own baseline 95th percentile of the count | Agent; **owner decides (N)** | Size-neutral across PSAs of 5–132 cells; consistent with "extreme relative to each model's own baseline" |
+| 2026-11-06 | Validation design fixed before any risk was seen: day-by-day tests only on the observed-weather hindcast; primary fire test on 2015–2024 (out of sample); every result repeated under low/high fills | Agent; owner to approve | Avoids choosing tests after seeing results; climate-model days don't match real days |
+| 2026-11-06 | The 5a daily risk file layout is taken from the 5b brief, because `docs/NEXT_SESSION.md` on main doesn't document it; the reader fails loudly on any other layout | Agent | 5a isn't merged; the reader must be checked against real 5a files in 5b proper |
+
+## v2 decision log: owner decisions on the strain index (2026-11-06)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | **N.** Index = per-unit extremes (expected large-fire starts above the unit's own baseline 95th percentile), **weighted** by the fire load of each unit's extreme days. Headline: the weighted share of the region's fire threat under extreme conditions. Agent additions: model-based weights (not the fire record); plain count as a secondary; future-period weights as a sensitivity; deserts kept at low weight | **Owner** (overruled the agent's equal-weight proposal; designed the replacement) | A desert's extreme day isn't a forest's: CA's desert PSAs hold 24 % of cells but 1.5 % of large-fire activity. Relative thresholds keep each climate model's bias in check |
+| 2026-11-06 | **M.** Recover real containment dates from other fire records before filling; fill only the remainder (PMM with low/high scenarios) | **Owner** (chose option B over the agent's recommended A) | Real records beat statistical proxies where they exist |
+| 2026-11-06 | Start a private decision story log outside the public repository; future sessions propose entries, and the owner approves each one | Owner | For interviews and professional storytelling; must stay private when the repo is published |
+
+The options considered for N:
+
+| Option | Raised by | Strength | Weakness |
+| --- | --- | --- | --- |
+| Equal-weight count of units with ≥ 50 % of cells above their own 95th percentile | Agent (first proposal) | Cancels climate-model bias; size-neutral | Counts a desert's worst day the same as a forest's |
+| Absolute expected fire load with one fixed threshold | Agent (after the owner's critique) | Reflects real fire demand | Gives up bias cancellation; needs well-calibrated absolute risk |
+| **Relative extremes, weighted by fire load (chosen)** | **Owner** | Keeps bias cancellation and reflects where fire comes from | Weights frozen at baseline (sensitivity added); a few units dominate (plain count kept) |
+
+## Agent-side notes: containment-date recovery (2026-11-06)
+| Date | What happened | Caught by | Fix |
+| --- | --- | --- | --- |
+| 2026-11-06 | ICS-209-PLUS mixes two date formats in one column. pandas guessed one and silently blanked ~95 % of dates, which first made the reports look nearly useless (50 of 771 fires dated) | Agent, from an implausibly low match count | Explicit mixed-format parsing (`containment.parse_dates`), plus a test |
+| 2026-11-06 | WFIGS looked like an independent second source, but its containment dates equal FPA-FOD's on 99–100 % of fires: it is where FPA-FOD's recent dates come from | Agent, from the exact agreement | Used only for the 5 fires it dates; reported as not independent |
+| 2026-11-06 | Raw ICS-209 "100 % contained" dates would have undercounted CA fire-days by 28 %: for long federal fires, FPA-FOD's date falls weeks after the last report | Agent, comparing totals as well as per-fire agreement | Report-anchored fill (copies FPA-FOD durations of fires with both dates), chosen by 5-fold cross-validation |
+| 2026-11-06 | WFIGS stores times in UTC, so evening containments would land on the next day | Agent, before comparing dates | Converted to local dates by state time zone, plus a test |
+
+## v2 decision log: containment-date recovery (agent decisions within decision M)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-06 | Link only by published IDs (`ICS_209_PLUS_INCIDENT_JOIN_ID`; InFORM's national fire ID); no name, date or location matching | Agent | Exact links can't create false matches |
+| 2026-11-06 | Order of evidence: WFIGS date as is > report-anchored fill > plain fill; every fire labelled `cont_source` | Agent | Cross-validation: the anchored fill halves per-fire error and stays unbiased; raw report dates are biased for long fires |
+| 2026-11-06 | Keep 10 donors (3/5/10 gave the same accuracy) | Agent | Avoids tuning on noise |
+
+## v2 decision log: owner decision O (2026-11-08)
+| Date | Decision | Made by | Reasoning |
+| --- | --- | --- | --- |
+| 2026-11-08 | **O.** Approve the strain-index validation design, adding pre-stated weak/moderate/strong grades; "validated" requires a pass and at least a moderate grade | Owner (agent recommendation B) | A "correlation above zero" pass can be met by a barely related index; grading prevents overselling without adding tests |
+

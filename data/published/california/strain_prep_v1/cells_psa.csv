@@ -1,0 +1,1597 @@
+lat,lon,in_region,gacc,psa,psa_name,psa_gacc,psa_share
+32.625,-124.375,False,,,,,0.0
+32.625,-124.125,False,,,,,0.0
+32.625,-123.875,False,,,,,0.0
+32.625,-123.625,False,,,,,0.0
+32.625,-123.375,False,,,,,0.0
+32.625,-123.125,False,,,,,0.0
+32.625,-122.875,False,,,,,0.0
+32.625,-122.625,False,,,,,0.0
+32.625,-122.375,False,,,,,0.0
+32.625,-122.125,False,,,,,0.0
+32.625,-121.875,False,,,,,0.0
+32.625,-121.625,False,,,,,0.0
+32.625,-121.375,False,,,,,0.0
+32.625,-121.125,False,,,,,0.0
+32.625,-120.875,False,,,,,0.0
+32.625,-120.625,False,,,,,0.0
+32.625,-120.375,False,,,,,0.0
+32.625,-120.125,False,,,,,0.0
+32.625,-119.875,False,,,,,0.0
+32.625,-119.625,False,,,,,0.0
+32.625,-119.375,False,,,,,0.0
+32.625,-119.125,False,,,,,0.0
+32.625,-118.875,False,,,,,0.0
+32.625,-118.625,False,,,,,0.0
+32.625,-118.375,False,,,,,0.0
+32.625,-118.125,False,,,,,0.0
+32.625,-117.875,False,,,,,0.0
+32.625,-117.625,False,,,,,0.0
+32.625,-117.375,False,OSCC,SC08,South Coast,OSCC,1.0
+32.625,-117.125,True,OSCC,SC08,South Coast,OSCC,1.0
+32.625,-116.875,True,OSCC,SC08,South Coast,OSCC,0.992
+32.625,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,0.762
+32.625,-116.375,True,OSCC,SC11,Southern Mountains,OSCC,1.0
+32.625,-116.125,True,OSCC,SC11,Southern Mountains,OSCC,0.928
+32.625,-115.875,False,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.625,-115.625,False,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.625,-115.375,False,OSCC,SC12,Lower Deserts,OSCC,0.99
+32.625,-115.125,False,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.625,-114.875,False,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.625,-114.625,False,SWCC,SW03,Southwest AZ,SWCC,0.829
+32.625,-114.375,False,,,,,0.0
+32.625,-114.125,False,,,,,0.0
+32.875,-124.375,False,,,,,0.0
+32.875,-124.125,False,,,,,0.0
+32.875,-123.875,False,,,,,0.0
+32.875,-123.625,False,,,,,0.0
+32.875,-123.375,False,,,,,0.0
+32.875,-123.125,False,,,,,0.0
+32.875,-122.875,False,,,,,0.0
+32.875,-122.625,False,,,,,0.0
+32.875,-122.375,False,,,,,0.0
+32.875,-122.125,False,,,,,0.0
+32.875,-121.875,False,,,,,0.0
+32.875,-121.625,False,,,,,0.0
+32.875,-121.375,False,,,,,0.0
+32.875,-121.125,False,,,,,0.0
+32.875,-120.875,False,,,,,0.0
+32.875,-120.625,False,,,,,0.0
+32.875,-120.375,False,,,,,0.0
+32.875,-120.125,False,,,,,0.0
+32.875,-119.875,False,,,,,0.0
+32.875,-119.625,False,,,,,0.0
+32.875,-119.375,False,,,,,0.0
+32.875,-119.125,False,,,,,0.0
+32.875,-118.875,False,,,,,0.0
+32.875,-118.625,False,OSCC,SC08,South Coast,OSCC,1.0
+32.875,-118.375,False,OSCC,SC08,South Coast,OSCC,1.0
+32.875,-118.125,False,,,,,0.0
+32.875,-117.875,False,,,,,0.0
+32.875,-117.625,False,,,,,0.0
+32.875,-117.375,False,OSCC,SC08,South Coast,OSCC,1.0
+32.875,-117.125,True,OSCC,SC08,South Coast,OSCC,1.0
+32.875,-116.875,True,OSCC,SC08,South Coast,OSCC,0.989
+32.875,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,0.837
+32.875,-116.375,True,OSCC,SC11,Southern Mountains,OSCC,1.0
+32.875,-116.125,True,OSCC,SC11,Southern Mountains,OSCC,0.952
+32.875,-115.875,True,OSCC,SC12,Lower Deserts,OSCC,0.947
+32.875,-115.625,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.875,-115.375,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.875,-115.125,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.875,-114.875,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+32.875,-114.625,True,OSCC,SC12,Lower Deserts,OSCC,0.677
+32.875,-114.375,False,SWCC,SW03,Southwest AZ,SWCC,1.0
+32.875,-114.125,False,,,,,0.0
+33.125,-124.375,False,,,,,0.0
+33.125,-124.125,False,,,,,0.0
+33.125,-123.875,False,,,,,0.0
+33.125,-123.625,False,,,,,0.0
+33.125,-123.375,False,,,,,0.0
+33.125,-123.125,False,,,,,0.0
+33.125,-122.875,False,,,,,0.0
+33.125,-122.625,False,,,,,0.0
+33.125,-122.375,False,,,,,0.0
+33.125,-122.125,False,,,,,0.0
+33.125,-121.875,False,,,,,0.0
+33.125,-121.625,False,,,,,0.0
+33.125,-121.375,False,,,,,0.0
+33.125,-121.125,False,,,,,0.0
+33.125,-120.875,False,,,,,0.0
+33.125,-120.625,False,,,,,0.0
+33.125,-120.375,False,,,,,0.0
+33.125,-120.125,False,,,,,0.0
+33.125,-119.875,False,,,,,0.0
+33.125,-119.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.125,-119.375,False,OSCC,SC08,South Coast,OSCC,1.0
+33.125,-119.125,False,,,,,0.0
+33.125,-118.875,False,,,,,0.0
+33.125,-118.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.125,-118.375,False,,,,,0.0
+33.125,-118.125,False,,,,,0.0
+33.125,-117.875,False,,,,,0.0
+33.125,-117.625,False,,,,,0.0
+33.125,-117.375,False,OSCC,SC08,South Coast,OSCC,1.0
+33.125,-117.125,True,OSCC,SC08,South Coast,OSCC,1.0
+33.125,-116.875,True,OSCC,SC08,South Coast,OSCC,0.771
+33.125,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,0.93
+33.125,-116.375,True,OSCC,SC11,Southern Mountains,OSCC,0.797
+33.125,-116.125,True,OSCC,SC12,Lower Deserts,OSCC,0.701
+33.125,-115.875,True,OSCC,SC12,Lower Deserts,OSCC,0.997
+33.125,-115.625,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+33.125,-115.375,True,OSCC,SC12,Lower Deserts,OSCC,0.939
+33.125,-115.125,True,OSCC,SC12,Lower Deserts,OSCC,0.536
+33.125,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,0.842
+33.125,-114.625,False,OSCC,SC13,Eastern Deserts,OSCC,0.52
+33.125,-114.375,False,,,,,0.0
+33.125,-114.125,False,,,,,0.0
+33.375,-124.375,False,,,,,0.0
+33.375,-124.125,False,,,,,0.0
+33.375,-123.875,False,,,,,0.0
+33.375,-123.625,False,,,,,0.0
+33.375,-123.375,False,,,,,0.0
+33.375,-123.125,False,,,,,0.0
+33.375,-122.875,False,,,,,0.0
+33.375,-122.625,False,,,,,0.0
+33.375,-122.375,False,,,,,0.0
+33.375,-122.125,False,,,,,0.0
+33.375,-121.875,False,,,,,0.0
+33.375,-121.625,False,,,,,0.0
+33.375,-121.375,False,,,,,0.0
+33.375,-121.125,False,,,,,0.0
+33.375,-120.875,False,,,,,0.0
+33.375,-120.625,False,,,,,0.0
+33.375,-120.375,False,,,,,0.0
+33.375,-120.125,False,,,,,0.0
+33.375,-119.875,False,,,,,0.0
+33.375,-119.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-119.375,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-119.125,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-118.875,False,,,,,0.0
+33.375,-118.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-118.375,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-118.125,False,,,,,0.0
+33.375,-117.875,False,,,,,0.0
+33.375,-117.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-117.375,True,OSCC,SC08,South Coast,OSCC,1.0
+33.375,-117.125,True,OSCC,SC08,South Coast,OSCC,0.974
+33.375,-116.875,True,OSCC,SC11,Southern Mountains,OSCC,0.755
+33.375,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,1.0
+33.375,-116.375,True,OSCC,SC11,Southern Mountains,OSCC,0.787
+33.375,-116.125,True,OSCC,SC12,Lower Deserts,OSCC,0.56
+33.375,-115.875,True,OSCC,SC12,Lower Deserts,OSCC,1.0
+33.375,-115.625,True,OSCC,SC12,Lower Deserts,OSCC,0.654
+33.375,-115.375,True,OSCC,SC13,Eastern Deserts,OSCC,0.816
+33.375,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+33.375,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,0.968
+33.375,-114.625,False,SWCC,SW03,Southwest AZ,SWCC,0.645
+33.375,-114.375,False,,,,,0.0
+33.375,-114.125,False,,,,,0.0
+33.625,-124.375,False,,,,,0.0
+33.625,-124.125,False,,,,,0.0
+33.625,-123.875,False,,,,,0.0
+33.625,-123.625,False,,,,,0.0
+33.625,-123.375,False,,,,,0.0
+33.625,-123.125,False,,,,,0.0
+33.625,-122.875,False,,,,,0.0
+33.625,-122.625,False,,,,,0.0
+33.625,-122.375,False,,,,,0.0
+33.625,-122.125,False,,,,,0.0
+33.625,-121.875,False,,,,,0.0
+33.625,-121.625,False,,,,,0.0
+33.625,-121.375,False,,,,,0.0
+33.625,-121.125,False,,,,,0.0
+33.625,-120.875,False,,,,,0.0
+33.625,-120.625,False,,,,,0.0
+33.625,-120.375,False,,,,,0.0
+33.625,-120.125,False,,,,,0.0
+33.625,-119.875,False,,,,,0.0
+33.625,-119.625,False,,,,,0.0
+33.625,-119.375,False,,,,,0.0
+33.625,-119.125,False,,,,,0.0
+33.625,-118.875,False,,,,,0.0
+33.625,-118.625,False,,,,,0.0
+33.625,-118.375,False,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-118.125,False,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-117.875,True,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-117.625,True,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-117.375,True,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-117.125,True,OSCC,SC08,South Coast,OSCC,1.0
+33.625,-116.875,True,OSCC,SC11,Southern Mountains,OSCC,0.608
+33.625,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,1.0
+33.625,-116.375,True,OSCC,SC11,Southern Mountains,OSCC,0.797
+33.625,-116.125,True,OSCC,SC12,Lower Deserts,OSCC,0.89
+33.625,-115.875,True,OSCC,SC14,Central Mojave,OSCC,0.806
+33.625,-115.625,True,OSCC,SC14,Central Mojave,OSCC,0.824
+33.625,-115.375,True,OSCC,SC13,Eastern Deserts,OSCC,0.798
+33.625,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+33.625,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+33.625,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,0.804
+33.625,-114.375,False,SWCC,SW03,Southwest AZ,SWCC,1.0
+33.625,-114.125,False,,,,,0.0
+33.875,-124.375,False,,,,,0.0
+33.875,-124.125,False,,,,,0.0
+33.875,-123.875,False,,,,,0.0
+33.875,-123.625,False,,,,,0.0
+33.875,-123.375,False,,,,,0.0
+33.875,-123.125,False,,,,,0.0
+33.875,-122.875,False,,,,,0.0
+33.875,-122.625,False,,,,,0.0
+33.875,-122.375,False,,,,,0.0
+33.875,-122.125,False,,,,,0.0
+33.875,-121.875,False,,,,,0.0
+33.875,-121.625,False,,,,,0.0
+33.875,-121.375,False,,,,,0.0
+33.875,-121.125,False,,,,,0.0
+33.875,-120.875,False,,,,,0.0
+33.875,-120.625,False,,,,,0.0
+33.875,-120.375,False,,,,,0.0
+33.875,-120.125,False,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-119.875,False,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-119.625,False,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-119.375,False,,,,,0.0
+33.875,-119.125,False,,,,,0.0
+33.875,-118.875,False,,,,,0.0
+33.875,-118.625,False,,,,,0.0
+33.875,-118.375,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-118.125,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-117.875,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-117.625,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-117.375,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-117.125,True,OSCC,SC08,South Coast,OSCC,1.0
+33.875,-116.875,True,OSCC,SC08,South Coast,OSCC,0.448
+33.875,-116.625,True,OSCC,SC11,Southern Mountains,OSCC,0.502
+33.875,-116.375,True,OSCC,SC12,Lower Deserts,OSCC,0.698
+33.875,-116.125,True,OSCC,SC14,Central Mojave,OSCC,0.858
+33.875,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+33.875,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+33.875,-115.375,True,OSCC,SC14,Central Mojave,OSCC,0.894
+33.875,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+33.875,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+33.875,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,0.908
+33.875,-114.375,False,SWCC,SW03,Southwest AZ,SWCC,1.0
+33.875,-114.125,False,,,,,0.0
+34.125,-124.375,False,,,,,0.0
+34.125,-124.125,False,,,,,0.0
+34.125,-123.875,False,,,,,0.0
+34.125,-123.625,False,,,,,0.0
+34.125,-123.375,False,,,,,0.0
+34.125,-123.125,False,,,,,0.0
+34.125,-122.875,False,,,,,0.0
+34.125,-122.625,False,,,,,0.0
+34.125,-122.375,False,,,,,0.0
+34.125,-122.125,False,,,,,0.0
+34.125,-121.875,False,,,,,0.0
+34.125,-121.625,False,,,,,0.0
+34.125,-121.375,False,,,,,0.0
+34.125,-121.125,False,,,,,0.0
+34.125,-120.875,False,,,,,0.0
+34.125,-120.625,False,,,,,0.0
+34.125,-120.375,False,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-120.125,False,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-119.875,False,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-119.625,False,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-119.375,False,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-119.125,True,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-118.875,True,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-118.625,True,OSCC,SC08,South Coast,OSCC,1.0
+34.125,-118.375,True,OSCC,SC08,South Coast,OSCC,0.994
+34.125,-118.125,True,OSCC,SC08,South Coast,OSCC,0.827
+34.125,-117.875,True,OSCC,SC08,South Coast,OSCC,0.725
+34.125,-117.625,True,OSCC,SC08,South Coast,OSCC,0.739
+34.125,-117.375,True,OSCC,SC08,South Coast,OSCC,0.85
+34.125,-117.125,True,OSCC,SC10,Eastern Mountains,OSCC,0.501
+34.125,-116.875,True,OSCC,SC10,Eastern Mountains,OSCC,0.912
+34.125,-116.625,True,OSCC,SC10,Eastern Mountains,OSCC,0.898
+34.125,-116.375,True,OSCC,SC14,Central Mojave,OSCC,0.827
+34.125,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.125,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.125,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.125,-115.375,True,OSCC,SC14,Central Mojave,OSCC,0.994
+34.125,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,0.87
+34.125,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+34.125,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,0.997
+34.125,-114.375,True,OSCC,SC13,Eastern Deserts,OSCC,0.629
+34.125,-114.125,False,SWCC,SW03,Southwest AZ,SWCC,0.964
+34.375,-124.375,False,,,,,0.0
+34.375,-124.125,False,,,,,0.0
+34.375,-123.875,False,,,,,0.0
+34.375,-123.625,False,,,,,0.0
+34.375,-123.375,False,,,,,0.0
+34.375,-123.125,False,,,,,0.0
+34.375,-122.875,False,,,,,0.0
+34.375,-122.625,False,,,,,0.0
+34.375,-122.375,False,,,,,0.0
+34.375,-122.125,False,,,,,0.0
+34.375,-121.875,False,,,,,0.0
+34.375,-121.625,False,,,,,0.0
+34.375,-121.375,False,,,,,0.0
+34.375,-121.125,False,,,,,0.0
+34.375,-120.875,False,,,,,0.0
+34.375,-120.625,False,,,,,0.0
+34.375,-120.375,False,OSCC,SC07,Central Coast,OSCC,1.0
+34.375,-120.125,False,OSCC,SC08,South Coast,OSCC,0.895
+34.375,-119.875,False,OSCC,SC08,South Coast,OSCC,1.0
+34.375,-119.625,False,OSCC,SC08,South Coast,OSCC,0.712
+34.375,-119.375,True,OSCC,SC08,South Coast,OSCC,0.697
+34.375,-119.125,True,OSCC,SC08,South Coast,OSCC,0.784
+34.375,-118.875,True,OSCC,SC08,South Coast,OSCC,0.707
+34.375,-118.625,True,OSCC,SC08,South Coast,OSCC,0.758
+34.375,-118.375,True,OSCC,SC09,Western Mountains,OSCC,0.778
+34.375,-118.125,True,OSCC,SC09,Western Mountains,OSCC,1.0
+34.375,-117.875,True,OSCC,SC09,Western Mountains,OSCC,0.904
+34.375,-117.625,True,OSCC,SC09,Western Mountains,OSCC,0.677
+34.375,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.629
+34.375,-117.125,True,OSCC,SC10,Eastern Mountains,OSCC,0.704
+34.375,-116.875,True,OSCC,SC10,Eastern Mountains,OSCC,0.578
+34.375,-116.625,True,OSCC,SC14,Central Mojave,OSCC,0.578
+34.375,-116.375,True,OSCC,SC14,Central Mojave,OSCC,0.962
+34.375,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.375,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.375,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.375,-115.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.375,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,0.73
+34.375,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+34.375,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+34.375,-114.375,True,OSCC,SC13,Eastern Deserts,OSCC,0.745
+34.375,-114.125,False,SWCC,SW02,West-Central AZ,SWCC,0.938
+34.625,-124.375,False,,,,,0.0
+34.625,-124.125,False,,,,,0.0
+34.625,-123.875,False,,,,,0.0
+34.625,-123.625,False,,,,,0.0
+34.625,-123.375,False,,,,,0.0
+34.625,-123.125,False,,,,,0.0
+34.625,-122.875,False,,,,,0.0
+34.625,-122.625,False,,,,,0.0
+34.625,-122.375,False,,,,,0.0
+34.625,-122.125,False,,,,,0.0
+34.625,-121.875,False,,,,,0.0
+34.625,-121.625,False,,,,,0.0
+34.625,-121.375,False,,,,,0.0
+34.625,-121.125,False,,,,,0.0
+34.625,-120.875,False,,,,,0.0
+34.625,-120.625,False,OSCC,SC07,Central Coast,OSCC,1.0
+34.625,-120.375,True,OSCC,SC07,Central Coast,OSCC,1.0
+34.625,-120.125,True,OSCC,SC07,Central Coast,OSCC,0.896
+34.625,-119.875,True,OSCC,SC09,Western Mountains,OSCC,0.573
+34.625,-119.625,True,OSCC,SC09,Western Mountains,OSCC,1.0
+34.625,-119.375,True,OSCC,SC09,Western Mountains,OSCC,1.0
+34.625,-119.125,True,OSCC,SC09,Western Mountains,OSCC,1.0
+34.625,-118.875,True,OSCC,SC09,Western Mountains,OSCC,1.0
+34.625,-118.625,True,OSCC,SC09,Western Mountains,OSCC,0.99
+34.625,-118.375,True,OSCC,SC09,Western Mountains,OSCC,0.669
+34.625,-118.125,True,OSCC,SC15,Upper Deserts,OSCC,0.763
+34.625,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,0.998
+34.625,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+34.625,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.819
+34.625,-117.125,True,OSCC,SC14,Central Mojave,OSCC,0.89
+34.625,-116.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-116.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-116.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-115.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.625,-115.125,True,OSCC,SC13,Eastern Deserts,OSCC,0.554
+34.625,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,1.0
+34.625,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,0.977
+34.625,-114.375,False,SWCC,SW02,West-Central AZ,SWCC,0.534
+34.625,-114.125,False,,,,,0.0
+34.875,-124.375,False,,,,,0.0
+34.875,-124.125,False,,,,,0.0
+34.875,-123.875,False,,,,,0.0
+34.875,-123.625,False,,,,,0.0
+34.875,-123.375,False,,,,,0.0
+34.875,-123.125,False,,,,,0.0
+34.875,-122.875,False,,,,,0.0
+34.875,-122.625,False,,,,,0.0
+34.875,-122.375,False,,,,,0.0
+34.875,-122.125,False,,,,,0.0
+34.875,-121.875,False,,,,,0.0
+34.875,-121.625,False,,,,,0.0
+34.875,-121.375,False,,,,,0.0
+34.875,-121.125,False,,,,,0.0
+34.875,-120.875,False,,,,,0.0
+34.875,-120.625,True,OSCC,SC07,Central Coast,OSCC,1.0
+34.875,-120.375,True,OSCC,SC07,Central Coast,OSCC,0.88
+34.875,-120.125,True,OSCC,SC09,Western Mountains,OSCC,0.795
+34.875,-119.875,True,OSCC,SC09,Western Mountains,OSCC,0.72
+34.875,-119.625,True,OSCC,SC06,Central Coast Interior,OSCC,0.534
+34.875,-119.375,True,OSCC,SC09,Western Mountains,OSCC,0.909
+34.875,-119.125,True,OSCC,SC09,Western Mountains,OSCC,0.998
+34.875,-118.875,True,OSCC,SC09,Western Mountains,OSCC,0.653
+34.875,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.525
+34.875,-118.375,True,OSCC,SC15,Upper Deserts,OSCC,0.89
+34.875,-118.125,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+34.875,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+34.875,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+34.875,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.995
+34.875,-117.125,True,OSCC,SC14,Central Mojave,OSCC,0.501
+34.875,-116.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-116.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-116.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-115.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+34.875,-115.125,True,OSCC,SC14,Central Mojave,OSCC,0.89
+34.875,-114.875,True,OSCC,SC13,Eastern Deserts,OSCC,0.531
+34.875,-114.625,True,OSCC,SC13,Eastern Deserts,OSCC,0.68
+34.875,-114.375,False,,,,,0.0
+34.875,-114.125,False,,,,,0.0
+35.125,-124.375,False,,,,,0.0
+35.125,-124.125,False,,,,,0.0
+35.125,-123.875,False,,,,,0.0
+35.125,-123.625,False,,,,,0.0
+35.125,-123.375,False,,,,,0.0
+35.125,-123.125,False,,,,,0.0
+35.125,-122.875,False,,,,,0.0
+35.125,-122.625,False,,,,,0.0
+35.125,-122.375,False,,,,,0.0
+35.125,-122.125,False,,,,,0.0
+35.125,-121.875,False,,,,,0.0
+35.125,-121.625,False,,,,,0.0
+35.125,-121.375,False,,,,,0.0
+35.125,-121.125,False,,,,,0.0
+35.125,-120.875,False,OSCC,SC07,Central Coast,OSCC,1.0
+35.125,-120.625,True,OSCC,SC07,Central Coast,OSCC,0.982
+35.125,-120.375,True,OSCC,SC07,Central Coast,OSCC,0.669
+35.125,-120.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.68
+35.125,-119.875,True,OSCC,SC06,Central Coast Interior,OSCC,0.998
+35.125,-119.625,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.125,-119.375,True,OSCC,SC05,Central Valley,OSCC,0.536
+35.125,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.888
+35.125,-118.875,True,OSCC,SC05,Central Valley,OSCC,0.845
+35.125,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.995
+35.125,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,0.968
+35.125,-118.125,True,OSCC,SC15,Upper Deserts,OSCC,0.666
+35.125,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+35.125,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+35.125,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.997
+35.125,-117.125,True,OSCC,SC14,Central Mojave,OSCC,0.656
+35.125,-116.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-116.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-116.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-115.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-115.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-114.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.125,-114.625,False,OSCC,SC14,Central Mojave,OSCC,0.702
+35.125,-114.375,False,,,,,0.0
+35.125,-114.125,False,,,,,0.0
+35.375,-124.375,False,,,,,0.0
+35.375,-124.125,False,,,,,0.0
+35.375,-123.875,False,,,,,0.0
+35.375,-123.625,False,,,,,0.0
+35.375,-123.375,False,,,,,0.0
+35.375,-123.125,False,,,,,0.0
+35.375,-122.875,False,,,,,0.0
+35.375,-122.625,False,,,,,0.0
+35.375,-122.375,False,,,,,0.0
+35.375,-122.125,False,,,,,0.0
+35.375,-121.875,False,,,,,0.0
+35.375,-121.625,False,,,,,0.0
+35.375,-121.375,False,,,,,0.0
+35.375,-121.125,False,OSCC,SC07,Central Coast,OSCC,1.0
+35.375,-120.875,True,OSCC,SC07,Central Coast,OSCC,1.0
+35.375,-120.625,True,OSCC,SC07,Central Coast,OSCC,0.534
+35.375,-120.375,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.375,-120.125,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.375,-119.875,True,OSCC,SC06,Central Coast Interior,OSCC,0.925
+35.375,-119.625,True,OSCC,SC05,Central Valley,OSCC,0.541
+35.375,-119.375,True,OSCC,SC05,Central Valley,OSCC,0.806
+35.375,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.982
+35.375,-118.875,True,OSCC,SC05,Central Valley,OSCC,0.424
+35.375,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+35.375,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+35.375,-118.125,True,OSCC,SC03,Southern Sierra,OSCC,0.912
+35.375,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,0.99
+35.375,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,1.0
+35.375,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.762
+35.375,-117.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-116.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-116.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-116.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-115.375,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-115.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-114.875,False,OSCC,SC14,Central Mojave,OSCC,1.0
+35.375,-114.625,False,,,,,0.0
+35.375,-114.375,False,,,,,0.0
+35.375,-114.125,False,,,,,0.0
+35.625,-124.375,False,,,,,0.0
+35.625,-124.125,False,,,,,0.0
+35.625,-123.875,False,,,,,0.0
+35.625,-123.625,False,,,,,0.0
+35.625,-123.375,False,,,,,0.0
+35.625,-123.125,False,,,,,0.0
+35.625,-122.875,False,,,,,0.0
+35.625,-122.625,False,,,,,0.0
+35.625,-122.375,False,,,,,0.0
+35.625,-122.125,False,,,,,0.0
+35.625,-121.875,False,,,,,0.0
+35.625,-121.625,False,,,,,0.0
+35.625,-121.375,False,OSCC,SC07,Central Coast,OSCC,1.0
+35.625,-121.125,True,OSCC,SC07,Central Coast,OSCC,1.0
+35.625,-120.875,True,OSCC,SC07,Central Coast,OSCC,0.861
+35.625,-120.625,True,OSCC,SC06,Central Coast Interior,OSCC,0.992
+35.625,-120.375,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.625,-120.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.973
+35.625,-119.875,True,OSCC,SC05,Central Valley,OSCC,0.896
+35.625,-119.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+35.625,-119.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+35.625,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.992
+35.625,-118.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.69
+35.625,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.72
+35.625,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+35.625,-118.125,True,OSCC,SC03,Southern Sierra,OSCC,0.976
+35.625,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,0.701
+35.625,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,0.966
+35.625,-117.375,True,OSCC,SC15,Upper Deserts,OSCC,0.878
+35.625,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,0.72
+35.625,-116.875,True,OSCC,SC14,Central Mojave,OSCC,0.597
+35.625,-116.625,True,OSCC,SC14,Central Mojave,OSCC,0.573
+35.625,-116.375,True,OSCC,SC14,Central Mojave,OSCC,0.779
+35.625,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.625,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.625,-115.625,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.625,-115.375,False,OSCC,SC14,Central Mojave,OSCC,1.0
+35.625,-115.125,False,,,,,0.0
+35.625,-114.875,False,,,,,0.0
+35.625,-114.625,False,,,,,0.0
+35.625,-114.375,False,,,,,0.0
+35.625,-114.125,False,,,,,0.0
+35.875,-124.375,False,,,,,0.0
+35.875,-124.125,False,,,,,0.0
+35.875,-123.875,False,,,,,0.0
+35.875,-123.625,False,,,,,0.0
+35.875,-123.375,False,,,,,0.0
+35.875,-123.125,False,,,,,0.0
+35.875,-122.875,False,,,,,0.0
+35.875,-122.625,False,,,,,0.0
+35.875,-122.375,False,,,,,0.0
+35.875,-122.125,False,,,,,0.0
+35.875,-121.875,False,,,,,0.0
+35.875,-121.625,False,,,,,0.0
+35.875,-121.375,True,OSCC,SC07,Central Coast,OSCC,1.0
+35.875,-121.125,True,OSCC,SC07,Central Coast,OSCC,0.578
+35.875,-120.875,True,OSCC,SC06,Central Coast Interior,OSCC,0.984
+35.875,-120.625,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.875,-120.375,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+35.875,-120.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.774
+35.875,-119.875,True,OSCC,SC05,Central Valley,OSCC,0.995
+35.875,-119.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+35.875,-119.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+35.875,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.982
+35.875,-118.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.827
+35.875,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.738
+35.875,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+35.875,-118.125,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+35.875,-117.875,True,OSCC,SC15,Upper Deserts,OSCC,0.366
+35.875,-117.625,True,OSCC,SC15,Upper Deserts,OSCC,0.56
+35.875,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,0.798
+35.875,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+35.875,-116.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+35.875,-116.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+35.875,-116.375,True,OSCC,SC14,Central Mojave,OSCC,0.523
+35.875,-116.125,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.875,-115.875,True,OSCC,SC14,Central Mojave,OSCC,1.0
+35.875,-115.625,False,OSCC,SC14,Central Mojave,OSCC,0.992
+35.875,-115.375,False,,,,,0.0
+35.875,-115.125,False,,,,,0.0
+35.875,-114.875,False,,,,,0.0
+35.875,-114.625,False,,,,,0.0
+35.875,-114.375,False,,,,,0.0
+35.875,-114.125,False,,,,,0.0
+36.125,-124.375,False,,,,,0.0
+36.125,-124.125,False,,,,,0.0
+36.125,-123.875,False,,,,,0.0
+36.125,-123.625,False,,,,,0.0
+36.125,-123.375,False,,,,,0.0
+36.125,-123.125,False,,,,,0.0
+36.125,-122.875,False,,,,,0.0
+36.125,-122.625,False,,,,,0.0
+36.125,-122.375,False,,,,,0.0
+36.125,-122.125,False,,,,,0.0
+36.125,-121.875,False,OSCC,SC07,Central Coast,OSCC,1.0
+36.125,-121.625,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.125,-121.375,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.125,-121.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.68
+36.125,-120.875,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+36.125,-120.625,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+36.125,-120.375,True,OSCC,SC06,Central Coast Interior,OSCC,0.715
+36.125,-120.125,True,OSCC,SC05,Central Valley,OSCC,0.936
+36.125,-119.875,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.125,-119.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.125,-119.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.125,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.886
+36.125,-118.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.979
+36.125,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.802
+36.125,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+36.125,-118.125,True,OSCC,SC03,Southern Sierra,OSCC,0.979
+36.125,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,0.942
+36.125,-117.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.125,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.125,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.125,-116.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.125,-116.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.125,-116.375,True,OSCC,SC16,Northern Deserts,OSCC,0.955
+36.125,-116.125,True,OSCC,SC14,Central Mojave,OSCC,0.769
+36.125,-115.875,False,OSCC,SC14,Central Mojave,OSCC,1.0
+36.125,-115.625,False,,,,,0.0
+36.125,-115.375,False,,,,,0.0
+36.125,-115.125,False,,,,,0.0
+36.125,-114.875,False,,,,,0.0
+36.125,-114.625,False,,,,,0.0
+36.125,-114.375,False,,,,,0.0
+36.125,-114.125,False,,,,,0.0
+36.375,-124.375,False,,,,,0.0
+36.375,-124.125,False,,,,,0.0
+36.375,-123.875,False,,,,,0.0
+36.375,-123.625,False,,,,,0.0
+36.375,-123.375,False,,,,,0.0
+36.375,-123.125,False,,,,,0.0
+36.375,-122.875,False,,,,,0.0
+36.375,-122.625,False,,,,,0.0
+36.375,-122.375,False,,,,,0.0
+36.375,-122.125,False,,,,,0.0
+36.375,-121.875,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.375,-121.625,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.375,-121.375,True,OSCC,SC07,Central Coast,OSCC,0.998
+36.375,-121.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.765
+36.375,-120.875,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+36.375,-120.625,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+36.375,-120.375,True,OSCC,SC06,Central Coast Interior,OSCC,0.59
+36.375,-120.125,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.375,-119.875,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.375,-119.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.375,-119.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.375,-119.125,True,OSCC,SC05,Central Valley,OSCC,0.611
+36.375,-118.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.77
+36.375,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.984
+36.375,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+36.375,-118.125,True,OSCC,SC03,Southern Sierra,OSCC,0.872
+36.375,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-117.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-116.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-116.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-116.375,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-116.125,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.375,-115.875,False,,,,,0.0
+36.375,-115.625,False,,,,,0.0
+36.375,-115.375,False,,,,,0.0
+36.375,-115.125,False,,,,,0.0
+36.375,-114.875,False,,,,,0.0
+36.375,-114.625,False,,,,,0.0
+36.375,-114.375,False,,,,,0.0
+36.375,-114.125,False,,,,,0.0
+36.625,-124.375,False,,,,,0.0
+36.625,-124.125,False,,,,,0.0
+36.625,-123.875,False,,,,,0.0
+36.625,-123.625,False,,,,,0.0
+36.625,-123.375,False,,,,,0.0
+36.625,-123.125,False,,,,,0.0
+36.625,-122.875,False,,,,,0.0
+36.625,-122.625,False,,,,,0.0
+36.625,-122.375,False,,,,,0.0
+36.625,-122.125,False,,,,,0.0
+36.625,-121.875,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.625,-121.625,True,OSCC,SC07,Central Coast,OSCC,1.0
+36.625,-121.375,True,OSCC,SC07,Central Coast,OSCC,0.886
+36.625,-121.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.898
+36.625,-120.875,True,OSCC,SC06,Central Coast Interior,OSCC,1.0
+36.625,-120.625,True,OSCC,SC06,Central Coast Interior,OSCC,0.627
+36.625,-120.375,True,OSCC,SC05,Central Valley,OSCC,0.931
+36.625,-120.125,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.625,-119.875,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.625,-119.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.625,-119.375,True,OSCC,SC05,Central Valley,OSCC,0.766
+36.625,-119.125,True,OSCC,SC04,Sierra Foothills,OSCC,0.914
+36.625,-118.875,True,OSCC,SC03,Southern Sierra,OSCC,0.784
+36.625,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+36.625,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+36.625,-118.125,True,OSCC,SC16,Northern Deserts,OSCC,0.606
+36.625,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-117.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-116.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-116.625,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.625,-116.375,False,,,,,0.0
+36.625,-116.125,False,,,,,0.0
+36.625,-115.875,False,,,,,0.0
+36.625,-115.625,False,,,,,0.0
+36.625,-115.375,False,,,,,0.0
+36.625,-115.125,False,,,,,0.0
+36.625,-114.875,False,,,,,0.0
+36.625,-114.625,False,,,,,0.0
+36.625,-114.375,False,,,,,0.0
+36.625,-114.125,False,,,,,0.0
+36.875,-124.375,False,,,,,0.0
+36.875,-124.125,False,,,,,0.0
+36.875,-123.875,False,,,,,0.0
+36.875,-123.625,False,,,,,0.0
+36.875,-123.375,False,,,,,0.0
+36.875,-123.125,False,,,,,0.0
+36.875,-122.875,False,,,,,0.0
+36.875,-122.625,False,,,,,0.0
+36.875,-122.375,False,,,,,0.0
+36.875,-122.125,False,ONCC,NC03A,Bay Marine,ONCC,1.0
+36.875,-121.875,False,ONCC,NC03A,Bay Marine,ONCC,0.725
+36.875,-121.625,True,OSCC,SC07,Central Coast,OSCC,0.51
+36.875,-121.375,True,OSCC,SC06,Central Coast Interior,OSCC,0.694
+36.875,-121.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.992
+36.875,-120.875,True,OSCC,SC06,Central Coast Interior,OSCC,0.888
+36.875,-120.625,True,OSCC,SC05,Central Valley,OSCC,0.864
+36.875,-120.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.875,-120.125,True,OSCC,SC05,Central Valley,OSCC,1.0
+36.875,-119.875,True,OSCC,SC05,Central Valley,OSCC,0.989
+36.875,-119.625,True,OSCC,SC05,Central Valley,OSCC,0.634
+36.875,-119.375,True,OSCC,SC04,Sierra Foothills,OSCC,0.843
+36.875,-119.125,True,OSCC,SC02,Central Sierra,OSCC,0.493
+36.875,-118.875,True,OSCC,SC03,Southern Sierra,OSCC,0.739
+36.875,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,1.0
+36.875,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,0.941
+36.875,-118.125,True,OSCC,SC16,Northern Deserts,OSCC,0.992
+36.875,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.875,-117.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.875,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.875,-117.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.875,-116.875,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+36.875,-116.625,False,,,,,0.0
+36.875,-116.375,False,,,,,0.0
+36.875,-116.125,False,,,,,0.0
+36.875,-115.875,False,,,,,0.0
+36.875,-115.625,False,,,,,0.0
+36.875,-115.375,False,,,,,0.0
+36.875,-115.125,False,,,,,0.0
+36.875,-114.875,False,,,,,0.0
+36.875,-114.625,False,,,,,0.0
+36.875,-114.375,False,,,,,0.0
+36.875,-114.125,False,,,,,0.0
+37.125,-124.375,False,,,,,0.0
+37.125,-124.125,False,,,,,0.0
+37.125,-123.875,False,,,,,0.0
+37.125,-123.625,False,,,,,0.0
+37.125,-123.375,False,,,,,0.0
+37.125,-123.125,False,,,,,0.0
+37.125,-122.875,False,,,,,0.0
+37.125,-122.625,False,,,,,0.0
+37.125,-122.375,False,ONCC,NC03A,Bay Marine,ONCC,0.948
+37.125,-122.125,True,ONCC,NC03A,Bay Marine,ONCC,0.57
+37.125,-121.875,True,ONCC,NC03A,Bay Marine,ONCC,0.55
+37.125,-121.625,True,ONCC,NC03A,Bay Marine,ONCC,0.821
+37.125,-121.375,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.696
+37.125,-121.125,True,OSCC,SC06,Central Coast Interior,OSCC,0.629
+37.125,-120.875,True,OSCC,SC05,Central Valley,OSCC,0.942
+37.125,-120.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+37.125,-120.375,True,OSCC,SC05,Central Valley,OSCC,1.0
+37.125,-120.125,True,OSCC,SC05,Central Valley,OSCC,0.867
+37.125,-119.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.738
+37.125,-119.625,True,OSCC,SC04,Sierra Foothills,OSCC,0.976
+37.125,-119.375,True,OSCC,SC02,Central Sierra,OSCC,0.904
+37.125,-119.125,True,OSCC,SC02,Central Sierra,OSCC,1.0
+37.125,-118.875,True,OSCC,SC02,Central Sierra,OSCC,0.867
+37.125,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.952
+37.125,-118.375,True,OSCC,SC03,Southern Sierra,OSCC,0.76
+37.125,-118.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.125,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.125,-117.625,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.125,-117.375,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.125,-117.125,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.125,-116.875,False,,,,,0.0
+37.125,-116.625,False,,,,,0.0
+37.125,-116.375,False,,,,,0.0
+37.125,-116.125,False,,,,,0.0
+37.125,-115.875,False,,,,,0.0
+37.125,-115.625,False,,,,,0.0
+37.125,-115.375,False,,,,,0.0
+37.125,-115.125,False,,,,,0.0
+37.125,-114.875,False,,,,,0.0
+37.125,-114.625,False,,,,,0.0
+37.125,-114.375,False,,,,,0.0
+37.125,-114.125,False,,,,,0.0
+37.375,-124.375,False,,,,,0.0
+37.375,-124.125,False,,,,,0.0
+37.375,-123.875,False,,,,,0.0
+37.375,-123.625,False,,,,,0.0
+37.375,-123.375,False,,,,,0.0
+37.375,-123.125,False,,,,,0.0
+37.375,-122.875,False,,,,,0.0
+37.375,-122.625,False,,,,,0.0
+37.375,-122.375,True,ONCC,NC03A,Bay Marine,ONCC,0.873
+37.375,-122.125,True,ONCC,NC03A,Bay Marine,ONCC,0.796
+37.375,-121.875,True,ONCC,NC03A,Bay Marine,ONCC,0.893
+37.375,-121.625,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.917
+37.375,-121.375,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,1.0
+37.375,-121.125,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.902
+37.375,-120.875,True,OSCC,SC05,Central Valley,OSCC,0.974
+37.375,-120.625,True,OSCC,SC05,Central Valley,OSCC,1.0
+37.375,-120.375,True,OSCC,SC05,Central Valley,OSCC,0.53
+37.375,-120.125,True,OSCC,SC04,Sierra Foothills,OSCC,0.958
+37.375,-119.875,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+37.375,-119.625,True,OSCC,SC04,Sierra Foothills,OSCC,0.594
+37.375,-119.375,True,OSCC,SC02,Central Sierra,OSCC,1.0
+37.375,-119.125,True,OSCC,SC02,Central Sierra,OSCC,1.0
+37.375,-118.875,True,OSCC,SC02,Central Sierra,OSCC,0.902
+37.375,-118.625,True,OSCC,SC03,Southern Sierra,OSCC,0.53
+37.375,-118.375,True,OSCC,SC16,Northern Deserts,OSCC,0.856
+37.375,-118.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.375,-117.875,True,OSCC,SC16,Northern Deserts,OSCC,0.998
+37.375,-117.625,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.375,-117.375,False,,,,,0.0
+37.375,-117.125,False,,,,,0.0
+37.375,-116.875,False,,,,,0.0
+37.375,-116.625,False,,,,,0.0
+37.375,-116.375,False,,,,,0.0
+37.375,-116.125,False,,,,,0.0
+37.375,-115.875,False,,,,,0.0
+37.375,-115.625,False,,,,,0.0
+37.375,-115.375,False,,,,,0.0
+37.375,-115.125,False,,,,,0.0
+37.375,-114.875,False,,,,,0.0
+37.375,-114.625,False,,,,,0.0
+37.375,-114.375,False,,,,,0.0
+37.375,-114.125,False,,,,,0.0
+37.625,-124.375,False,,,,,0.0
+37.625,-124.125,False,,,,,0.0
+37.625,-123.875,False,,,,,0.0
+37.625,-123.625,False,,,,,0.0
+37.625,-123.375,False,,,,,0.0
+37.625,-123.125,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+37.625,-122.875,False,,,,,0.0
+37.625,-122.625,False,ONCC,NC03A,Bay Marine,ONCC,1.0
+37.625,-122.375,True,ONCC,NC03A,Bay Marine,ONCC,1.0
+37.625,-122.125,True,ONCC,NC03A,Bay Marine,ONCC,1.0
+37.625,-121.875,True,ONCC,NC03A,Bay Marine,ONCC,0.853
+37.625,-121.625,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.994
+37.625,-121.375,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.958
+37.625,-121.125,True,OSCC,SC05,Central Valley,OSCC,0.762
+37.625,-120.875,True,OSCC,SC05,Central Valley,OSCC,0.984
+37.625,-120.625,True,OSCC,SC04,Sierra Foothills,OSCC,0.664
+37.625,-120.375,True,OSCC,SC04,Sierra Foothills,OSCC,0.994
+37.625,-120.125,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+37.625,-119.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.877
+37.625,-119.625,True,OSCC,SC02,Central Sierra,OSCC,0.907
+37.625,-119.375,True,OSCC,SC02,Central Sierra,OSCC,1.0
+37.625,-119.125,True,OSCC,SC02,Central Sierra,OSCC,0.829
+37.625,-118.875,True,OSCC,SC01,Eastern Sierra,OSCC,0.854
+37.625,-118.625,True,OSCC,SC01,Eastern Sierra,OSCC,0.994
+37.625,-118.375,True,OSCC,SC16,Northern Deserts,OSCC,0.864
+37.625,-118.125,True,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.625,-117.875,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.625,-117.625,False,,,,,0.0
+37.625,-117.375,False,,,,,0.0
+37.625,-117.125,False,,,,,0.0
+37.625,-116.875,False,,,,,0.0
+37.625,-116.625,False,,,,,0.0
+37.625,-116.375,False,,,,,0.0
+37.625,-116.125,False,,,,,0.0
+37.625,-115.875,False,,,,,0.0
+37.625,-115.625,False,,,,,0.0
+37.625,-115.375,False,,,,,0.0
+37.625,-115.125,False,,,,,0.0
+37.625,-114.875,False,,,,,0.0
+37.625,-114.625,False,,,,,0.0
+37.625,-114.375,False,,,,,0.0
+37.625,-114.125,False,,,,,0.0
+37.875,-124.375,False,,,,,0.0
+37.875,-124.125,False,,,,,0.0
+37.875,-123.875,False,,,,,0.0
+37.875,-123.625,False,,,,,0.0
+37.875,-123.375,False,,,,,0.0
+37.875,-123.125,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+37.875,-122.875,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+37.875,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.5
+37.875,-122.375,True,ONCC,NC03A,Bay Marine,ONCC,0.988
+37.875,-122.125,True,ONCC,NC03A,Bay Marine,ONCC,0.87
+37.875,-121.875,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.936
+37.875,-121.625,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,1.0
+37.875,-121.375,True,ONCC,NC03B,Diablo-Santa Cruz Mtns,ONCC,0.669
+37.875,-121.125,True,OSCC,SC05,Central Valley,OSCC,1.0
+37.875,-120.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.573
+37.875,-120.625,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+37.875,-120.375,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+37.875,-120.125,True,OSCC,SC04,Sierra Foothills,OSCC,0.658
+37.875,-119.875,True,OSCC,SC02,Central Sierra,OSCC,0.954
+37.875,-119.625,True,OSCC,SC02,Central Sierra,OSCC,1.0
+37.875,-119.375,True,OSCC,SC02,Central Sierra,OSCC,0.939
+37.875,-119.125,True,OSCC,SC01,Eastern Sierra,OSCC,0.92
+37.875,-118.875,True,OSCC,SC01,Eastern Sierra,OSCC,1.0
+37.875,-118.625,True,OSCC,SC01,Eastern Sierra,OSCC,0.964
+37.875,-118.375,False,OSCC,SC16,Northern Deserts,OSCC,0.941
+37.875,-118.125,False,OSCC,SC16,Northern Deserts,OSCC,1.0
+37.875,-117.875,False,,,,,0.0
+37.875,-117.625,False,,,,,0.0
+37.875,-117.375,False,,,,,0.0
+37.875,-117.125,False,,,,,0.0
+37.875,-116.875,False,,,,,0.0
+37.875,-116.625,False,,,,,0.0
+37.875,-116.375,False,,,,,0.0
+37.875,-116.125,False,,,,,0.0
+37.875,-115.875,False,,,,,0.0
+37.875,-115.625,False,,,,,0.0
+37.875,-115.375,False,,,,,0.0
+37.875,-115.125,False,,,,,0.0
+37.875,-114.875,False,,,,,0.0
+37.875,-114.625,False,,,,,0.0
+37.875,-114.375,False,,,,,0.0
+37.875,-114.125,False,,,,,0.0
+38.125,-124.375,False,,,,,0.0
+38.125,-124.125,False,,,,,0.0
+38.125,-123.875,False,,,,,0.0
+38.125,-123.625,False,,,,,0.0
+38.125,-123.375,False,,,,,0.0
+38.125,-123.125,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.125,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.994
+38.125,-122.625,True,ONCC,NC03A,Bay Marine,ONCC,0.526
+38.125,-122.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.836
+38.125,-122.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.629
+38.125,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.736
+38.125,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.55
+38.125,-121.375,True,OSCC,SC05,Central Valley,OSCC,0.933
+38.125,-121.125,True,OSCC,SC05,Central Valley,OSCC,0.712
+38.125,-120.875,True,OSCC,SC04,Sierra Foothills,OSCC,0.936
+38.125,-120.625,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+38.125,-120.375,True,OSCC,SC04,Sierra Foothills,OSCC,1.0
+38.125,-120.125,True,OSCC,SC02,Central Sierra,OSCC,0.781
+38.125,-119.875,True,OSCC,SC02,Central Sierra,OSCC,1.0
+38.125,-119.625,True,OSCC,SC02,Central Sierra,OSCC,0.826
+38.125,-119.375,True,GBCC,GB11,Southern Sierra Front,GBCC,0.669
+38.125,-119.125,True,OSCC,SC01,Eastern Sierra,OSCC,0.526
+38.125,-118.875,True,OSCC,SC01,Eastern Sierra,OSCC,0.938
+38.125,-118.625,False,OSCC,SC01,Eastern Sierra,OSCC,0.991
+38.125,-118.375,False,,,,,0.0
+38.125,-118.125,False,,,,,0.0
+38.125,-117.875,False,,,,,0.0
+38.125,-117.625,False,,,,,0.0
+38.125,-117.375,False,,,,,0.0
+38.125,-117.125,False,,,,,0.0
+38.125,-116.875,False,,,,,0.0
+38.125,-116.625,False,,,,,0.0
+38.125,-116.375,False,,,,,0.0
+38.125,-116.125,False,,,,,0.0
+38.125,-115.875,False,,,,,0.0
+38.125,-115.625,False,,,,,0.0
+38.125,-115.375,False,,,,,0.0
+38.125,-115.125,False,,,,,0.0
+38.125,-114.875,False,,,,,0.0
+38.125,-114.625,False,,,,,0.0
+38.125,-114.375,False,,,,,0.0
+38.125,-114.125,False,,,,,0.0
+38.375,-124.375,False,,,,,0.0
+38.375,-124.125,False,,,,,0.0
+38.375,-123.875,False,,,,,0.0
+38.375,-123.625,False,,,,,0.0
+38.375,-123.375,False,,,,,0.0
+38.375,-123.125,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.375,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.375,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.375,-122.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.375,-122.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.632
+38.375,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.998
+38.375,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.375,-121.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.997
+38.375,-121.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.375,-120.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.602
+38.375,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,0.539
+38.375,-120.375,True,OSCC,SC04,Sierra Foothills,OSCC,0.514
+38.375,-120.125,True,OSCC,SC02,Central Sierra,OSCC,0.986
+38.375,-119.875,True,OSCC,SC02,Central Sierra,OSCC,0.994
+38.375,-119.625,True,GBCC,GB11,Southern Sierra Front,GBCC,0.677
+38.375,-119.375,True,GBCC,GB11,Southern Sierra Front,GBCC,1.0
+38.375,-119.125,True,GBCC,GB11,Southern Sierra Front,GBCC,1.0
+38.375,-118.875,False,GBCC,GB11,Southern Sierra Front,GBCC,0.857
+38.375,-118.625,False,,,,,0.0
+38.375,-118.375,False,,,,,0.0
+38.375,-118.125,False,,,,,0.0
+38.375,-117.875,False,,,,,0.0
+38.375,-117.625,False,,,,,0.0
+38.375,-117.375,False,,,,,0.0
+38.375,-117.125,False,,,,,0.0
+38.375,-116.875,False,,,,,0.0
+38.375,-116.625,False,,,,,0.0
+38.375,-116.375,False,,,,,0.0
+38.375,-116.125,False,,,,,0.0
+38.375,-115.875,False,,,,,0.0
+38.375,-115.625,False,,,,,0.0
+38.375,-115.375,False,,,,,0.0
+38.375,-115.125,False,,,,,0.0
+38.375,-114.875,False,,,,,0.0
+38.375,-114.625,False,,,,,0.0
+38.375,-114.375,False,,,,,0.0
+38.375,-114.125,False,,,,,0.0
+38.625,-124.375,False,,,,,0.0
+38.625,-124.125,False,,,,,0.0
+38.625,-123.875,False,,,,,0.0
+38.625,-123.625,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.625,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.625,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.625,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.625,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.625,-122.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.997
+38.625,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.731
+38.625,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.625,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.625,-121.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.625,-121.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.625,-120.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.629
+38.625,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+38.625,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+38.625,-120.125,True,ONCC,NC07,Northern Sierras,ONCC,0.934
+38.625,-119.875,True,GBCC,GB11,Southern Sierra Front,GBCC,0.622
+38.625,-119.625,True,GBCC,GB11,Southern Sierra Front,GBCC,1.0
+38.625,-119.375,False,GBCC,GB11,Southern Sierra Front,GBCC,1.0
+38.625,-119.125,False,,,,,0.0
+38.625,-118.875,False,,,,,0.0
+38.625,-118.625,False,,,,,0.0
+38.625,-118.375,False,,,,,0.0
+38.625,-118.125,False,,,,,0.0
+38.625,-117.875,False,,,,,0.0
+38.625,-117.625,False,,,,,0.0
+38.625,-117.375,False,,,,,0.0
+38.625,-117.125,False,,,,,0.0
+38.625,-116.875,False,,,,,0.0
+38.625,-116.625,False,,,,,0.0
+38.625,-116.375,False,,,,,0.0
+38.625,-116.125,False,,,,,0.0
+38.625,-115.875,False,,,,,0.0
+38.625,-115.625,False,,,,,0.0
+38.625,-115.375,False,,,,,0.0
+38.625,-115.125,False,,,,,0.0
+38.625,-114.875,False,,,,,0.0
+38.625,-114.625,False,,,,,0.0
+38.625,-114.375,False,,,,,0.0
+38.625,-114.125,False,,,,,0.0
+38.875,-124.375,False,,,,,0.0
+38.875,-124.125,False,,,,,0.0
+38.875,-123.875,False,,,,,0.0
+38.875,-123.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.875,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.875,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.875,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.875,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+38.875,-122.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.598
+38.875,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.875,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.875,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.875,-121.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+38.875,-121.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.931
+38.875,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,0.869
+38.875,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+38.875,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+38.875,-120.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+38.875,-119.875,True,GBCC,GB11,Southern Sierra Front,GBCC,0.558
+38.875,-119.625,False,GBCC,GB11,Southern Sierra Front,GBCC,1.0
+38.875,-119.375,False,,,,,0.0
+38.875,-119.125,False,,,,,0.0
+38.875,-118.875,False,,,,,0.0
+38.875,-118.625,False,,,,,0.0
+38.875,-118.375,False,,,,,0.0
+38.875,-118.125,False,,,,,0.0
+38.875,-117.875,False,,,,,0.0
+38.875,-117.625,False,,,,,0.0
+38.875,-117.375,False,,,,,0.0
+38.875,-117.125,False,,,,,0.0
+38.875,-116.875,False,,,,,0.0
+38.875,-116.625,False,,,,,0.0
+38.875,-116.375,False,,,,,0.0
+38.875,-116.125,False,,,,,0.0
+38.875,-115.875,False,,,,,0.0
+38.875,-115.625,False,,,,,0.0
+38.875,-115.375,False,,,,,0.0
+38.875,-115.125,False,,,,,0.0
+38.875,-114.875,False,,,,,0.0
+38.875,-114.625,False,,,,,0.0
+38.875,-114.375,False,,,,,0.0
+38.875,-114.125,False,,,,,0.0
+39.125,-124.375,False,,,,,0.0
+39.125,-124.125,False,,,,,0.0
+39.125,-123.875,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.125,-123.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.125,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.125,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.125,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.125,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.91
+39.125,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.976
+39.125,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.125,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.125,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.125,-121.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.125,-121.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.555
+39.125,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.125,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.125,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.125,-120.125,True,ONCC,NC07,Northern Sierras,ONCC,0.924
+39.125,-119.875,False,,,,,0.0
+39.125,-119.625,False,,,,,0.0
+39.125,-119.375,False,,,,,0.0
+39.125,-119.125,False,,,,,0.0
+39.125,-118.875,False,,,,,0.0
+39.125,-118.625,False,,,,,0.0
+39.125,-118.375,False,,,,,0.0
+39.125,-118.125,False,,,,,0.0
+39.125,-117.875,False,,,,,0.0
+39.125,-117.625,False,,,,,0.0
+39.125,-117.375,False,,,,,0.0
+39.125,-117.125,False,,,,,0.0
+39.125,-116.875,False,,,,,0.0
+39.125,-116.625,False,,,,,0.0
+39.125,-116.375,False,,,,,0.0
+39.125,-116.125,False,,,,,0.0
+39.125,-115.875,False,,,,,0.0
+39.125,-115.625,False,,,,,0.0
+39.125,-115.375,False,,,,,0.0
+39.125,-115.125,False,,,,,0.0
+39.125,-114.875,False,,,,,0.0
+39.125,-114.625,False,,,,,0.0
+39.125,-114.375,False,,,,,0.0
+39.125,-114.125,False,,,,,0.0
+39.375,-124.375,False,,,,,0.0
+39.375,-124.125,False,,,,,0.0
+39.375,-123.875,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.375,-123.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.375,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.375,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.375,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.375,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.629
+39.375,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.375,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.375,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.375,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.375,-121.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.707
+39.375,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,0.958
+39.375,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.375,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.375,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,0.587
+39.375,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.861
+39.375,-119.875,False,,,,,0.0
+39.375,-119.625,False,,,,,0.0
+39.375,-119.375,False,,,,,0.0
+39.375,-119.125,False,,,,,0.0
+39.375,-118.875,False,,,,,0.0
+39.375,-118.625,False,,,,,0.0
+39.375,-118.375,False,,,,,0.0
+39.375,-118.125,False,,,,,0.0
+39.375,-117.875,False,,,,,0.0
+39.375,-117.625,False,,,,,0.0
+39.375,-117.375,False,,,,,0.0
+39.375,-117.125,False,,,,,0.0
+39.375,-116.875,False,,,,,0.0
+39.375,-116.625,False,,,,,0.0
+39.375,-116.375,False,,,,,0.0
+39.375,-116.125,False,,,,,0.0
+39.375,-115.875,False,,,,,0.0
+39.375,-115.625,False,,,,,0.0
+39.375,-115.375,False,,,,,0.0
+39.375,-115.125,False,,,,,0.0
+39.375,-114.875,False,,,,,0.0
+39.375,-114.625,False,,,,,0.0
+39.375,-114.375,False,,,,,0.0
+39.375,-114.125,False,,,,,0.0
+39.625,-124.375,False,,,,,0.0
+39.625,-124.125,False,,,,,0.0
+39.625,-123.875,False,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.625,-123.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.625,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.625,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.625,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.625,-122.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.518
+39.625,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.625,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.625,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.625,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.992
+39.625,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,0.706
+39.625,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.625,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.625,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,0.984
+39.625,-120.375,True,ONCC,NC08,Far Eastside,ONCC,0.792
+39.625,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.558
+39.625,-119.875,False,,,,,0.0
+39.625,-119.625,False,,,,,0.0
+39.625,-119.375,False,,,,,0.0
+39.625,-119.125,False,,,,,0.0
+39.625,-118.875,False,,,,,0.0
+39.625,-118.625,False,,,,,0.0
+39.625,-118.375,False,,,,,0.0
+39.625,-118.125,False,,,,,0.0
+39.625,-117.875,False,,,,,0.0
+39.625,-117.625,False,,,,,0.0
+39.625,-117.375,False,,,,,0.0
+39.625,-117.125,False,,,,,0.0
+39.625,-116.875,False,,,,,0.0
+39.625,-116.625,False,,,,,0.0
+39.625,-116.375,False,,,,,0.0
+39.625,-116.125,False,,,,,0.0
+39.625,-115.875,False,,,,,0.0
+39.625,-115.625,False,,,,,0.0
+39.625,-115.375,False,,,,,0.0
+39.625,-115.125,False,,,,,0.0
+39.625,-114.875,False,,,,,0.0
+39.625,-114.625,False,,,,,0.0
+39.625,-114.375,False,,,,,0.0
+39.625,-114.125,False,,,,,0.0
+39.875,-124.375,False,,,,,0.0
+39.875,-124.125,False,ONCC,NC01,North Coast,ONCC,1.0
+39.875,-123.875,True,ONCC,NC01,North Coast,ONCC,0.532
+39.875,-123.625,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.846
+39.875,-123.375,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,0.926
+39.875,-123.125,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.875,-122.875,True,ONCC,NC02,Mid Coast To Mendocino,ONCC,1.0
+39.875,-122.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.653
+39.875,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.875,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.875,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+39.875,-121.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.624
+39.875,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.875,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.875,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.875,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+39.875,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,0.582
+39.875,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.453
+39.875,-119.875,False,,,,,0.0
+39.875,-119.625,False,,,,,0.0
+39.875,-119.375,False,,,,,0.0
+39.875,-119.125,False,,,,,0.0
+39.875,-118.875,False,,,,,0.0
+39.875,-118.625,False,,,,,0.0
+39.875,-118.375,False,,,,,0.0
+39.875,-118.125,False,,,,,0.0
+39.875,-117.875,False,,,,,0.0
+39.875,-117.625,False,,,,,0.0
+39.875,-117.375,False,,,,,0.0
+39.875,-117.125,False,,,,,0.0
+39.875,-116.875,False,,,,,0.0
+39.875,-116.625,False,,,,,0.0
+39.875,-116.375,False,,,,,0.0
+39.875,-116.125,False,,,,,0.0
+39.875,-115.875,False,,,,,0.0
+39.875,-115.625,False,,,,,0.0
+39.875,-115.375,False,,,,,0.0
+39.875,-115.125,False,,,,,0.0
+39.875,-114.875,False,,,,,0.0
+39.875,-114.625,False,,,,,0.0
+39.875,-114.375,False,,,,,0.0
+39.875,-114.125,False,,,,,0.0
+40.125,-124.375,False,ONCC,NC01,North Coast,ONCC,1.0
+40.125,-124.125,True,ONCC,NC01,North Coast,ONCC,1.0
+40.125,-123.875,True,ONCC,NC01,North Coast,ONCC,0.994
+40.125,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.83
+40.125,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,0.946
+40.125,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,0.552
+40.125,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.44
+40.125,-122.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.931
+40.125,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+40.125,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+40.125,-121.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.915
+40.125,-121.625,True,ONCC,NC07,Northern Sierras,ONCC,0.795
+40.125,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.125,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.125,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.125,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,0.989
+40.125,-120.375,True,ONCC,NC07,Northern Sierras,ONCC,0.554
+40.125,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.486
+40.125,-119.875,False,,,,,0.0
+40.125,-119.625,False,,,,,0.0
+40.125,-119.375,False,,,,,0.0
+40.125,-119.125,False,,,,,0.0
+40.125,-118.875,False,,,,,0.0
+40.125,-118.625,False,,,,,0.0
+40.125,-118.375,False,,,,,0.0
+40.125,-118.125,False,,,,,0.0
+40.125,-117.875,False,,,,,0.0
+40.125,-117.625,False,,,,,0.0
+40.125,-117.375,False,,,,,0.0
+40.125,-117.125,False,,,,,0.0
+40.125,-116.875,False,,,,,0.0
+40.125,-116.625,False,,,,,0.0
+40.125,-116.375,False,,,,,0.0
+40.125,-116.125,False,,,,,0.0
+40.125,-115.875,False,,,,,0.0
+40.125,-115.625,False,,,,,0.0
+40.125,-115.375,False,,,,,0.0
+40.125,-115.125,False,,,,,0.0
+40.125,-114.875,False,,,,,0.0
+40.125,-114.625,False,,,,,0.0
+40.125,-114.375,False,,,,,0.0
+40.125,-114.125,False,,,,,0.0
+40.375,-124.375,True,ONCC,NC01,North Coast,ONCC,1.0
+40.375,-124.125,True,ONCC,NC01,North Coast,ONCC,1.0
+40.375,-123.875,True,ONCC,NC01,North Coast,ONCC,0.715
+40.375,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.375,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.375,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.375,-122.875,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.59
+40.375,-122.625,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.997
+40.375,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+40.375,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,1.0
+40.375,-121.875,True,ONCC,NC07,Northern Sierras,ONCC,0.584
+40.375,-121.625,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.375,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.375,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.375,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.375,-120.625,True,ONCC,NC07,Northern Sierras,ONCC,0.533
+40.375,-120.375,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.375,-120.125,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.375,-119.875,False,,,,,0.0
+40.375,-119.625,False,,,,,0.0
+40.375,-119.375,False,,,,,0.0
+40.375,-119.125,False,,,,,0.0
+40.375,-118.875,False,,,,,0.0
+40.375,-118.625,False,,,,,0.0
+40.375,-118.375,False,,,,,0.0
+40.375,-118.125,False,,,,,0.0
+40.375,-117.875,False,,,,,0.0
+40.375,-117.625,False,,,,,0.0
+40.375,-117.375,False,,,,,0.0
+40.375,-117.125,False,,,,,0.0
+40.375,-116.875,False,,,,,0.0
+40.375,-116.625,False,,,,,0.0
+40.375,-116.375,False,,,,,0.0
+40.375,-116.125,False,,,,,0.0
+40.375,-115.875,False,,,,,0.0
+40.375,-115.625,False,,,,,0.0
+40.375,-115.375,False,,,,,0.0
+40.375,-115.125,False,,,,,0.0
+40.375,-114.875,False,,,,,0.0
+40.375,-114.625,False,,,,,0.0
+40.375,-114.375,False,,,,,0.0
+40.375,-114.125,False,,,,,0.0
+40.625,-124.375,False,ONCC,NC01,North Coast,ONCC,1.0
+40.625,-124.125,True,ONCC,NC01,North Coast,ONCC,1.0
+40.625,-123.875,True,ONCC,NC01,North Coast,ONCC,0.531
+40.625,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.962
+40.625,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.625,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.625,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.95
+40.625,-122.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.738
+40.625,-122.375,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.915
+40.625,-122.125,True,ONCC,NC05,Sac Valley/Foothills,ONCC,0.853
+40.625,-121.875,True,ONCC,NC07,Northern Sierras,ONCC,0.784
+40.625,-121.625,True,ONCC,NC07,Northern Sierras,ONCC,0.989
+40.625,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.625,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.625,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,1.0
+40.625,-120.625,True,ONCC,NC08,Far Eastside,ONCC,0.632
+40.625,-120.375,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.625,-120.125,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.625,-119.875,False,,,,,0.0
+40.625,-119.625,False,,,,,0.0
+40.625,-119.375,False,,,,,0.0
+40.625,-119.125,False,,,,,0.0
+40.625,-118.875,False,,,,,0.0
+40.625,-118.625,False,,,,,0.0
+40.625,-118.375,False,,,,,0.0
+40.625,-118.125,False,,,,,0.0
+40.625,-117.875,False,,,,,0.0
+40.625,-117.625,False,,,,,0.0
+40.625,-117.375,False,,,,,0.0
+40.625,-117.125,False,,,,,0.0
+40.625,-116.875,False,,,,,0.0
+40.625,-116.625,False,,,,,0.0
+40.625,-116.375,False,,,,,0.0
+40.625,-116.125,False,,,,,0.0
+40.625,-115.875,False,,,,,0.0
+40.625,-115.625,False,,,,,0.0
+40.625,-115.375,False,,,,,0.0
+40.625,-115.125,False,,,,,0.0
+40.625,-114.875,False,,,,,0.0
+40.625,-114.625,False,,,,,0.0
+40.625,-114.375,False,,,,,0.0
+40.625,-114.125,False,,,,,0.0
+40.875,-124.375,False,,,,,0.0
+40.875,-124.125,True,ONCC,NC01,North Coast,ONCC,1.0
+40.875,-123.875,True,ONCC,NC01,North Coast,ONCC,0.974
+40.875,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.926
+40.875,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.875,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.875,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.875,-122.625,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.875,-122.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+40.875,-122.125,True,ONCC,NC04,Northwestern Mtn,ONCC,0.851
+40.875,-121.875,True,ONCC,NC07,Northern Sierras,ONCC,0.763
+40.875,-121.625,True,ONCC,NC06,NE California,ONCC,0.774
+40.875,-121.375,True,ONCC,NC07,Northern Sierras,ONCC,0.557
+40.875,-121.125,True,ONCC,NC07,Northern Sierras,ONCC,0.544
+40.875,-120.875,True,ONCC,NC07,Northern Sierras,ONCC,0.437
+40.875,-120.625,True,ONCC,NC08,Far Eastside,ONCC,0.99
+40.875,-120.375,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.875,-120.125,True,ONCC,NC08,Far Eastside,ONCC,1.0
+40.875,-119.875,False,,,,,0.0
+40.875,-119.625,False,,,,,0.0
+40.875,-119.375,False,,,,,0.0
+40.875,-119.125,False,,,,,0.0
+40.875,-118.875,False,,,,,0.0
+40.875,-118.625,False,,,,,0.0
+40.875,-118.375,False,,,,,0.0
+40.875,-118.125,False,,,,,0.0
+40.875,-117.875,False,,,,,0.0
+40.875,-117.625,False,,,,,0.0
+40.875,-117.375,False,,,,,0.0
+40.875,-117.125,False,,,,,0.0
+40.875,-116.875,False,,,,,0.0
+40.875,-116.625,False,,,,,0.0
+40.875,-116.375,False,,,,,0.0
+40.875,-116.125,False,,,,,0.0
+40.875,-115.875,False,,,,,0.0
+40.875,-115.625,False,,,,,0.0
+40.875,-115.375,False,,,,,0.0
+40.875,-115.125,False,,,,,0.0
+40.875,-114.875,False,,,,,0.0
+40.875,-114.625,False,,,,,0.0
+40.875,-114.375,False,,,,,0.0
+40.875,-114.125,False,,,,,0.0
+41.125,-124.375,False,,,,,0.0
+41.125,-124.125,True,ONCC,NC01,North Coast,ONCC,1.0
+41.125,-123.875,True,ONCC,NC01,North Coast,ONCC,0.909
+41.125,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.912
+41.125,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.125,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.125,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.125,-122.625,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.125,-122.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.125,-122.125,True,ONCC,NC04,Northwestern Mtn,ONCC,0.938
+41.125,-121.875,True,ONCC,NC07,Northern Sierras,ONCC,0.491
+41.125,-121.625,True,ONCC,NC06,NE California,ONCC,1.0
+41.125,-121.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.125,-121.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.125,-120.875,True,ONCC,NC06,NE California,ONCC,1.0
+41.125,-120.625,True,ONCC,NC08,Far Eastside,ONCC,0.547
+41.125,-120.375,True,ONCC,NC08,Far Eastside,ONCC,0.526
+41.125,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.91
+41.125,-119.875,False,,,,,0.0
+41.125,-119.625,False,,,,,0.0
+41.125,-119.375,False,,,,,0.0
+41.125,-119.125,False,,,,,0.0
+41.125,-118.875,False,,,,,0.0
+41.125,-118.625,False,,,,,0.0
+41.125,-118.375,False,,,,,0.0
+41.125,-118.125,False,,,,,0.0
+41.125,-117.875,False,,,,,0.0
+41.125,-117.625,False,,,,,0.0
+41.125,-117.375,False,,,,,0.0
+41.125,-117.125,False,,,,,0.0
+41.125,-116.875,False,,,,,0.0
+41.125,-116.625,False,,,,,0.0
+41.125,-116.375,False,,,,,0.0
+41.125,-116.125,False,,,,,0.0
+41.125,-115.875,False,,,,,0.0
+41.125,-115.625,False,,,,,0.0
+41.125,-115.375,False,,,,,0.0
+41.125,-115.125,False,,,,,0.0
+41.125,-114.875,False,,,,,0.0
+41.125,-114.625,False,,,,,0.0
+41.125,-114.375,False,,,,,0.0
+41.125,-114.125,False,,,,,0.0
+41.375,-124.375,False,,,,,0.0
+41.375,-124.125,False,ONCC,NC01,North Coast,ONCC,1.0
+41.375,-123.875,True,ONCC,NC01,North Coast,ONCC,0.906
+41.375,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.984
+41.375,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.375,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.375,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.375,-122.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.938
+41.375,-122.375,True,ONCC,NC06,NE California,ONCC,0.573
+41.375,-122.125,True,ONCC,NC04,Northwestern Mtn,ONCC,0.696
+41.375,-121.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.914
+41.375,-121.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.562
+41.375,-121.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.375,-121.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.375,-120.875,True,ONCC,NC06,NE California,ONCC,1.0
+41.375,-120.625,True,ONCC,NC06,NE California,ONCC,1.0
+41.375,-120.375,True,ONCC,NC06,NE California,ONCC,0.957
+41.375,-120.125,True,ONCC,NC08,Far Eastside,ONCC,0.973
+41.375,-119.875,False,,,,,0.0
+41.375,-119.625,False,,,,,0.0
+41.375,-119.375,False,,,,,0.0
+41.375,-119.125,False,,,,,0.0
+41.375,-118.875,False,,,,,0.0
+41.375,-118.625,False,,,,,0.0
+41.375,-118.375,False,,,,,0.0
+41.375,-118.125,False,,,,,0.0
+41.375,-117.875,False,,,,,0.0
+41.375,-117.625,False,,,,,0.0
+41.375,-117.375,False,,,,,0.0
+41.375,-117.125,False,,,,,0.0
+41.375,-116.875,False,,,,,0.0
+41.375,-116.625,False,,,,,0.0
+41.375,-116.375,False,,,,,0.0
+41.375,-116.125,False,,,,,0.0
+41.375,-115.875,False,,,,,0.0
+41.375,-115.625,False,,,,,0.0
+41.375,-115.375,False,,,,,0.0
+41.375,-115.125,False,,,,,0.0
+41.375,-114.875,False,,,,,0.0
+41.375,-114.625,False,,,,,0.0
+41.375,-114.375,False,,,,,0.0
+41.375,-114.125,False,,,,,0.0
+41.625,-124.375,False,,,,,0.0
+41.625,-124.125,False,ONCC,NC01,North Coast,ONCC,1.0
+41.625,-123.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.76
+41.625,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.625,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.625,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.625,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,1.0
+41.625,-122.625,True,ONCC,NC06,NE California,ONCC,0.526
+41.625,-122.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-122.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-121.875,True,ONCC,NC06,NE California,ONCC,0.957
+41.625,-121.625,True,ONCC,NC06,NE California,ONCC,0.88
+41.625,-121.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-121.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-120.875,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-120.625,True,ONCC,NC06,NE California,ONCC,1.0
+41.625,-120.375,True,ONCC,NC06,NE California,ONCC,0.738
+41.625,-120.125,True,ONCC,NC08,Far Eastside,ONCC,1.0
+41.625,-119.875,False,,,,,0.0
+41.625,-119.625,False,,,,,0.0
+41.625,-119.375,False,,,,,0.0
+41.625,-119.125,False,,,,,0.0
+41.625,-118.875,False,,,,,0.0
+41.625,-118.625,False,,,,,0.0
+41.625,-118.375,False,,,,,0.0
+41.625,-118.125,False,,,,,0.0
+41.625,-117.875,False,,,,,0.0
+41.625,-117.625,False,,,,,0.0
+41.625,-117.375,False,,,,,0.0
+41.625,-117.125,False,,,,,0.0
+41.625,-116.875,False,,,,,0.0
+41.625,-116.625,False,,,,,0.0
+41.625,-116.375,False,,,,,0.0
+41.625,-116.125,False,,,,,0.0
+41.625,-115.875,False,,,,,0.0
+41.625,-115.625,False,,,,,0.0
+41.625,-115.375,False,,,,,0.0
+41.625,-115.125,False,,,,,0.0
+41.625,-114.875,False,,,,,0.0
+41.625,-114.625,False,,,,,0.0
+41.625,-114.375,False,,,,,0.0
+41.625,-114.125,False,,,,,0.0
+41.875,-124.375,False,,,,,0.0
+41.875,-124.125,True,ONCC,NC01,North Coast,ONCC,0.813
+41.875,-123.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.979
+41.875,-123.625,True,ONCC,NC04,Northwestern Mtn,ONCC,0.739
+41.875,-123.375,True,ONCC,NC04,Northwestern Mtn,ONCC,0.933
+41.875,-123.125,True,ONCC,NC04,Northwestern Mtn,ONCC,0.755
+41.875,-122.875,True,ONCC,NC04,Northwestern Mtn,ONCC,0.939
+41.875,-122.625,True,ONCC,NC06,NE California,ONCC,0.622
+41.875,-122.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-122.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-121.875,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-121.625,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-121.375,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-121.125,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-120.875,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-120.625,True,ONCC,NC06,NE California,ONCC,1.0
+41.875,-120.375,True,ONCC,NC06,NE California,ONCC,0.887
+41.875,-120.125,True,ONCC,NC08,Far Eastside,ONCC,1.0
+41.875,-119.875,False,,,,,0.0
+41.875,-119.625,False,,,,,0.0
+41.875,-119.375,False,,,,,0.0
+41.875,-119.125,False,,,,,0.0
+41.875,-118.875,False,,,,,0.0
+41.875,-118.625,False,,,,,0.0
+41.875,-118.375,False,,,,,0.0
+41.875,-118.125,False,,,,,0.0
+41.875,-117.875,False,,,,,0.0
+41.875,-117.625,False,,,,,0.0
+41.875,-117.375,False,,,,,0.0
+41.875,-117.125,False,,,,,0.0
+41.875,-116.875,False,,,,,0.0
+41.875,-116.625,False,,,,,0.0
+41.875,-116.375,False,,,,,0.0
+41.875,-116.125,False,,,,,0.0
+41.875,-115.875,False,,,,,0.0
+41.875,-115.625,False,,,,,0.0
+41.875,-115.375,False,,,,,0.0
+41.875,-115.125,False,,,,,0.0
+41.875,-114.875,False,,,,,0.0
+41.875,-114.625,False,,,,,0.0
+41.875,-114.375,False,,,,,0.0
+41.875,-114.125,False,,,,,0.0

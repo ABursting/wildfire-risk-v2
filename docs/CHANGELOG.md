@@ -76,6 +76,69 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-10: Owner decision P (strain-index weightings)
+- **What:** three strain indexes instead of one, each with its own validation verdict:
+  - weighted by expected fire **starts** (decision N: crews sent out);
+  - by starts × typical fire **duration** (crews tied up);
+  - by starts × typical **acres** burned (scale).
+- **Why:** the design check found the starts weights favour valley grass-fire areas over mountain areas, whose long fires tie up resources (finding 3.4). The owner wants both sides measured, and noted that starts alone reflect the need to deploy, not the size of the job.
+- **Decided by:** the owner (option c), 2026-11-10, before any strain-index results.
+
+---
+
+## 2026-11-10: Strain-index design amended after the independent design check
+- **What changed** (`docs/STRAIN_INDEX.md` §6, `config/`, `src/wildfire/strain.py`), before any risk series was seen:
+  - **validation hindcast:** uses the projection setup fitted on 1992–2014 (finding 3.1);
+  - **climate-model realism flag:** fixed, so it no longer flags realistic models most of the time (3.2);
+  - **overall rule:** one "validated" rule per region (3.3);
+  - **reporting:** the regional total and high days by month are reported, and missing days are dropped (3.5, 3.6).
+- **Why:** design check of 2026-11-10 (`docs/audits/2026-11-10_milestone-5b-design/`).
+- **Decided by:** the owner approved every change the reviewer and the agent agreed on. Still open for the owner: unit weights, starts vs firefighting demand (3.4).
+
+---
+
+## 2026-11-08: Owner decision O (how strict "validated" is)
+- **What:** every strain-index validation statistic is graded weak / moderate / strong by bands fixed in advance (ρ 0.2 / 0.4; AUC gain over the calendar benchmark 0.02 / 0.05; area-level AUC 0.6 / 0.7). Public results may call the index "validated" only if a test passes *and* is at least moderate; a weak pass is "weakly related". The validation design (`docs/STRAIN_INDEX.md` §6) is approved with this addition.
+- **Why:** the original pass rule (reliably above zero) could be met by a barely related index.
+- **Decided by:** the owner, choosing the agent's recommended option B (of A: pass/fail only; B: add grades; C: require matching real fires' agreement with PL).
+
+## 2026-11-06: Containment dates recovered from incident records (decision M = B)
+- **What:** undated fires ≥ 1,000 acres were linked, by IDs FPA-FOD publishes, to ICS-209-PLUS incident reports (1999–2020) and NIFC WFIGS incident records. Real records now back 38 % (CA) and 34 % (SE) of undated fires, including 83 % of CA 2008, 50 % of 2017 and 60 % of 2020.
+- **Method:** the report's first "100 % contained" date feeds a *report-anchored* fill rather than being used raw. Raw report dates come weeks early for long federal fires and would undercount CA fire-days by 28 %. Cross-validated, the anchored fill halves the per-fire error and keeps totals unbiased.
+- **Learned:**
+  - WFIGS is the same source as FPA-FOD's recent dates, so it adds almost nothing.
+  - Nothing covers 1992–1998, and ICS-209-PLUS isn't yet published for 2021–2024.
+  - Totals barely changed (CA +0.3 %, SE +4.5 %), so the earlier fill was right on average; timing per fire and the uncertainty band improved.
+- **Outputs:** `strain_prep_v2` (v1 kept). Data transferred this milestone: 0.59 GB (budget 20 GB).
+- **Decided by:** the owner (option B); method details by the agent, tested before use.
+
+## 2026-11-06: Owner decisions M and N (strain index)
+- **N (index design):** the owner rejected the agent's equal-weight design, because a desert's worst day isn't as dangerous as a forest's. The owner then proposed the replacement:
+  - a unit is extreme when its expected large-fire starts are above its own baseline 95th percentile;
+  - each unit is weighted by how much fire its extreme days bring;
+  - the headline is the weighted share of the region's fire threat under extreme conditions.
+  - The agent added: weights taken from the model (not the fire record, to avoid circularity); the plain count of extreme units kept as a secondary measure; weights re-estimated from future periods as a sensitivity check. Deserts are kept at low weight.
+  - The validation design was amended to match, before any risk series was seen.
+- **M (missing containment dates):** option B. First recover real containment dates from other fire records (e.g. ICS-209-PLUS incident reports, NIFC's WFIGS incident records); fill only what remains, using predictive mean matching with low/high scenarios.
+- **Decided by:** the owner (N proposed by the owner; M chosen over the agent's recommended option A).
+- **Process:** a private decision "story log" is started, kept outside this repository (`CLAUDE.md`, "Decision story log").
+
+## 2026-11-06: Milestone 5b preparation (PR "Milestone 5b prep", pending review)
+**What was done** (`docs/STRAIN_INDEX.md`), without any projected risk (5a is still running):
+- **Daily national Preparedness Level 1992–2024:** audited. No gaps; matches the NICC report's yearly table exactly for 1992–2014 and 2024, within 4 days otherwise. The change-date rebuild reproduces the spreadsheet on 99–100 % of overlap days.
+- **Missing containment dates (audit finding 1.7e):** quantified by year, size, owner, cause and GACC. Filled by predictive mean matching (50 draws) with drop/low/high scenarios, a masking test and a sensitivity check.
+- **Observed simultaneous fires ≥ 1,000 acres:** daily counts per region, GACC and PSA, 1992–2024.
+- **Predictive Service Areas:** assigned to every cell (owner decision D). 100 % coverage; 26 PSAs in CA, 44 in the SE.
+- **Strain-index code and reader** for 5a's daily risk files, tested on synthetic data only.
+- **Validation design written before any risk series was seen.**
+
+**Learned (problems first):**
+- **The gaps aren't random.** They're worst in CA 2020 (55 %) and 2017 (44 %), and in SE 1998–2002 (67–78 %). Dropping undated fires halves CA fire-days in 2017 and 2020.
+- **The fill is unbiased in the masking test, but can't be checked** against gaps caused by long durations themselves.
+- **Southeast large-fire activity barely tracks the national PL** (rank correlation ≈ 0.16 vs 0.58 for CA), so the national-PL test is secondary for the SE.
+
+**Decided by:** the agent, within `PLAN.md`. **For the owner:** M (how to handle missing containment dates) and N (the extreme-unit and high-simultaneity rules), plus approval of the validation design. *(M and N decided the same day; see the entry above.)*
+
 ## 2026-11-05: Milestone 5 split; Milestone 4 merged
 - **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
   - **Why:** too large for one session.

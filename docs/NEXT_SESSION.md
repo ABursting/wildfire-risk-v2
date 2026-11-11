@@ -97,3 +97,15 @@ Milestone 5a is complete (merged with the owner's pre-approval, 2026-11-11). Mil
 - **Owner decisions** go in `docs/AI_PROCESS.md`. Each milestone ends in a PR the owner reviews; agents don't merge unless the owner explicitly pre-approves that specific merge.
 - **Git:** fetch `origin main` before branching. A container's local `main` can be stale (Milestone 4 started from Milestone 0 by mistake).
 - **Planned for Milestone 5, not now:** MBCn check (trigger in `PLAN.md`); per-cell novelty; changes relative to each model's own historical run; global-warming-level framing.
+
+## Milestone 5b preparation (branch `milestone-5b-prep`, 2026-11-06)
+Done without projected risk; details in `docs/STRAIN_INDEX.md`.
+- **Ready:** daily national PL 1992–2024 (audited); observed simultaneous ≥ 1,000-acre fires per region, GACC and PSA, with containment dates recovered from incident records where possible (`data/published/<region>/strain_prep_v2/`; v1 = before recovery); PSA per cell (`cells_psa.csv`); index code `src/wildfire/strain.py` with a reader for 5a's daily risk files.
+- **Owner decisions made (2026-11-06):**
+  - **N:** a weighted index of unit extremes, designed by the owner (`docs/STRAIN_INDEX.md` §5).
+  - **M = B:** recover real containment dates from other fire records, then fill the rest.
+  - **O (2026-11-08):** validation design approved, with pre-stated weak/moderate/strong grades (§6). Run it exactly as written.
+- **5a must document its daily risk file layout here.** The 5b reader expects `risk_logit` (int16, scale 0.0005, fill −32768), dims (time, cell), per-cell lat/lon. If 5a differs, change the reader in 5b, not 5a's files.
+- **5b proper also needs** the observed-weather (gridMET) hindcast of raw daily risk for 1992–2024. It is the only series that can be validated day by day.
+- **Restore for 5b:** `raw/<region>/{boundaries,fpa_fod,npl,fire_links}` (53 MB, now including `boundaries/psa.gpkg` and the linked incident records) plus 5a's risk files. Rerun with `python scripts/strain_prep.py --region california southeast` (~1 min once `fire_links` is restored; otherwise it re-downloads ~0.3 GB per region).
+- **Decision story log (new, private):** see `CLAUDE.md`, "Decision story log". Pull it with `python scripts/story_log.py pull`. It is never committed here.
