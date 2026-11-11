@@ -186,23 +186,44 @@ def standardized_anomaly(x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
     (Milestone 4 warming test).
     """
     ref_x = x if reference is None else reference
-    out = np.full(x.shape, np.nan, dtype="float32")
+    mu, sd = daily_normals(ref_x, doy, ref_rows, half_window)
+    return apply_normals(x, doy, mu, sd)
+
+
+def daily_normals(ref_x: np.ndarray, doy: np.ndarray, ref_rows: np.ndarray,
+                  half_window: int = 15) -> tuple[np.ndarray, np.ndarray]:
+    """Per-cell mean and floored sd for each day of year 1-365 -> two (365, cells) arrays,
+    from the ``ref_rows`` of ``ref_x`` within +/- ``half_window`` days of each date.
+
+    Split out of ``standardized_anomaly`` (Milestone 5a) so climate-model weather can be
+    expressed against the *observed* gridMET training normals: the normals are computed once
+    from gridMET and applied to any series with ``apply_normals``.
+    """
     d = np.minimum(np.asarray(doy), 365)
-    days = np.arange(1, 366)
+    shape = (365,) + ref_x.shape[1:]
+    dt = ref_x.dtype if np.issubdtype(ref_x.dtype, np.floating) else np.float64   # keeps M3/M4 numbers bit-identical
+    mu_all = np.full(shape, np.nan, dtype=dt)
+    sd_all = np.full(shape, np.nan, dtype=dt)
     import warnings
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
-        for k in days:
+        for k in range(1, 366):
             dist = np.abs(d - k)
             near = np.minimum(dist, 365 - dist) <= half_window
             ref = ref_x[ref_rows & near]
             mu = np.nanmean(ref, axis=0)
             sd = np.nanstd(ref, axis=0)
             floor = 0.05 * np.nanmax(sd) if np.isfinite(sd).any() else 1.0
-            sd = np.maximum(np.nan_to_num(sd, nan=floor), max(floor, 1e-6))
-            rows = d == k
-            out[rows] = (x[rows] - mu) / sd
-    return out
+            mu_all[k - 1] = mu
+            sd_all[k - 1] = np.maximum(np.nan_to_num(sd, nan=floor), max(floor, 1e-6))
+    return mu_all, sd_all
+
+
+def apply_normals(x: np.ndarray, doy: np.ndarray, mu: np.ndarray, sd: np.ndarray) -> np.ndarray:
+    """(x - mu[doy]) / sd[doy] for (days, cells) ``x``. Day of year is capped at 365, exactly as
+    in ``standardized_anomaly``."""
+    d = np.minimum(np.asarray(doy), 365) - 1
+    return ((x - mu[d]) / sd[d]).astype("float32")
 
 
 def table(data: RegionData, period: str, feature_set: str, neg_fraction: float | None = None,

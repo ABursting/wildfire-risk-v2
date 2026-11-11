@@ -3,17 +3,9 @@
 Everything learned from independent reviews of this project lives here. Each audit is done by a separate AI agent acting as an impartial senior reviewer (ML for environmental risk, climate-model data, wildfire science), commissioned by the owner.
 
 ## How an audit is run
-1. **Briefing.** The reviewer gets a neutral brief: the objective, each decision and its *stated purpose*, and where the files are. It gets none of the building agent's opinions, reasoning or known issues.
-2. **Access.** It works read-only on the repository, may run its own checks on the data on disk, and may look up published practice. It has resource limits (download cap, memory).
-3. **Evidence.** Every claim says how it's known (file, analysis, source), with a confidence label: Certain / Likely / Guessing. Findings must be candid, without softening, and no problems may be invented to seem thorough.
-4. **Report, in two parts:**
-   - Part A, for the owner: a plain-language verdict, then each limitation (what it is, why it matters, severity, what a professional would do), plus what's done well.
-   - Part B: a technical appendix with the evidence.
-5. **Scope.** Later audits cover only decisions made since the previous audit. They don't re-review what an earlier audit already covered.
-6. **Afterwards:**
-   - the owner decides what to act on;
-   - each finding's status is tracked in [`findings.md`](findings.md);
-   - decisions go in `docs/AI_PROCESS.md`, changes in `docs/CHANGELOG.md`.
+Full instructions, including the two audit types (**design check** vs **results audit**), when to use each, and the request check the reviewer does first: [`INSTRUCTIONS.md`](INSTRUCTIONS.md). Planned audits are listed in `PLAN.md` under each milestone.
+
+In short: a separate agent gets a neutral brief, works read-only, labels every claim Certain / Likely / Guessing, covers only what changed since the previous audit, and writes a two-part report (plain language for the owner, technical appendix). The owner decides what to act on; findings are tracked in [`findings.md`](findings.md).
 
 ## Audits
 | Date | Folder | Scope | Verdict | Owner decisions |
@@ -22,3 +14,5 @@ Everything learned from independent reviews of this project lives here. Each aud
 | 2026-11-04 | [`2026-11-04_milestone-3/`](2026-11-04_milestone-3/) | Decisions since the first audit: the Milestone 2 revisions and all of Milestone 3 | Careful work; the model out-ranks every benchmark in all 10 held-out years, no leakage. Size signal not captured; isotonic calibration unsuited to projections; benchmarks tilted; SE trap is seasonal | F–I (temperature unconstrained, raw scores for projections, size stage plan, MBCn for the SE); J (carry both temperature versions as a range) |
 
 Each folder holds `report.md` (the reviewer's report: Part A plain language, Part B technical) and `scripts/` (the reviewer's own checks).
+| 2026-11-10 | [`2026-11-10_milestone-5b-design/`](2026-11-10_milestone-5b-design/) | **Design check:** Milestone 5b prep (strain index, decisions M–O) and Milestone 6's model choice | 5b and M6: go with changes. Hindcast model mismatch (high), realism flag too strict, no overall "validated" rule, weights favour valley starts; M6 needs a written selection rule | Adopted all agreed changes (3.1–3.3, 3.5–3.7); P (three weightings, 3.4) |
+| 2026-11-10 | [`2026-11-10_milestones-4-5a/`](2026-11-10_milestones-4-5a/) | **Results audit:** Milestones 4–5a (validation, projections, MBCn, residual checks, dry-spell test) | CA headline reproducible and holds; MBCn implementation correct. SE fire-season ratio hides a seasonal shift and the SE write-up is missing (high); MBCn weakens dry spells and clustering (medium-high); refit effect not shown | Owner decisions 2026-11-10/11 (1a, 2b, 3b, 4a+b, 5); follow-up checks on all 6 models; 4.1–4.3 fixed or decided, 4.4/4.6/4.7 documented |

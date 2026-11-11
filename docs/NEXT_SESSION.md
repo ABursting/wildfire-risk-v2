@@ -1,18 +1,27 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-05.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-11.*
 
-## Prompts for the next two sessions
-Milestone 5 is split in two (owner, 2026-11-05). Paste **5a** first. Paste **5b** only after the 5a PR is merged.
-
-**Session 5a: projections**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, `docs/FEATURES.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main` before branching. If the Milestone 4 PR is merged, start **Milestone 5a** (projections) on a new branch `milestone-5a-projections`, following `PLAN.md` and owner decisions G, I, J, K and L. Do only 5a: the strain index is 5b, a separate session. Do the "Setup on a new machine" steps; this milestone needs the full data restore including the climate models. Report the size of the daily risk files before pushing them to Hugging Face. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+## Prompt for the next session
+Milestone 5a is complete (merged with the owner's pre-approval, 2026-11-11). Milestone 5b builds on it and on the 5b prep work (PR #7, branch `milestone-5b-prep`), which the 5b branch brings in.
 
 **Session 5b: strain index**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/MODEL.md`, `docs/VALIDATION.md`, the Milestone 5a write-up, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main` before branching. If the Milestone 5a PR is merged, start **Milestone 5b** (simultaneous-fire strain index) on a new branch `milestone-5b-strain-index`, following `PLAN.md`. Restore only what 5b needs (5a's daily risk files, fire records, boundaries, Preparedness Levels), not the climate-model weather. Otherwise, ask me whether 5a has been reviewed. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/STRAIN_INDEX.md`, `docs/PROJECTIONS.md`, `docs/MODEL.md`, `docs/VALIDATION.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main`. Continue **Milestone 5b** (simultaneous-fire strain index) on branch `milestone-5b-strain-index`, following `PLAN.md`. Restore only what 5b needs (5a's daily risk files, fire records, boundaries, Preparedness Levels), not the climate-model weather. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+
+## Inputs 5b takes from 5a
+- **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.
+  - Variable `risk_logit` (int16; xarray decodes it), risk = 1/(1 + e^(−logit)); dims time × cell.
+  - Missing before May 1992 (the first full wet season).
+  - California: 671 cells, 2.1 GB. Southeast: 2,002 cells, 6.2 GB.
+- **QDM is 5b's main input** (owner decision 3b). Run MBCn as a sensitivity. MBCn loosens the clustering of extremes, which the strain index counts (audit finding 4.2).
+- **Rain-preserving MBCn hybrid:** decide after 5b compares strain under QDM and MBCn (owner, 2026-11-11). If strain differs materially between them, the hybrid is worth building.
+- **Both fire models** (temperature free and constrained) give the range. The top of the range rests mostly on the dry-spell safeguards (`PROJECTIONS.md` problem 1).
+- **Southeast:** the season shifts into May–October, so strain should be reported by month or over the whole year, not only in today's fire season.
 
 ## Where things stand
 - **Milestones 0–4:** merged into `main` (Milestone 4 as PR #6, 2026-11-05).
+- **Milestone 5a:** projections done (`docs/PROJECTIONS.md`); merged with the owner's pre-approval (2026-11-11).
+- **Local data note:** the Southeast climate-model weather (13 GB) was re-pulled for the follow-up checks; it isn't needed for 5b and can be deleted.
 - **Milestone 4:** Results in `docs/VALIDATION.md` and `data/published/<region>/milestone4/` (`milestone4_v1` full run, `milestone4_v2` interpretation with rain anomalies). Cross-region table: `data/published/milestone4_comparison_v1.csv`.
 - **Headline findings:**
   - **Fire size:** weather after discovery doesn't explain California's big-fire rise (11 % predicted vs 18 % observed).

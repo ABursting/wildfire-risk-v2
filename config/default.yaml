@@ -55,7 +55,7 @@ reference:
   aggregation: area_mean        # th is averaged as a vector, weighted by vs
 
 periods:
-  baseline: [1991, 2020]       # NEX historical 1991-2014 + ssp245 2015-2020
+  baseline: [1991, 2020]       # NEX historical 1991-2014 + the same scenario's 2015-2020 (Milestone 5a)
   # Training uses observed weather (gridMET) only: GCM historical days don't match real days.
   train: [1992, 2014]
   validate: [2015, 2019]
@@ -221,3 +221,54 @@ validation:
   #   (2) the gap between its temperature-free and temperature-constrained warming responses
   #       is smaller than the main model's gap.
   gsi_skill_tolerance: 0.002
+
+projections:
+  # Milestone 5a (src/wildfire/projections.py). Settings fixed BEFORE any projection was run.
+  # Owner decision K: the Southeast uses main_gsi (region file); California main.
+  feature_set: main
+  scenarios: [ssp245, ssp585]
+  # Owner decision I: MBCn for the Southeast (region file); California QDM unless the trigger fires.
+  bias_methods: [qdm]
+  # Owner decision J: both fire-model versions; tfree = temperature free (primary), tcons = constrained.
+  primary_version: tfree
+  # Projection models are refit on every fire year (1992-2024) with the Milestone 3 settings.
+  # Raw scores only (decision G), so the refit needs no calibration period. Present-day calibrated
+  # probabilities still come from the 1992-2014 models calibrated on 2015-2019.
+  training_years: [1992, 2024]
+  mbcn:
+    n_iter: 20                  # random rotations (Cannon 2018; xsdba default)
+    future_blocks: [[2015, 2044], [2045, 2074], [2075, 2100]]
+  # Process the region's cells in this many groups (memory: one California-sized group uses ~8 GB).
+  cell_chunks: 1
+  # "Fire-season length" = days per year at or above the cell's own baseline (1991-2020) 75th
+  # percentile of daily risk (the riskiest quarter of the baseline year, ~91 days by
+  # construction). "Extreme fire-weather days" = at or above the cell's baseline 95th percentile
+  # (~18 days per year by construction). Both relative to each climate model's own baseline.
+  season_length_percentile: 75
+  extreme_percentile: 95
+  # Per-cell extrapolation: fire-season days above the cell's OWN 1992-2014 gridMET maximum.
+  novelty_features: [vpd, vpd_mean_30d, tmax_mean_30d]
+  # Global warming levels above 1850-1900 (owner decision E): 20-year windows from Hauser et al.
+  # (doi:10.5281/zenodo.3591806, the IPCC AR6 method), for each model's NEX-GDDP member.
+  warming_levels: [1.5, 2.0, 3.0, 4.0]
+  gwl_table: data/published/warming_levels_cmip6.csv
+  # MBCn trigger (PLAN Milestone 5, step 2), rule fixed before running:
+  # (a) for each climate model, its bias-adjusted 1992-2014 run is scored and compared with the
+  #     gridMET-driven run on 4 statistics: fire-season mean risk, the largest monthly deviation of
+  #     the seasonal cycle, the 90th percentile of daily regional risk, and the mean number of cells
+  #     above their own gridMET 95th percentile on fire-season days. A statistic "exceeds" if its
+  #     |log ratio| is larger than gridMET odd-vs-even years' (year-to-year variability).
+  #     A climate model fails if any statistic exceeds.
+  # (b) the trigger fires for the region if at least `trigger_min_models` of the 6 models fail,
+  #     or if the late-century ssp585 change in fire-season risk disagrees in sign between QDM and
+  #     the unadjusted (raw) weather for any model.
+  trigger_min_models: 3
+  # Follow-up residual checks (owner request 2026-11-06; residuals.follow_up_checks), rule fixed
+  # before running: an input is "tilted" in a check if the fire rate in its top 15 % of days,
+  # relative to the overall observed/predicted ratio, is below 0.85 AND the 90 % year-block
+  # bootstrap interval stays below 1. Reading: tilt in check A (1992-2003 -> 2004-2014, before
+  # power shutoffs) or B (lightning only) -> the model is too steep; tilt only in 2015-2024 ->
+  # recent non-weather change. Check C: tilt in the primary but not the unconstrained model ->
+  # the safeguards cause it.
+  residual_checks: {tail_share: 0.15, tilt_threshold: 0.85}
+  raw_sign_check: {scenario: ssp585}

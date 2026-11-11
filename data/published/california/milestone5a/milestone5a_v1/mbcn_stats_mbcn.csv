@@ -1,0 +1,7 @@
+model,cell_months_mbcn,cell_months_skipped
+ACCESS-CM2,8031,21
+MPI-ESM1-2-HR,8051,1
+EC-Earth3,8036,16
+FGOALS-g3,8052,0
+MIROC6,8041,11
+MRI-ESM2-0,8052,0

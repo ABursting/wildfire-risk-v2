@@ -9,6 +9,73 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-11: Milestone 5a complete (projections of fire-start risk)
+- **What changed:**
+  - **Projections:** daily fire-start risk was projected to 2100 for California and the Southeast:
+    - 6 climate models × 2 emission scenarios;
+    - QDM and MBCn bias correction;
+    - the temperature-free and temperature-constrained fire models.
+
+    Write-up in `docs/PROJECTIONS.md`; daily risk files on Hugging Face.
+  - **Follow-up checks on all 6 climate models** (rules committed before running):
+    - *refit sensitivity:* the rule fired only for the Southeast at +4 °C and for its temperature-free model in the late century under ssp585, where both fits now form the range;
+    - *dry-spell safeguards:* they produce most of the gap between the two fire models in both regions. The owner treated this near-tie as an escalation; the "safeguards off" numbers are shown as sensitivity rows;
+    - *Southeast March:* the flat March risk is mostly the temperature-free model's learned "hot means summer" shortcut, a suspected artefact. The summer rise is driven by air dryness, in both fire models.
+- **What was learned:**
+  - **California:** at +2 °C, fire-season risk rises ×1.19–1.33.
+  - **Southeast:** the season changes shape. Its fire-season months rise ×1.02–1.14 at +2 °C and the whole year ×1.09–1.28, while May–October rise ×1.8–3.0 by late century under ssp585.
+  - **The width of every range** (free vs constrained) rests mostly on the dry-spell safeguards.
+- **Who decided:** the owner (decisions G, I–L, P; post-audit 1a, 2b, 3b, 4a+b, 5; escalation and pre-approval of the merge, 2026-11-11). The checks and their rules were written by the agent.
+
+## 2026-11-10: Owner decisions after the Milestones 4–5a results audit
+- **What changed:**
+  - Southeast results will be reported for both fire models with month-by-month and whole-year changes, not only the fire-season ratio, because the season lengthens into summer.
+  - The Southeast bias-correction headline changed from MBCn to QDM and MBCn side by side. QDM is the main input to 5b, because MBCn loosens the clustering of extremes that 5b counts.
+  - The dry-spell safeguards stay and their effect is documented.
+  - The refit's effect on the projections will be measured on all 6 climate models in both regions.
+  - A check of why Southeast March risk barely rises was added.
+  - Audit instructions now require one report, sent once.
+- **Why:** findings 4.1–4.6 of the [results audit](audits/2026-11-10_milestones-4-5a/report.md).
+- **Who decided:** the owner. The rules for the follow-up checks were written by the agent and committed before running.
+
+## 2026-11-10: Milestone 5a owner decisions (tentative), decision P, and the upload
+- **Uploaded:** the daily risk files, as version 1 (8.3 GB) on Hugging Face.
+- **Tentative, to confirm after the results audit of Milestones 4–5a:**
+  - size the dry-spell safeguard's effect on California first;
+  - show both Southeast fire models;
+  - headline weather correction: QDM for California, MBCn for the Southeast.
+- **Owner decision P (design-check finding 3.4, option c):** three strain-index weightings, each with its own validation verdict:
+  - by expected fire starts (crews sent out);
+  - by starts × typical fire duration (crews tied up);
+  - by starts × typical acres burned (scale).
+
+  Implemented on branch `milestone-5b-prep`.
+- **Idea for later:** a Southeast drought input, e.g. the Keetch–Byram Drought Index (`PLAN.md`).
+- **Decided by:** the owner.
+
+---
+
+## 2026-11-10: Design check findings adopted
+- **What:** the owner adopted every design-check change the reviewer and the agent agreed on:
+  - **strain-index design:** findings 3.1–3.3, 3.5 and 3.6, on branch `milestone-5b-prep`;
+  - **Milestone 6:** a fixed rule for choosing the extra climate models and for combining the ensemble (3.7, `PLAN.md`).
+- **Still open:** unit weights, starts vs firefighting demand (3.4).
+- **Decided by:** the owner.
+
+---
+
+## 2026-11-10: Audit instructions and planned audits
+- **Added** `docs/audits/INSTRUCTIONS.md`: two audit types, a **design check** (before expensive runs or new rules; reads the plan) and a **results audit** (before outputs feed later work or go public; runs sampled checks). It says when to use each, and has the reviewer first check that the requested type fits, asking the owner to confirm or switch if not.
+- **Added** planned audits to `PLAN.md`:
+  - a results audit of Milestones 4–5a before the 5a merge;
+  - a design check of 5b and the Milestone 6 model choice;
+  - a results audit after Milestone 6;
+  - a claims-only audit before going public.
+- **Why:** Milestones 4 and 5a had not been audited, and later milestones consume their outputs. Design checks are cheaper, and would have caught 5a's lightning-only residual check, which could not answer its question.
+- **Decided by:** the owner, on the agent's suggestion.
+
+---
+
 ## 2026-11-05: Milestone 5 split; Milestone 4 merged
 - **Milestone 5 split** into **5a** (projections of daily fire-start risk) and **5b** (strain index built from 5a's saved daily risk), each with its own session and PR.
   - **Why:** too large for one session.

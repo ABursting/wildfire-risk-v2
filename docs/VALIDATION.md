@@ -121,6 +121,8 @@ It needs gridMET daily minimum temperature (`tmmn`), downloaded this milestone: 
 | Warming gap (+2 °C, VPD ×1.13), main → with GSI | 0.11 → 0.13 | 0.27 → 0.18 |
 | **Rule says** | **don't add** | **add** |
 
+*Note (results audit of Milestones 4–5a, finding 4.6, 2026-11-10):* condition 2 rewards narrowing the range between the two temperature versions, not getting closer to the truth. A narrower range is easier to report, but it isn't evidence that GSI makes the model more accurate. Condition 1 is the only accuracy test, and it was a "no worse than" test.
+
 **Warming responses** (fire-season risk ratio on 2015–19 days, raw scores; owner decision G) [Certain]:
 
 | Model | CA: +2 °C, VPD ×1.13 | CA: +2 °C only | SE: +2 °C, VPD ×1.13 | SE: +2 °C only |

@@ -4,6 +4,8 @@ Each milestone is sized for one agent session (local or cloud) and ends with a *
 
 Status key: ☐ not started · ◐ in progress · ☑ merged
 
+**Planned audits** (lines starting "🔍 Audit") are done by a **separate reviewer agent** following `docs/audits/INSTRUCTIONS.md`, started by the owner. Building agents skip them, but don't start a milestone whose preceding audit is still ☐ unless the owner says so.
+
 ## ☑ Milestone 0: Repository skeleton
 Config files for both regions, package layout, environment, tests, README, legacy v1 material.
 
@@ -52,7 +54,8 @@ Research and recommend datasets, climate models, label design and storage before
 ## ☐ Milestone 5: Projections
 > Split into two sessions and two PRs (owner, 2026-11-05): **5a** projections of daily fire-start risk, **5b** the simultaneous-fire strain index built from 5a's daily risk. Everything above the strain-index bullet is 5a.
 
-### ☐ Milestone 5a: Projections (branch `milestone-5a-projections`)
+### ☑ Milestone 5a: Projections (branch `milestone-5a-projections`)
+> Done as described in `docs/PROJECTIONS.md` (2026-11-11). Both regions projected with QDM and MBCn, both fire models, 6 climate models × 2 scenarios. Daily risk files (8.3 GB) on Hugging Face under `derived/<region>/milestone5a_v1/`. After the results audit: Southeast reported by month and whole year, QDM is 5b's main input, refit and safeguard sensitivities measured on all 6 models.
 - **Hand-off to 5b:** save each model × scenario × temperature version's daily raw risk per cell (1991–2100) as compact files (e.g. float16 Zarr or NetCDF) and push them to Hugging Face, so 5b doesn't recompute them. Report their size first. CA ≈ 2 GB and SE ≈ 6 GB at float32 [Likely]; float16 halves that.
 - **Changes relative to each model's own historical run (review, 2026-11-03):** score every model's bias-adjusted 1991–2014 weather with the trained model and report future risk relative to that, so distortions the adjustment can't fix (how variables co-vary, year-to-year variability) partly cancel. Also check the model reproduces observed fire frequency by region and month from that historical run.
 - **Use raw model scores for projections (owner decision G, 2026-11-04):** projected changes and strain-index percentiles use the models' raw scores; isotonic calibration is only for present-day probabilities. Fix the calibration protocol for the all-years refit before scoring the future.
@@ -72,6 +75,15 @@ Research and recommend datasets, climate models, label design and storage before
 - Score 2021–2100 under ssp245 and ssp585.
 - Change maps: mid-century (2041–2070) and late-century (2071–2100) vs the 1991–2020 baseline, plus fire-season length and number of extreme fire-weather days.
 - Show projected VPD change alongside projected risk change.
+🔍 **Audit, ☑ results audit of Milestones 4–5a** (done 2026-11-10, after the v1 upload; [report](docs/audits/2026-11-10_milestones-4-5a/report.md), findings 4.1–4.7) (before the 5a PR merges and before the risk files are pushed to Hugging Face; 5b and 6 consume them). Questions:
+- the refit on all fire years (1992–2024) before projecting;
+- the binned-residual tilt (dry streak, 30-day VPD, wind) and the safeguards behind it (`residual_checks.csv`);
+- the Southeast temperature split: the temperature-free model barely rises (×1.02 at +2 °C) while the constrained one rises (×1.14);
+- the in-house MBCn (`src/wildfire/mbcn.py`) against a reference implementation (e.g. `xsdba`) on a few cells;
+- whether any projection choice (e.g. MBCn for California, the trigger statistics) was made after its results were seen.
+
+🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 settled by owner decision P (three weightings).
+
 ### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
 - Also addresses audit finding 1.7e (28–35 % of fires ≥ 1,000 acres lack containment dates), which the validation against simultaneous fires needs.
@@ -82,7 +94,17 @@ Research and recommend datasets, climate models, label design and storage before
   - Website: a "strain calendar" view in Milestone 9.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
-- Add 3–5 more NEX-GDDP models (choose based on fire-weather skill, e.g. GMD 2023: https://gmd.copernicus.org/articles/16/3103/2023/). Report the ensemble median and spread, and where models agree on the sign of change.
+- Add 3–5 more NEX-GDDP models. Report the ensemble median and spread, and where models agree on the sign of change.
+- **How the models are chosen (design check 2026-11-10, finding 3.7; fixed before any download):**
+  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
+  2. **Screen on historical runs only** (~0.4 GB per model for both regions) with the project's own checks after bias adjustment (5a's historical check and clustering check).
+  3. **Choose 3–5 that pass**, keeping the spread of projected warming (not only the best scorers; McSweeney et al. 2015).
+  4. **Only then download their futures** (~3 GB per model, ~15 GB in all, within the 20 GB budget).
+- **Ensemble rules (fixed before results):** one vote per climate model (pool scenarios within a model before taking the median); "models agree" means ≥ 80 % share the sign of change; report how much of the spread comes from the climate model, the fire model (temperature versions) and the scenario.
+
+- **Candidate after the 4–5a audit (owner idea, 2026-11-10):** a drought / fuel-dryness input for the Southeast (e.g. the Keetch–Byram Drought Index, computable from climate-model temperature and rain), to test whether it resolves the split between the two temperature versions. Needs refits and a rerun of the Southeast projections.
+
+🔍 **Audit, ☐ results audit of Milestones 5b–6** (before the website shows any numbers): the final ensemble results, the strain index and their stated limits.
 
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).
@@ -112,6 +134,8 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 
 ### ☐ Milestone 11 (stretch): "Ask the map"
 - A chat box where a visitor asks about a location and Claude answers from that location's model outputs (risk, drivers, emergence year). Needs a small serverless function to keep the API key off the public site, plus a rate limit and cost cap. Only if time and budget allow.
+
+🔍 **Audit, ☐ results audit of public claims only** (before the website and README go public; text against the published tables, no compute). No audits are planned for Milestones 8, 10 and 11 or the engineering hygiene work: they are engineering, and tests and failure alerts check them more cheaply.
 
 ## ☐ Milestone 12: Portfolio polish
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.

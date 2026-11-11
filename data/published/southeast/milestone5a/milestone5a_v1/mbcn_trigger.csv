@@ -1,0 +1,7 @@
+climate_model,n_stats_exceeding_noise,stats_exceeding,fails_part_a,late_ssp585_ratio_qdm,late_ssp585_ratio_raw_weather,sign_disagrees,region_models_failing,region_trigger_fires
+ACCESS-CM2,3,season_mean;p90;extreme_cells_mean,True,1.207430720329285,,False,6,True
+MPI-ESM1-2-HR,4,season_mean;cycle_max;p90;extreme_cells_mean,True,1.2471606731414795,,False,6,True
+EC-Earth3,3,season_mean;cycle_max;extreme_cells_mean,True,1.2129700183868408,,False,6,True
+FGOALS-g3,3,season_mean;p90;extreme_cells_mean,True,1.0590908527374268,,False,6,True
+MIROC6,3,season_mean;p90;extreme_cells_mean,True,1.2399969100952148,,False,6,True
+MRI-ESM2-0,2,season_mean;p90,True,1.049674391746521,,False,6,True

@@ -1,0 +1,9 @@
+region,scenario,model,risk_ratio
+california,"+2C, VPD x1.13",tfree_1992-2024,1.1501485303658836
+california,"+2C, VPD x1.13",tcons_1992-2024,1.3181538679159586
+california,"+2C, VPD x1.13",tfree_1992-2014,1.2113750997796164
+california,"+2C, VPD x1.13",tcons_1992-2014,1.3251823696329905
+california,"+2C, VPD unchanged",tfree_1992-2024,0.9576310096925051
+california,"+2C, VPD unchanged",tcons_1992-2024,1.1132228947422447
+california,"+2C, VPD unchanged",tfree_1992-2014,0.9650843844017057
+california,"+2C, VPD unchanged",tcons_1992-2014,1.1049408554653095

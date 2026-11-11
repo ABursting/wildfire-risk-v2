@@ -29,7 +29,8 @@ import numpy as np
 import xarray as xr
 
 # additive for temperature, multiplicative (ratio) for bounded-at-zero variables
-KIND = {"tmax": "add", "pr": "mul", "vpd": "mul", "wind": "mul"}
+# tmin added in Milestone 5a (owner decision K: GSI needs bias-adjusted minimum temperature)
+KIND = {"tmax": "add", "tmin": "add", "pr": "mul", "vpd": "mul", "wind": "mul"}
 N_QUANTILES = 100
 WET_DAY_MM = 0.1        # below this, precipitation is treated as dry (zero) after adjustment
 TINY = {"pr": WET_DAY_MM, "vpd": 1e-3, "wind": 1e-2}   # jitter ceiling for zeros (ratio safety)
