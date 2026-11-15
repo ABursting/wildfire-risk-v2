@@ -366,7 +366,7 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
 5. **Citations:** add McGinnis et al. 2023 [D7] and Podschwit & Cullen 2020 [D8] (already in `DATA_DECISIONS.md`), plus van Buuren 2018 and St. Denis et al. 2023 if option B is chosen, to `docs/LITERATURE_REVIEW.md` after checking them.
 
 ## 8. Results (Milestone 5b proper, 2026-11-11)
-*Code: `src/wildfire/strain_run.py`, `scripts/strain_index.py`. Choices §6 left open were committed before running: `docs/analysis/m5b_rules.md`. Tables: `data/published/<region>/milestone5b/milestone5b_v1/`. Hindcast risk files: `data/processed/<region>/milestone5b_v1/` (not committed).*
+*Code: `src/wildfire/strain_run.py`, `scripts/strain_index.py`. Choices §6 left open were committed before running: `docs/analysis/m5b_rules.md`. Tables: `data/published/<region>/milestone5b/milestone5b_v1/`. Hindcast risk files: `data/processed/<region>/milestone5b_v1/` locally and on Hugging Face at `derived/<region>/milestone5b_v1/` (not committed).*
 
 **The index measures fire-weather overlap, not actual fires or firefighting resources.**
 
@@ -383,7 +383,13 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
      - Against ≥ 1,000-acre fires discovered in the trailing 7 days, the fire-season anomaly ρ for 2015–2024 is 0.33 (temperature free), against 0.16 for active fires. In the Southeast the two are similar (0.52 vs 0.47).
      - California's large fires last longer (median 8 days vs 3), so active-fire counts carry weeks of past burning that today's weather can't explain [Likely].
      - This test was chosen after seeing results, so it is not evidence of validity. Any new test must be pre-stated and checked on data not yet seen (e.g. the 2025 season).
-   - **Consequence:** California's projected strain numbers below are reported as **"not validated"**. They show how often California's fire *weather* is extreme in many places at once, but there is no evidence that this tracks real strain.
+   - **Post-hoc look at California's biggest episodes (2026-11-15; illustration only):** the index did catch the *ignition bursts*.
+     - The June 2008 lightning siege: daily index 0.73–0.86 on 19–23 June, when 82 large fires started in four days.
+     - The August 2020 lightning complexes: 0.48–0.67 on 14–20 August.
+     - But the number of fires burning then stayed high for weeks after the weather calmed (2008: about 80 burning on 30 June, index 0.10).
+     - Across 1992–2024, the 7-day index is "high" on 28 % of the 200 days with the most fires burning, and in 44 % of the 200 weeks with the most new large fires.
+     - So for California, the index measures *conditions for many new fires at once*, while strain is driven by *fires that keep burning* [Likely].
+   - **Label (owner decision, 2026-11-15, option A):** California's results are shown as **"simultaneous extreme fire weather (not validated as resource strain)"**, on every table and chart that shows them. They show how often California's fire *weather* is extreme in many places at once; there is no evidence that this tracks real strain. A California test written down in advance and checked on unseen data (option C) may follow.
 2. **The Southeast's index is validated, but only against fires in the same region** [Certain]. The daily active-fires test passes and is graded strong for 2015–2024, under all three containment fills, for both fire models and all weightings:
    - ρ = 0.39–0.47 (intervals 0.19–0.59);
    - in-sample 1992–2014: 0.40–0.44.
@@ -402,7 +408,7 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
      The +2 °C free case is a small number, so the relative difference is unstable.
    - In California the differences are 10–16 %, so no.
    - In the Southeast, MBCn also gets the season length of high-strain days wrong more often (realism flags in 4 of 12 runs vs 1 of 12 under QDM).
-   - **Recommendation:** build the rain-preserving hybrid for the Southeast before the strain index is used publicly. QDM stays the main input meanwhile.
+   - **Owner decision (2026-11-15, option B):** build the rain-preserving hybrid as the first step of Milestone 6, after a design check. Milestone 6 already downloads more climate models, so the Southeast files are fetched once. Until then, Southeast strain is shown for QDM and MBCn side by side, and QDM stays the main input.
    - This is the **owner's decision**. It needs the Southeast climate-model weather again (13 GB). This milestone has already downloaded 13 GB, so the 20 GB budget would be exceeded.
 4. **The width of the range rests on the dry-spell safeguards** (`PROJECTIONS.md` problem 1). The temperature-constrained model gives about 1.5–2× the temperature-free increase in high-strain days.
 5. **Thresholds are relative to each run's own baseline.** Every run has about 18 high days per year in 1991–2020 by construction (5 % of days). Changes are departures from that.
@@ -418,7 +424,7 @@ Baseline: about 18 days per year by construction.
 
 | | California, free | California, constrained | Southeast, free | Southeast, constrained |
 |---|---|---|---|---|
-| Validation verdict | **not validated** | **not validated** | **validated** | **validated** |
+| Validation verdict | **not validated** (simultaneous extreme fire weather, not resource strain) | **not validated** (same) | **validated** | **validated** |
 | +1.5 °C | +9 (2 to 18) | +16 (3 to 28) | +3 (0 to 11) | +7 (2 to 16) |
 | **+2 °C** | **+17 (2 to 25)** | **+26 (4 to 44)** | **+3 (−6 to 9)** | **+10 (−4 to 18)** |
 | +3 °C | +29 (11 to 43) | +47 (17 to 68) | +11 (−2 to 26) | +31 (11 to 47) |

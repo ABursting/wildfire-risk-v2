@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-15: Owner decisions after Milestone 5b
+- **What changed:**
+  - **The Southeast MBCn hybrid** is the first step of Milestone 6, after a design check.
+  - **California's strain results are relabelled** "simultaneous extreme fire weather (not validated as resource strain)".
+  - **The hindcast risk files** are stored on Hugging Face.
+- **Why:**
+  - The 5b hybrid rule fired for the Southeast. Building the hybrid in Milestone 6 avoids downloading the Southeast climate files twice and staying over the 20 GB budget.
+  - California's index failed validation.
+- **Who decided:** the owner.
+
 ## 2026-11-11: Milestone 5b, the simultaneous-fire strain index (PR pending owner review)
 - **What changed:**
   - **Index computed:** for every 5a run (6 models × 2 scenarios × QDM/MBCn × both fire models), and for gridMET hindcasts from the 1992–2014 fits and from the refit.

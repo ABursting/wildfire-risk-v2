@@ -5,10 +5,10 @@
 ## Prompt for the next session
 Milestone 5b is done on branch `milestone-5b-strain-index` (PR pending owner review, 2026-11-11). Results: `docs/STRAIN_INDEX.md` §8.
 
-**Before Milestone 6, the owner decides:**
-1. Review and merge the 5b PR. It contains the 5b prep (PR #7); close #7 once 5b merges.
-2. **Southeast MBCn hybrid:** the pre-stated rule fired (MBCn's strain increase is 26–110 % above QDM's). Building it re-downloads the SE climate weather (13 GB) and reruns the SE MBCn projections. Recommended before any public Southeast strain numbers.
-3. **California strain index is not validated.** Options: report it as unvalidated fire-weather overlap; or design (as a new design check, before running) a California-specific test, e.g. against the California GACCs' own records if any can be found.
+**Owner decisions after 5b (2026-11-15):**
+1. **Hybrid (option B):** the first step of Milestone 6, after a design check (`PLAN.md`). Download the SE climate files once, for the hybrid and the new models.
+2. **California (option A):** show its strain results as "simultaneous extreme fire weather (not validated as resource strain)". A California test written down in advance and checked on unseen data (option C) may follow. The owner asked whether the index design is the cause: see `STRAIN_INDEX.md` §8.
+3. **5b PR:** merge after the label fix and the hindcast upload (both done); then close #7.
 
 **Session 6 prompt (after those):**
 > Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Start Milestone 6 on a new branch following `PLAN.md` and the owner's decisions above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
