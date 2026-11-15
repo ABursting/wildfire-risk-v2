@@ -384,7 +384,7 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
      - California's large fires last longer (median 8 days vs 3), so active-fire counts carry weeks of past burning that today's weather can't explain [Likely].
      - This test was chosen after seeing results, so it is not evidence of validity. Any new test must be pre-stated and checked on data not yet seen (e.g. the 2025 season).
    - **Post-hoc look at California's biggest episodes (2026-11-15; illustration only):** the index did catch the *ignition bursts*.
-     - The June 2008 lightning siege: daily index 0.73–0.86 on 19–23 June, when 82 large fires started in four days.
+     - The June 2008 lightning siege: daily index 0.73–0.86 on 19–23 June, when 85 large fires started on 20–23 June.
      - The August 2020 lightning complexes: 0.48–0.67 on 14–20 August.
      - But the number of fires burning then stayed high for weeks after the weather calmed (2008: about 80 burning on 30 June, index 0.10).
      - Across 1992–2024, the 7-day index is "high" on 28 % of the 200 days with the most fires burning, and in 44 % of the 200 weeks with the most new large fires.
