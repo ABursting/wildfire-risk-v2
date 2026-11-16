@@ -1,0 +1,12 @@
+{
+  "in_region_cells": 671,
+  "cells_with_psa": 671,
+  "pct_with_psa": 100.0,
+  "n_psa": 26,
+  "pct_psa_gacc_agrees_with_cell_gacc": 100.0,
+  "median_psa_share": 0.998,
+  "pct_cells_psa_share_below_0.5": 1.34,
+  "cells_per_psa_min": 5,
+  "cells_per_psa_median": 22.5,
+  "cells_per_psa_max": 63
+}

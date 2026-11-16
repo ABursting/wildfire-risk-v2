@@ -1,0 +1,11 @@
+masking,scenario,hidden_share,fire_days_ratio,daily_pearson_r,daily_mae,annual_spearman,annual_max_abs_pct_err,share_days_truth_inside
+like_real,central,0.276,0.997,0.991,0.326,0.987,36.652,
+like_real,drop,0.276,0.728,0.982,0.642,0.964,54.494,
+like_real,high,0.276,1.291,0.976,0.74,0.976,115.581,
+like_real,low,0.276,0.74,0.982,0.614,0.966,52.844,
+like_real,low_high_envelope,0.276,,,,,,0.977
+random,central,0.279,1.001,0.992,0.33,0.984,38.904,
+random,drop,0.279,0.719,0.984,0.663,0.973,55.339,
+random,high,0.279,1.308,0.979,0.768,0.973,132.382,
+random,low,0.279,0.731,0.984,0.635,0.974,52.598,
+random,low_high_envelope,0.279,,,,,,0.982

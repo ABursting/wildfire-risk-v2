@@ -38,3 +38,9 @@ projections:
   # The MBCn trigger is California's check (PLAN; owner decision I schedules MBCn for the SE
   # regardless), so the Southeast skips the raw-weather sign check (saves ~1/8 of the scoring).
   raw_sign_check: null
+
+strain_index:
+  validation:
+    # Design check 2026-11-10 (finding 3.3): the national Preparedness Level test is secondary
+    # for the Southeast (STRAIN_INDEX.md 6.1), so its overall verdict rests on the fires test.
+    overall_required: [fires_daily]

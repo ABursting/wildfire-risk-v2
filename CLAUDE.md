@@ -18,3 +18,34 @@ An applied-math / climate-studies student with limited hands-on coding experienc
 - Append decisions and mistakes caught to `docs/AI_PROCESS.md` (agent side), but leave the owner's decisions for them to confirm.
 - **Keep `docs/CHANGELOG.md` current.** Any change to objectives, scope, data sources, methods or process gets a dated entry at the top (what changed, why, who decided). Each milestone PR adds an entry summarizing what the milestone changed and learned.
 - Work on a branch named `milestone-N-<short-name>` and finish with a PR to `main`.
+
+## Decision story log (private; started 2026-11-06)
+The owner keeps a private log of **their own** decisions: moments where they questioned or overruled an agent's recommendation, or proposed a design of their own, and acted on it. It is for retelling in interviews and professional settings, so it must hold the full technical story and point to the exact project state.
+
+- **Where:** only in the private Hugging Face dataset (`storage.hf_repo`), at `private_notes/STORY_LOG.md`.
+  - **Never** commit it, quote it, or summarize it in this repository, its PRs or its public docs. The repository will be made public.
+  - The public docs record only the decisions themselves (`docs/AI_PROCESS.md`), not the story.
+- **Tools:**
+  - `python scripts/story_log.py pull` downloads it to `private/STORY_LOG.md` (git-ignored).
+  - Edit it there, then `python scripts/story_log.py push -m "..."`.
+  - `tests/test_storylog.py` fails if any story-log file is tracked by git.
+- **Your job in every session:**
+  - When the owner critiques a recommendation and changes course, or proposes their own method, design or decision, say so briefly. Example: "This could make a good interview story: <one line>. Log it?"
+  - Write an entry only after the owner agrees. Don't nominate routine approvals of your own recommendations.
+- **Entry format** (dense, technical, self-contained):
+  - title and date;
+  - one-paragraph summary;
+  - context (milestone, the problem);
+  - what the agent proposed and why;
+  - the owner's critique, in their words where possible;
+  - the evidence that settled it (numbers, with sources);
+  - alternatives considered;
+  - the final decision, and who contributed what;
+  - consequences and open risks;
+  - a short interview version (situation, task, action, result).
+- **Anchors**, so the story can be traced later:
+  - PR URL; commit SHAs (full, with GitHub links `https://github.com/ABursting/wildfire-risk-v2/commit/<sha>`);
+  - permalinks to the relevant files at that commit (`.../blob/<sha>/<path>`);
+  - the decision letter in `docs/AI_PROCESS.md`;
+  - the session link from the commit trailer.
+  - Write the entry after the commit that implements the decision is pushed, so the SHAs are final. If the decision changes later, add a dated update to the entry; don't rewrite it.

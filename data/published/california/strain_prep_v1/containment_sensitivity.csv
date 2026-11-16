@@ -1,0 +1,5 @@
+scenario,total_fire_days,ratio_to_central,spearman_years_vs_central,spearman_fire_days_vs_PL4plus_days,spearman_daysge_many_vs_PL4plus_days,top5_years
+drop,28476.0,0.76,0.987,0.552,0.537,"2008,2020,2015,2021,2006"
+low,28950.0,0.773,0.987,0.554,0.532,"2008,2020,2015,2021,2006"
+central,37460.5,1.0,1.0,0.58,0.561,"2008,2020,2017,2015,2021"
+high,48107.0,1.284,0.994,0.581,0.589,"2008,2020,2017,2015,2021"

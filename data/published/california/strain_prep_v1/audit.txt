@@ -1,0 +1,86 @@
+## california: fires >= 1000 acres
+shape: 1701 rows x 3 columns
+time range: 1992-03-18 to 2024-12-09 (1121 distinct days)
+column                         NaN %         min      median         max  units
+FIRE_SIZE                       0.00       1e+03       3e+03    9.63e+05  acres
+duration_days                  27.87           0           8         189  days (NaN = no containment date)
+fires without containment date: 474 of 1701 (27.9 %)
+
+## california: imputed durations (missing fires only)
+shape: 474 rows x 3 columns
+column                         NaN %         min      median         max  units
+imputed_median_days             0.00           0         6.5          86  days
+imputed_p10_days                0.00           0         0.9          63  days
+imputed_p90_days                0.00         2.1        19.2         159  days
+## california: simultaneous_fires_daily [gacc:GBCC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0           2  fires active
+low                             0.00           0           0           2  fires active
+high                            0.00           0           0           2  fires active
+central                         0.00           0           0           2  fires active
+central_p05                     0.00           0           0           2  fires active
+central_p95                     0.00           0           0           2  fires active
+## california: simultaneous_fires_daily [gacc:NWCC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0           0  fires active
+low                             0.00           0           0           1  fires active
+high                            0.00           0           0           1  fires active
+central                         0.00           0           0           1  fires active
+central_p05                     0.00           0           0           1  fires active
+central_p95                     0.00           0           0           1  fires active
+## california: simultaneous_fires_daily [gacc:ONCC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          59  fires active
+low                             0.00           0           0          61  fires active
+high                            0.00           0           0          83  fires active
+central                         0.00           0           0        78.2  fires active
+central_p05                     0.00           0           0        75.5  fires active
+central_p95                     0.00           0           0        80.5  fires active
+## california: simultaneous_fires_daily [gacc:OSCC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          19  fires active
+low                             0.00           0           0          19  fires active
+high                            0.00           0           0          23  fires active
+central                         0.00           0        0.16          20  fires active
+central_p05                     0.00           0           0          19  fires active
+central_p95                     0.00           0           1        21.5  fires active
+## california: simultaneous_fires_daily [gacc:SWCC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0           1  fires active
+low                             0.00           0           0           1  fires active
+high                            0.00           0           0           1  fires active
+central                         0.00           0           0           1  fires active
+central_p05                     0.00           0           0           1  fires active
+central_p95                     0.00           0           0           1  fires active
+## california: simultaneous_fires_daily [region]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          65  fires active
+low                             0.00           0           0          69  fires active
+high                            0.00           0           1          92  fires active
+central                         0.00           0        0.38          86  fires active
+central_p05                     0.00           0           0        83.5  fires active
+central_p95                     0.00           0           1        88.5  fires active
+## california: simultaneous_fires_daily_psa (all PSAs stacked)
+shape: 373674 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          29  fires active
+low                             0.00           0           0          29  fires active
+high                            0.00           0           0          29  fires active
+central                         0.00           0           0          29  fires active
+central_p05                     0.00           0           0          29  fires active
+central_p95                     0.00           0           0          29  fires active
+fires per PSA: {'SC08': 212, 'NC04': 193, 'SC03': 143, 'NC07': 124, 'SC06': 114, 'NC05': 98, 'NC02': 97, 'SC04': 97, 'SC09': 95, 'SC11': 70, 'SC02': 66, 'NC06': 65, 'SC07': 59, 'SC05': 58, 'NC08': 38, 'NC03B': 31, 'SC10': 28, 'SC14': 26, 'GB11': 19, 'SC16': 15, 'SC01': 13, 'SC15': 9, 'GB12': 8, 'NC03A': 6, 'SW03': 5, 'SC12': 4, 'NC01': 3, 'NW04': 2, 'SC13': 1, 'SW02': 1, 'GB21': 1}
+fires per GACC: {'OSCC': 1010, 'ONCC': 657, 'GBCC': 26, 'SWCC': 6, 'NWCC': 2}

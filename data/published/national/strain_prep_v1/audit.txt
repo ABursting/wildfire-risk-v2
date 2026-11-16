@@ -1,0 +1,23 @@
+## pl_daily (national PL, 1 = low ... 5 = highest strain)
+shape: 12054 rows x 3 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+pl                              0.00           1           1           5  level (1-5)
+## pl_coverage (per year)
+shape: 33 rows x 13 columns
+column                         NaN %         min      median         max  units
+days_in_year                    0.00         365         365         366  days
+days_with_pl                    0.00         365         365         366  days
+gap_days                        0.00           0           0           0  days
+days_pl1                        0.00          92         209         278  days
+days_pl2                        0.00          25          82         179  days
+days_pl3                        0.00           0          30          67  days
+days_pl4                        0.00           0          13          45  days
+days_pl5                        0.00           0           0          69  days
+days_pl4plus                    0.00           0          26          99  days
+max_pl                          0.00           2           4           5  
+
+years with gaps: []
+years where days at a level differ from the report table: [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+report rows that don't add up (typos in the report): [2023]
+largest difference at any level: 4 days; largest PL4+ difference: 2 days

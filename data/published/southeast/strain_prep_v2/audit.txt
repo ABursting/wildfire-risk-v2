@@ -1,0 +1,66 @@
+## southeast: fires >= 1000 acres
+shape: 1492 rows x 3 columns
+time range: 1992-02-15 to 2024-10-28 (1165 distinct days)
+column                         NaN %         min      median         max  units
+FIRE_SIZE                       0.00       1e+03       2e+03    3.09e+05  acres
+duration_days                  34.85           0           3         237  days (NaN = no containment date)
+fires without containment date: 520 of 1492 (34.9 %)
+
+## southeast: imputed durations (missing fires only)
+shape: 520 rows x 3 columns
+column                         NaN %         min      median         max  units
+imputed_median_days             0.00           0           2          43  days
+imputed_p10_days                0.00           0           0           6  days
+imputed_p90_days                0.00           1        10.3         177  days
+
+where undated fires' dates came from: {'imputed': 342, 'ics209_anchored': 174, 'wfigs': 4}
+## southeast: recovered/filled durations (undated fires only)
+shape: 520 rows x 5 columns
+column                         NaN %         min      median         max  units
+filled_median_days              0.00           0           2         202  days
+filled_p10_days                 0.00           0           0         202  days
+filled_p90_days                 0.00           2          10         202  days
+ics_dur                        66.54           0           5          78  days
+wfigs_dur                      99.23           4        98.5         202  days
+## southeast: simultaneous_fires_daily [gacc:EACC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0           2  fires active
+low                             0.00           0           0           2  fires active
+high                            0.00           0           0           2  fires active
+central                         0.00           0           0        2.02  fires active
+central_p05                     0.00           0           0           2  fires active
+central_p95                     0.00           0           0           2  fires active
+## southeast: simultaneous_fires_daily [gacc:SACC]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          22  fires active
+low                             0.00           0           0          22  fires active
+high                            0.00           0           1          27  fires active
+central                         0.00           0        0.18          23  fires active
+central_p05                     0.00           0           0        22.4  fires active
+central_p95                     0.00           0           1          24  fires active
+## southeast: simultaneous_fires_daily [region]
+shape: 12054 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0          22  fires active
+low                             0.00           0           0          22  fires active
+high                            0.00           0           1          27  fires active
+central                         0.00           0         0.2          23  fires active
+central_p05                     0.00           0           0        22.4  fires active
+central_p95                     0.00           0           1          24  fires active
+## southeast: simultaneous_fires_daily_psa (all PSAs stacked)
+shape: 506268 rows x 7 columns
+time range: 1992-01-01 to 2024-12-31 (12054 distinct days)
+column                         NaN %         min      median         max  units
+drop                            0.00           0           0           7  fires active
+low                             0.00           0           0           7  fires active
+high                            0.00           0           0          19  fires active
+central                         0.00           0           0        9.64  fires active
+central_p05                     0.00           0           0        7.45  fires active
+central_p95                     0.00           0           0        12.5  fires active
+fires per PSA: {'SA50': 376, 'SA49': 199, 'SA13': 107, 'SA47': 90, 'SA20': 75, 'SA17A': 61, 'SA48': 53, 'SA22A': 48, 'SA42': 43, 'SA25': 40, 'SA34': 39, 'SA17B': 36, 'SA19': 30, 'SA31A': 30, 'SA27': 29, 'SA21B': 21, 'SA12': 21, 'SA25B': 20, 'SA38': 20, 'SA21C': 17, 'EA13': 15, 'SA07': 13, 'SA37': 12, 'SA39': 12, 'SA18': 11, 'SA23': 11, 'SA36': 10, 'SA46': 9, 'SA33': 8, 'SA32': 7, 'SA31B': 6, 'SA40': 5, 'SA21A': 3, 'SA29': 3, 'SA28A': 3, 'SA30': 2, 'EA12': 2, 'SA26': 1, 'SA24': 1, 'SA35': 1, 'SA28B': 1, 'SA31C': 1}
+fires per GACC: {'SACC': 1475, 'EACC': 17}

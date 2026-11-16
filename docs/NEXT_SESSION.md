@@ -3,12 +3,17 @@
 *Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-11.*
 
 ## Prompt for the next session
-Milestone 5a is complete (merged with the owner's pre-approval, 2026-11-11). Milestone 5b builds on it and on the 5b prep work (PR #7, branch `milestone-5b-prep`), which the 5b branch brings in.
+Milestone 5b is done on branch `milestone-5b-strain-index` (PR pending owner review, 2026-11-11). Results: `docs/STRAIN_INDEX.md` §8.
 
-**Session 5b: strain index**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md` (this file), `docs/STRAIN_INDEX.md`, `docs/PROJECTIONS.md`, `docs/MODEL.md`, `docs/VALIDATION.md`, every audit report listed in `docs/audits/README.md`, the findings tracker `docs/audits/findings.md`, and the latest entries in `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` first. Fetch `origin main`. Continue **Milestone 5b** (simultaneous-fire strain index) on branch `milestone-5b-strain-index`, following `PLAN.md`. Restore only what 5b needs (5a's daily risk files, fire records, boundaries, Preparedness Levels), not the climate-model weather. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+**Owner decisions after 5b (2026-11-15):**
+1. **Hybrid (option B):** the first step of Milestone 6, after a design check (`PLAN.md`). Download the SE climate files once, for the hybrid and the new models.
+2. **California (option A):** show its strain results as "simultaneous extreme fire weather (not validated as resource strain)". A California test written down in advance and checked on unseen data (option C) may follow. The owner asked whether the index design is the cause: see `STRAIN_INDEX.md` §8.
+3. **5b PR:** merge after the label fix and the hindcast upload (both done); then close #7.
 
-## Inputs 5b takes from 5a
+**Session 6 prompt (after those):**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Start Milestone 6 on a new branch following `PLAN.md` and the owner's decisions above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+
+## Inputs from 5a (used by 5b; kept for reference)
 - **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.
   - Variable `risk_logit` (int16; xarray decodes it), risk = 1/(1 + e^(−logit)); dims time × cell.
   - Missing before May 1992 (the first full wet season).
@@ -97,3 +102,15 @@ Milestone 5a is complete (merged with the owner's pre-approval, 2026-11-11). Mil
 - **Owner decisions** go in `docs/AI_PROCESS.md`. Each milestone ends in a PR the owner reviews; agents don't merge unless the owner explicitly pre-approves that specific merge.
 - **Git:** fetch `origin main` before branching. A container's local `main` can be stale (Milestone 4 started from Milestone 0 by mistake).
 - **Planned for Milestone 5, not now:** MBCn check (trigger in `PLAN.md`); per-cell novelty; changes relative to each model's own historical run; global-warming-level framing.
+
+## Milestone 5b preparation (branch `milestone-5b-prep`, 2026-11-06)
+Done without projected risk; details in `docs/STRAIN_INDEX.md`.
+- **Ready:** daily national PL 1992–2024 (audited); observed simultaneous ≥ 1,000-acre fires per region, GACC and PSA, with containment dates recovered from incident records where possible (`data/published/<region>/strain_prep_v2/`; v1 = before recovery); PSA per cell (`cells_psa.csv`); index code `src/wildfire/strain.py` with a reader for 5a's daily risk files.
+- **Owner decisions made (2026-11-06):**
+  - **N:** a weighted index of unit extremes, designed by the owner (`docs/STRAIN_INDEX.md` §5).
+  - **M = B:** recover real containment dates from other fire records, then fill the rest.
+  - **O (2026-11-08):** validation design approved, with pre-stated weak/moderate/strong grades (§6). Run it exactly as written.
+- **5a must document its daily risk file layout here.** The 5b reader expects `risk_logit` (int16, scale 0.0005, fill −32768), dims (time, cell), per-cell lat/lon. If 5a differs, change the reader in 5b, not 5a's files.
+- **5b proper also needs** the observed-weather (gridMET) hindcast of raw daily risk for 1992–2024. It is the only series that can be validated day by day.
+- **Restore for 5b:** `raw/<region>/{boundaries,fpa_fod,npl,fire_links}` (53 MB, now including `boundaries/psa.gpkg` and the linked incident records) plus 5a's risk files. Rerun with `python scripts/strain_prep.py --region california southeast` (~1 min once `fire_links` is restored; otherwise it re-downloads ~0.3 GB per region).
+- **Decision story log (new, private):** see `CLAUDE.md`, "Decision story log". Pull it with `python scripts/story_log.py pull`. It is never committed here.

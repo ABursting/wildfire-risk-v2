@@ -75,3 +75,9 @@ Ideas 1–4 are realistic for this project. Ideas 5 and 6 are stretch goals.
 23. Apley, D. W., & Zhu, J. (2020). Visualizing the effects of predictor variables in black box supervised learning models. *Journal of the Royal Statistical Society Series B*, 82(4), 1059–1086. https://doi.org/10.1111/rssb.12377. Accumulated local effects (ALE), used in Milestone 4 instead of partial dependence.
 24. Lundberg, S. M., et al. (2020). From local explanations to global understanding with explainable AI for trees. *Nature Machine Intelligence*, 2, 56–67. https://doi.org/10.1038/s42256-019-0138-9. TreeSHAP, used in Milestone 4.
 25. Cooper, P. I. (1969). The absorption of radiation in solar stills. *Solar Energy*, 12(3), 333–346. The solar-declination approximation used for day length in the GSI.
+
+### Added in Milestone 5b (checked against Crossref, 2026-11-11)
+- McGinnis, S., Kessenich, L., Mearns, L., Cullen, A., Podschwit, H., & Bukovsky, M. (2023). Future regional increases in simultaneous large Western USA wildfires. *International Journal of Wildland Fire*, 32(9), 1304–1314. https://doi.org/10.1071/WF22107. Basis of the simultaneity framing (strain index).
+- Podschwit, H., & Cullen, A. (2020). Patterns and trends in simultaneous wildfire activity in the United States from 1984 to 2015. *International Journal of Wildland Fire*, 29(12), 1057–1071. https://doi.org/10.1071/WF19150. Simultaneous fires track the national Preparedness Level; basis of validation 6.1.
+- St. Denis, L. A., Short, K. C., McConnell, K., Cook, M. C., Mietkiewicz, N. P., Buckland, M., & Balch, J. K. (2023). All-hazards dataset mined from the US National Incident Management System 1999–2020. *Scientific Data*, 10, 112. https://doi.org/10.1038/s41597-023-01955-0. ICS-209-PLUS, used to recover containment dates (decision M).
+- van Buuren, S. (2018). *Flexible Imputation of Missing Data* (2nd ed.). CRC Press. Predictive mean matching (§3.4). *Book; not checked against Crossref.*

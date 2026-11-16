@@ -1,0 +1,3 @@
+record,fires,pct_exact,pct_within_1d,pct_within_3d,pct_within_7d,median_diff_days,mean_diff_days,fire_days_ratio
+wfigs_containment,69,100.0,100.0,100.0,100.0,0.0,0.0,1.0
+ics209_first_100pct,598,32.107,52.007,70.903,82.609,0.0,-0.406,0.963

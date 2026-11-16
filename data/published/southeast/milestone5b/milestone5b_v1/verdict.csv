@@ -1,0 +1,9 @@
+version,weighting,validated,reason
+tfree,starts,True,all required tests validated under every fill
+tfree,duration,True,all required tests validated under every fill
+tfree,acres,True,all required tests validated under every fill
+tfree,count,True,all required tests validated under every fill
+tcons,starts,True,all required tests validated under every fill
+tcons,duration,True,all required tests validated under every fill
+tcons,acres,True,all required tests validated under every fill
+tcons,count,True,all required tests validated under every fill

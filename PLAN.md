@@ -84,7 +84,8 @@ Research and recommend datasets, climate models, label design and storage before
 
 🔍 **Audit, ☑ design check of Milestone 5b and Milestone 6's model choice** (before the strain index is run on the projections and before more climate models are downloaded). Covers `docs/STRAIN_INDEX.md` and owner decisions M–O (branch `milestone-5b-prep`): the strain-index definition, grouping cells into fire-management units, the validation design and whether its data exist, and how the extra climate models will be chosen. Done 2026-11-10: go with changes (`docs/audits/2026-11-10_milestone-5b-design/`); findings 3.1–3.3, 3.5–3.7 adopted (owner, 2026-11-10; 5b changes on branch `milestone-5b-prep`); 3.4 settled by owner decision P (three weightings).
 
-### ☐ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
+### ☑ Milestone 5b: Strain index (branch `milestone-5b-strain-index`; needs 5a merged)
+> Done 2026-11-11 (PR pending owner review), as described in `docs/STRAIN_INDEX.md` §8. The Southeast index is validated against same-region fires; California's is not validated. Open for the owner: the Southeast MBCn hybrid (its pre-stated rule fired).
 - Starts from 5a's daily risk files on Hugging Face; needs no climate-model weather.
 - Also addresses audit finding 1.7e (28–35 % of fires ≥ 1,000 acres lack containment dates), which the validation against simultaneous fires needs.
 - **Simultaneous-fire strain index.** From the daily risk maps, count how many fire-management units (GACCs / NIFC Predictive Service Areas; owner decision D, 2026-11-03) reach extreme risk on the same day, with "extreme" defined against each climate model's own baseline, as a proxy for strain on shared firefighting resources. Report how often high-simultaneity days occur and how long the high-simultaneity season lasts, for each period, scenario and region.
@@ -92,8 +93,10 @@ Research and recommend datasets, climate models, label design and storage before
   - It measures fire-weather overlap, not actual fires or resources; state that limit wherever it appears.
   - Sources: McGinnis et al. 2023 (simultaneous large western US fires); Podschwit and colleagues (preparedness levels). Add full citations to `docs/LITERATURE_REVIEW.md` after checking them.
   - Website: a "strain calendar" view in Milestone 9.
+  - **Prep done before 5a merged (branch `milestone-5b-prep`, 2026-11-06):** daily PL audit, finding 1.7e (missing containment dates), observed simultaneous fires, PSA assignment, tested index code, and a validation design written in advance (`docs/STRAIN_INDEX.md`). Owner decisions M and N pending.
 
 ## ☐ Milestone 6: Ensemble and uncertainty
+- **First step (owner decision, 2026-11-15, after 5b's pre-stated rule fired):** design check, then build the rain-preserving MBCn hybrid (QDM rain sequence kept; MBCn for heat, VPD and wind, applied separately to wet and dry days), and apply it to the Southeast climate models, including any added in this milestone. Download the Southeast climate files once, for both purposes. Rerun the Southeast projections and strain index with it, and compare with QDM and MBCn.
 - Add 3–5 more NEX-GDDP models. Report the ensemble median and spread, and where models agree on the sign of change.
 - **How the models are chosen (design check 2026-11-10, finding 3.7; fixed before any download):**
   1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
