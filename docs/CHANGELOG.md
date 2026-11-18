@@ -9,6 +9,30 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-18: Scope of the first public version
+- **What changed:**
+  - **v1 keeps:**
+    - the Southeast MBCn hybrid;
+    - the ensemble on the current 6 climate models;
+    - a time-of-emergence map;
+    - optionally, per-place change drivers;
+    - one combined results-and-public-text audit, replacing two separate audits;
+    - the core website with a decade slider;
+    - the fire-season replay, including a season the model got wrong;
+    - the README;
+    - CI.
+  - **Moved to "After v1"** (`PLAN.md`):
+    - more climate models;
+    - the Southeast drought input;
+    - the California strain test or redesign;
+    - firefighting and fire size;
+    - the live daily map;
+    - pipeline tooling;
+    - the yearly slider and per-location drivers;
+    - "Ask the map".
+- **Why:** to publish a credible, presentable first version sooner. The items kept give the most credibility or visible value per day of work.
+- **Who decided:** the owner, from the agent's ranking.
+
 ## 2026-11-15: Owner decisions after Milestone 5b
 - **What changed:**
   - **The Southeast MBCn hybrid** is the first step of Milestone 6, after a design check.

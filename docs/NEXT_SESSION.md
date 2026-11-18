@@ -1,17 +1,12 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-11.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-18.*
 
 ## Prompt for the next session
-Milestone 5b is done on branch `milestone-5b-strain-index` (PR pending owner review, 2026-11-11). Results: `docs/STRAIN_INDEX.md` §8.
+5b is merged (PR #9, 2026-11-16). The owner scoped the first public version on 2026-11-18 (`PLAN.md`, "Scope of the first public version"). Next: Milestone 6 on branch `milestone-6-ensemble`, starting with the Southeast hybrid's design and its design check.
 
-**Owner decisions after 5b (2026-11-15):**
-1. **Hybrid (option B):** the first step of Milestone 6, after a design check (`PLAN.md`). Download the SE climate files once, for the hybrid and the new models.
-2. **California (option A):** show its strain results as "simultaneous extreme fire weather (not validated as resource strain)". A California test written down in advance and checked on unseen data (option C) may follow. The owner asked whether the index design is the cause: see `STRAIN_INDEX.md` §8.
-3. **5b PR:** merge after the label fix and the hindcast upload (both done); then close #7.
-
-**Session 6 prompt (after those):**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Start Milestone 6 on a new branch following `PLAN.md` and the owner's decisions above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+**Session 6 prompt:**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Continue Milestone 6 on branch `milestone-6-ensemble`: write the Southeast hybrid's design and pre-stated acceptance checks, and wait for the owner's design check before downloading anything. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Inputs from 5a (used by 5b; kept for reference)
 - **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.
