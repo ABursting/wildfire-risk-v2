@@ -70,3 +70,14 @@ Owner, 2026-11-10: adopt every change the reviewer and the agent agreed on. 3.1�
 | 4.5 | Dry-spell sizing test: sound design; the recorded note miscounted rows (59, not 20), compared per-run drops loosely, and its "stated before running" rule isn't in the repository (it was stated to the owner in chat before the run). Safeguards account for ~a fifth of CA's increase at high warming | Low-Medium | **Fixed** (note corrected) | `docs/AI_PROCESS.md`; effect to go into `PROJECTIONS.md` |
 | 4.6 | Choices made after results: the clustering check (disclosed in AI_PROCESS, not PROJECTIONS); the headline methods (SE choice matches the larger numbers); the M4 GSI rule rewards narrowing the range, not accuracy | Low-Medium | **Documented** (`PROJECTIONS.md` problem 7; `VALIDATION.md` note) | `PROJECTIONS.md`, `VALIDATION.md` |
 | 4.7 | SE baselines include 1992 with Feb–Apr missing; the trigger's noise floor is one odd/even split | Low | **Documented** (`PROJECTIONS.md` problem 9) | — |
+
+## Audit 5: 2026-11-18, design check of the Milestone 6 Southeast MBCn hybrid ([report](2026-11-18_m6-hybrid-design/report.md))
+| # | Finding (plain language) | Severity | Status | Where / how |
+|---|---|---|---|---|
+| 5.1 | Check C (clustering vs gridMET) passes plain MBCn, so it can't catch the side effect it guards against; QDM overshoots gridMET in 4 of 6 models | High | **Open** (owner) | Reviewer: paired test against QDM (recover ≥ half of MBCn's loss); keep distance from gridMET as reported |
+| 5.2 | The hybrid will probably still loosen day-to-day persistence and spatial coherence of heat and VPD about as much as MBCn (per-cell sampling noise; wet/dry groups are smaller samples) | Medium-High | **Open** (owner) | Add VPD lag-1 and 30-day-anomaly checks; fit on 3-month windows; consider 10 iterations |
+| 5.3 | The decision table lacks the "B passes, D fails" case and treats risk level (E) as report-only; "becomes main input" was agent-written | Medium | **Open** (owner) | Complete the table; owner confirms it before any run |
+| 5.4 | Within-group values stay QDM's, so the hybrid can't fix how much drier/hotter dry days are than wet days | Medium | **Open** (owner) | Measure the dry−wet contrast; pooled-ranking variant if QDM is clearly off |
+| 5.5 | Download the historical runs first (~12 % of 13 GB); the checks need only those | Low-Medium | **Open** (owner) | Stage the download |
+| 5.6 | `apply_mbcn` needs equal day counts per cell (new wrapper); impossible days (tmin > tmax); summer not in check B | Low | **Open** | Implementation notes |
+
