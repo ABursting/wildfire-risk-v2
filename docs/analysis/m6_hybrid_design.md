@@ -109,3 +109,20 @@ QDM and MBCn historical runs are recomputed from the same downloaded files, so a
 | A fails | A bug: fix and rerun; not a result |
 
 **Third-method cases:** stage 2 costs about 11 GB and 6–8 h, so the agent asks the owner before running it. A third method that doesn't become the main input adds little to v1.
+
+### Results (2026-11-19, `data/published/southeast/milestone6/milestone6_v1/hybrid_checks.csv`)
+**All checks pass → the hybrid is the Southeast's main input.**
+
+| Check | Result | Pass |
+|---|---|---|
+| A | Rain identical to QDM in all 6 models | ✔ |
+| B | Gap closed: 85, 84, 85, 81, 73, 86 % (ACCESS, MPI, EC-Earth, FGOALS, MIROC, MRI) | ✔ 6 of 6 |
+| C free / constrained | log(hybrid/QDM) −0.054 / +0.010 (MBCn −0.171 / −0.104; need ≥ −0.086 / −0.052) | ✔ |
+| P1 | hybrid−QDM +0.032 (MBCn +0.036): MBCn shows no loss, auto-pass | ✔ |
+| P2 | hybrid−QDM +0.008 (MBCn +0.008): auto-pass | ✔ |
+| D | 0 of 12 realism flags (QDM 0, MBCn 0) | ✔ |
+| E | distance from gridMET-driven risk: hybrid 0.086, QDM 0.122, MBCn 0.176 (limit 0.164) | ✔ |
+
+- **Why P1/P2 auto-passed:** in the fire season QDM's day-to-day VPD persistence is already *below* gridMET's (median ≈ 0.54 vs 0.62), and MBCn and the hybrid move it closer, so the loss the design check feared (finding 5.2) doesn't occur in the fire season.
+- **Summer (reported, no threshold):** the hybrid lowers VPD lag-1 slightly (up to −0.05: MRI-ESM2-0 0.66 → 0.61; MIROC6 0.75 → 0.71). Summer risk changes should be read with that in mind.
+- **Impossible days** (tmin > tmax): at most 0.025 % of cell-days in every method.

@@ -9,6 +9,11 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-19: Southeast main input becomes the rain-preserving hybrid
+- **What changed:** the hybrid weather correction passed every pre-stated check (A–E, P1, P2) in all six Southeast climate models, so under the owner-confirmed outcome table it replaces QDM as the Southeast's main input for risk and strain; QDM and MBCn stay as sensitivity rows. The remaining 11 GB of scenario files are downloaded one climate model at a time to stay within disk space.
+- **Why:** it fixes most of QDM's too-weak heat–dry-air link (73–86 % of the gap) without MBCn's loss of fire-weather clustering, and its historical risk level is the closest of the three to gridMET-driven risk.
+- **Who decided:** the rules and outcome table were confirmed by the owner on 2026-11-19, before the results; the agent applied them.
+
 ## 2026-11-18: Scope of the first public version
 - **What changed:**
   - **v1 keeps:**
