@@ -38,6 +38,10 @@ projections:
   # The MBCn trigger is California's check (PLAN; owner decision I schedules MBCn for the SE
   # regardless), so the Southeast skips the raw-weather sign check (saves ~1/8 of the scoring).
   raw_sign_check: null
+  # Contrast pass 2026-11-19 (hybrid_contrast.csv): QDM's dry-minus-wet VPD contrast is ~69 % off
+  # gridMET, so the pooled variant is used.
+  hybrid:
+    pooled: true
 
 strain_index:
   validation:

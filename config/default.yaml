@@ -308,6 +308,13 @@ projections:
   mbcn:
     n_iter: 20                  # random rotations (Cannon 2018; xsdba default)
     future_blocks: [[2015, 2044], [2045, 2074], [2075, 2100]]
+  # Milestone 6 rain-preserving hybrid (docs/analysis/m6_hybrid_design.md). Uses mbcn.n_iter and
+  # mbcn.future_blocks. "pooled" is chosen per region by the wet/dry contrast pass of
+  # docs/analysis/m6_hybrid_checks.py (pooled if QDM's contrast is off by more than 25 %).
+  hybrid:
+    pooled: false
+    wet_mm: 1.0                 # a day is wet at >= 1 mm rain
+    min_group: 30               # wet or dry groups smaller than this stay as QDM
   # Process the region's cells in this many groups (memory: one California-sized group uses ~8 GB).
   cell_chunks: 1
   # "Fire-season length" = days per year at or above the cell's own baseline (1991-2020) 75th

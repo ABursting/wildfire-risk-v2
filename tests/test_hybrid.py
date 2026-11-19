@@ -78,3 +78,31 @@ def test_blocks_are_corrected_and_keep_rain():
 
 def test_impossible_days():
     assert hy.impossible_days({"tmin": np.array([1.0, 5.0]), "tmax": np.array([2.0, 4.0])}) == 0.5
+
+
+def test_projection_wrapper_keeps_rain_and_values_outside_blocks():
+    import pandas as pd
+    from wildfire import projections as pj
+    rng = np.random.default_rng(1)
+
+    def make(t):
+        n = len(t)
+        pr = np.where(rng.random((n, 2)) < 0.3, rng.gamma(2, 5, (n, 2)), 0.0)
+        tmax = 25 + 5 * rng.normal(size=(n, 2))
+        return {"pr": pr, "tmax": tmax, "tmin": tmax - 10, "vpd": np.exp(0.3 * rng.normal(size=(n, 2))),
+                "wind": 3 + rng.random((n, 2))}
+    obs_t = pd.date_range("1995-01-01", "2004-12-31")
+    fut_t = pd.date_range("2015-01-01", "2034-12-31")
+    obs, hist, fut = make(obs_t), make(obs_t), make(fut_t)
+    config = {"projections": {"mbcn": {"n_iter": 3, "future_blocks": [[2015, 2024]]},
+                              "hybrid": {"pooled": True, "wet_mm": 1.0, "min_group": 30}},
+              "model": {"random_state": 0}}
+    st = {}
+    h, (f,) = pj.apply_hybrid(config, obs_t, obs, obs_t, hist, [fut_t], [fut], st)
+    assert st["groups_corrected"] > 0
+    assert np.array_equal(h["pr"], hist["pr"]) and np.array_equal(f["pr"], fut["pr"])
+    after = fut_t.year > 2024
+    assert np.array_equal(f["tmax"][after], fut["tmax"][after])        # outside the block: untouched
+    inb = (fut_t.year <= 2024) & (fut_t.month == 7)
+    assert np.allclose(np.sort(f["vpd"][inb], 0), np.sort(fut["vpd"][inb], 0))   # same values, reordered
+    assert not np.array_equal(f["vpd"][inb], fut["vpd"][inb])

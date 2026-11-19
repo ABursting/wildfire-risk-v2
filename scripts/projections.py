@@ -181,7 +181,7 @@ def main(argv=None) -> int:
     p.add_argument("--steps", nargs="+", default=["train", "project", "summarize"], choices=STEPS)
     p.add_argument("--models", nargs="+", help="climate models (default: all six from config)")
     p.add_argument("--resume", action="store_true", help="continue an interrupted project step")
-    p.add_argument("--methods", nargs="+", choices=["qdm", "mbcn"],
+    p.add_argument("--methods", nargs="+", choices=["qdm", "mbcn", "hybrid"],
                    help="only these bias-adjustment methods, added to the latest run")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
