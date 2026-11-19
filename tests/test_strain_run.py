@@ -43,3 +43,14 @@ def test_high_from_uses_own_baseline():
     h = sr.high_from(x, (1990, 2000), 0.95)
     assert abs(h[t.year <= 2000].mean() - 0.05) < 0.01
     assert h[t.year > 2000].all()
+
+
+def test_replay_select_seasons_picks_showcase_and_distinct_miss():
+    from wildfire import replay as rp
+    t = pd.date_range("2015-01-01", "2024-12-31")
+    risk = np.ones((len(t), 2))
+    risk[t.year == 2019] *= 5                       # model thinks 2019 is the big year
+    fires = pd.DataFrame({"date": pd.to_datetime([f"{y}-07-01" for y in range(2015, 2025) for _ in range(y - 2014)])})
+    sel = rp.select_seasons(t, risk, fires, [6, 7, 8])
+    assert sel.loc[sel.role == "showcase", "year"].item() == 2024      # most observed
+    assert sel.loc[sel.role == "miss", "year"].item() == 2019          # largest rank disagreement

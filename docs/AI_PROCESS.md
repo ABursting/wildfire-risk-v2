@@ -198,6 +198,7 @@ The options considered for K and L:
 | 2026-11-19 | Interpretation, fixed before the checks ran: in check D the H-all reference also uses the stage-1 baseline years (1992–2014), so every series is compared on the same years | Agent | `m6_hybrid_checks.py` |
 | 2026-11-19 | Wet/dry contrast step chose the **pooled** variant: QDM's dry-minus-wet VPD difference is 69 % above gridMET's (median over models; rule 25 %). The tmax half of the rule turned out to be unstable (gridMET's contrast is only 0.37 °C, so relative differences range −2.9 to +6.4); the decision rests on VPD alone, which clears the rule by itself | Agent, pre-stated rule | `hybrid_contrast.csv` |
 | 2026-11-19 | CI added (GitHub Actions, pytest on every push and PR); tests pass in a clean clone with no raw data | Agent | `.github/workflows/tests.yml` |
+| 2026-11-19 | Replay seasons chosen by the pre-stated rule (`m10_replay_rules.md`): California showcase 2020, miss 2015 (model ranked it 10th of 10, observed 4th); Southeast showcase 2016, miss 2015. The Southeast's "miss" is mild (rank difference 2): the model ranks Southeast seasons almost perfectly, so no season was a bad miss | Agent, pre-stated rule | `season_selection.csv` |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
