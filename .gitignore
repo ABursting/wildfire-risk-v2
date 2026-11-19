@@ -28,4 +28,5 @@ data/.cache/
 # Owner's private decision story log (CLAUDE.md, "Decision story log"). Lives only in the
 # private Hugging Face dataset; this is the local working copy. Never commit it.
 private/
-site/media/          # copied from figures/ by scripts/build_site.py --replays (avoid duplicate GIFs in git)
+# copied from figures/ by scripts/build_site.py --replays (avoid duplicate GIFs in git)
+site/media/
