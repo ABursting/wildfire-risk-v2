@@ -49,8 +49,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", required=True)
     ap.add_argument("--steps", nargs="+", default=STEPS, choices=STEPS)
+    ap.add_argument("--methods", nargs="+", default=None,
+                    help="only these bias-adjustment methods (a method added later, e.g. the M6 hybrid); "
+                         "tables get a _<methods> suffix and existing ones are never overwritten")
     a = ap.parse_args(argv)
     config = load_config(a.region)
+    sfx = ""
+    if a.methods:
+        config["projections"]["bias_methods"] = list(a.methods)
+        sfx = "_" + "_".join(a.methods)
+        if {"hindcast", "validate"} & set(a.steps):
+            raise SystemExit("--methods applies to realism, project and summarize only")
     si = config["strain_index"]
     out = published_dir(config) / "milestone5b" / RUN
     out.mkdir(parents=True, exist_ok=True)
@@ -61,7 +70,12 @@ def main(argv=None):
     fires = sr.fire_tables(config)
     log.info("fire tables: %d PSAs with starts; scales: %s", len(fires["starts_by_unit"]),
              {k: (round(v.min(), 2), round(v.median(), 2), round(v.max(), 2)) for k, v in fires["scales"].items()})
-    pd.DataFrame(fires["scales"]).assign(starts_1992_2014=fires["starts_by_unit"]).rename_axis("psa").to_csv(out / "unit_scales.csv")
+    if not a.methods:
+        pd.DataFrame(fires["scales"]).assign(starts_1992_2014=fires["starts_by_unit"]).rename_axis("psa").to_csv(out / "unit_scales.csv")
+    for name in ("realism.csv", "yearly_runs.csv.gz", "changes.csv"):
+        stem, ext = name.split(".", 1)
+        if a.methods and (out / f"{stem}{sfx}.{ext}").exists() and {"realism", "project", "summarize"} & set(a.steps):
+            raise FileExistsError(out / f"{stem}{sfx}.{ext}")
 
     if "hindcast" in a.steps:
         paths = sr.hindcast(config, hdir)
@@ -116,13 +130,15 @@ def main(argv=None):
                     r["weights_spearman_vs_hindcast"] = sr._spearman(w, hw)
                     rows.append(r)
                     log.info("realism %s %s %s: flagged %s", ver, method, cm, r.loc[r.flagged, "statistic"].tolist())
-        pd.concat(rows).to_csv(out / "realism.csv", index=False)
+        pd.concat(rows).to_csv(out / f"realism{sfx}.csv", index=False)
 
     if "project" in a.steps:
         yearly, months, weights = [], [], []
         wp = {"2041-2070": (2041, 2070), "2071-2100": (2071, 2100)}
         for p in sorted(risk5a.glob("risk_*.nc")):
             _, cm, scen, method, ver = p.stem.split("_")
+            if a.methods and method not in a.methods:
+                continue
             res, _ = index_for(config, p, fires, weight_periods=wp)
             run = {"climate_model": cm, "scenario": scen, "method": method, "version": ver}
             y, m = sr.run_summary(res, run, tuple(config["periods"]["baseline"]), si)
@@ -130,17 +146,17 @@ def main(argv=None):
             months.append(m)
             weights.append(res["weights"].rename("weight").rename_axis("psa").reset_index().assign(**run))
             log.info("%s: baseline high share %.3f, dropped %d days", p.stem, res["baseline_high_share"], res["days_dropped_missing"])
-        pd.concat(yearly).to_csv(out / "yearly_runs.csv.gz", index=False)
-        pd.concat(months).to_csv(out / "months_runs.csv.gz", index=False)
-        pd.concat(weights).to_csv(out / "unit_weights_runs.csv", index=False)
+        pd.concat(yearly).to_csv(out / f"yearly_runs{sfx}.csv.gz", index=False)
+        pd.concat(months).to_csv(out / f"months_runs{sfx}.csv.gz", index=False)
+        pd.concat(weights).to_csv(out / f"unit_weights_runs{sfx}.csv", index=False)
 
     if "summarize" in a.steps:
-        summarize(config, out)
+        summarize(config, out, sfx)
 
 
-def summarize(config, out):
-    y = pd.read_csv(out / "yearly_runs.csv.gz")
-    mo = pd.read_csv(out / "months_runs.csv.gz")
+def summarize(config, out, sfx=""):
+    y = pd.read_csv(out / f"yearly_runs{sfx}.csv.gz")
+    mo = pd.read_csv(out / f"months_runs{sfx}.csv.gz")
     win = pj.gwl_windows(config)
     b0, b1 = config["periods"]["baseline"]
     stats = ["high_days", "core_span_days", "longest_run_days"]
@@ -163,7 +179,7 @@ def summarize(config, out):
             row["expected_starts_ratio"] = float(f["expected_starts"].mean() / base["expected_starts"].mean())
             rows.append(row)
     ch = pd.DataFrame(rows)
-    ch.to_csv(out / "changes.csv", index=False)
+    ch.to_csv(out / f"changes{sfx}.csv", index=False)
     grp = ["method", "version", "index_variant", "window", "window_scenario"]
     agg = {}
     for s in stats:
@@ -176,7 +192,7 @@ def summarize(config, out):
     agg["n_runs"] = ("high_days_change", "size")
     agg["n_increase"] = ("high_days_change", lambda x: int((x > 0).sum()))
     ens = ch.groupby(grp).agg(**agg).reset_index()
-    ens.to_csv(out / "ensemble_summary.csv", index=False)
+    ens.to_csv(out / f"ensemble_summary{sfx}.csv", index=False)
     # high days by month, per window (starts index), ensemble median of per-run means
     mrows = []
     for k, g in mo.groupby(["climate_model", "scenario", "method", "version"]):
@@ -186,7 +202,7 @@ def summarize(config, out):
                 mrows.append(dict(zip(["climate_model", "scenario", "method", "version"], k), window=name, month=mth, high_days=v))
     mm = pd.DataFrame(mrows)
     mm.groupby(["method", "version", "scenario", "window", "month"]).high_days.median().reset_index().to_csv(
-        out / "high_days_by_month.csv", index=False)
+        out / f"high_days_by_month{sfx}.csv", index=False)
     log.info("summary written: %s", out)
 
 
