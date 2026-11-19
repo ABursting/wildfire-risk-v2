@@ -1,6 +1,8 @@
 # Wildfire Risk v2: Climate-Driven Fire Weather in California and the Southeastern US
 
-> **Status: in development.** v2 is being rebuilt from the v1 research prototype. Results below will be filled in as milestones land (see [PLAN.md](PLAN.md)).
+> **Status:** v2 results are in; the first public version is being prepared (see [PLAN.md](PLAN.md), "Scope of the first public version"). Southeast numbers wait on a final weather-correction check, and every number is pending one combined independent audit before publication.
+
+![tests](https://github.com/ABursting/wildfire-risk-v2/actions/workflows/tests.yml/badge.svg)
 
 A machine-learning pipeline that learns the relationship between daily weather and **observed wildfire occurrence**, then projects how that risk changes under future climate scenarios (CMIP6, SSP2-4.5 and SSP5-8.5) through 2100.
 
@@ -42,10 +44,12 @@ docs/              AI process log, methods notes
 ## Setup
 
 ```bash
-conda env create -f environment.yml
-conda activate wildfire-v2
+pip install -r requirements-lock.txt
+pip install -e .
 pytest
 ```
+
+Restoring the data and rebuilding each stage is described in [docs/NEXT_SESSION.md](docs/NEXT_SESSION.md) ("Setup on a new machine").
 
 All data sources are public. NEX-GDDP-CMIP6 is read from AWS Open Data, and gridMET and FPA-FOD are free downloads, so no accounts or API keys are needed.
 
@@ -53,8 +57,50 @@ All data sources are public. NEX-GDDP-CMIP6 is read from AWS Open Data, and grid
 
 - **Climate projections:** NASA NEX-GDDP-CMIP6 (daily, 0.25°, bias-corrected)
 - **Observed weather reference:** gridMET (daily, ~4 km, includes VPD and Energy Release Component)
-- **Fire occurrence:** USFS FPA-FOD 6th ed. (1992–2020); CAL FIRE FRAP perimeters; MTBS perimeters
+- **Fire occurrence:** USFS FPA-FOD 7th ed. (1992–2024)
+- **Firefighting units and strain records:** NIFC Predictive Service Areas, national Preparedness Levels, ICS-209-PLUS incident reports
 
 ## Results
 
-*Coming in Milestones 3–6.*
+All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**, relative to each climate model's own 1991–2020. Fire size and burned area are not projected. Two fire models are carried as a range: one free to learn any effect of heat, one where hotter can never lower risk.
+
+### California
+- **Fire-season risk** (median of 6 climate models; range over models):
+  - +2 °C: ×1.19 (1.09–1.24) to ×1.32 (1.22–1.47);
+  - +3 °C: ×1.29 to ×1.54.
+
+  All six climate models agree on an increase at every warming level ([docs/ENSEMBLE.md](docs/ENSEMBLE.md)).
+- **When change becomes clear:** by 2090 under high emissions, 61–89 % of the state's grid cells have left today's year-to-year range for good. The northern mountains and the Sierra go first; the Central Valley goes last.
+- **Days of simultaneous extreme fire weather** across firefighting areas rise from about 18 to 35–43 per year at +2 °C. This is **not validated as firefighting strain**: it caught the ignition bursts of 2008 and 2020, but not the weeks of burning after them ([docs/STRAIN_INDEX.md](docs/STRAIN_INDEX.md)).
+
+![California change map](figures/california/milestone5a_v1_change_map_qdm.png)
+
+### Southeast
+- **Fire-season risk** (Feb–Apr, Oct–Nov) rises little at +2 °C: ×1.02–1.14. The whole year rises more (×1.09–1.28), because risk shifts into May–October: ×1.8–3.0 by late century under high emissions ([docs/PROJECTIONS.md](docs/PROJECTIONS.md)).
+- **The Southeast strain index is validated** against large fires burning at once in the region (rank correlation 0.39–0.47 in years the model never saw).
+- *Final Southeast ensemble numbers wait on the weather-correction checks.*
+
+### Replay: the model against real seasons
+![California 2020](figures/california/replay_v1_2020_showcase.gif)
+
+*California 2020, the busiest season of 2015–2024: daily modelled risk on observed weather, with real large fires appearing as they were discovered. A season the model got wrong (2015) is in [figures/](figures/california/).*
+
+### What these results can't tell you
+- **The width of every range** comes mostly from one modelling assumption: that longer dry spells never lower risk.
+- **Firefighting, fuel treatment and ignition patterns** are held at 1992–2024 levels.
+- **Tree models can't extrapolate** beyond the hottest and driest conditions seen in training, so high-warming increases are probably understated.
+- **Six climate models:** +4 °C rests on three runs.
+
+The full list is in [docs/PROJECTIONS.md](docs/PROJECTIONS.md).
+
+## Documentation
+| Topic | File |
+|---|---|
+| Plan and status | [PLAN.md](PLAN.md) |
+| Projections, with their problems listed first | [docs/PROJECTIONS.md](docs/PROJECTIONS.md) |
+| Ensemble, spread, time of emergence | [docs/ENSEMBLE.md](docs/ENSEMBLE.md) |
+| Strain index and its validation | [docs/STRAIN_INDEX.md](docs/STRAIN_INDEX.md) |
+| Model validation | [docs/VALIDATION.md](docs/VALIDATION.md) |
+| Independent audits | [docs/audits/](docs/audits/) |
+| Decisions and mistakes caught | [docs/AI_PROCESS.md](docs/AI_PROCESS.md) |
+| How the plan changed | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
