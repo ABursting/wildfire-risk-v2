@@ -66,12 +66,13 @@ def weather_stats(d, t, months_sel, tag):
     for c in range(a.shape[1]):
         x0, x1 = a[:-1, c][s[1:]], a[1:, c][s[1:]]
         ok = np.isfinite(x0) & np.isfinite(x1)
-        l1.append(np.corrcoef(x0[ok], x1[ok])[0, 1])
+        if ok.sum() > 30:
+            l1.append(np.corrcoef(x0[ok], x1[ok])[0, 1])
     v30 = pd.DataFrame(d["vpd"]).rolling(30, min_periods=30).mean().to_numpy()
     with np.errstate(all="ignore"):
         sd30 = float(np.nanmedian(np.nanstd(_anomalies(v30, m)[s], axis=0)))
     return {f"B_corr_tmax_vpd_{tag}": _spearman_by_cell(an["tmax"][s], an["vpd"][s]),
-            f"P1_lag1_vpd_{tag}": float(np.median(l1)), f"P2_sd_vpd30_{tag}": sd30}
+            f"P1_lag1_vpd_{tag}": float(np.nanmedian(l1)), f"P2_sd_vpd30_{tag}": sd30}
 
 
 def risk_for(scorer, t, base, models_):
