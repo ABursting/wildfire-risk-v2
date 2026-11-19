@@ -50,10 +50,13 @@ These match the run-level medians in `PROJECTIONS.md` to within 0.04: pooling a 
 | Temperature free: share of cells | 4 % | 23 % | 24 % | 61 % |
 | Temperature constrained: share of cells | 18 % | 45 % | 44 % | 89 % |
 
-- **The northern mountains and the Sierra Nevada emerge first;** the Central Valley mostly does not.
+- **Where first** [Likely; rough lat/lon zones, high emissions]:
+  - the northern mountains emerge first, median around 2045–2050;
+  - the Sierra Nevada area follows closely (2038–2051);
+  - the Central Valley emerges last: about 2068–2078, and in the temperature-free model only 32 % of its cells by 2090.
 - **No cell shows a lasting decrease.**
 - **With the stricter 2-SD threshold,** emergence by 2090 under high emissions drops to 28 % (free) and 53 % (constrained) of cells.
-- **Weighted by today's risk,** the share is lower: 43 % of baseline expected starts (free) and 83 % (constrained) are in cells that have emerged by 2090 under high emissions. The highest-risk cells emerge somewhat later than average, because their year-to-year noise is larger [Likely].
+- **Weighted by today's risk,** the share is lower: 43 % of baseline expected starts (free) and 83 % (constrained) are in cells that have emerged by 2090 under high emissions. The highest-risk cells emerge less often than average; one possible reason is that their year-to-year swings are larger [Guessing].
 
 ### Simultaneous extreme fire weather (not validated as resource strain; `STRAIN_INDEX.md` §8)
 High days per year (baseline about 18):
