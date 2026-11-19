@@ -63,3 +63,49 @@ These checks use 1992–2014 only. Future projections are run only after the che
   - checks A–E: about 1–2 h (historical runs only);
   - full Southeast projections with the hybrid: about 6–8 h (5a's Southeast MBCn scoring scale), then the 5b strain index (minutes).
 - **Disk:** about 13 GB raw plus about 3.1 GB of hybrid risk files. The raw files are deleted after the run.
+
+---
+
+## Revision after the design check (owner-confirmed 2026-11-19; before any download or hybrid code)
+Design check: `docs/audits/2026-11-18_m6-hybrid-design/report.md` (go with changes; findings 5.1–5.6). **This section replaces "Pass/fail checks" and "What happens" above**, which are kept for the record.
+
+### Method changes
+1. **3-month fitting windows** (finding 5.2). For calendar month m, MBCn is fitted on the days of months m−1, m and m+1 (observed and historical, each within its wet or dry group), and applied only to month m's days. This triples each fitting sample and should reduce sampling noise.
+2. **Wet/dry contrast measured first** (finding 5.4). In the historical run, compare QDM's and gridMET's dry-day minus wet-day mean difference of VPD and of tmax (Southeast, 1992–2014, per cell and month, median).
+   - **If QDM's contrast differs from gridMET's by more than 25 %** (median over models, either variable), use the **pooled** variant: MBCn is still fitted per group, but the final reassignment ranks the de-standardised iterated values across all of month m's days, so the dry/wet contrast is corrected too. Rain stays exactly QDM's either way.
+   - Otherwise, use the within-group H1.
+3. **Staged download** (finding 5.5):
+   - **Stage 1:** the historical runs only (about 1.7 GB, 720 files) to run every check.
+   - **Stage 2:** the scenarios (about 11 GB), only if the outcome below says so.
+4. **Impossible days** (finding 5.6): count days with tmin > tmax after the hybrid. Report them; don't silently fix them.
+5. **Summer:** B, P1 and P2 are also reported for May–September, but not as pass/fail.
+6. **Unchanged:** 20 iterations, the 30-day minimum group size, the 1 mm wet threshold.
+
+### Checks (Southeast, historical 1992–2014, every one of the 6 climate models)
+QDM and MBCn historical runs are recomputed from the same downloaded files, so all three methods are compared on identical inputs. MBCn's historical output doesn't depend on future blocks, so this should reproduce 5a's MBCn exactly, which is itself checked.
+
+| Check | Statistic | Pass if |
+|---|---|---|
+| A. Rain kept | Rain and dry-streak arrays | Identical to QDM (a bug check) |
+| B. Heat–dry-air link | Fire-season Spearman ρ of daily tmax and VPD anomalies, median over cells | Closes ≥ 50 % of the gap from QDM to gridMET in ≥ 5 of 6 models |
+| C. Clustering kept (paired with QDM) | count_p99 (`projections.clustering_check` statistic: cells above their own 95th percentile on the 99th-percentile fire-season day) | Median over models of log(hybrid / QDM) ≥ ½ × median log(MBCn / QDM), for the temperature-free *and* the constrained fire model |
+| P1. VPD persistence (paired) | Lag-1 autocorrelation of daily VPD anomalies, fire season, median over cells | Median over models of (hybrid − QDM) ≥ ½ × median (MBCn − QDM) |
+| P2. 30-day VPD variability (paired) | SD of 30-day mean VPD anomalies, fire season, median over cells | Same form as P1 |
+| D. Strain realism | 5b test 6.3 (core season length, longest run, ≥ 25 % / ≥ 50 % of PSAs extreme), both fire models | Flagged in ≤ 2 of 12 comparisons |
+| E. Risk level | Fire-season mean regional risk, \|log(method / gridMET-driven)\|, median over models, temperature-free model | ≤ the smaller of QDM's and MBCn's, + 0.042 (the gridMET odd/even noise floor for this statistic) |
+
+**Shared settings:**
+- Anomalies are each cell's daily value minus its calendar-month mean.
+- If MBCn shows no loss relative to QDM on C, P1 or P2 (its median is ≥ QDM's), that check passes automatically and this is reported.
+- **Check D baselines:** the scenario years aren't downloaded at stage 1, so every method's realism statistics use the baseline 1991–2014 (not 1991–2020). QDM and MBCn are recomputed the same way, so all three are compared like for like. Weights, thresholds and test years otherwise follow 5b.
+
+### What happens (owner-confirmed)
+| Outcome | Consequence |
+|---|---|
+| A–E, P1 and P2 all pass | The hybrid becomes the Southeast's **main input** for risk and strain, with QDM and MBCn as sensitivity rows. Stage 2 download, then projections and strain index |
+| B passes, but C, P1 or P2 fails | The hybrid is shown only as a third method; QDM stays main. Stage 2 runs only so the third method can be shown. The R2D2 fallback (H2) moves to "After v1" |
+| B, C, P1, P2 pass, but D or E fails | Hybrid as a third method; QDM stays main |
+| B fails | No hybrid. QDM main, MBCn side by side, as now. No stage 2 |
+| A fails | A bug: fix and rerun; not a result |
+
+**Third-method cases:** stage 2 costs about 11 GB and 6–8 h, so the agent asks the owner before running it. A third method that doesn't become the main input adds little to v1.
