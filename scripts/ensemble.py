@@ -151,7 +151,7 @@ def main(argv=None):
                         em = np.isfinite(med) & (med <= horizon)
                         summ.append({"method": m, "version": ver, "scenario": s, "threshold_sn": thr, "by_year": horizon,
                                      "share_cells": float(em.mean()),
-                                     "share_baseline_risk": float(base_mean[em].sum() / base_mean.sum())})
+                                     "share_baseline_risk": float(np.nansum(base_mean[em]) / np.nansum(base_mean))})
                     log.info("%s %s %s S/N %+.0f: median-of-cells year %s; cells emerged by 2050 %.0f%%, by 2090 %.0f%%",
                              m, ver, s, thr, np.nanmedian(med) if np.isfinite(med).any() else "none",
                              100 * np.mean(np.isfinite(med) & (med <= 2050)), 100 * np.mean(np.isfinite(med)))

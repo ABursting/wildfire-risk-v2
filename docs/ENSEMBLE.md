@@ -65,5 +65,70 @@ High days per year (baseline about 18):
 
 All 6 models agree on the increase at every window.
 
-## Southeast
-Waits on the hybrid weather correction's checks (`docs/analysis/m6_hybrid_design.md`). The method they select becomes the Southeast's main input, and the same tables are then produced.
+## Southeast (rain-preserving hybrid; QDM and MBCn as sensitivity rows) [Certain]
+- **Main input.** The hybrid weather correction passed every pre-stated check (`docs/analysis/m6_hybrid_design.md`, results section), so it is the Southeast's main input.
+- **Where it lands.** It sits between QDM and MBCn, nearer MBCn: fixing the too-weak heat–dry-air link is what raises projected risk, not reshuffling rain [Likely].
+- **Read both rows.** The Southeast's fire-season months (Feb–Apr, Oct–Nov) understate a shift of risk into May–October (`PROJECTIONS.md` problem 2), so the whole-year ratio is shown alongside.
+
+### Risk ratios, one vote per climate model (hybrid median, range over models)
+| | Free: fire season | Free: whole year | Constrained: fire season | Constrained: whole year | Models agree |
+|---|---|---|---|---|---|
+| +1.5 °C | ×1.10 (0.99–1.25) | ×1.11 | ×1.19 (1.08–1.27) | ×1.20 | 5 of 6 (free season), else 6 of 6 |
+| **+2 °C** | **×1.06 (0.87–1.15)** | **×1.15** | **×1.18 (1.05–1.36)** | **×1.26** | 5 of 6 (free), 6 of 6 (constrained) |
+| +3 °C | ×1.13 (1.02–1.34) | ×1.40 | ×1.38 (1.25–1.68) | ×1.66 | 6 of 6 |
+| +4 °C (3 runs) | ×1.16 (1.13–1.22) | ×1.63 | ×1.54 (1.48–1.55) | ×1.95 | 3 of 3 |
+| 2041–70, middle / high | ×1.09 / ×1.09 | ×1.20 / ×1.29 | ×1.21 / ×1.29 | ×1.31 / ×1.48 | 5–6 of 6 |
+| 2071–2100, middle / high | ×1.11 / ×1.34 | ×1.28 / ×1.69 | ×1.28 / ×1.68 | ×1.44 / ×2.02 | 5–6 of 6 |
+
+**Fire-season ratio at +2 °C by method:**
+
+| | QDM | Hybrid | MBCn |
+|---|---|---|---|
+| Temperature free | ×1.00 | ×1.06 | ×1.10 |
+| Temperature constrained | ×1.18 | ×1.18 | ×1.22 |
+
+- **QDM's flat answer for the free model** at +2 °C came from its too-weak heat–dry-air link. With that link fixed, it becomes a small increase.
+- **Not quite monotone.** The constrained fire-season ratio is ×1.19 at +1.5 °C and ×1.18 at +2 °C. Each warming level uses a different 20-year window per model, so this is within year-to-year noise [Likely]. The whole-year ratio rises steadily.
+
+### By place (hybrid)
+- **Constrained model:** models agree on an increase in 77–100 % of cells, depending on the window (57 % in 2041–70 under middle emissions).
+- **Free model:** agreement is much weaker, 24–84 % of cells. At +2 °C the median is a decrease in 21 % of cells (`cell_agreement.csv.gz`).
+- **In plain words:** in the Southeast the free model's fire-season answer is "small and uncertain" in most places until late century under high emissions.
+
+### Where the spread comes from (hybrid, share of variance in the log fire-season ratio)
+| Window | Climate model | Fire model | Scenario | Interactions |
+|---|---|---|---|---|
+| +2 °C | **39 %** | 27 % | (0 %) | 33 % |
+| 2041–70 | 14 % | **33 %** | 2 % | 51 % |
+| 2071–2100 | **32 %** | 27 % | 28 % | 12 % |
+
+- **Unlike California,** the climate model is the largest single share at +2 °C in the Southeast.
+- **Mid-century is mostly interactions:** the fire models disagree differently for each climate model, so no single factor explains it.
+
+### Time of emergence (fire-season risk, hybrid)
+| Share of cells emerged by 2090, high emissions | Hybrid | QDM | MBCn |
+|---|---|---|---|
+| Temperature free, S/N ≥ 1 | 10 % | 5 % | 17 % |
+| Temperature constrained, S/N ≥ 1 | 51 % | 39 % | 66 % |
+| Either, stricter S/N ≥ 2 | 1–3 % | 1–3 % | 1–4 % |
+
+- **Late or not at all.** By 2050 at most 0.3 % of cells emerge, in any method or scenario. Under middle emissions at most 2 % emerge by 2090.
+- **Weighted by today's risk:** 8 % (free) and 47 % (constrained) of baseline expected starts are in cells that emerge by 2090 under high emissions.
+- **Where first** [Likely; rough zones, constrained model, high emissions]:
+  - the far south emerges first: the Florida peninsula (94 % of its cells, median about 2074) and the Louisiana/Gulf coast west of 89° W (all cells, about 2065);
+  - the northern band (33–37° N) emerges least, about a third of cells, around 2080–2084.
+- **No cell shows a lasting decrease.**
+- **Why so much later than California** [Guessing; not tested]: Southeast fire-season risk swings more from year to year relative to its change (wet and dry springs), so a change of similar size takes longer to clear the noise.
+
+### Simultaneous extreme fire weather (validated against fires burning at once; `STRAIN_INDEX.md` §8)
+High days per year, baseline about 18, hybrid median (range over models):
+- **+2 °C:** +5 (free, −5 to +7) and +11 (constrained, +1 to +19).
+- **Late century, high emissions:** +28 (+6 to +59) and +46 (+15 to +80).
+- **Agreement:** models agree on an increase in every window (5 or 6 of 6).
+
+| Change by method, +2 °C | QDM | Hybrid | MBCn |
+|---|---|---|---|
+| Free | +3.7 | +5.4 | +6.2 |
+| Constrained | +9.2 | +11.0 | +13.3 |
+
+**Realism check on the projected runs** (5b test 6.3): 2 of 12 comparisons flagged for the hybrid, against QDM 1 and MBCn 4, all on core-season length.
