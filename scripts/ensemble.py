@@ -43,7 +43,10 @@ def main(argv=None):
     methods = a.methods or config["projections"]["bias_methods"]
 
     # ---- risk ratios (5a), one vote per model
-    ch = pd.read_csv(pub / "milestone5a" / "milestone5a_v1" / "changes.csv")
+    # changes.csv holds the original run's methods; a method added later (the Milestone 6 hybrid)
+    # has its own changes_<method>.csv.
+    d5a = pub / "milestone5a" / "milestone5a_v1"
+    ch = pd.concat([pd.read_csv(f) for f in sorted(d5a.glob("changes*.csv"))]).drop_duplicates()
     ch = ch[ch.method.isin(methods)]
     tabs = []
     for col in ("risk_season_mean_ratio", "risk_annual_mean_ratio"):
@@ -52,7 +55,8 @@ def main(argv=None):
     pd.concat(tabs).to_csv(out / "ensemble_risk.csv", index=False)
 
     # ---- strain (5b), one vote per model
-    sc = pd.read_csv(pub / "milestone5b" / "milestone5b_v1" / "changes.csv")
+    d5b = pub / "milestone5b" / "milestone5b_v1"
+    sc = pd.concat([pd.read_csv(f) for f in sorted(d5b.glob("changes*.csv"))]).drop_duplicates()
     sc = sc[sc.method.isin(methods)]
     tabs = []
     for col in ("high_days_change", "core_span_days_change", "longest_run_days_change"):
@@ -80,9 +84,14 @@ def main(argv=None):
     gwl = pj.gwl_windows(config)
     agree_rows, emer_rows, summ = [], [], []
     for m in methods:
-        sfx = "" if m == "qdm" else f"_{m}"
-        path = config["paths"]["processed"] / "milestone5a_v1" / f"yearly_summary{sfx}.nc"
-        yearly = [y for y in pj.load_yearly(path) if y[0][2] == m]
+        # a method's summaries are in yearly_summary.nc (the original run) or yearly_summary_<m>.nc
+        proc = config["paths"]["processed"] / "milestone5a_v1"
+        paths = [p for p in (proc / f"yearly_summary_{m}.nc", proc / "yearly_summary.nc") if p.exists()]
+        yearly = []
+        for path in paths:
+            yearly = [y for y in pj.load_yearly(path) if y[0][2] == m]
+            if yearly:
+                break
         for ver in ("tfree", "tcons"):
             runs = {(k[0], k[1]): (yrs, arr) for k, yrs, arr in yearly if k[3] == ver}
             models = sorted({k[0] for k in runs})

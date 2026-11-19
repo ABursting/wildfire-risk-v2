@@ -140,30 +140,40 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         hc.to_csv(out / f"historical_check{sfx}.csv", index=False)
         log.info("Historical check:\n%s", hc.to_string())
         audit = audit_risk_files(risk_dir)
-        audit.to_csv(out / "audit_risk_files.csv", index=False)   # all risk files of the run
+        audit.to_csv(out / f"audit_risk_files{sfx}.csv", index=False)   # all risk files of the run
         log.info("%s: daily risk files %.2f GB total\n%s", region, audit["size_mb"].sum() / 1e3, audit.to_string())
     if "summarize" in steps:
-        yearly = [s for f in sorted(risk_dir.glob("yearly_summary*.nc")) for s in pj.load_yearly(f)]
+        # With --methods (a method added later, e.g. the Milestone 6 hybrid), only that method's
+        # summaries are read and every table gets the "_<methods>" suffix, so the run's earlier
+        # tables are never overwritten. Trigger and clustering checks belong to the original run.
+        files = [risk_dir / f"yearly_summary{sfx}.nc"] if methods else sorted(risk_dir.glob("yearly_summary*.nc"))
+        yearly = [s for f in files for s in pj.load_yearly(f)]
         config["projections"]["bias_methods"] = sorted({k[2] for k, _, _ in yearly}, key=lambda m: m != "qdm")
         changes, cells = pj.change_tables(config, yearly)
-        changes.to_csv(out / "changes.csv", index=False)
-        pj.ensemble_summary(changes).to_csv(out / "ensemble_summary.csv", index=False)
-        pj.cell_map_table(cells, config).to_csv(out / "cell_changes_median.csv", index=False)
+        for name in ("changes", "ensemble_summary", "cell_changes_median"):
+            if methods and (out / f"{name}{sfx}.csv").exists():
+                raise FileExistsError(out / f"{name}{sfx}.csv")
+        changes.to_csv(out / f"changes{sfx}.csv", index=False)
+        pj.ensemble_summary(changes).to_csv(out / f"ensemble_summary{sfx}.csv", index=False)
+        pj.cell_map_table(cells, config).to_csv(out / f"cell_changes_median{sfx}.csv", index=False)
         from wildfire import plots5a
         fig_dir = config["paths"]["figures"]
         fig_dir.mkdir(parents=True, exist_ok=True)
         cells_df = pd.read_csv(published_dir(config) / "cells.csv")
         cells_df = cells_df[cells_df["in_region"]].sort_values(["lat", "lon"]).reset_index(drop=True)
-        cell_med = pd.read_csv(out / "cell_changes_median.csv")
+        cell_med = pd.read_csv(out / f"cell_changes_median{sfx}.csv")
         for method in config["projections"]["bias_methods"]:
             plots5a.change_maps(cell_med, cells_df, config["region"]["label"], method,
                                 fig_dir / f"{run}_change_map_{method}.png")
-        plots5a.gwl_chart(changes, config["region"]["label"], fig_dir / f"{run}_warming_levels.png")
-        bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
-        pj.clustering_check(config, bundle, risk_dir).to_csv(out / "clustering_check.csv", index=False)
-        trig = pj.trigger(config, out)
-        trig.to_csv(out / "mbcn_trigger.csv", index=False)
-        log.info("Trigger:\n%s", trig.to_string())
+        plots5a.gwl_chart(changes, config["region"]["label"], fig_dir / f"{run}_warming_levels{sfx}.png")
+        if methods:
+            log.info("%s: summaries for %s written with suffix %s", region, methods, sfx)
+        else:
+            bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
+            pj.clustering_check(config, bundle, risk_dir).to_csv(out / "clustering_check.csv", index=False)
+            trig = pj.trigger(config, out)
+            trig.to_csv(out / "mbcn_trigger.csv", index=False)
+            log.info("Trigger:\n%s", trig.to_string())
     if "residual_checks" in steps:
         from wildfire import residuals
         rc = residuals.follow_up_checks(config)
