@@ -76,7 +76,8 @@ def build(config: dict, method: str) -> dict:
 
     ens = pd.read_csv(m6 / "ensemble_risk.csv")
     ens = ens[ens.method == method]
-    strain_m = pd.read_csv(pub / "milestone5b" / "milestone5b_v1" / "high_days_by_month.csv")
+    m5b = pub / "milestone5b" / "milestone5b_v1"
+    strain_m = pd.concat([pd.read_csv(f) for f in sorted(m5b.glob("high_days_by_month*.csv"))])
     strain_m = strain_m[strain_m.method == method]
     st_ens = pd.read_csv(m6 / "ensemble_strain.csv")
     st_ens = st_ens[(st_ens.method == method) & (st_ens.index_variant == "starts") & (st_ens.quantity == "high_days_change")]

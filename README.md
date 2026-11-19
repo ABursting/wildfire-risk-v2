@@ -1,6 +1,6 @@
 # Wildfire Risk v2: Climate-Driven Fire Weather in California and the Southeastern US
 
-> **Status:** v2 results are in; the first public version is being prepared (see [PLAN.md](PLAN.md), "Scope of the first public version"). Southeast numbers wait on a final weather-correction check, and every number is pending one combined independent audit before publication.
+> **Status:** v2 results are in; the first public version is being prepared (see [PLAN.md](PLAN.md), "Scope of the first public version"). Every number is pending one combined independent audit before publication.
 
 ![tests](https://github.com/ABursting/wildfire-risk-v2/actions/workflows/tests.yml/badge.svg)
 
@@ -76,9 +76,10 @@ All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**
 ![California change map](figures/california/milestone5a_v1_change_map_qdm.png)
 
 ### Southeast
-- **Fire-season risk** (Feb–Apr, Oct–Nov) rises little at +2 °C: ×1.02–1.14. The whole year rises more (×1.09–1.28), because risk shifts into May–October: ×1.8–3.0 by late century under high emissions ([docs/PROJECTIONS.md](docs/PROJECTIONS.md)).
-- **The Southeast strain index is validated** against large fires burning at once in the region (rank correlation 0.39–0.47 in years the model never saw).
-- *Final Southeast ensemble numbers wait on the weather-correction checks.*
+- **Weather correction:** a rain-preserving hybrid (see [docs/analysis/m6_hybrid_design.md](docs/analysis/m6_hybrid_design.md)). It passed every check set before it was run; plain QDM and MBCn are kept as comparisons.
+- **Fire-season risk** (Feb–Apr, Oct–Nov) rises little at +2 °C: ×1.06 (temperature-free) to ×1.18 (constrained). The whole year rises more, ×1.15–1.26, because risk shifts into May–October. By late century under high emissions: ×1.34–1.68 in the fire season, ×1.69–2.02 over the whole year ([docs/ENSEMBLE.md](docs/ENSEMBLE.md)).
+- **When change becomes clear:** much later than in California. By 2090 under high emissions, 10–51 % of cells have emerged, first in southern Florida and the Louisiana coast; almost none by 2050.
+- **Days of simultaneous extreme fire weather** rise from about 18 to 23–29 per year at +2 °C. The Southeast's index is **validated** against large fires burning at once in the region (rank correlation 0.39–0.47 in years the model never saw).
 
 ### Replay: the model against real seasons
 ![California 2020](figures/california/replay_v1_2020_showcase.gif)

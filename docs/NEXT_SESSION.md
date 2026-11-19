@@ -1,12 +1,19 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-18.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-19.*
 
-## Prompt for the next session
-5b is merged (PR #9, 2026-11-16). The owner scoped the first public version on 2026-11-18 (`PLAN.md`, "Scope of the first public version"). Next: Milestone 6 on branch `milestone-6-ensemble`, starting with the Southeast hybrid's design and its design check.
+## Milestone 6 status (branch `milestone-6-ensemble`, no PR yet)
+- **Hybrid:** passed all pre-stated checks (A–E, P1, P2) in all 6 SE models; it is the Southeast's main input (`docs/analysis/m6_hybrid_design.md`, results section).
+- **Stage 2 done:** SE hybrid projections (24 risk files, backed up to HF `derived/southeast/milestone5a_v1/`), strain index (`*_hybrid` tables in `milestone5b_v1/`), SE ensemble and emergence (`docs/ENSEMBLE.md`), SE site data (`site/data/southeast.json`).
+- **Data budget:** 13 GB downloaded for M6 (20 GB limit). Scenario files were deleted after use; the SE historical NEX files (1.5 GB) are still local.
+- **Not done in M6:** optional step 4 (change drivers) is on hold: it needs about 6.6 GB of California NEX files and its value for v1 is small [Likely]. Owner to decide.
+- **Waiting on the owner:**
+  1. Open/merge the Milestone 6 PR.
+  2. Launch the combined independent audit (`PLAN.md`).
+  3. Publishing: GitHub Pages on a private repo may need a paid plan or a public repo; the privacy sweep (M12) comes first.
 
-**Session 6 prompt:**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/PROJECTIONS.md`, `docs/STRAIN_INDEX.md`, every audit report in `docs/audits/README.md`, `docs/audits/findings.md`, and the latest `docs/CHANGELOG.md` and `docs/AI_PROCESS.md` entries. Fetch `origin main`. Continue Milestone 6 on branch `milestone-6-ensemble`: write the Southeast hybrid's design and pre-stated acceptance checks, and wait for the owner's design check before downloading anything. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+**Next session prompt:**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/ENSEMBLE.md`, `docs/analysis/m6_hybrid_design.md`, `docs/audits/README.md` and the latest `docs/CHANGELOG.md` / `docs/AI_PROCESS.md` entries. Continue from the Milestone 6 status above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 ## Inputs from 5a (used by 5b; kept for reference)
 - **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.

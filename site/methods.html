@@ -19,7 +19,7 @@
 <ol>
 <li><b>Fire model.</b> A gradient-boosted model trained on 1992–2024 fire records (FPA-FOD) and gridMET weather: heat, dry air (vapour-pressure deficit), wind, rain timing, dry spells and vegetation; the Southeast also uses a green-up index. Validated on years it never saw.</li>
 <li><b>Two versions</b>, shown as a range: one free to learn any effect of heat, one where hotter can never lower risk. The data can't choose between them.</li>
-<li><b>Future weather</b> from six NEX-GDDP-CMIP6 climate models under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario, corrected toward observed weather (quantile delta mapping).</li>
+<li><b>Future weather</b> from six NEX-GDDP-CMIP6 climate models under a middle (SSP2-4.5) and a high (SSP5-8.5) emissions scenario, corrected toward observed weather. California uses quantile delta mapping (QDM). The Southeast uses a hybrid: QDM, then the links between heat, dry air and wind are repaired separately on wet and dry days, so the climate model's rain sequence and dry spells are kept. It passed every check set before it was run; plain QDM and a full multivariate correction (MBCn) are kept as comparisons.</li>
 <li><b>Warming levels.</b> "+2 °C" means each climate model's 20 years when global temperature is 2 °C above 1850–1900, pooling both scenarios.</li>
 <li><b>Ensemble.</b> One vote per climate model; the map shows the median, and dots mark places where fewer than 5 of 6 models agree on the direction.</li>
 <li><b>Time of emergence.</b> The first year after which a place's 21-year average risk stays more than one year-to-year standard deviation above 1992–2020, for good.</li>
