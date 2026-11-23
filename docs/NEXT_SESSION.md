@@ -115,4 +115,4 @@ Done without projected risk; details in `docs/STRAIN_INDEX.md`.
 - **5a must document its daily risk file layout here.** The 5b reader expects `risk_logit` (int16, scale 0.0005, fill −32768), dims (time, cell), per-cell lat/lon. If 5a differs, change the reader in 5b, not 5a's files.
 - **5b proper also needs** the observed-weather (gridMET) hindcast of raw daily risk for 1992–2024. It is the only series that can be validated day by day.
 - **Restore for 5b:** `raw/<region>/{boundaries,fpa_fod,npl,fire_links}` (53 MB, now including `boundaries/psa.gpkg` and the linked incident records) plus 5a's risk files. Rerun with `python scripts/strain_prep.py --region california southeast` (~1 min once `fire_links` is restored; otherwise it re-downloads ~0.3 GB per region).
-- **Decision story log (new, private):** see `CLAUDE.md`, "Decision story log". Pull it with `python scripts/story_log.py pull`. It is never committed here.
+- **Private decision log:** see `CLAUDE.md`, "Private decision log". Pull it with `python scripts/story_log.py pull`. It is never committed here.

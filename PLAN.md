@@ -121,7 +121,7 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - **Step 3, time of emergence:** for each cell, the year when the ensemble's projected risk clearly leaves the 1991–2020 range. The rule is written down before running.
 - **Step 4 (optional), what drives the change in each place:** remove one input group's mean change and rescore, as in 5a check 3.
 
-🔍 **Audit, ☐ combined results and public-claims audit** (owner, 2026-11-18: replaces the separate 5b–6 results audit and the public-claims audit). Before the website shows any numbers, it covers:
+🔍 **Audit, ☑ combined results and public-claims audit** (done 2026-11-23, `docs/audits/2026-11-23_combined-results/`; findings 6.1–6.9 pending owner) (owner, 2026-11-18: replaces the separate 5b–6 results audit and the public-claims audit). Before the website shows any numbers, it covers:
 - the ensemble and emergence results;
 - the strain index;
 - the stated limits;

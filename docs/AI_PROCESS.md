@@ -205,6 +205,13 @@ The options considered for K and L:
 | 2026-11-19 | Adding a method to an existing run no longer overwrites that run's tables: `projections.py` and `strain_index.py` now write `_<method>` files with `--methods`, and the ensemble/site scripts read all of them. Checked: California's ensemble tables reproduced exactly | Agent | "Outputs are never overwritten silently" |
 | 2026-11-19 | Bug: the risk-weighted emergence share was NaN in the Southeast (one cell with no data made the sum NaN). Fixed with NaN-aware sums; California's values unchanged | Agent | Caught on first read of the SE table |
 | 2026-11-19 | Two of my own sentences in the SE ensemble write-up corrected before commit: "no cell emerges by 2050" (actually ≤ 0.3 %), and a reason for late emergence downgraded from [Likely] to [Guessing] because it wasn't tested | Agent | Self-check against the tables |
+| 2026-11-19 | Built the website (M9 core) and the fire-season replays (M10) while long runs were going, before the combined audit, against `PLAN.md`'s order and without a CHANGELOG entry. Nothing was published; both are updated with the audit fixes (audit finding 6.9) | Agent | Departure caught by the audit |
+| 2026-11-23 | **Owner:** merge Milestone 6 (PR #10); launch the combined audit | Owner | — |
+| 2026-11-23 | Combined audit (independent reviewer, neutral brief): the numbers match the tables; claims overstate in places. Findings 6.1–6.9 | Reviewer | `docs/audits/2026-11-23_combined-results/` |
+| 2026-11-23 | **Owner:** 6.1 qualify the SE "validated" label; 6.2 SE baseline from 1993; 6.3 show the stricter S/N ≥ 2 numbers now, settle wording later; 6.4–6.7 as recommended; 6.8 deferred; new standing rule: wording-only decisions go to `docs/PRESENTATION_BACKLOG.md` | Owner | Agent recommendations, owner's sequencing |
+| 2026-11-23 | **Owner (privacy sweep):** keep the history as is (the personal email on 4 early commits and the legacy paths are acceptable); describe the private log in `CLAUDE.md` as a decision log only | Owner | — |
+| 2026-11-23 | 6.2 implemented as a config setting (`periods.summary_baseline`) read by every summary step; the ensemble now recomputes its change tables from the yearly summaries and saves them with its outputs. California reproduces its committed tables to floating-point rounding; the Southeast's new numbers match the reviewer's independent recomputation exactly | Agent | `milestone6_v2` |
+| 2026-11-23 | Consequence of 6.2: at +2 °C the temperature-free fire-season result (×1.04) no longer has 5 of 6 models agreeing on an increase (4 of 6); QDM alone gives ×0.97. Stated in README and ENSEMBLE.md | Agent | From the v2 tables |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
@@ -236,7 +243,7 @@ The options considered for K and L:
 | --- | --- | --- | --- |
 | 2026-11-06 | **N.** Index = per-unit extremes (expected large-fire starts above the unit's own baseline 95th percentile), **weighted** by the fire load of each unit's extreme days. Headline: the weighted share of the region's fire threat under extreme conditions. Agent additions: model-based weights (not the fire record); plain count as a secondary; future-period weights as a sensitivity; deserts kept at low weight | **Owner** (overruled the agent's equal-weight proposal; designed the replacement) | A desert's extreme day isn't a forest's: CA's desert PSAs hold 24 % of cells but 1.5 % of large-fire activity. Relative thresholds keep each climate model's bias in check |
 | 2026-11-06 | **M.** Recover real containment dates from other fire records before filling; fill only the remainder (PMM with low/high scenarios) | **Owner** (chose option B over the agent's recommended A) | Real records beat statistical proxies where they exist |
-| 2026-11-06 | Start a private decision story log outside the public repository; future sessions propose entries, and the owner approves each one | Owner | For interviews and professional storytelling; must stay private when the repo is published |
+| 2026-11-06 | Start a private decision log outside the public repository; future sessions propose entries, and the owner approves each one | Owner | Kept outside the repository; must stay private when the repo is published |
 
 The options considered for N:
 

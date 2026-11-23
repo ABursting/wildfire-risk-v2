@@ -333,3 +333,29 @@ def run_summary(res: dict, run: dict, baseline_years: tuple[int, int], si: dict)
     extra = pd.DataFrame({"year": t.year, "total": tot.to_numpy()}).groupby("year").total.sum().rename("expected_starts")
     out = pd.concat(rows, ignore_index=True).merge(extra.reset_index(), on="year", how="left")
     return out, by_month
+
+
+def change_table(y: pd.DataFrame, gwl: pd.DataFrame, baseline: tuple[int, int]) -> pd.DataFrame:
+    """Per run: strain statistics in each window vs the run's own baseline years (yearly means)."""
+    b0, b1 = baseline
+    stats = ["high_days", "core_span_days", "longest_run_days"]
+    keys = ["climate_model", "scenario", "method", "version", "index_variant"]
+    rows = []
+    for k, g in y.groupby(keys):
+        g = g.set_index("year")
+        base = g.loc[b0:b1]
+        run = dict(zip(keys, k))
+        windows = [("mid_century", k[1], 2041, 2070), ("late_century", k[1], 2071, 2100)]
+        for _, w in gwl[(gwl.climate_model == k[0]) & (gwl.scenario == k[1])].iterrows():
+            windows.append((f"GWL {w['warming_level']:.1f}C", "both", int(w["start_year"]), int(w["end_year"])))
+        for name, scen, y0, y1 in windows:
+            f = g.loc[y0:y1]
+            row = {**run, "window": name, "window_scenario": scen, "years": f"{y0}-{y1}"}
+            for s_ in stats:
+                row[f"{s_}_base"] = float(base[s_].mean())
+                row[f"{s_}_future"] = float(f[s_].mean())
+                row[f"{s_}_change"] = row[f"{s_}_future"] - row[f"{s_}_base"]
+            row["expected_starts_ratio"] = float(f["expected_starts"].mean() / base["expected_starts"].mean())
+            rows.append(row)
+    return pd.DataFrame(rows)
+

@@ -48,3 +48,18 @@ strain_index:
     # Design check 2026-11-10 (finding 3.3): the national Preparedness Level test is secondary
     # for the Southeast (STRAIN_INDEX.md 6.1), so its overall verdict rests on the fires test.
     overall_required: [fires_daily]
+
+periods:
+  summary_baseline: [1993, 2020]   # 1992's Feb-Apr is missing (audit finding 6.2, owner 2026-11-23)
+
+ensemble:
+  run: milestone6_v2     # v1 used the 1991-2020 summary baseline (kept for the record)
+
+site:
+  # Strain-index note on the website (audit finding 6.1, owner 2026-11-23; final wording in
+  # docs/PRESENTATION_BACKLOG.md).
+  strain_note: >-
+    Days per year when an unusually large share of the region's fire threat is extreme at once.
+    <b>Validated for Feb–Apr and Oct–Nov</b> against same-region large fires (2015–2024). In
+    May–September, where most of the projected increase falls, the link to fires burning is weak.
+

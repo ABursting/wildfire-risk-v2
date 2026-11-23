@@ -3,7 +3,7 @@
     python scripts/ensemble.py --region california [--methods qdm mbcn]
 
 Rules: docs/analysis/m6_ensemble_rules.md. Outputs (small tables, committed):
-data/published/<region>/milestone6/milestone6_v1/
+data/published/<region>/milestone6/<ensemble.run>/  (also risk_changes.csv, strain_changes.csv)
   ensemble_risk.csv       fire-season and whole-year risk ratios, one vote per climate model
   ensemble_strain.csv     strain-index changes (5b), one vote per climate model
   spread_shares.csv       share of spread from climate model / fire model / scenario
@@ -22,11 +22,11 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from wildfire import ensemble as en  # noqa: E402
 from wildfire import projections as pj  # noqa: E402
+from wildfire import strain_run as sr  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 from wildfire.milestone2 import published_dir  # noqa: E402
 
-RUN = "milestone6_v1"
-AGREE, WINDOW, BASE, MIN_MODELS = 0.8, 21, (1992, 2020), 4
+AGREE, WINDOW, MIN_MODELS = 0.8, 21, 4
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("ensemble")
 
@@ -38,16 +38,20 @@ def main(argv=None):
     a = ap.parse_args(argv)
     config = load_config(a.region)
     pub = published_dir(config)
+    RUN = config["ensemble"]["run"]
+    BASE = tuple(config["periods"]["summary_baseline"])   # years future periods are compared with
     out = pub / "milestone6" / RUN
     out.mkdir(parents=True, exist_ok=True)
     methods = a.methods or config["projections"]["bias_methods"]
 
     # ---- risk ratios (5a), one vote per model
-    # changes.csv holds the original run's methods; a method added later (the Milestone 6 hybrid)
-    # has its own changes_<method>.csv.
-    d5a = pub / "milestone5a" / "milestone5a_v1"
-    ch = pd.concat([pd.read_csv(f) for f in sorted(d5a.glob("changes*.csv"))]).drop_duplicates()
-    ch = ch[ch.method.isin(methods)]
+    # Change tables are recomputed here from 5a's yearly summaries and 5b's yearly strain runs, with
+    # the region's summary baseline (periods.summary_baseline), and saved with this run's outputs.
+    proc = config["paths"]["processed"] / "milestone5a_v1"
+    yearly_all = [y for f in sorted(proc.glob("yearly_summary*.nc")) for y in pj.load_yearly(f)]
+    yearly_all = [y for y in yearly_all if y[0][2] in methods]
+    ch, _ = pj.change_tables(config, yearly_all)
+    ch.to_csv(out / "risk_changes.csv", index=False)
     tabs = []
     for col in ("risk_season_mean_ratio", "risk_annual_mean_ratio"):
         v = en.model_votes(ch, col, ["method", "version"], log=True)
@@ -56,8 +60,20 @@ def main(argv=None):
 
     # ---- strain (5b), one vote per model
     d5b = pub / "milestone5b" / "milestone5b_v1"
-    sc = pd.concat([pd.read_csv(f) for f in sorted(d5b.glob("changes*.csv"))]).drop_duplicates()
-    sc = sc[sc.method.isin(methods)]
+    ys = pd.concat([pd.read_csv(f) for f in sorted(d5b.glob("yearly_runs*.csv.gz"))]).drop_duplicates()
+    sc = sr.change_table(ys[ys.method.isin(methods)], pj.gwl_windows(config), BASE)
+    sc.to_csv(out / "strain_changes.csv", index=False)
+    # high days by calendar month (the website's strain calendar), same baseline
+    mo = pd.concat([pd.read_csv(f) for f in sorted(d5b.glob("months_runs*.csv.gz"))]).drop_duplicates()
+    mo = mo[mo.method.isin(methods)]
+    mrows = []
+    for k, g in mo.groupby(["climate_model", "scenario", "method", "version"]):
+        for name, y0, y1 in (("baseline", *BASE), ("mid_century", 2041, 2070), ("late_century", 2071, 2100)):
+            sm = g[(g.year >= y0) & (g.year <= y1)].groupby("month").high_days.mean()
+            for mth, v in sm.items():
+                mrows.append(dict(zip(["climate_model", "scenario", "method", "version"], k), window=name, month=mth, high_days=v))
+    pd.DataFrame(mrows).groupby(["method", "version", "scenario", "window", "month"]).high_days.median().reset_index().to_csv(
+        out / "high_days_by_month.csv", index=False)
     tabs = []
     for col in ("high_days_change", "core_span_days_change", "longest_run_days_change"):
         v = en.model_votes(sc, col, ["method", "version", "index_variant"], log=False)
@@ -84,14 +100,7 @@ def main(argv=None):
     gwl = pj.gwl_windows(config)
     agree_rows, emer_rows, summ = [], [], []
     for m in methods:
-        # a method's summaries are in yearly_summary.nc (the original run) or yearly_summary_<m>.nc
-        proc = config["paths"]["processed"] / "milestone5a_v1"
-        paths = [p for p in (proc / f"yearly_summary_{m}.nc", proc / "yearly_summary.nc") if p.exists()]
-        yearly = []
-        for path in paths:
-            yearly = [y for y in pj.load_yearly(path) if y[0][2] == m]
-            if yearly:
-                break
+        yearly = [y for y in yearly_all if y[0][2] == m]
         for ver in ("tfree", "tcons"):
             runs = {(k[0], k[1]): (yrs, arr) for k, yrs, arr in yearly if k[3] == ver}
             models = sorted({k[0] for k in runs})
@@ -116,7 +125,7 @@ def main(argv=None):
                             a0, a1 = y0, y1
                         yrs, arr = runs[(cm, s)]
                         x = arr["risk_season_mean"]
-                        b = (yrs >= 1991) & (yrs <= 2020)
+                        b = (yrs >= BASE[0]) & (yrs <= BASE[1])
                         f = (yrs >= a0) & (yrs <= a1)
                         with np.errstate(all="ignore"):
                             logs.append(np.log(np.nanmean(x[f], 0) / np.nanmean(x[b], 0)))
@@ -136,7 +145,7 @@ def main(argv=None):
             for s in ("ssp245", "ssp585"):
                 yrs = runs[(models[0], s)][0]
                 n_cells = runs[(models[0], s)][1]["risk_season_mean"].shape[1]
-                base_mean = np.nanmean(np.stack([runs[(cm, s)][1]["risk_season_mean"][(yrs >= 1992) & (yrs <= 2020)].mean(0)
+                base_mean = np.nanmean(np.stack([np.nanmean(runs[(cm, s)][1]["risk_season_mean"][(yrs >= BASE[0]) & (yrs <= BASE[1])], 0)
                                                  for cm in models]), 0)
                 for thr in (1.0, 2.0, -1.0):
                     per = np.stack([en.emergence_year(runs[(cm, s)][0], runs[(cm, s)][1]["risk_season_mean"].astype(float),
