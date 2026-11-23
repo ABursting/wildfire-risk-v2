@@ -9,6 +9,18 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-23: Combined audit; Southeast baseline 1993–2020; wording backlog
+- **What changed:**
+  - The combined results and public-claims audit ran (`docs/audits/2026-11-23_combined-results/`).
+  - **Southeast baseline is now 1993–2020** (was 1991–2020). 1992's Feb–Apr is missing, which had inflated every Southeast ratio by 0.02–0.05. New tables: `milestone6/milestone6_v2/`; v1 kept.
+  - **Headline effect:** Southeast +2 °C fire-season risk is now ×1.04 (temperature-free, only 4 of 6 models agree on an increase) to ×1.15 (constrained); whole year ×1.14–1.24.
+  - The Southeast strain index is labelled "validated for Feb–Apr and Oct–Nov" only.
+  - Stricter emergence numbers (S/N ≥ 2) are shown beside the headline; the whole-year ratio is on the website's Southeast panel; the hybrid's caveats are disclosed; small text fixes.
+  - New `docs/PRESENTATION_BACKLOG.md`: wording-only decisions are collected there and settled together before publishing.
+  - Process departure recorded: the website (M9) and replays (M10) were built before this audit (audit finding 6.9).
+- **Why:** audit findings 6.1–6.9.
+- **Who decided:** the owner (2026-11-23), on the agent's recommendations; 6.8 deferred and the backlog rule are the owner's.
+
 ## 2026-11-19: Milestone 6 (ensemble, uncertainty, time of emergence) complete, PR opened
 - **What changed:**
   - Both regions now have one-vote-per-climate-model ensemble tables, model agreement by place, sources of spread, and time of emergence (`docs/ENSEMBLE.md`).
@@ -186,7 +198,7 @@ How this differs from the other docs:
   - The validation design was amended to match, before any risk series was seen.
 - **M (missing containment dates):** option B. First recover real containment dates from other fire records (e.g. ICS-209-PLUS incident reports, NIFC's WFIGS incident records); fill only what remains, using predictive mean matching with low/high scenarios.
 - **Decided by:** the owner (N proposed by the owner; M chosen over the agent's recommended option A).
-- **Process:** a private decision "story log" is started, kept outside this repository (`CLAUDE.md`, "Decision story log").
+- **Process:** a private decision log is started, kept outside this repository (`CLAUDE.md`, "Private decision log").
 
 ## 2026-11-06: Milestone 5b preparation (PR "Milestone 5b prep", pending review)
 **What was done** (`docs/STRAIN_INDEX.md`), without any projected risk (5a is still running):

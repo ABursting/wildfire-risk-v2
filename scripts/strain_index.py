@@ -158,27 +158,9 @@ def summarize(config, out, sfx=""):
     y = pd.read_csv(out / f"yearly_runs{sfx}.csv.gz")
     mo = pd.read_csv(out / f"months_runs{sfx}.csv.gz")
     win = pj.gwl_windows(config)
-    b0, b1 = config["periods"]["baseline"]
+    b0, b1 = config["periods"]["summary_baseline"]
     stats = ["high_days", "core_span_days", "longest_run_days"]
-    keys = ["climate_model", "scenario", "method", "version", "index_variant"]
-    rows = []
-    for k, g in y.groupby(keys):
-        g = g.set_index("year")
-        base = g.loc[b0:b1]
-        run = dict(zip(keys, k))
-        windows = [("mid_century", k[1], 2041, 2070), ("late_century", k[1], 2071, 2100)]
-        for _, w in win[(win.climate_model == k[0]) & (win.scenario == k[1])].iterrows():
-            windows.append((f"GWL {w['warming_level']:.1f}C", "both", int(w["start_year"]), int(w["end_year"])))
-        for name, scen, y0, y1 in windows:
-            f = g.loc[y0:y1]
-            row = {**run, "window": name, "window_scenario": scen, "years": f"{y0}-{y1}"}
-            for s in stats:
-                row[f"{s}_base"] = float(base[s].mean())
-                row[f"{s}_future"] = float(f[s].mean())
-                row[f"{s}_change"] = row[f"{s}_future"] - row[f"{s}_base"]
-            row["expected_starts_ratio"] = float(f["expected_starts"].mean() / base["expected_starts"].mean())
-            rows.append(row)
-    ch = pd.DataFrame(rows)
+    ch = sr.change_table(y, win, (b0, b1))
     ch.to_csv(out / f"changes{sfx}.csv", index=False)
     grp = ["method", "version", "index_variant", "window", "window_scenario"]
     agg = {}

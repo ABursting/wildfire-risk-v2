@@ -113,10 +113,11 @@ function legend(cv) {
   const grad = (stops) => `linear-gradient(90deg, ${stops.map((s, i) => `${s[1]} ${(100 * i) / (stops.length - 1)}%`).join(", ")})`;
   let title, ticks;
   if (cv.kind === "ratio") {
-    title = state.view === "decade" ? `Fire-season risk vs 1991–2020, ${$("#decade-label").textContent}` : "Fire-season risk vs 1991–2020 (median of models)";
+    const bl = (cache[state.region] && cache[state.region].summary.baseline) || "1991–2020";
+    title = state.view === "decade" ? `Fire-season risk vs ${bl}, ${$("#decade-label").textContent}` : `Fire-season risk vs ${bl} (median of models)`;
     ticks = ["×0.8", "×1", "×1.35", "×2.3"];
   } else if (cv.kind === "year") {
-    title = "Year risk clearly leaves today's range (median of models)";
+    title = "Year the 21-year average rises more than one typical year-to-year swing above today's (median of models)";
     ticks = ["2030", "2050", "2070", "2090"];
   } else {
     title = "Late-century fire-season days hotter (30-day mean) than the place's 1992–2014 record";
@@ -124,8 +125,10 @@ function legend(cv) {
   }
   const extra = cv.kind === "ratio" && state.view === "change"
     ? `<div class="muted">Dots: fewer than 5 of 6 climate models agree on the direction.${state.window.startsWith("GWL 4") ? " +4 °C rests on only 3 model runs." : ""}</div>`
-    : cv.kind === "year" ? `<div class="muted">Grey: fewer than 4 of 6 models emerge by 2090.</div>` : "";
-  $("#legend").innerHTML = `<b>${title}</b><div class="bar" style="background:${grad(cv.stops)}"></div><div class="ticks">${ticks.map((t) => `<span>${t}</span>`).join("")}</div>${extra}`;
+    : cv.kind === "year" ? `<div class="muted">Grey: fewer than 4 of 6 models emerge by 2090.${emergeNote()}</div>` : "";
+  const sn = state.region === "southeast" && cv.kind === "ratio"
+    ? `<div class="muted">Today's fire season only (Feb–Apr, Oct–Nov). Risk also shifts into May–October: see the whole-year column in "Region at a glance".</div>` : "";
+  $("#legend").innerHTML = `<b>${title}</b><div class="bar" style="background:${grad(cv.stops)}"></div><div class="ticks">${ticks.map((t) => `<span>${t}</span>`).join("")}</div>${extra}${sn}`;
 }
 
 function controlsVisibility() {
@@ -135,23 +138,36 @@ function controlsVisibility() {
 }
 
 // ---------------------------------------------------------------- side panels
+function emergeNote() {
+  const d = cache[state.region];
+  if (!d || !d.summary.emergence_2090) return "";
+  const get = (t) => (d.summary.emergence_2090.find((r) => r.version === state.ver && r.scenario === state.scen && r.threshold_sn === t) || {}).share_cells;
+  const a = get(1), b = get(2);
+  if (a === undefined) return "";
+  return ` By 2090: ${Math.round(100 * a)} % of cells. With the stricter test (two swings): ${Math.round(100 * b)} %. At one swing, about half of individual years still look normal.`;
+}
+
 function glance(d) {
-  const rows = d.summary.ensemble.filter((r) => r.version === state.ver && r.quantity === "risk_season_mean_ratio");
+  const all = d.summary.ensemble.filter((r) => r.version === state.ver);
+  const rows = all.filter((r) => r.quantity === "risk_season_mean_ratio");
+  const yr = all.filter((r) => r.quantity === "risk_annual_mean_ratio");
   const pick = (w, s) => rows.find((r) => r.window === w && r.window_scenario === s);
+  const pickY = (w, s) => yr.find((r) => r.window === w && r.window_scenario === s);
   const items = [["+1.5 °C", "GWL 1.5C", "both"], ["+2 °C", "GWL 2.0C", "both"], ["+3 °C", "GWL 3.0C", "both"],
     ["2071–2100, middle emissions", "late_century", "ssp245"], ["2071–2100, high emissions", "late_century", "ssp585"]];
   const html = items.map(([lab, w, s]) => {
     const r = pick(w, s);
     if (!r) return "";
-    return `<div class="glance-row"><span>${lab}</span><b>${fmtX(r.median)} <span class="muted">(${r.min.toFixed(2)}–${r.max.toFixed(2)})</span></b></div>`;
+    const y = pickY(w, s);
+    return `<div class="glance-row"><span>${lab}</span><b>${fmtX(r.median)} <span class="muted">(${r.min.toFixed(2)}–${r.max.toFixed(2)})</span>${y ? ` · ${fmtX(y.median)}` : ""}</b></div>`;
   }).join("");
   const season = d.fire_season_months.map((m) => "JFMAMJJASOND"[m - 1]).join("");
-  $("#glance").innerHTML = `<p class="muted">Fire-season (${season}) risk relative to 1991–2020: median of 6 climate models, range in brackets. ${state.ver === "tfree" ? "Temperature-free" : "Temperature-constrained"} model.</p>${html}`;
+  $("#glance").innerHTML = `<p class="muted">Risk relative to ${d.summary.baseline || "1991–2020"}: fire season (${season}), median of 6 climate models with range in brackets · whole year, median. ${state.ver === "tfree" ? "Temperature-free" : "Temperature-constrained"} model.</p>${html}`;
 }
 
 function strain(d) {
   const ok = d.summary.strain_validated;
-  $("#strain-note").innerHTML = ok
+  $("#strain-note").innerHTML = d.summary.strain_note ? d.summary.strain_note : ok
     ? "Days per year when an unusually large share of the region's fire threat is extreme at once. <b>Validated</b> against same-region large fires (2015–2024)."
     : "Days per year when an unusually large share of the region's fire threat is extreme at once. <b>Not validated as firefighting strain</b>: in tests it did not track how many fires were burning. Shown as fire-weather overlap only.";
   const rows = d.summary.strain_by_month.filter((r) => r.version === state.ver && r.scenario === state.scen);
@@ -164,12 +180,12 @@ function strain(d) {
   let s = `<line class="axis" x1="${L}" y1="${H - B}" x2="${W}" y2="${H - B}"/>`;
   for (let m = 0; m < 12; m++) {
     const x = L + m * bw;
-    s += `<rect x="${x + 2}" y="${y(base[m])}" width="${bw / 2 - 2}" height="${H - B - y(base[m])}" fill="var(--muted)" opacity="0.55"><title>1991–2020: ${base[m].toFixed(1)} days</title></rect>`;
+    s += `<rect x="${x + 2}" y="${y(base[m])}" width="${bw / 2 - 2}" height="${H - B - y(base[m])}" fill="var(--muted)" opacity="0.55"><title>${d.summary.baseline || "1991–2020"}: ${base[m].toFixed(1)} days</title></rect>`;
     s += `<rect x="${x + bw / 2}" y="${y(late[m])}" width="${bw / 2 - 2}" height="${H - B - y(late[m])}" fill="var(--accent)"><title>2071–2100: ${late[m].toFixed(1)} days</title></rect>`;
     s += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${"JFMAMJJASOND"[m]}</text>`;
   }
   s += `<text x="${L - 4}" y="${y(mx) + 4}" text-anchor="end">${mx.toFixed(0)}</text><text x="${L - 4}" y="${H - B}" text-anchor="end">0</text>`;
-  s += `<text x="${W - 4}" y="${T + 4}" text-anchor="end">grey 1991–2020 · red 2071–2100 (${state.scen === "ssp585" ? "high" : "middle"} emissions), days per month</text>`;
+  s += `<text x="${W - 4}" y="${T + 4}" text-anchor="end">grey ${d.summary.baseline || "1991–2020"} · red 2071–2100 (${state.scen === "ssp585" ? "high" : "middle"} emissions), days per month</text>`;
   $("#strain").innerHTML = s;
 }
 
@@ -177,7 +193,7 @@ function cellChart(d) {
   if (state.cell == null) { $("#chart").innerHTML = ""; return; }
   const i = state.cell;
   $("#cell-title").textContent = `${Math.abs(d.cells.lat[i]).toFixed(2)}°N, ${Math.abs(d.cells.lon[i]).toFixed(2)}°W`;
-  $("#cell-sub").textContent = `Fire-season risk relative to 1991–2020, by decade. Line: median of 6 climate models; band: their range. ${state.ver === "tfree" ? "Temperature-free" : "Temperature-constrained"} model.`;
+  $("#cell-sub").textContent = `Fire-season risk relative to ${(cache[state.region] && cache[state.region].summary.baseline) || "1991–2020"}, by decade. Line: median of 6 climate models; band: their range. ${state.ver === "tfree" ? "Temperature-free" : "Temperature-constrained"} model.`;
   const W = 360, H = 200, L = 34, B = 22, T = 10, R = 8;
   const dec = d.decade_starts;
   const series = ["ssp245", "ssp585"].map((s) => ({ s, D: d.decades[`${state.ver}|${s}`] }));

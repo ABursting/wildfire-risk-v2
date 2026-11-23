@@ -56,6 +56,12 @@ reference:
 
 periods:
   baseline: [1991, 2020]       # NEX historical 1991-2014 + the same scenario's 2015-2020 (Milestone 5a)
+  # Years whose yearly values (fire-season / whole-year means, strain high days) future periods are
+  # compared with. Daily risk starts in May 1992, so 1991 is empty and 1992 lacks Jan-Apr.
+  # California's fire season (Jun-Oct) is complete in 1992; the Southeast's (Feb-Apr, Oct-Nov) is
+  # not, so the Southeast starts at 1993 (audit finding 6.2, owner 2026-11-23). Daily percentile
+  # thresholds still use `baseline` (a missing day doesn't bias a percentile the same way).
+  summary_baseline: [1991, 2020]
   # Training uses observed weather (gridMET) only: GCM historical days don't match real days.
   train: [1992, 2014]
   validate: [2015, 2019]
@@ -349,3 +355,6 @@ projections:
   # the safeguards cause it.
   residual_checks: {tail_share: 0.15, tilt_threshold: 0.85}
   raw_sign_check: {scenario: ssp585}
+
+ensemble:
+  run: milestone6_v1     # Milestone 6 output folder (data/published/<region>/milestone6/<run>/)

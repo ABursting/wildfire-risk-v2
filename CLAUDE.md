@@ -16,11 +16,12 @@ An applied-math / climate-studies student with limited hands-on coding experienc
 - **Data budget:** stop and report before downloading more than 20 GB in total. Subset to the region immediately and never keep global files.
 - Never commit data, models, or credentials (see `.gitignore`).
 - Append decisions and mistakes caught to `docs/AI_PROCESS.md` (agent side), but leave the owner's decisions for them to confirm.
+- **Defer wording-only decisions.** Choices about how findings are worded or displayed that nothing else depends on go in `docs/PRESENTATION_BACKLOG.md`, to be settled together once model development is final (owner, 2026-11-23). Anything that changes numbers or methods is not deferred.
 - **Keep `docs/CHANGELOG.md` current.** Any change to objectives, scope, data sources, methods or process gets a dated entry at the top (what changed, why, who decided). Each milestone PR adds an entry summarizing what the milestone changed and learned.
 - Work on a branch named `milestone-N-<short-name>` and finish with a PR to `main`.
 
-## Decision story log (private; started 2026-11-06)
-The owner keeps a private log of **their own** decisions: moments where they questioned or overruled an agent's recommendation, or proposed a design of their own, and acted on it. It is for retelling in interviews and professional settings, so it must hold the full technical story and point to the exact project state.
+## Private decision log (started 2026-11-06)
+The owner keeps a private decision log, outside this repository, of **their own** decisions: moments where they questioned or overruled an agent's recommendation, or proposed a design of their own, and acted on it. It must hold the full technical story and point to the exact project state.
 
 - **Where:** only in the private Hugging Face dataset (`storage.hf_repo`), at `private_notes/STORY_LOG.md`.
   - **Never** commit it, quote it, or summarize it in this repository, its PRs or its public docs. The repository will be made public.
@@ -30,7 +31,7 @@ The owner keeps a private log of **their own** decisions: moments where they que
   - Edit it there, then `python scripts/story_log.py push -m "..."`.
   - `tests/test_storylog.py` fails if any story-log file is tracked by git.
 - **Your job in every session:**
-  - When the owner critiques a recommendation and changes course, or proposes their own method, design or decision, say so briefly. Example: "This could make a good interview story: <one line>. Log it?"
+  - When the owner critiques a recommendation and changes course, or proposes their own method, design or decision, say so briefly. Example: "This could go in your decision log: <one line>. Log it?"
   - Write an entry only after the owner agrees. Don't nominate routine approvals of your own recommendations.
 - **Entry format** (dense, technical, self-contained):
   - title and date;
@@ -42,7 +43,7 @@ The owner keeps a private log of **their own** decisions: moments where they que
   - alternatives considered;
   - the final decision, and who contributed what;
   - consequences and open risks;
-  - a short interview version (situation, task, action, result).
+  - a short summary (situation, task, action, result).
 - **Anchors**, so the story can be traced later:
   - PR URL; commit SHAs (full, with GitHub links `https://github.com/ABursting/wildfire-risk-v2/commit/<sha>`);
   - permalinks to the relevant files at that commit (`.../blob/<sha>/<path>`);

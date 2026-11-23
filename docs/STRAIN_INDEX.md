@@ -372,11 +372,11 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
 
 ### Problems first
 1. **California's strain index is not validated** [Certain, by the pre-stated rule §6.4]. Both required tests fail, for both fire models and all three weightings:
-   - **Daily national PL (6.1):** the calendar alone predicts PL ≥ 4 days better than the index does. AUC gain −0.06 to −0.08, interval below zero.
+   - **Daily national PL (6.1):** the calendar alone predicts PL ≥ 4 days better than the index does. AUC gain −0.05 to −0.08, interval below zero.
      - Overall AUC is 0.85 for the index vs 0.92 for the calendar.
      - Within July–September only, it's 0.59 vs 0.66.
      - The index peaks in July. National PL 4–5 peaks in August and reflects fire across the whole West, not only California [Likely].
-   - **Daily active ≥ 1,000-acre fires (6.2), 2015–2024:** ρ = 0.09–0.17, graded weak, and every interval includes zero.
+   - **Daily active ≥ 1,000-acre fires (6.2), 2015–2024:** ρ = 0.06–0.19 across all fills and weightings, all graded weak; 22 of 24 intervals include zero (the 2 that don't are constrained-model, duration weighting).
    - **What does point the right way:** the annual link with PL (ρ 0.18–0.30, moderate for some variants) and the unit-level test (AUC 0.59–0.60, weak but above chance). None of these counts toward the verdict.
    - **Bug check:** I re-derived the AUCs, the index's seasonal cycle and the raw correlation by hand before accepting this (`AI_PROCESS.md`). No bug was found.
    - **Post-hoc exploration (2026-11-11, after the verdict; it can't change it):** California's index tracks *newly discovered* large fires better than *active* ones.
@@ -390,9 +390,10 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
      - Across 1992–2024, the 7-day index is "high" on 28 % of the 200 days with the most fires burning, and in 44 % of the 200 weeks with the most new large fires.
      - So for California, the index measures *conditions for many new fires at once*, while strain is driven by *fires that keep burning* [Likely].
    - **Label (owner decision, 2026-11-15, option A):** California's results are shown as **"simultaneous extreme fire weather (not validated as resource strain)"**, on every table and chart that shows them. They show how often California's fire *weather* is extreme in many places at once; there is no evidence that this tracks real strain. A California test written down in advance and checked on unseen data (option C) may follow.
-2. **The Southeast's index is validated, but only against fires in the same region** [Certain]. The daily active-fires test passes and is graded strong for 2015–2024, under all three containment fills, for both fire models and all weightings:
-   - ρ = 0.39–0.47 (intervals 0.19–0.59);
-   - in-sample 1992–2014: 0.40–0.44.
+2. **The Southeast's index is validated, but only against fires in the same region** [Certain]. The daily active-fires test passes for 2015–2024 under all three containment fills, for both fire models and all weightings. It is graded strong in 19 of 24 cases and moderate in 5 (all with the low containment fill):
+   - ρ = 0.38–0.47 (intervals 0.19–0.59);
+   - in-sample 1992–2014: 0.40–0.46.
+   - **Only for Feb–Apr and Oct–Nov** (audit finding 6.1, 2026-11-23). By design the test used the fire-season months. Run on May–September of 2015–2024, the same test gives ρ = 0.19–0.20 (90 % interval 0.06–0.35), graded weak, though large fires are just as common then. This check was made after the results were seen, so it doesn't change the verdict, but most of the projected increase in high days falls in May–September.
 
    The national PL test is strongly negative (AUC gain −0.54). That was expected and stated in advance: the national PL follows the West's August peak, while the Southeast peaks in spring. It is secondary by design.
 3. **The rule for building the MBCn hybrid fired for the Southeast** (rule committed before running).
@@ -408,8 +409,8 @@ About 20 statistics per region get graded, so one could pass by chance. Fixed no
      The +2 °C free case is a small number, so the relative difference is unstable.
    - In California the differences are 10–16 %, so no.
    - In the Southeast, MBCn also gets the season length of high-strain days wrong more often (realism flags in 4 of 12 runs vs 1 of 12 under QDM).
-   - **Owner decision (2026-11-15, option B):** build the rain-preserving hybrid as the first step of Milestone 6, after a design check. Milestone 6 already downloads more climate models, so the Southeast files are fetched once. Until then, Southeast strain is shown for QDM and MBCn side by side, and QDM stays the main input.
-   - This is the **owner's decision**. It needs the Southeast climate-model weather again (13 GB). This milestone has already downloaded 13 GB, so the 20 GB budget would be exceeded.
+   - **Owner decision (2026-11-15, option B):** build the rain-preserving hybrid as the first step of Milestone 6, after a design check. Milestone 6 already downloads more climate models, so the Southeast files are fetched once. **Outcome (2026-11-19):** the hybrid passed every pre-stated check and is now the Southeast's main input; QDM and MBCn are sensitivity rows. Southeast strain results with the hybrid, on a 1993–2020 baseline, are in `ENSEMBLE.md`.
+   - The download was staged within Milestone 6's own 20 GB budget (13 GB used).
 4. **The width of the range rests on the dry-spell safeguards** (`PROJECTIONS.md` problem 1). The temperature-constrained model gives about 1.5–2× the temperature-free increase in high-strain days.
 5. **Thresholds are relative to each run's own baseline.** Every run has about 18 high days per year in 1991–2020 by construction (5 % of days). Changes are departures from that.
 

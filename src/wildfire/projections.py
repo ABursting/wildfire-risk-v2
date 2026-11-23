@@ -664,8 +664,8 @@ def period_means(years: np.ndarray, arr: dict, y0: int, y1: int) -> dict:
 
 def change_tables(config: dict, yearly: list) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Region-level changes vs each series' own 1991-2020 baseline, by period and by warming
-    level. Also returns per-cell changes (for maps)."""
-    b0, b1 = config["periods"]["baseline"]
+    level. Also returns per-cell changes (for maps). Baseline: ``periods.summary_baseline``."""
+    b0, b1 = config["periods"].get("summary_baseline", config["periods"]["baseline"])
     windows = [(name, y0, y1, None) for name, (y0, y1) in config["periods"]["future_windows"].items()]
     gwl = gwl_windows(config)
     rows, cell_rows = [], []

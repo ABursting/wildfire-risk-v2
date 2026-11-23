@@ -54,3 +54,18 @@ def test_replay_select_seasons_picks_showcase_and_distinct_miss():
     sel = rp.select_seasons(t, risk, fires, [6, 7, 8])
     assert sel.loc[sel.role == "showcase", "year"].item() == 2024      # most observed
     assert sel.loc[sel.role == "miss", "year"].item() == 2019          # largest rank disagreement
+
+
+def test_change_table_uses_given_baseline_years():
+    import pandas as pd
+    from wildfire import strain_run as sr
+    years = list(range(1992, 2101))
+    y = pd.DataFrame({"year": years, "climate_model": "M", "scenario": "ssp585", "method": "hybrid",
+                      "version": "tfree", "index_variant": "starts",
+                      "high_days": [2.0 if yr == 1992 else 10.0 for yr in years],   # partial first year
+                      "core_span_days": 5.0, "longest_run_days": 1.0, "expected_starts": 1.0})
+    gwl = pd.DataFrame(columns=["climate_model", "scenario", "warming_level", "start_year", "end_year"])
+    with_92 = sr.change_table(y, gwl, (1992, 2020)).set_index("window")
+    without = sr.change_table(y, gwl, (1993, 2020)).set_index("window")
+    assert without.loc["late_century", "high_days_change"] == 0.0
+    assert with_92.loc["late_century", "high_days_change"] > 0      # the partial year inflates the change

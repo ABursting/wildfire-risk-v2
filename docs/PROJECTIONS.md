@@ -68,7 +68,7 @@ Found by the agent's own checks and by the [results audit of Milestones 4–5a](
    - Its final reshuffle within each month shortens rain persistence and dry spells, and loosens the clustering of extremes: on the Southeast's 99th-percentile day, about 830 cells are extreme at once vs about 1,045 for gridMET.
    - Southeast historical risk under MBCn is 13–20 % low.
    - **Decision (owner, 3b):** QDM is the headline in California. The Southeast shows QDM and MBCn side by side, and QDM is 5b's main input.
-   - A hybrid that keeps QDM's rain sequence is deferred until 5b compares strain under both methods.
+   - **Update (Milestone 6, 2026-11-19):** a hybrid that keeps QDM's rain sequence passed every pre-stated check and is now the Southeast's main input. The Southeast numbers in this file are 5a's QDM and MBCn results on the 1991–2020 baseline, which includes the incomplete 1992 and inflates Southeast ratios by 0.02–0.05 (audit finding 6.2). The current Southeast results are in `ENSEMBLE.md`.
 7. **Choices made after seeing results** (audit finding 4.6):
    - **The clustering check against each run's own thresholds** (California section) was designed after the MBCn trigger fired.
    - **The Southeast headline method** was first proposed as MBCn, which gives the larger numbers. It was changed to QDM and MBCn side by side after the audit.
@@ -208,7 +208,7 @@ Share of fire-season days above the cell's **own** 1992–2014 maximum (median a
   - In today's Southeast, hot days are mostly summer days, and summer is the green, humid lull.
   - So the model learned that hotter can mean *less* fire.
   - In a warmer future, spring days look "summer-like" to it and get scored down.
-- **Both fire models are shown** (owner decision 2b), as are both bias-correction methods: QDM is 5b's main input, and MBCn sits beside it (decision 3b).
+- **Both fire models are shown** (owner decision 2b), as are both bias-correction methods: QDM was 5b's main input, and MBCn sat beside it (decision 3b); since Milestone 6 the Southeast's main input is the hybrid (`ENSEMBLE.md`).
 
 ### Checks [Certain]
 | Check | Result |

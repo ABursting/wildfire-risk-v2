@@ -31,7 +31,8 @@ def _r(x, nd=3):
 
 def build(config: dict, method: str) -> dict:
     pub = published_dir(config)
-    m6 = pub / "milestone6" / "milestone6_v1"
+    m6 = pub / "milestone6" / config["ensemble"]["run"]
+    b0, b1 = config["periods"]["summary_baseline"]
     agree = pd.read_csv(m6 / "cell_agreement.csv.gz")
     agree = agree[agree.method == method]
     emer = pd.read_csv(m6 / "emergence_cells.csv.gz")
@@ -56,7 +57,7 @@ def build(config: dict, method: str) -> dict:
                 if v != ver or s != scen:
                     continue
                 x = arr["risk_season_mean"]
-                base = np.nanmean(x[(yrs >= 1991) & (yrs <= 2020)], 0)
+                base = np.nanmean(x[(yrs >= b0) & (yrs <= b1)], 0)
                 rows = []
                 for d in DECADES:
                     sel = (yrs >= d) & (yrs < d + 10)
@@ -76,13 +77,14 @@ def build(config: dict, method: str) -> dict:
 
     ens = pd.read_csv(m6 / "ensemble_risk.csv")
     ens = ens[ens.method == method]
-    m5b = pub / "milestone5b" / "milestone5b_v1"
-    strain_m = pd.concat([pd.read_csv(f) for f in sorted(m5b.glob("high_days_by_month*.csv"))])
+    strain_m = pd.read_csv(m6 / "high_days_by_month.csv")   # written by scripts/ensemble.py
     strain_m = strain_m[strain_m.method == method]
     st_ens = pd.read_csv(m6 / "ensemble_strain.csv")
     st_ens = st_ens[(st_ens.method == method) & (st_ens.index_variant == "starts") & (st_ens.quantity == "high_days_change")]
     verdict = pd.read_csv(pub / "milestone5b" / "milestone5b_v1" / "verdict.csv")
     validated = bool(verdict[(verdict.weighting == "starts")].validated.all())
+    em_sum = pd.read_csv(m6 / "emergence_summary.csv")
+    em_sum = em_sum[(em_sum.method == method) & (em_sum.by_year == 2090) & (em_sum.threshold_sn > 0)]
     return {
         "region": config["region"]["name"], "method": method, "decade_starts": DECADES,
         "fire_season_months": config["region"]["fire_season_months"],
@@ -93,6 +95,9 @@ def build(config: dict, method: str) -> dict:
             "strain_by_month": json.loads(strain_m.round(2).to_json(orient="records")),
             "strain_change": json.loads(st_ens.round(1).to_json(orient="records")),
             "strain_validated": validated,
+            "strain_note": config.get("site", {}).get("strain_note"),
+            "baseline": f"{b0}\u2013{b1}" if b0 > 1991 else "1991\u20132020",
+            "emergence_2090": json.loads(em_sum[["version", "scenario", "threshold_sn", "share_cells"]].round(3).to_json(orient="records")),
         },
     }
 
