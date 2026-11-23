@@ -1,0 +1,9 @@
+check,detail,value,threshold,passes
+A,rain identical to QDM in every model,True,all True,True
+B,"share of gap closed per model: {'ACCESS-CM2': 0.85, 'EC-Earth3': 0.85, 'FGOALS-g3': 0.81, 'MIROC6': 0.73, 'MPI-ESM1-2-HR': 0.84, 'MRI-ESM2-0': 0.86}",6,>= 5 of 6 models close >= 50 %,True
+P1,median(hybrid-QDM) 0.0320; median(MBCn-QDM) 0.0362,0.031969032973553746,>= 0.0181 (MBCn shows no loss: auto-pass),True
+P2,median(hybrid-QDM) 0.0083; median(MBCn-QDM) 0.0082,0.008280758890689757,>= 0.0041 (MBCn shows no loss: auto-pass),True
+C (tfree),median log(hybrid/QDM) -0.054; median log(MBCn/QDM) -0.171,-0.05400897955135097,>= -0.086,True
+C (tcons),median log(hybrid/QDM) 0.010; median log(MBCn/QDM) -0.104,0.009565863977174674,>= -0.052,True
+E,"median |log(method / gridMET-driven)|: {'qdm': 0.122, 'mbcn': 0.176, 'hybrid': 0.086}",0.08602075770938679,<= 0.164,True
+D,"model x version comparisons flagged: hybrid 0, QDM 0, MBCn 0 (of 12)",0,<= 2 of 12,True

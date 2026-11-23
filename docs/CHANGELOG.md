@@ -9,6 +9,48 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-19: Milestone 6 (ensemble, uncertainty, time of emergence) complete, PR opened
+- **What changed:**
+  - Both regions now have one-vote-per-climate-model ensemble tables, model agreement by place, sources of spread, and time of emergence (`docs/ENSEMBLE.md`).
+  - The Southeast runs on the new hybrid weather correction.
+  - The website has Southeast data, and the README has Southeast results.
+  - Scripts that add a method to an earlier run now write separate, suffixed tables instead of overwriting.
+- **What we learned:**
+  - **California:** change is clear early. By 2090 under high emissions, 61–89 % of cells have emerged.
+  - **Southeast:** change is smaller and slower. Fire-season risk rises ×1.06–1.18 at +2 °C, and 10–51 % of cells emerge by 2090 under high emissions, first in southern Florida and the Louisiana coast.
+  - **Largest uncertainty:** at +2 °C it is the fire model in California and the climate model in the Southeast.
+- **Not done:** optional step 4 (change drivers), which needs about 6.6 GB more data. Owner to decide.
+- **Who decided:** the owner set the rules and outcome table beforehand; the agent ran them.
+
+## 2026-11-19: Southeast main input becomes the rain-preserving hybrid
+- **What changed:** the hybrid weather correction passed every pre-stated check (A–E, P1, P2) in all six Southeast climate models, so under the owner-confirmed outcome table it replaces QDM as the Southeast's main input for risk and strain; QDM and MBCn stay as sensitivity rows. The remaining 11 GB of scenario files are downloaded one climate model at a time to stay within disk space.
+- **Why:** it fixes most of QDM's too-weak heat–dry-air link (73–86 % of the gap) without MBCn's loss of fire-weather clustering, and its historical risk level is the closest of the three to gridMET-driven risk.
+- **Who decided:** the rules and outcome table were confirmed by the owner on 2026-11-19, before the results; the agent applied them.
+
+## 2026-11-18: Scope of the first public version
+- **What changed:**
+  - **v1 keeps:**
+    - the Southeast MBCn hybrid;
+    - the ensemble on the current 6 climate models;
+    - a time-of-emergence map;
+    - optionally, per-place change drivers;
+    - one combined results-and-public-text audit, replacing two separate audits;
+    - the core website with a decade slider;
+    - the fire-season replay, including a season the model got wrong;
+    - the README;
+    - CI.
+  - **Moved to "After v1"** (`PLAN.md`):
+    - more climate models;
+    - the Southeast drought input;
+    - the California strain test or redesign;
+    - firefighting and fire size;
+    - the live daily map;
+    - pipeline tooling;
+    - the yearly slider and per-location drivers;
+    - "Ask the map".
+- **Why:** to publish a credible, presentable first version sooner. The items kept give the most credibility or visible value per day of work.
+- **Who decided:** the owner, from the agent's ranking.
+
 ## 2026-11-15: Owner decisions after Milestone 5b
 - **What changed:**
   - **The Southeast MBCn hybrid** is the first step of Milestone 6, after a design check.

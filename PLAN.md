@@ -95,51 +95,77 @@ Research and recommend datasets, climate models, label design and storage before
   - Website: a "strain calendar" view in Milestone 9.
   - **Prep done before 5a merged (branch `milestone-5b-prep`, 2026-11-06):** daily PL audit, finding 1.7e (missing containment dates), observed simultaneous fires, PSA assignment, tested index code, and a validation design written in advance (`docs/STRAIN_INDEX.md`). Owner decisions M and N pending.
 
-## ☐ Milestone 6: Ensemble and uncertainty
-- **First step (owner decision, 2026-11-15, after 5b's pre-stated rule fired):** design check, then build the rain-preserving MBCn hybrid (QDM rain sequence kept; MBCn for heat, VPD and wind, applied separately to wet and dry days), and apply it to the Southeast climate models, including any added in this milestone. Download the Southeast climate files once, for both purposes. Rerun the Southeast projections and strain index with it, and compare with QDM and MBCn.
-- Add 3–5 more NEX-GDDP models. Report the ensemble median and spread, and where models agree on the sign of change.
-- **How the models are chosen (design check 2026-11-10, finding 3.7; fixed before any download):**
-  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
-  2. **Screen on historical runs only** (~0.4 GB per model for both regions) with the project's own checks after bias adjustment (5a's historical check and clustering check).
-  3. **Choose 3–5 that pass**, keeping the spread of projected warming (not only the best scorers; McSweeney et al. 2015).
-  4. **Only then download their futures** (~3 GB per model, ~15 GB in all, within the 20 GB budget).
-- **Ensemble rules (fixed before results):** one vote per climate model (pool scenarios within a model before taking the median); "models agree" means ≥ 80 % share the sign of change; report how much of the spread comes from the climate model, the fire model (temperature versions) and the scenario.
+## Scope of the first public version (owner, 2026-11-18)
+v1 aims for a good, credible product without waiting for every extension. In order, because everything that produces numbers comes before the audit:
+1. Milestone 6: the Southeast hybrid, the ensemble on the current 6 climate models, time of emergence, and (optional) change drivers.
+2. One combined audit of results and public text.
+3. Milestone 9: website, core.
+4. Milestone 10: fire-season replay.
+5. Milestone 12: portfolio and README.
+6. Alongside, from now: CI.
 
-- **Candidate after the 4–5a audit (owner idea, 2026-11-10):** a drought / fuel-dryness input for the Southeast (e.g. the Keetch–Byram Drought Index, computable from climate-model temperature and rain), to test whether it resolves the split between the two temperature versions. Needs refits and a rerun of the Southeast projections.
+Everything else is in **After v1** at the end of this file, so nothing is lost.
 
-🔍 **Audit, ☐ results audit of Milestones 5b–6** (before the website shows any numbers): the final ensemble results, the strain index and their stated limits.
+## ☑ Milestone 6: Ensemble and uncertainty (branch `milestone-6-ensemble`)
+> Steps 1–3 done 2026-11-19 (PR pending owner review): the hybrid passed every check and is the Southeast's main input; results in `docs/ENSEMBLE.md`. Step 4 (optional) not run: it needs about 6.6 GB more data; owner to decide whether it stays in v1.
+- **Step 1, the Southeast MBCn hybrid** (owner decision B, 2026-11-15, after 5b's pre-stated rule fired):
+  - **Method:** keep QDM's rain sequence; apply MBCn to heat, minimum temperature, VPD and wind separately on wet and dry days, reshuffling only within those groups.
+  - **Design check first:** a new method, and a > 5 GB download.
+  - **Data:** download the Southeast climate files once (13 GB).
+  - **Then:** rerun the Southeast projections and strain index with it, as a new versioned method, and compare with QDM and MBCn.
+- **Step 2, ensemble on the current 6 climate models.** Rules, fixed before results:
+  - one vote per climate model (pool scenarios within a model before taking the median);
+  - "models agree" means ≥ 80 % share the sign of change;
+  - report how much of the spread comes from the climate model, the fire model (temperature versions) and the scenario;
+  - +4 °C rests on 3 runs and is shown with a "few runs" warning.
+- **Step 3, time of emergence:** for each cell, the year when the ensemble's projected risk clearly leaves the 1991–2020 range. The rule is written down before running.
+- **Step 4 (optional), what drives the change in each place:** remove one input group's mean change and rescore, as in 5a check 3.
+
+🔍 **Audit, ☐ combined results and public-claims audit** (owner, 2026-11-18: replaces the separate 5b–6 results audit and the public-claims audit). Before the website shows any numbers, it covers:
+- the ensemble and emergence results;
+- the strain index;
+- the stated limits;
+- the site and README text against the published tables.
 
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).
 
-### ☐ Ongoing from Milestone 2: engineering hygiene
-- GitHub Actions CI: run `pytest` and a tiny end-to-end sample run on every PR; add a status badge to the README.
-- One-command pipeline (e.g. `make all REGION=california` or Snakemake) that rebuilds everything from raw data to website assets.
-- Experiment tracking from Milestone 3 on: every training run logs its config, data version and metrics to a committed results table, so the README can chart how each fix changed the scores.
+### ☐ Ongoing: engineering hygiene (v1)
+- GitHub Actions CI: run `pytest` on every PR; add a status badge to the README.
 
-### ☐ Milestone 8: Live daily fire-weather risk (needs Milestone 3)
-- Scheduled GitHub Action (nightly) that pulls the latest gridMET day for each region, scores it with the saved model, and publishes a "today's risk" map layer.
-- Fails loudly (open an issue) if the data source is late or the inputs look wrong; keeps a short history of daily maps.
-- Clear disclaimer: a research model, not an official fire-danger forecast.
-
-### ☐ Milestone 9: Interactive website (needs Milestones 5–6)
-- Static site on GitHub Pages: no server and no running costs. Use a web map library (e.g. MapLibre GL) with pre-built tiles (PMTiles / Cloud-Optimized GeoTIFF).
-- Layers and controls:
-  - Time slider (1992–2100), scenario toggle (ssp245 / ssp585), and global warming level slider (+1.5 / +2 / +3 °C).
-  - Click a location for a risk-over-time chart with the ensemble spread, and its top risk drivers (SHAP) in plain words.
-  - Time-of-emergence map, and area-of-applicability hatching where the future climate is outside the training data.
-  - California vs Southeast side-by-side view.
-  - Today's risk layer from Milestone 8.
-- Mobile-friendly, plus a methods/limitations page and a "How this was built with AI" page.
+### ☐ Milestone 9: Interactive website, core (needs Milestone 6 and the audit)
+- **Hosting:** a static site on GitHub Pages, with no server and no running costs. Uses a web map library (e.g. MapLibre GL) with pre-built tiles.
+- **Layers and controls:**
+  - a decade slider (1990s–2090s), a scenario toggle (ssp245 / ssp585), and a global warming level slider (+1.5 / +2 / +3 °C; +4 °C marked "few runs");
+  - click a location for a risk-over-time chart with the ensemble spread;
+  - a time-of-emergence map;
+  - shading where future weather is outside the training range;
+  - a strain calendar. California is labelled "simultaneous extreme fire weather (not validated as resource strain)"; the Southeast shows QDM / hybrid / MBCn;
+  - California and the Southeast side by side.
+- **Pages:** mobile-friendly, with a methods/limitations page and a "How this was built with AI" page.
+- **If step 4 of Milestone 6 is done:** "what drives the change here" in plain words.
 
 ### ☐ Milestone 10: Fire-season replay
-- Day-by-day animation of a past season (e.g. 2020 or 2021): predicted risk with observed ignitions and FRAP perimeters appearing on top. Embedded on the site and exported as a short video/GIF for the README and LinkedIn.
-
-### ☐ Milestone 11 (stretch): "Ask the map"
-- A chat box where a visitor asks about a location and Claude answers from that location's model outputs (risk, drivers, emergence year). Needs a small serverless function to keep the API key off the public site, plus a rate limit and cost cap. Only if time and budget allow.
-
-🔍 **Audit, ☐ results audit of public claims only** (before the website and README go public; text against the published tables, no compute). No audits are planned for Milestones 8, 10 and 11 or the engineering hygiene work: they are engineering, and tests and failure alerts check them more cheaply.
+- **What it shows:** a day-by-day animation of past seasons: predicted risk (the gridMET hindcast) with observed ignitions on top, and FRAP perimeters for California.
+- **Seasons:** a strong one (e.g. June 2008 or August 2020) and at least one where the model did poorly, so it isn't a highlight reel.
+- **Output:** embedded on the site and exported as a short GIF for the README and LinkedIn.
 
 ## ☐ Milestone 12: Portfolio polish
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
+- **Before the repository goes public:** sweep for anything private (credentials, data and model files, private notes).
 - Final pass on `docs/AI_PROCESS.md` and `docs/CHANGELOG.md`.
+
+## After v1 (moved out of the first version, owner 2026-11-18; not dropped)
+- **3–5 more climate models** (Milestone 6's selection rules above stay as written):
+  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; the model is not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); and it is not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
+  2. **Screen on historical runs only** (~0.4 GB per model for both regions), with the project's own checks after bias adjustment.
+  3. **Choose 3–5 that pass**, keeping the spread of projected warming (McSweeney et al. 2015).
+  4. **Only then download their futures** (~3 GB per model).
+- **Southeast drought input** (e.g. the Keetch–Byram Drought Index; owner idea, 2026-11-10).
+- **California strain index:** a test written down before running and checked on unseen data (option C, e.g. the 2025 season); a possible "expected fires burning" redesign (`docs/STRAIN_INDEX.md` §8).
+- **Firefighting and fire size:** does resource scarcity at a fire's start (other fires burning, national PL) predict escape, size or duration, with weather controlled for? Future size would be reported under firefighting *scenarios*. This connects to the burned-area stretch goal (Juang et al. 2022).
+- **Milestone 8, live daily fire-weather risk:** a nightly job scoring the latest gridMET day, with loud failure alerts and a "research model, not an official forecast" disclaimer.
+- **Engineering:** a one-command pipeline (e.g. Snakemake); an experiment-tracking table.
+- **Website extras:** a full yearly time slider; per-location top drivers.
+- **Milestone 11 (stretch), "Ask the map":** a chat box answered from a location's outputs. Needs a serverless function, a rate limit and a cost cap.
+- No audits are planned for engineering-only items. Tests and failure alerts check them more cheaply.

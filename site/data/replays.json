@@ -1,0 +1,26 @@
+[
+ {
+  "src": "media/california_replay_v1_2015_miss.gif",
+  "alt": "california 2015 replay",
+  "title": "California 2015: Season the model got most wrong",
+  "caption": "Fire season: model expected 147 large-fire starts; 135 observed. Model ranked it 10 of 10 years, reality 4 of 10."
+ },
+ {
+  "src": "media/california_replay_v1_2020_showcase.gif",
+  "alt": "california 2020 replay",
+  "title": "California 2020: Busiest season (most large-fire starts)",
+  "caption": "Fire season: model expected 183 large-fire starts; 242 observed. Model ranked it 3 of 10 years, reality 1 of 10."
+ },
+ {
+  "src": "media/southeast_replay_v1_2015_miss.gif",
+  "alt": "southeast 2015 replay",
+  "title": "Southeast 2015: Season the model got most wrong",
+  "caption": "Fire season: model expected 202 large-fire starts; 174 observed. Model ranked it 10 of 10 years, reality 8 of 10."
+ },
+ {
+  "src": "media/southeast_replay_v1_2016_showcase.gif",
+  "alt": "southeast 2016 replay",
+  "title": "Southeast 2016: Busiest season (most large-fire starts)",
+  "caption": "Fire season: model expected 457 large-fire starts; 530 observed. Model ranked it 1 of 10 years, reality 1 of 10."
+ }
+]

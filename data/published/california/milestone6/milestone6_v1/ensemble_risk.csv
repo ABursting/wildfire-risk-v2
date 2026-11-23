@@ -1,0 +1,65 @@
+method,version,window,window_scenario,n_models,median,min,max,share_same_sign,models_agree,few_runs,quantity
+mbcn,tcons,GWL 1.5C,both,6,1.2217360434624864,1.1261375716769702,1.316585134430915,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,GWL 2.0C,both,6,1.3305478324019209,1.2358067931265924,1.4805646637690923,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,GWL 3.0C,both,6,1.544242262840271,1.442439390123704,1.7743040673943025,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,GWL 4.0C,both,3,1.7048972845077517,1.6657376289367676,1.99187970161438,1.0,True,True,risk_season_mean_ratio
+mbcn,tcons,late_century,ssp245,6,1.3784757852554321,1.1730057001113892,1.9602819681167605,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,late_century,ssp585,6,1.7027223110198975,1.6715943813323977,2.148567676544189,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,mid_century,ssp245,6,1.330042839050293,1.1763428449630735,1.7002675533294678,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,mid_century,ssp585,6,1.488098382949829,1.3354815244674685,1.6812220811843872,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,GWL 1.5C,both,6,1.124192813030811,1.0756139609593618,1.2160365852777122,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,GWL 2.0C,both,6,1.196321220322782,1.1078359837851346,1.2640624561564353,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,GWL 3.0C,both,6,1.3129805326461792,1.2194378175420109,1.506665651719206,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,GWL 4.0C,both,3,1.4184424877166748,1.303602695465088,1.634404182434082,1.0,True,True,risk_season_mean_ratio
+mbcn,tfree,late_century,ssp245,6,1.2000730633735657,1.0701574087142944,1.6449178457260132,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,late_century,ssp585,6,1.3751001358032227,1.2979774475097656,1.709141135215759,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,mid_century,ssp245,6,1.1780880093574524,1.0963010787963867,1.4547749757766724,1.0,True,False,risk_season_mean_ratio
+mbcn,tfree,mid_century,ssp585,6,1.2904191613197327,1.2127084732055664,1.434133529663086,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,GWL 1.5C,both,6,1.2114563403896508,1.1134164082393518,1.3106002916008272,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,GWL 2.0C,both,6,1.3169451878586536,1.216426042646991,1.473555191283538,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,GWL 3.0C,both,6,1.5392349362373352,1.4203815428539492,1.764280317369069,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,GWL 4.0C,both,3,1.6674002408981323,1.630712389945984,1.9918996095657349,1.0,True,True,risk_season_mean_ratio
+qdm,tcons,late_century,ssp245,6,1.369516670703888,1.14485502243042,1.959613800048828,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,late_century,ssp585,6,1.6737847328186035,1.636854887008667,2.137579202651977,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,mid_century,ssp245,6,1.3097925782203674,1.1680346727371216,1.6924002170562744,1.0,True,False,risk_season_mean_ratio
+qdm,tcons,mid_century,ssp585,6,1.4663469195365906,1.336874008178711,1.667244553565979,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,GWL 1.5C,both,6,1.1084426370260911,1.0674974499199783,1.2053209175322137,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,GWL 2.0C,both,6,1.1907307260064068,1.0873579628007453,1.2407762807296774,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,GWL 3.0C,both,6,1.291705846786499,1.203413266418851,1.481544911962076,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,GWL 4.0C,both,3,1.394302487373352,1.280615210533142,1.629623532295227,1.0,True,True,risk_season_mean_ratio
+qdm,tfree,late_century,ssp245,6,1.1833013892173767,1.0487414598464966,1.6255598068237305,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,late_century,ssp585,6,1.3513436317443848,1.2715026140213013,1.690317988395691,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,mid_century,ssp245,6,1.1586097478866577,1.0856187343597412,1.434632420539856,1.0,True,False,risk_season_mean_ratio
+qdm,tfree,mid_century,ssp585,6,1.2770824432373047,1.1951229572296145,1.4102412462234497,1.0,True,False,risk_season_mean_ratio
+mbcn,tcons,GWL 1.5C,both,6,1.232498605512075,1.0952488450439375,1.3090394506586436,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,GWL 2.0C,both,6,1.3254844353967286,1.2674860104855874,1.5075419121855738,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,GWL 3.0C,both,6,1.5753185749053955,1.4253846406936646,1.772530218032249,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,GWL 4.0C,both,3,1.7919342517852783,1.727405309677124,2.025908946990967,1.0,True,True,risk_annual_mean_ratio
+mbcn,tcons,late_century,ssp245,6,1.3726150393486023,1.1706959009170532,1.933536529541016,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,late_century,ssp585,6,1.7739226818084717,1.6783647537231443,2.251239776611328,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,mid_century,ssp245,6,1.337605059146881,1.168598771095276,1.7101267576217651,1.0,True,False,risk_annual_mean_ratio
+mbcn,tcons,mid_century,ssp585,6,1.525197684764862,1.3291757106781006,1.7093018293380735,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,GWL 1.5C,both,6,1.141397949365739,1.044631918249387,1.211865625409872,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,GWL 2.0C,both,6,1.2004523048967384,1.1623303112366228,1.2560894652149193,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,GWL 3.0C,both,6,1.3409175872802734,1.2366433143615725,1.4980308864360663,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,GWL 4.0C,both,3,1.4251484870910645,1.400750994682312,1.6541751623153689,1.0,True,True,risk_annual_mean_ratio
+mbcn,tfree,late_century,ssp245,6,1.2112345099449158,1.0594630241394043,1.6184548139572144,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,late_century,ssp585,6,1.4203635454177856,1.3640598058700562,1.7773120403289795,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,mid_century,ssp245,6,1.18057519197464,1.08460533618927,1.4585998058319092,1.0,True,False,risk_annual_mean_ratio
+mbcn,tfree,mid_century,ssp585,6,1.289294958114624,1.2135168313980105,1.4435502290725708,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,GWL 1.5C,both,6,1.222953018088698,1.0970266509671123,1.3022894224103039,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,GWL 2.0C,both,6,1.3123623429566158,1.2706839441105324,1.5013590370999002,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,GWL 3.0C,both,6,1.565450131893158,1.4084794521331787,1.7615584581506456,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,GWL 4.0C,both,3,1.7614368200302124,1.6964952945709229,2.017845392227173,1.0,True,True,risk_annual_mean_ratio
+qdm,tcons,late_century,ssp245,6,1.354360282421112,1.1482566595077517,1.9198782444000244,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,late_century,ssp585,6,1.7493980526924133,1.6610182523727417,2.2418694496154785,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,mid_century,ssp245,6,1.3149173855781555,1.16159188747406,1.7061560153961182,1.0,True,False,risk_annual_mean_ratio
+qdm,tcons,mid_century,ssp585,6,1.5028963088989258,1.330203413963318,1.6999887228012085,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,GWL 1.5C,both,6,1.1266234342897952,1.0434783519652149,1.1983901735111484,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,GWL 2.0C,both,6,1.1950380191662977,1.150454603271385,1.232830697939131,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,GWL 3.0C,both,6,1.3194963932037354,1.2200231552124023,1.4680071061610382,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,GWL 4.0C,both,3,1.4038755893707275,1.3771300315856934,1.6362240314483645,1.0,True,True,risk_annual_mean_ratio
+qdm,tfree,late_century,ssp245,6,1.193560779094696,1.04278826713562,1.5855553150177002,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,late_century,ssp585,6,1.3986902832984924,1.3291594982147217,1.7509783506393433,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,mid_century,ssp245,6,1.160340130329132,1.0753854513168335,1.4382959604263306,1.0,True,False,risk_annual_mean_ratio
+qdm,tfree,mid_century,ssp585,6,1.2688226699829102,1.2076354026794434,1.419008493423462,1.0,True,False,risk_annual_mean_ratio

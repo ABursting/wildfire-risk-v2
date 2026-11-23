@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built with AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>How this was built with AI</h1><p class="sub">An owner who makes the scientific calls, AI agents that build, and separate AI reviewers that check.</p></div>
+  <nav class="links"><a href="index.html">Map</a><a href="methods.html">Methods &amp; limits</a></nav>
+</header>
+<article class="prose">
+<h2>Division of labour</h2>
+<ul>
+<li><b>The owner</b>, an applied-math and climate-studies student, set the questions and made every scientific decision: which models to carry, what counts as validated, what to publish. Each decision is logged with who made it.</li>
+<li><b>Building agents</b> (Claude) wrote the code, ran the pipelines and drafted the write-ups, one milestone per pull request.</li>
+<li><b>Independent reviewer agents</b>, never the one that built the work, checked designs before expensive runs and results before they were used, from a neutral brief.</li>
+</ul>
+
+<h2>Guardrails that mattered</h2>
+<ul>
+<li><b>Rules before results.</b> Pass/fail thresholds were committed before the numbers existed. When a check missed its threshold by 0.002, the owner treated it as a tie and escalated it; the next region tied exactly.</li>
+<li><b>Audits caught real errors</b>: an overstated claim, a tilted benchmark, a check that could never fail, a headline measure that hid a seasonal shift.</li>
+<li><b>Negative results are published.</b> California's strain index failed validation and is labelled as such.</li>
+</ul>
+
+<h2>Where to look</h2>
+<p>The full record is in the repository: <code>docs/AI_PROCESS.md</code> (decisions and mistakes), <code>docs/CHANGELOG.md</code> (how the plan changed and why) and <code>docs/audits/</code> (every review, verbatim).</p>
+</article>
+</body>
+</html>

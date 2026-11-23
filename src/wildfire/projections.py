@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from wildfire import bias, clean, mbcn, phenology
+from wildfire import bias, clean, hybrid, mbcn, phenology
 from wildfire import dataset as dsm
 from wildfire import features as ft
 from wildfire import milestone4 as m4
@@ -170,6 +170,30 @@ def apply_mbcn(config: dict, obs_t, obs: dict, hist_t, hist_adj: dict, series_t:
     months = {"obs": _months(obs_t), "hist": _months(hist_t), "blocks": block_months}
     h_new, b_new = mbcn.apply_mbcn(obs, hist_adj, blocks, months, VARS, {"pr", "vpd", "wind"},
                                    n_iter=pc["n_iter"], seed=config["model"]["random_state"], stats=stats)
+    out = [{v: fut_adj[i][v].copy() for v in VARS} for i in range(len(series_t))]
+    for (i, sel), b in zip(where, b_new):
+        for v in VARS:
+            out[i][v][sel] = b[v]
+    return h_new, out
+
+
+def apply_hybrid(config: dict, obs_t, obs: dict, hist_t, hist_adj: dict, series_t: list, fut_adj: list[dict],
+                 stats: dict) -> tuple[dict, list[dict]]:
+    """Milestone 6 rain-preserving hybrid on the QDM output, in the same future blocks as MBCn.
+    Rain keeps QDM's values and day order; see ``wildfire.hybrid``."""
+    pc, hc = config["projections"]["mbcn"], config["projections"]["hybrid"]
+    blocks, block_months, where = [], [], []
+    for i, t in enumerate(series_t):
+        yrs = _years(t)
+        for b0, b1 in pc["future_blocks"]:
+            sel = (yrs >= b0) & (yrs <= b1)
+            blocks.append({v: fut_adj[i][v][sel] for v in VARS})
+            block_months.append(_months(t)[sel])
+            where.append((i, sel))
+    months = {"obs": _months(obs_t), "hist": _months(hist_t), "blocks": block_months}
+    h_new, b_new = hybrid.apply_hybrid(obs, hist_adj, blocks, months, n_iter=pc["n_iter"],
+                                       seed=config["model"]["random_state"], pooled=hc["pooled"],
+                                       wet_mm=hc["wet_mm"], min_group=hc["min_group"], stats=stats)
     out = [{v: fut_adj[i][v].copy() for v in VARS} for i in range(len(series_t))]
     for (i, sel), b in zip(where, b_new):
         for v in VARS:
@@ -425,6 +449,13 @@ def project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, ri
             t_m = time.time()
             versions["mbcn"] = apply_mbcn(config, obs_t, obs_c, hist_t, h_qdm, [s[0] for s in series], f_qdm, mbcn_stats)
             log.info("%s: MBCn %.1f min", model, (time.time() - t_m) / 60)
+        if "hybrid" in methods:
+            t_m = time.time()
+            hst = {}
+            versions["hybrid"] = apply_hybrid(config, obs_t, obs_c, hist_t, h_qdm, [s[0] for s in series], f_qdm, hst)
+            for kk, vv in hst.items():
+                mbcn_stats[f"hybrid_{kk}"] = mbcn_stats.get(f"hybrid_{kk}", 0) + vv
+            log.info("%s: hybrid %.1f min", model, (time.time() - t_m) / 60)
         if pc.get("raw_sign_check"):
             versions["raw"] = (hist_c, [s[1] for s in series])
         hist_cache = {}
