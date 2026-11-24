@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire Risk Futures</title>
+<meta name="description" content="Projected large-wildfire-start risk under climate change for California and the Southeastern US, 1990s–2090s.">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Wildfire Risk Futures</h1>
+    <p class="sub">How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.</p>
+  </div>
+  <nav class="links"><a href="methods.html">Methods &amp; limits</a><a href="ai.html">Built with AI</a></nav>
+</header>
+
+<div class="banner" id="banner">Research model, not an official fire-danger forecast. Numbers are relative changes in modelled risk of large (≥ 100-acre) fire <em>starts</em>; fire size and burned area are not projected.</div>
+
+<main class="layout">
+  <section class="controls" aria-label="Map controls">
+    <div class="group">
+      <span class="label">Region</span>
+      <div class="seg" id="region">
+        <button data-v="california" class="on">California</button>
+        <button data-v="southeast">Southeast</button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="label">Map</span>
+      <div class="seg" id="view">
+        <button data-v="change" class="on">Change</button>
+        <button data-v="decade">By decade</button>
+        <button data-v="emergence">When it emerges</button>
+        <button data-v="novelty">Beyond past weather</button>
+      </div>
+    </div>
+    <div class="group" id="g-window">
+      <span class="label">Warming level or period</span>
+      <div class="seg wrap" id="window">
+        <button data-v="GWL 1.5C|both">+1.5 °C</button>
+        <button data-v="GWL 2.0C|both" class="on">+2 °C</button>
+        <button data-v="GWL 3.0C|both">+3 °C</button>
+        <button data-v="GWL 4.0C|both" title="Only 3 model runs reach +4 °C">+4 °C*</button>
+        <button data-v="mid_century|ssp245">2041–70 mid</button>
+        <button data-v="mid_century|ssp585">2041–70 high</button>
+        <button data-v="late_century|ssp245">2071–2100 mid</button>
+        <button data-v="late_century|ssp585">2071–2100 high</button>
+      </div>
+    </div>
+    <div class="group hidden" id="g-decade">
+      <span class="label">Decade: <b id="decade-label">2050s</b></span>
+      <input type="range" id="decade" min="0" max="10" step="1" value="6" aria-label="Decade">
+    </div>
+    <div class="group hidden" id="g-scen">
+      <span class="label">Emissions</span>
+      <div class="seg" id="scen">
+        <button data-v="ssp245">Middle (SSP2-4.5)</button>
+        <button data-v="ssp585" class="on">High (SSP5-8.5)</button>
+      </div>
+    </div>
+    <div class="group">
+      <span class="label">Fire model <button class="info" data-tip="model">?</button></span>
+      <div class="seg" id="ver">
+        <button data-v="tfree" class="on">Temperature-free</button>
+        <button data-v="tcons">Temperature-constrained</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mapwrap">
+    <div id="map" role="img" aria-label="Map of projected change in wildfire-start risk"></div>
+    <div class="legend" id="legend"></div>
+    <div class="hint" id="hint">Click a grid cell for its risk over time.</div>
+  </section>
+
+  <aside class="side">
+    <div class="card" id="cell-card">
+      <h2 id="cell-title">Pick a place</h2>
+      <p class="muted" id="cell-sub">Click the map to see how risk changes decade by decade there, with the spread across six climate models.</p>
+      <svg id="chart" viewBox="0 0 360 200" role="img" aria-label="Risk over time chart"></svg>
+    </div>
+    <div class="card">
+      <h2>Region at a glance</h2>
+      <div id="glance"></div>
+    </div>
+    <div class="card">
+      <h2>Simultaneous extreme fire weather</h2>
+      <p class="muted" id="strain-note"></p>
+      <svg id="strain" viewBox="0 0 360 170" role="img" aria-label="High-strain days by month"></svg>
+    </div>
+  </aside>
+</main>
+
+<section class="replay">
+  <h2>Replay: the model against real fire seasons</h2>
+  <p class="muted">Daily modelled risk on observed weather, with real large fires appearing as they were discovered. These years were never used to fit the model. One season where it did well and one where it did poorly, chosen by a rule written in advance.</p>
+  <div class="gifs" id="gifs"></div>
+</section>
+
+<footer class="foot">
+  <p>Data: NEX-GDDP-CMIP6 (6 climate models), gridMET, FPA-FOD 7th edition, NIFC. Code: <a href="https://github.com/ABursting/wildfire-risk-v2">wildfire-risk-v2</a>. <a href="methods.html">Methods &amp; limitations</a>.</p>
+</footer>
+
+<div class="tip hidden" id="tip" role="dialog"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

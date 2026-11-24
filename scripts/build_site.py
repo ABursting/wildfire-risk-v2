@@ -36,7 +36,7 @@ def main(argv=None):
     print(sp, f"{sp.stat().st_size / 1e6:.2f} MB")
 
 
-if __name__ == "__main__" and "--replays" not in sys.argv:
+if __name__ == "__main__" and not {"--replays", "--replay-data"} & set(sys.argv):
     main()
 
 
@@ -69,3 +69,35 @@ def replays():
 
 if __name__ == "__main__" and "--replays" in sys.argv:
     replays()
+
+
+def replay_data():
+    """site/data/replay_<region>.json: daily risk and fires for the selected seasons, so the
+    browser can animate the replay (decided 2026-11-24). Seasons: Milestone 10's pre-stated rule."""
+    import json
+
+    import pandas as pd
+    from wildfire import replay
+    from wildfire.milestone2 import published_dir
+
+    for region in ("california", "southeast"):
+        c = load_config(region)
+        sel = pd.read_csv(published_dir(c) / "milestone10" / "replay_v1" / "season_selection.csv")
+        times, risk, lat, lon = replay.load_hindcast(c, "tfree")
+        fires = replay.load_fires(c)
+        seasons = []
+        for _, r in sel[sel.role.fillna("") != ""].iterrows():
+            d = replay.replay_frames(times, risk, lat, lon, fires, int(r.year), c["region"]["fire_season_months"])
+            d.update({"role": r.role, "model_expected_starts": round(float(r.model_expected_starts), 1),
+                      "observed_starts": int(r.observed_starts), "model_rank": int(r.model_rank),
+                      "observed_rank": int(r.observed_rank)})
+            seasons.append(d)
+        out = {"region": region, "fire_model": "temperature-free, fitted on 1992-2014 (2015-2024 unseen)",
+               "fire_season_months": c["region"]["fire_season_months"], "seasons": seasons}
+        p = ROOT / "site" / "data" / f"replay_{region}.json"
+        p.write_text(json.dumps(out, separators=(",", ":")))
+        print(p, f"{p.stat().st_size / 1e6:.2f} MB", [(s["year"], s["role"], len(s["dates"]), len(s["fires"])) for s in seasons])
+
+
+if __name__ == "__main__" and "--replay-data" in sys.argv:
+    replay_data()
