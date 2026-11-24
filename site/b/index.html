@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="js-enter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ecea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14191d">
+<title>Wildfire Risk Futures: map</title>
+<meta name="description" content="How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script type="module" src="js/explorer.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="brand">
+    <h1 class="brand-name" translate="no">Wildfire Risk Futures</h1>
+    <p class="sub">How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.</p>
+  </div>
+  <nav class="site-nav" aria-label="Site">
+    <a href="./" aria-current="page">Map</a>
+    <a href="replays.html">Replays</a>
+    <a href="methods.html">Methods &amp; limits</a>
+    <a href="ai.html">Built with AI</a>
+  </nav>
+</header>
+
+<div class="notice" data-enter="deco">
+  <p role="note"><span><strong>Research model, not an official fire-danger forecast.</strong> Numbers are relative changes in modelled risk of large (≥&nbsp;100-acre) fire <em>starts</em>; fire size and burned area are not projected.</span></p>
+</div>
+
+<main id="main" class="explorer">
+  <section class="stage" aria-labelledby="stage-h" data-enter="lead">
+    <h2 id="stage-h" class="vh">Map explorer</h2>
+    <div class="stage-bar">
+      <fieldset class="seg region" id="f-region">
+        <legend class="vh">Region</legend>
+        <div class="seg-track">
+          <input type="radio" name="region" id="r-ca" value="california" checked><label for="r-ca">California</label>
+          <input type="radio" name="region" id="r-se" value="southeast"><label for="r-se">Southeast</label>
+        </div>
+      </fieldset>
+      <fieldset class="seg views" id="f-view">
+        <legend class="vh">View</legend>
+        <div class="seg-track">
+          <input type="radio" name="view" id="v-change" value="change"><label for="v-change">Change</label>
+          <input type="radio" name="view" id="v-decade" value="decade" checked><label for="v-decade">By decade</label>
+          <input type="radio" name="view" id="v-emerge" value="emergence"><label for="v-emerge">When it emerges</label>
+          <input type="radio" name="view" id="v-novel" value="novelty"><label for="v-novel">Beyond past weather</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="stage-body">
+      <div class="map-col">
+        <div class="map-wrap" id="map-wrap">
+          <canvas id="map" tabindex="0" role="img" aria-describedby="map-desc"></canvas>
+          <p id="map-desc" class="vh"></p>
+          <div class="stamp" id="stamp" aria-hidden="true"><span class="stamp-big" id="stamp-big"></span><span class="stamp-small" id="stamp-small"></span></div>
+          <div class="tip" id="tip" aria-hidden="true"></div>
+        </div>
+        <p class="vh" id="live" aria-live="polite"></p>
+
+        <div class="player" id="player">
+          <button class="play" id="play" type="button" aria-label="Play decades">
+            <svg viewBox="0 0 20 20" aria-hidden="true" id="play-icon"><path d="M5 3.5v13l11-6.5z" fill="currentColor"/></svg>
+          </button>
+          <div class="scrub">
+            <label for="decade" class="vh">Decade (each frame is a 10-year mean)</label>
+            <input type="range" id="decade" min="0" max="10" step="1" value="0">
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <div class="rail">
+    <section class="panel controls" aria-labelledby="ctl-h" data-enter="support">
+      <h2 id="ctl-h" class="vh">Map settings</h2>
+      <div class="control" id="c-window">
+        <fieldset class="seg" id="f-window">
+          <legend class="control-label">Warming level or period</legend>
+          <div class="seg-track">
+            <input type="radio" name="window" id="w-15" value="GWL 1.5C"><label for="w-15">+1.5&nbsp;°C</label>
+            <input type="radio" name="window" id="w-20" value="GWL 2.0C" checked><label for="w-20">+2&nbsp;°C</label>
+            <input type="radio" name="window" id="w-30" value="GWL 3.0C"><label for="w-30">+3&nbsp;°C</label>
+            <input type="radio" name="window" id="w-40" value="GWL 4.0C"><label for="w-40">+4&nbsp;°C</label>
+            <input type="radio" name="window" id="w-mid" value="mid_century"><label for="w-mid" class="span2">2041–70</label>
+            <input type="radio" name="window" id="w-late" value="late_century"><label for="w-late" class="span2">2071–2100</label>
+          </div>
+        </fieldset>
+        <p class="control-note" id="window-note"></p>
+      </div>
+      <div class="control">
+        <fieldset class="seg" id="f-scen">
+          <legend class="control-label">Emissions</legend>
+          <div class="seg-track">
+            <input type="radio" name="scen" id="s-245" value="ssp245"><label for="s-245">Middle (SSP2-4.5)</label>
+            <input type="radio" name="scen" id="s-585" value="ssp585" checked><label for="s-585">High (SSP5-8.5)</label>
+          </div>
+        </fieldset>
+        <p class="control-note" id="scen-note"></p>
+      </div>
+      <div class="control">
+        <fieldset class="seg" id="f-ver">
+          <legend class="control-label">Fire model</legend>
+          <div class="seg-track">
+            <input type="radio" name="ver" id="m-free" value="tfree" checked><label for="m-free">Temperature-free</label>
+            <input type="radio" name="ver" id="m-cons" value="tcons"><label for="m-cons">Temperature-constrained</label>
+          </div>
+        </fieldset>
+        <details class="help">
+          <summary>What is the difference?</summary>
+          <p>Two fire models are carried as a range. The temperature-free model learns any effect of heat from the data; the constrained model is not allowed to lower risk when it gets hotter. The data can’t choose between them. Most of the gap between them comes from the models’ dry-spell safeguards.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel place" id="place" aria-labelledby="place-h" data-enter="support"></section>
+    <section class="panel glance" id="glance" aria-labelledby="glance-h" data-enter="support"></section>
+    <section class="panel strain" id="strain" aria-labelledby="strain-h" data-enter="support"></section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>Data: NEX-GDDP-CMIP6 (6 climate models), gridMET, FPA-FOD 7th edition, NIFC.</p>
+  <p class="foot-code">Code: <a href="https://github.com/ABursting/wildfire-risk-v2" translate="no">wildfire-risk-v2</a> (https://github.com/ABursting/wildfire-risk-v2)</p>
+  <nav aria-label="Footer"><a href="methods.html">Methods &amp; limits</a><a href="ai.html">Built with AI</a></nav>
+</footer>
+</body>
+</html>
