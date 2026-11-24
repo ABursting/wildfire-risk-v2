@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wildfire Risk Futures</title>
+<meta name="description" content="How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23b8400f' d='M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-10 2-14z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+<script>try{var t=localStorage.getItem("wrf-a-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="./" aria-label="Wildfire Risk Futures, home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path class="flame-b" d="M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-7 4-9 0 3 1 5 3 6-1-6 1-10 2-14z"/><path class="flame-a" d="M16 13c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-3 0-5 1-7z"/></svg>
+    <span>Wildfire Risk Futures</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:8px">
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./" aria-current="page">Map explorer</a>
+      <a href="replays.html">Replays</a>
+      <a href="methods.html">Methods &amp; limits</a>
+      <a href="ai.html">Built with AI</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button">
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Projections · 1990s to 2090s · six climate models</p>
+    <h1>Wildfire Risk <span class="glow">Futures</span></h1>
+    <p class="sub">How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.</p>
+  </section>
+
+  <div class="notice" role="note" id="standing-notice">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <span><b>Research model, not an official fire-danger forecast.</b> Numbers are relative changes in modelled risk of large (≥ 100-acre) fire <em>starts</em>; fire size and burned area are not projected.</span>
+  </div>
+
+  <section aria-labelledby="explorer-h">
+    <h2 id="explorer-h" class="sr-only">Map explorer</h2>
+    <div class="controls">
+      <div class="ctl">
+        <span class="lab" id="lab-region">Region</span>
+        <div class="seg" id="ctl-region" role="group" aria-labelledby="lab-region">
+          <button type="button" data-v="california" aria-pressed="true">California</button>
+          <button type="button" data-v="southeast" aria-pressed="false">Southeast</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab" id="lab-view">View</span>
+        <div class="seg views" id="ctl-view" role="group" aria-labelledby="lab-view">
+          <button type="button" data-v="decade" aria-pressed="true">By decade</button>
+          <button type="button" data-v="change" aria-pressed="false">Change</button>
+          <button type="button" data-v="emergence" aria-pressed="false">When it emerges</button>
+          <button type="button" data-v="novelty" aria-pressed="false">Beyond past weather</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <span class="lab"><span id="lab-ver">Fire model</span>
+          <button type="button" class="info-btn" id="ver-info" aria-expanded="false" aria-controls="ver-pop" aria-label="About the two fire models">i</button></span>
+        <div class="seg" id="ctl-ver" role="group" aria-labelledby="lab-ver">
+          <button type="button" data-v="tfree" aria-pressed="true">Temperature-free</button>
+          <button type="button" data-v="tcons" aria-pressed="false">Temperature-constrained</button>
+        </div>
+      </div>
+    </div>
+    <div class="pop" id="ver-pop" role="note" hidden>Two fire models are carried as a range. The temperature-free model learns any effect of heat from the data; the constrained model is not allowed to lower risk when it gets hotter. The data can't choose between them. Most of the gap between them comes from the models' dry-spell safeguards.</div>
+
+    <div class="subcontrols" id="subcontrols">
+      <div class="ctl" id="g-window" hidden>
+        <span class="lab">Warming level or period</span>
+        <div class="win-groups">
+          <div class="grp"><span>Warming</span>
+            <div class="seg" id="ctl-gwl" role="group" aria-label="Global warming level">
+              <button type="button" data-v="GWL 1.5C|both">+1.5 °C</button>
+              <button type="button" data-v="GWL 2.0C|both" aria-pressed="true">+2 °C</button>
+              <button type="button" data-v="GWL 3.0C|both">+3 °C</button>
+              <button type="button" data-v="GWL 4.0C|both" title="Only 3 model runs reach it">+4 °C*</button>
+            </div></div>
+          <div class="grp"><span>Period</span>
+            <div class="seg" id="ctl-period" role="group" aria-label="Period and emissions">
+              <button type="button" data-v="mid_century|ssp245">2041–70 middle</button>
+              <button type="button" data-v="mid_century|ssp585">2041–70 high</button>
+              <button type="button" data-v="late_century|ssp245">2071–2100 middle</button>
+              <button type="button" data-v="late_century|ssp585">2071–2100 high</button>
+            </div></div>
+        </div>
+        <span class="footnote">* +4 °C: only 3 model runs reach it.</span>
+      </div>
+      <div class="ctl" id="g-scen">
+        <span class="lab" id="lab-scen">Emissions</span>
+        <div class="seg" id="ctl-scen" role="group" aria-labelledby="lab-scen">
+          <button type="button" data-v="ssp245" aria-pressed="false">Middle (SSP2-4.5)</button>
+          <button type="button" data-v="ssp585" aria-pressed="true">High (SSP5-8.5)</button>
+        </div>
+      </div>
+      <div class="player" id="g-decade">
+        <button type="button" class="play-btn" id="play" aria-pressed="false" aria-label="Play decade animation">
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="5.5" y="4.5" width="4.5" height="15" rx="1"/><rect x="14" y="4.5" width="4.5" height="15" rx="1"/></svg>
+        </button>
+        <div class="ticks-wrap">
+          <label for="decade" class="sr-only">Decade</label>
+          <input type="range" id="decade" class="decade-range" min="0" max="10" step="1" value="0">
+          <div class="decade-ticks" id="decade-ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="explorer">
+      <div class="card map-card">
+        <div class="map-frame loading" id="map-frame">
+          <canvas id="map" tabindex="0" role="img" aria-label="Map loading"></canvas>
+          <div class="map-head">
+            <div class="map-title" id="map-title"></div>
+            <div class="decade-badge" id="decade-badge"><span class="big" id="decade-big"></span><span class="tiny">10-year mean</span></div>
+          </div>
+          <div class="tip" id="tip" role="presentation"></div>
+        </div>
+        <div class="map-foot">
+          <div class="legend" id="legend"></div>
+          <div class="notes" id="notes"></div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="live"></p>
+      </div>
+
+      <aside class="side">
+        <div class="card panel" id="place">
+          <h2 id="place-h">Pick a place</h2>
+          <div id="place-body"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="region-sec reveal" aria-labelledby="region-h">
+    <p class="eyebrow" id="region-eyebrow">California</p>
+    <h2 class="section-h" id="region-h">The region as a whole</h2>
+    <p class="lede">Region-wide numbers for the fire model chosen above.</p>
+    <div class="sec-controls">
+      <div class="ctl">
+        <span class="lab" id="lab-scen2">Emissions for the fire-weather chart</span>
+        <div class="seg" id="ctl-scen2" role="group" aria-labelledby="lab-scen2">
+          <button type="button" data-v="ssp245" aria-pressed="false">Middle (SSP2-4.5)</button>
+          <button type="button" data-v="ssp585" aria-pressed="true">High (SSP5-8.5)</button>
+        </div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card panel">
+        <h3>Region at a glance</h3>
+        <p class="cap" id="glance-cap"></p>
+        <div id="glance"></div>
+      </div>
+      <div class="card panel">
+        <h3>Simultaneous extreme fire weather</h3>
+        <div id="strain-badge"></div>
+        <p class="cap" id="strain-note" style="margin-top:0"></p>
+        <div class="legend-inline" id="strain-legend"></div>
+        <div class="strain-chart" id="strain"></div>
+        <p class="cap" id="strain-cap"></p>
+        <details class="table" id="strain-table"><summary>Show as a table</summary><div class="table-scroll"></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p style="margin:0;max-width:70ch">Data: NEX-GDDP-CMIP6 (6 climate models), gridMET, FPA-FOD 7th edition, NIFC. Code: <a href="https://github.com/ABursting/wildfire-risk-v2">wildfire-risk-v2</a>.</p>
+    <nav aria-label="Footer"><a href="methods.html">Methods &amp; limits</a><a href="ai.html">Built with AI</a><a href="replays.html">Replays</a></nav>
+  </div>
+</footer>
+<script type="module" src="js/explorer.js"></script>
+</body>
+</html>
