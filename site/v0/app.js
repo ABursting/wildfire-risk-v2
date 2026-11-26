@@ -32,8 +32,8 @@ function lerpColor(stops, v) {
 // ---------------------------------------------------------------- data
 async function load(region) {
   if (!cache[region]) {
-    const [d, s] = await Promise.all([fetch(`data/${region}.json`).then((r) => r.json()),
-      fetch(`data/states_${region}.geojson`).then((r) => r.json())]);
+    const [d, s] = await Promise.all([fetch(`../data/${region}.json`).then((r) => r.json()),
+      fetch(`../data/states_${region}.geojson`).then((r) => r.json())]);
     const h = 0.125;
     d.geo = { type: "FeatureCollection", features: d.cells.lat.map((la, i) => ({
       type: "Feature", id: i, properties: { i },
@@ -218,8 +218,8 @@ function cellChart(d) {
 // ---------------------------------------------------------------- replays
 async function gifs() {
   try {
-    const r = await fetch("data/replays.json").then((x) => x.json());
-    $("#gifs").innerHTML = r.map((g) => `<figure><img src="${g.src}" alt="${g.alt}" loading="lazy"><figcaption><b>${g.title}</b><br>${g.caption}</figcaption></figure>`).join("");
+    const r = await fetch("../data/replays.json").then((x) => x.json());
+    $("#gifs").innerHTML = r.map((g) => `<figure><img src="../${g.src}" alt="${g.alt}" loading="lazy"><figcaption><b>${g.title}</b><br>${g.caption}</figcaption></figure>`).join("");
   } catch (e) { $("#gifs").textContent = "Replays not available."; }
 }
 

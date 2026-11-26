@@ -69,3 +69,27 @@ def test_change_table_uses_given_baseline_years():
     without = sr.change_table(y, gwl, (1993, 2020)).set_index("window")
     assert without.loc["late_century", "high_days_change"] == 0.0
     assert with_92.loc["late_century", "high_days_change"] > 0      # the partial year inflates the change
+
+
+def test_replay_frames_round_trip():
+    import base64
+    import numpy as np
+    import pandas as pd
+    from wildfire import replay
+    times = pd.date_range("2020-01-01", "2021-12-31")
+    rng = np.random.default_rng(0)
+    risk = 10 ** rng.uniform(-5, -2, (len(times), 3))
+    risk[5, 1] = np.nan
+    fires = pd.DataFrame({"date": pd.to_datetime(["2020-07-04", "2021-07-04"]), "LATITUDE": [1.0, 2.0],
+                          "LONGITUDE": [3.0, 4.0], "FIRE_SIZE": [150.0, 900.0], "FIRE_NAME": ["A", "B"]})
+    out = replay.replay_frames(times, risk, np.array([1., 2., 3.]), np.array([4., 5., 6.]), fires, 2020, [6, 7, 8])
+    q = np.frombuffer(base64.b64decode(out["risk_b64"]), dtype="uint8").reshape(len(out["dates"]), 3)
+    assert len(out["dates"]) == 92 and out["dates"][0] == "2020-06-01"
+    assert q.max() <= 255 and len(out["fires"]) == 1 and out["fires"][0]["day"] == 33
+    # decoding a level gives back the risk to within one level's width
+    lo, hi = out["scale"]["log10_lo"], out["scale"]["log10_hi"]
+    sel = np.flatnonzero((times.year == 2020) & times.month.isin([6, 7, 8]))
+    back = lo + q / 254 * (hi - lo)
+    ok = q < 254
+    ok &= (q > 0)
+    assert np.all(np.abs(back[ok] - np.log10(risk[sel])[ok]) <= (hi - lo) / 254)

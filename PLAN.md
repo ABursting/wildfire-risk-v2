@@ -134,6 +134,7 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - GitHub Actions CI: run `pytest` on every PR; add a status badge to the README.
 
 ### ☐ Milestone 9: Interactive website, core (needs Milestone 6 and the audit)
+> **Status 2026-11-24:** prototypes A and B were built from one brief (`docs/site/BRIEF.md`, comparison in `docs/site/COMPARISON.md`). **Owner decision 2026-11-24: the final site becomes an analysis report.** It opens with the key findings and trends, with figures, and the interactive explorers and model outputs sit further down for readers who want depth, so visitors aren't met with every control at once. The design work is **deferred to just before publication** (`docs/PRESENTATION_BACKLOG.md`); the planned merge of B with A's pieces is paused, since the report format would redo most of it. The layers listed below remain the content inventory.
 - **Hosting:** a static site on GitHub Pages, with no server and no running costs. Uses a web map library (e.g. MapLibre GL) with pre-built tiles.
 - **Layers and controls:**
   - a decade slider (1990s–2090s), a scenario toggle (ssp245 / ssp585), and a global warming level slider (+1.5 / +2 / +3 °C; +4 °C marked "few runs");

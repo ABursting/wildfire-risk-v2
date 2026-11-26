@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" class="js-enter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ecea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14191d">
+<title>Replays: Wildfire Risk Futures</title>
+<meta name="description" content="Daily modelled risk on observed weather, with real large fires appearing as they were discovered.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.2.8/wdth.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script type="module" src="js/replay.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="brand">
+    <a class="brand-name" href="./" translate="no">Wildfire Risk Futures</a>
+    <p class="sub">How the chance of a large wildfire starting changes as the climate warms: California and the Southeastern US.</p>
+  </div>
+  <nav class="site-nav" aria-label="Site">
+    <a href="./">Map</a>
+    <a href="replays.html" aria-current="page">Replays</a>
+    <a href="methods.html">Methods &amp; limits</a>
+    <a href="ai.html">Built with AI</a>
+  </nav>
+</header>
+
+<main id="main" class="replay-main">
+  <div class="replay-head" data-enter="support">
+    <h1>Replay: the model against real fire seasons</h1>
+    <p>Daily modelled risk on observed weather, with real large fires appearing as they were discovered. These years were never used to fit the model. One season where it did well and one where it did poorly, chosen by a rule written in advance.</p>
+  </div>
+
+  <fieldset class="seasons" id="seasons" data-enter="support">
+    <legend class="vh">Season</legend>
+  </fieldset>
+
+  <div class="replay-grid">
+    <section class="stage replay-stage" aria-labelledby="season-title" data-enter="lead">
+      <div class="map-wrap" id="rp-wrap">
+        <canvas id="rp-map" role="img" aria-describedby="rp-desc"></canvas>
+        <p class="vh" id="rp-desc"></p>
+        <div class="datestamp" aria-hidden="true"><span class="d-big" id="rp-date"></span><span class="d-small" id="rp-count"></span></div>
+      </div>
+      <div class="rp-controls">
+        <button class="play" id="rp-play" type="button" aria-label="Play season">
+          <svg viewBox="0 0 20 20" aria-hidden="true" id="rp-icon"><path d="M5 3.5v13l11-6.5z" fill="currentColor"/></svg>
+        </button>
+        <button class="step" id="rp-prev" type="button" aria-label="Previous day">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="scrub">
+          <label for="rp-scrub" class="vh">Day of the season</label>
+          <input type="range" id="rp-scrub" min="0" max="1" step="1" value="0">
+          <div class="ticks" id="rp-ticks" aria-hidden="true"></div>
+        </div>
+        <button class="step" id="rp-next" type="button" aria-label="Next day">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p class="vh" id="rp-live" aria-live="polite"></p>
+    </section>
+
+    <aside class="panel" aria-label="About this season" data-enter="support">
+      <h2 class="season-title" id="season-title"></h2>
+      <p class="note" id="season-caption"></p>
+      <p class="note" id="season-gap" hidden></p>
+      <div class="legend" id="rp-legend"></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <p>Data: NEX-GDDP-CMIP6 (6 climate models), gridMET, FPA-FOD 7th edition, NIFC.</p>
+  <p class="foot-code">Code: <a href="https://github.com/ABursting/wildfire-risk-v2" translate="no">wildfire-risk-v2</a> (https://github.com/ABursting/wildfire-risk-v2)</p>
+  <nav aria-label="Footer"><a href="methods.html">Methods &amp; limits</a><a href="ai.html">Built with AI</a></nav>
+</footer>
+</body>
+</html>

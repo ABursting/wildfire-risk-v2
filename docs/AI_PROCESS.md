@@ -212,6 +212,9 @@ The options considered for K and L:
 | 2026-11-23 | **Owner (privacy sweep):** keep the history as is (the personal email on 4 early commits and the legacy paths are acceptable); describe the private log in `CLAUDE.md` as a decision log only | Owner | — |
 | 2026-11-23 | 6.2 implemented as a config setting (`periods.summary_baseline`) read by every summary step; the ensemble now recomputes its change tables from the yearly summaries and saves them with its outputs. California reproduces its committed tables to floating-point rounding; the Southeast's new numbers match the reviewer's independent recomputation exactly | Agent | `milestone6_v2` |
 | 2026-11-23 | Consequence of 6.2: at +2 °C the temperature-free fire-season result (×1.04) no longer has 5 of 6 models agreeing on an increase (4 of 6); QDM alone gives ×0.97. Stated in README and ENSEMBLE.md | Agent | From the v2 tables |
+| 2026-11-24 | **Owner:** build two website versions from one brief (A: the agent's default approach and skills; B: plus Emil Kowalski's skills, GSAP skills, Anthropic frontend-design and Vercel's guidelines) to see what the design skills change; decade animation for v1, yearly later; replays animated in the browser | Owner | Agent researched the skill packs and recommended B's set |
+| 2026-11-24 | Correction by the agent: `frontend-design` had been described as part of the default approach; it isn't installed in this environment, so it went into B only | Agent | Honest framing of version A |
+| 2026-11-24 | **Owner:** the final website becomes an analysis report (findings first, explorers further down); design deferred to just before publication; the merge of B with A's pieces is paused | Owner | Avoids redoing the merge work under a new format |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |

@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-11-24: Website prototypes A and B; final format to be an analysis report
+- **What changed:**
+  - Two website prototypes were built from one shared brief:
+    - A: the agent's default approach;
+    - B: the same, plus four reputable design skill sets.
+  - Both read the same data, including a new browser-replay export. Both pass their own tests (123/123 and 242/242).
+  - The owner then decided that the final site will be an analysis report, with key findings and figures first and the interactive explorers below. That design work is deferred to just before publication.
+- **Why:** both prototypes put every control up front. A report format guides visitors through the findings first. The A/B comparison remains useful evidence of what the design skills changed.
+- **Who decided:** the owner (two versions, the skill set for B, the report format, and the deferral); the agent built and compared the prototypes.
+
 ## 2026-11-23: Combined audit; Southeast baseline 1993–2020; wording backlog
 - **What changed:**
   - The combined results and public-claims audit ran (`docs/audits/2026-11-23_combined-results/`).

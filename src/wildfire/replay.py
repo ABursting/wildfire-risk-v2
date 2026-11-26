@@ -110,3 +110,34 @@ def render(config: dict, times, risk, lat, lon, fires: pd.DataFrame, year: int, 
     out.parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=int(1000 / fps), loop=0, optimize=True)
     return out
+
+
+def replay_frames(times, risk, lat, lon, fires: pd.DataFrame, year: int, months, levels: int = 256) -> dict:
+    """Browser replay data for one fire season (Milestone 9/10, decided 2026-11-24).
+
+    Daily risk per cell is put on the same fixed log scale as the GIFs (5th to 99.9th percentile
+    of the whole hindcast) and stored as one byte per cell-day: level = round((log10(r) - lo) /
+    (hi - lo) * (levels - 1)), clipped; 255 marks missing. Fires are the observed >= 100-acre
+    fires discovered in the season (day index from the season start, final acres)."""
+    import base64
+    sel = np.flatnonzero((times.year == year) & times.month.isin(months))
+    finite = risk[np.isfinite(risk) & (risk > 0)]
+    lo, hi = np.log10(np.percentile(finite, 5)), np.log10(np.percentile(finite, 99.9))
+    r = risk[sel]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        q = np.rint((np.log10(r) - lo) / (hi - lo) * (levels - 2))
+    q = np.clip(q, 0, levels - 2)
+    q[~np.isfinite(r) | (r <= 0)] = levels - 1
+    days = times[sel]
+    f = fires[fires.date.isin(days)].copy()
+    day_index = {d: i for i, d in enumerate(days)}
+    return {
+        "year": int(year),
+        "dates": [d.strftime("%Y-%m-%d") for d in days],
+        "scale": {"log10_lo": round(float(lo), 4), "log10_hi": round(float(hi), 4), "levels": levels - 1,
+                  "missing": levels - 1, "note": "level = (log10(daily raw risk) - log10_lo) / (log10_hi - log10_lo) * 254"},
+        "cells": {"lat": [round(float(x), 3) for x in lat], "lon": [round(float(x), 3) for x in lon]},
+        "risk_b64": base64.b64encode(q.astype("uint8").tobytes()).decode("ascii"),   # days x cells, row-major
+        "fires": [{"day": day_index[d], "lat": round(float(a), 3), "lon": round(float(o), 3), "acres": round(float(s), 1)}
+                  for d, a, o, s in zip(f.date, f.LATITUDE, f.LONGITUDE, f.FIRE_SIZE)],
+    }
