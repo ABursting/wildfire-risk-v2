@@ -107,7 +107,7 @@ v1 aims for a good, credible product without waiting for every extension. In ord
 Everything else is in **After v1** at the end of this file, so nothing is lost.
 
 ## ☑ Milestone 6: Ensemble and uncertainty (branch `milestone-6-ensemble`)
-> Steps 1–3 done 2026-11-19 (PR pending owner review): the hybrid passed every check and is the Southeast's main input; results in `docs/ENSEMBLE.md`. Step 4 (optional) not run: it needs about 6.6 GB more data; owner to decide whether it stays in v1.
+> Steps 1–3 done 2026-11-19, merged (PR #10): the hybrid passed every check and is the Southeast's main input; results in `docs/ENSEMBLE.md`. Step 4 (optional) not run: it needs about 6.6 GB more data; owner to decide whether it stays in v1.
 - **Step 1, the Southeast MBCn hybrid** (owner decision B, 2026-11-15, after 5b's pre-stated rule fired):
   - **Method:** keep QDM's rain sequence; apply MBCn to heat, minimum temperature, VPD and wind separately on wet and dry days, reshuffling only within those groups.
   - **Design check first:** a new method, and a > 5 GB download.
@@ -152,6 +152,7 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - **Output:** embedded on the site and exported as a short GIF for the README and LinkedIn.
 
 ## ☐ Milestone 12: Portfolio polish
+> **In progress 2026-11-26** (branch `milestone-12-readme`): README brought up to date (audit status, validation table, website status, corrected label sources and repo layout). The privacy sweep ran on 2026-11-23 (owner kept history as is; rerun just before the repository goes public). The final pass on `AI_PROCESS.md` and `CHANGELOG.md` waits until the website and wording backlog are done.
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
 - **Before the repository goes public:** sweep for anything private (credentials, data and model files, private notes).
 - Final pass on `docs/AI_PROCESS.md` and `docs/CHANGELOG.md`.
