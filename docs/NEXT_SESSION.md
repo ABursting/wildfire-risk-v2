@@ -2,7 +2,10 @@
 
 *Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-19.*
 
-## Website status (2026-11-24, branch `milestone-9-sites`)
+## Website status (2026-12-08)
+- **Report version built** in `site/report/` (branch `milestone-9-report`) to the owner's structure. Waiting on the owner's review; the A vs B review reminder still applies.
+
+### Earlier (2026-11-24, branch `milestone-9-sites`)
 - Prototypes A (default approach) and B (with design skill packs) are built; the comparison is in `docs/site/COMPARISON.md`.
 - **Owner decision:** the final site will be an analysis report (findings first, explorers further down). The design step is deferred to just before publication.
 - **When it starts, remind the owner** to go through the A vs B comparison thoroughly, with the aim of understanding how the design skills changed the interface. The items are listed in `docs/PRESENTATION_BACKLOG.md`.

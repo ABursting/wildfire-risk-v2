@@ -9,6 +9,21 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-08: Website report version built to the owner's structure
+- **What changed:** `site/report/`, built on prototype B. The page runs, in order:
+  - the question, three California finding cards and a small notice;
+  - the full explorer;
+  - the key findings (four charts);
+  - expandable sections: the question, data, how the model works, and accuracy, which holds the replays.
+- **Removed from the site, still in the repository docs:** separate sections on the audits, the limits and "Built with AI". The key caveats stay next to the findings they qualify.
+- **Phone fixes:**
+  - tap to zoom, drag and pinch on the map;
+  - "no change" shown as a neutral grey in dark mode;
+  - dark mode follows the page theme.
+- **Data:** the site files gained the accuracy numbers (from the Milestone 4 tables) and the strain baselines. Nothing else changed.
+- **Why:** the owner's structure (2026-12-08), from their analysis-report format, so visitors see the findings first without every control at once.
+- **Who decided:** the owner set the structure; the agent built and tested it.
+
 ## 2026-11-24: Website prototypes A and B; final format to be an analysis report
 - **What changed:**
   - Two website prototypes were built from one shared brief:

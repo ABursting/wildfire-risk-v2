@@ -29,6 +29,35 @@ def _r(x, nd=3):
     return [None if not np.isfinite(v) else round(float(v), nd) for v in x]
 
 
+def validation_summary(config: dict) -> dict:
+    """How well the fire model ranks risky days on years it never saw (Milestone 4 tables).
+
+    ``forecasts``: test-period (2020-2024) ROC-AUC, all days and fire season, 2-degree spatial blocks.
+    ``years``: per held-out year (2015-2024), whether the region's primary model out-ranks the
+    benchmark that knows each cell's own fire history."""
+    d = published_dir(config) / "milestone4" / "milestone4_v1"
+    cv = pd.read_csv(d / "spatial_cv.csv")
+    cv = cv[(cv.block_deg == 2.0) & (cv.split == "test")]
+    names = {"ordinary model (all cells)": "model", "spatial-block CV model": "model_unseen_places",
+             "reference_cell_climatology (has seen the place)": "cell_history",
+             "benchmark_regional_season": "regional_season", "benchmark_erc_percentile": "erc_percentile"}
+    rows = [{"forecast": names[r.forecast], "subset": r.subset, "roc_auc": round(float(r.roc_auc), 3)}
+            for r in cv.itertuples() if r.forecast in names]
+    py = pd.read_csv(d / "per_year.csv")
+    primary = "hgb_" + config["projections"]["feature_set"]
+    w = py.pivot_table(index="year", columns="model", values="roc_auc")
+    beats = int((w[primary] > w["benchmark_climatology"]).sum())
+    return {"forecasts": rows, "years": {"n": int(len(w)), "beats_cell_history": beats,
+                                         "first": int(w.index.min()), "last": int(w.index.max())}}
+
+
+def strain_base(m6, method: str) -> dict:
+    """Baseline high days per year (median over runs, main weighting), per fire-model version."""
+    c = pd.read_csv(m6 / "strain_changes.csv")
+    c = c[(c.method == method) & (c.index_variant == "starts") & (c.window == "GWL 2.0C")]
+    return {v: round(float(g.high_days_base.median()), 2) for v, g in c.groupby("version")}
+
+
 def build(config: dict, method: str) -> dict:
     pub = published_dir(config)
     m6 = pub / "milestone6" / config["ensemble"]["run"]
@@ -97,6 +126,8 @@ def build(config: dict, method: str) -> dict:
             "strain_validated": validated,
             "strain_note": config.get("site", {}).get("strain_note"),
             "baseline": f"{b0}\u2013{b1}" if b0 > 1991 else "1991\u20132020",
+            "validation": validation_summary(config),
+            "strain_base": strain_base(m6, method),
             "emergence_2090": json.loads(em_sum[["version", "scenario", "threshold_sn", "share_cells"]].round(3).to_json(orient="records")),
         },
     }
