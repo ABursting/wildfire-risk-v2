@@ -1,6 +1,6 @@
 # Wildfire Risk v2: Climate-Driven Fire Weather in California and the Southeastern US
 
-> **Status:** v2 results are in; the first public version is being prepared (see [PLAN.md](PLAN.md), "Scope of the first public version"). Every number is pending one combined independent audit before publication.
+> **Status:** v2 results are in and have passed a combined independent audit (findings fixed, or deferred to the pre-publication wording pass: [docs/audits/](docs/audits/)). The first public version is being prepared; the website is in design (see [PLAN.md](PLAN.md), "Scope of the first public version").
 
 ![tests](https://github.com/ABursting/wildfire-risk-v2/actions/workflows/tests.yml/badge.svg)
 
@@ -15,7 +15,7 @@ v1 was built in Oct–Dec 2025 for the NSF-supported Climate Leaders Academy fel
 
 | v1 issue | v2 fix |
 | --- | --- |
-| Label was a weather-derived proxy (dry streak and 30-day rainfall), so the model partly predicted its own inputs (validation ROC-AUC 0.994 is not believable) | Train on **observed fires** (USFS FPA-FOD ignition records, plus CAL FIRE FRAP and MTBS perimeters) |
+| Label was a weather-derived proxy (dry streak and 30-day rainfall), so the model partly predicted its own inputs (validation ROC-AUC 0.994 is not believable) | Train on **observed fires** (USFS FPA-FOD ignition records, 1992–2024) |
 | A file-path bug meant the model trained on only one year (2015) | Config-driven pipeline with an audit after every step |
 | Bias correction never reached the final model, and used a weak temperature reference | Use **NASA NEX-GDDP-CMIP6**, which is already bias-corrected and downscaled to about 25 km |
 | One climate model, one scenario, through 2050 | Multi-model ensemble, two scenarios, through 2100, with uncertainty ranges |
@@ -35,8 +35,10 @@ src/wildfire/      pipeline package (download, features, labels, train, project,
 scripts/           command-line entry points for each pipeline stage
 tests/             unit tests
 notebooks/         exploration and figure notebooks only (no core logic)
-data/, models/     generated locally; not committed
+data/published/    small result tables (committed); all other data is generated locally
+models/            generated locally; not committed
 figures/           final figures used in this README
+site/              website prototypes (a/, b/, v0/) and the data they read
 legacy/            v1 notebooks and handoff
 docs/              AI process log, methods notes
 ```
@@ -81,6 +83,17 @@ All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**
 - **When change becomes clear:** much later than in California. By 2090 under high emissions, 10–48 % of cells pass the one-standard-deviation test (1–3 % pass the stricter two-standard-deviation test), first in southern Florida and the Louisiana coast; almost none by 2050.
 - **Days of simultaneous extreme fire weather** rise from about 19 to 24–29 per year at +2 °C. The Southeast's index is **validated for Feb–Apr and Oct–Nov** against large fires burning at once in the region (rank correlation 0.39–0.47); in May–September, where most of the projected increase falls, the link is weak (0.19–0.20).
 
+### Does the model work? (years it never saw, 2020–2024)
+Ranking skill, ROC-AUC (all days / fire season) ([docs/VALIDATION.md](docs/VALIDATION.md)):
+
+| | California | Southeast |
+|---|---|---|
+| Model (trained 1992–2014) | 0.878 / 0.798 | 0.908 / 0.893 |
+| Model, whole 2° blocks of map hidden in training | 0.848 / 0.744 | 0.876 / 0.853 |
+| Benchmark: each cell's own fire history | 0.835 / 0.743 | 0.820 / 0.797 |
+
+The model out-ranks every benchmark in all 10 held-out years in both regions (independent audit, 2026-11-04). In places it has never seen, California's fire-season skill falls to the level of a forecast that already knows each cell's history.
+
 ### Replay: the model against real seasons
 ![California 2020](figures/california/replay_v1_2020_showcase.gif)
 
@@ -94,6 +107,9 @@ All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**
 
 The full list is in [docs/PROJECTIONS.md](docs/PROJECTIONS.md).
 
+## Website
+Two prototypes were built from one brief to compare an AI agent's default design approach with one using expert design skill packs ([docs/site/COMPARISON.md](docs/site/COMPARISON.md)). The published site will be an analysis report, with findings first and the interactive explorers further down. It is not live yet.
+
 ## Documentation
 | Topic | File |
 |---|---|
@@ -105,3 +121,5 @@ The full list is in [docs/PROJECTIONS.md](docs/PROJECTIONS.md).
 | Independent audits | [docs/audits/](docs/audits/) |
 | Decisions and mistakes caught | [docs/AI_PROCESS.md](docs/AI_PROCESS.md) |
 | How the plan changed | [docs/CHANGELOG.md](docs/CHANGELOG.md) |
+| Website prototypes and their comparison | [docs/site/COMPARISON.md](docs/site/COMPARISON.md) |
+| Wording and presentation decisions still open | [docs/PRESENTATION_BACKLOG.md](docs/PRESENTATION_BACKLOG.md) |
