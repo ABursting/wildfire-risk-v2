@@ -17,6 +17,10 @@
 - **Private preview:** https://claude.ai/artifact/4WByVPSoowDQdYNT4tiakJ, built from the `scripts/build_pages.py` output. Another session must `read` it before it can publish an update to it.
 
 ## Website: how to keep working on it
+- **First task (owner, 2026-12-22):** add a **"Why this matters / what this means"** section that explains the findings' implications in plain language, for example for fire seasons, firefighting resources and the people living in each region.
+  - Propose its placement and content to the owner before building it.
+  - Keep every claim within what the results support. The model predicts large-fire *starts*, not size or damage, and the Southeast strain index is validated only for Feb–Apr and Oct–Nov.
+  - Don't introduce numbers that aren't in the data files.
 - **Where it lives:** the published site is `site/report/` only. `site/a/`, `site/b/` and `site/v0/` are prototypes kept for the record.
 - **What publishes it:** `scripts/build_pages.py` copies the report plus the data it reads into `_site/` and rewrites `../data/` to `data/`. `.github/workflows/pages.yml` runs that build on every push to `main` that touches `site/report/**`, `site/data/**` or the build script.
 - **View it locally:** run `python -m http.server 8000` inside `site/`, then open `http://localhost:8000/report/`. To test exactly what Pages serves, run `python scripts/build_pages.py --out <tmp>/wildfire-risk-v2` and serve `<tmp>` (this catches path mistakes).
@@ -75,7 +79,7 @@
 
 ## Next session prompts (paste one)
 **Website session:**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` (sections "Current state" and "Website: how to keep working on it"), `docs/site/BRIEF.md`, `docs/site/COMPARISON.md` and `docs/PRESENTATION_BACKLOG.md`. I want to keep refining the report website in `site/report/`. Work on a branch, test on desktop and phone (light and dark, no console errors, every number read from the data files), update the private preview, and open a PR for me to review. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` (sections "Current state" and "Website: how to keep working on it"), `docs/site/BRIEF.md`, `docs/site/COMPARISON.md` and `docs/PRESENTATION_BACKLOG.md`. I want to keep refining the report website in `site/report/`. First, add a \"Why this matters / what this means\" section on the implications of the findings: propose its placement and content to me before building it. Work on a branch, test on desktop and phone (light and dark, no console errors, every number read from the data files), update the private preview, and open a PR for me to review. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
 **Climate-model expansion session:**
 > Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md` ("After v1": more climate models, and Milestone 6's selection rules), `docs/NEXT_SESSION.md` ("Next science step"), `docs/ENSEMBLE.md`, `docs/analysis/m6_hybrid_design.md` and the latest `docs/CHANGELOG.md` / `docs/AI_PROCESS.md` entries. Start the climate-model expansion. Write the selection and screening rules down before downloading anything, screen candidates on historical runs only, and stop and report before any download beyond the 20 GB budget. Follow my response preferences.
