@@ -153,6 +153,7 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - **Output:** embedded on the site and exported as a short GIF for the README and LinkedIn.
 
 ## ☐ Milestone 12: Portfolio polish
+> **2026-12-22:** going public. Privacy sweep re-run (clean); the site is published to GitHub Pages from `site/report/`. The wording backlog is deferred by the owner, except the README role sentence (fixed).
 > **In progress 2026-11-26** (branch `milestone-12-readme`): README brought up to date (audit status, validation table, website status, corrected label sources and repo layout). The privacy sweep ran on 2026-11-23 (owner kept history as is; rerun just before the repository goes public). The final pass on `AI_PROCESS.md` and `CHANGELOG.md` waits until the website and wording backlog are done.
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
 - **Before the repository goes public:** sweep for anything private (credentials, data and model files, private notes).

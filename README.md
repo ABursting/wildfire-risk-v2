@@ -25,7 +25,7 @@ The original v1 notebooks and the full v1 handoff are kept in [`legacy/`](legacy
 
 ## How this was built
 
-This project was built by directing AI coding agents (ChatGPT for v1, Claude Code for v2). I'm an applied-math / climate-studies student with limited hands-on coding experience. I set the scientific direction, made the methodological decisions, and checked every output; the agents wrote most of the code. [docs/AI_PROCESS.md](docs/AI_PROCESS.md) logs which decisions were mine, what the agents built, and which agent mistakes I caught.
+This project was built by directing AI coding agents (ChatGPT for v1, Claude Code for v2). I'm an applied-math / climate-studies student with limited hands-on coding experience. I set the scientific direction, made the methodological decisions, and set up how the work was checked: pass/fail rules written before results, and independent AI reviewers auditing each stage. The agents wrote the code. [docs/AI_PROCESS.md](docs/AI_PROCESS.md) logs which decisions were mine, what the agents built, and which mistakes were caught and by whom.
 
 ## Repository layout
 
@@ -108,7 +108,9 @@ The model out-ranks every benchmark in all 10 held-out years in both regions (in
 The full list is in [docs/PROJECTIONS.md](docs/PROJECTIONS.md).
 
 ## Website
-Two prototypes were built from one brief to compare an AI agent's default design approach with one using expert design skill packs ([docs/site/COMPARISON.md](docs/site/COMPARISON.md)). The published site will be an analysis report, with findings first and the interactive explorers further down. It is not live yet.
+**[abursting.github.io/wildfire-risk-v2](https://abursting.github.io/wildfire-risk-v2/)**: the headline findings, an interactive map explorer (by warming level, decade by decade, time of emergence), and replays of real fire seasons. Works on phones. The site is built from `site/report/` and republished automatically on every change to `main`.
+
+Two earlier prototypes, built from one brief to compare an AI agent's default design approach with one using expert design skill packs, are kept in `site/a/` and `site/b/` ([docs/site/COMPARISON.md](docs/site/COMPARISON.md)).
 
 ## Documentation
 | Topic | File |

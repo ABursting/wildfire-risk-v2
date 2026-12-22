@@ -9,6 +9,20 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-22: Going public, with the website on GitHub Pages
+- **What changed:**
+  - The repository goes public.
+  - The report site is published to GitHub Pages by a workflow (`.github/workflows/pages.yml`, `scripts/build_pages.py`) on every push to `main`. Only `site/report/` and the data it reads are published; the prototypes stay in the repository.
+  - The README links the live site, and its description of the owner's role now matches the record (backlog item fixed).
+- **Privacy sweep re-run** over all 158 commits:
+  - no credentials, no data or model files, and nothing over 5 MB;
+  - nothing from the private decision log or interview materials;
+  - the owner had already accepted the email on 4 early commits and the legacy v1 paths.
+- **Deliberately not done:**
+  - the remaining wording backlog (owner: low priority);
+  - a licence (owner: the code stays under default copyright).
+- **Who decided:** the owner (go public now, keep refining the site in public, no licence, skip the wording pass except the role sentence). The agent set up the publishing.
+
 ## 2026-12-08: Website report version built to the owner's structure
 - **What changed:** `site/report/`, built on prototype B. The page runs, in order:
   - the question, three California finding cards and a small notice;

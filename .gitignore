@@ -36,3 +36,6 @@ site/*/screenshots/
 
 # Private interview preparation (never commit)
 Interview Prep Report.md
+
+# GitHub Pages build output (scripts/build_pages.py)
+_site/
