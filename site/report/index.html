@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" class="js-enter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9ecea">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14191d">
+<title>Wildfire Risk Futures</title>
+<meta name="description" content="How the chance of a large wildfire starting changes as the climate warms, in California and the Southeastern US.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/report.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+<script type="module" src="js/explorer.js"></script>
+<script type="module" src="js/report.js"></script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the map</a>
+
+<!-- 1. Opening: the question, three California findings, a small notice -->
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">California and the Southeastern US · 1990s to 2090s</p>
+    <h1 class="hero-title">Wildfire Risk Futures</h1>
+    <p class="hero-sub">Using six of the world’s leading climate models, I projected how wildfire risk changes under two emissions scenarios. Here is what I found.</p>
+    <p class="hero-q">How does the chance of a large wildfire starting change as the climate warms?</p>
+    <ul class="cards" id="cards" aria-label="Headline findings for California">
+      <li class="card"><span class="card-num" id="c1-num">&nbsp;</span><span class="card-txt" id="c1-txt">California fire-season risk at +2&nbsp;°C of global warming</span></li>
+      <li class="card"><span class="card-num" id="c2-num">&nbsp;</span><span class="card-txt" id="c2-txt">climate models’ future weather, run through our fire model, all point to higher risk</span></li>
+      <li class="card"><span class="card-num" id="c3-num">&nbsp;</span><span class="card-txt" id="c3-txt">of California’s grid cells, by 2090 under high emissions, see risk rise beyond a typical year-to-year swing</span></li>
+    </ul>
+    <p class="fineprint" role="note">Research model, not an official fire-danger forecast. Numbers are relative changes in modelled risk of large (≥&nbsp;100-acre) fire <em>starts</em>; fire size and burned area are not projected.</p>
+    <a class="scroll-cue" href="#explore">Explore the map <span aria-hidden="true">↓</span></a>
+  </div>
+</header>
+
+<!-- 2. The full explorer (version B) -->
+<section class="band" id="explore" aria-labelledby="explore-h">
+  <div class="band-head reveal">
+    <h2 id="explore-h">Explore the projections</h2>
+    <p>Pick a region, a view and a warming level. Press play to watch risk change decade by decade, or tap a place for its own chart.</p>
+  </div>
+  <main id="main" class="explorer">
+    <section class="stage" aria-labelledby="stage-h" data-enter="lead">
+      <h2 id="stage-h" class="vh">Map explorer</h2>
+      <div class="stage-bar">
+        <fieldset class="seg region" id="f-region">
+          <legend class="vh">Region</legend>
+          <div class="seg-track">
+            <input type="radio" name="region" id="r-ca" value="california" checked><label for="r-ca">California</label>
+            <input type="radio" name="region" id="r-se" value="southeast"><label for="r-se">Southeast</label>
+          </div>
+        </fieldset>
+        <fieldset class="seg views" id="f-view">
+          <legend class="vh">View</legend>
+          <div class="seg-track">
+            <input type="radio" name="view" id="v-change" value="change"><label for="v-change">Change</label>
+            <input type="radio" name="view" id="v-decade" value="decade" checked><label for="v-decade">By decade</label>
+            <input type="radio" name="view" id="v-emerge" value="emergence"><label for="v-emerge">When change stands out</label>
+            <input type="radio" name="view" id="v-novel" value="novelty"><label for="v-novel">Hotter than past records</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <details class="help views-help">
+        <summary>What do these views show?</summary>
+        <dl class="gloss">
+          <dt>Change</dt><dd>How much the chance of a large fire starting changes compared with today, at a chosen amount of global warming (for example +2&nbsp;°C) or in a chosen period. ×1.2 means 20&nbsp;% higher.</dd>
+          <dt>By decade</dt><dd>The same change, decade by decade from the 1990s to the 2090s. Press play to watch it unfold.</dd>
+          <dt>When change stands out</dt><dd>The year a place’s risk rises beyond its normal ups and downs from one year to the next, and stays there. Grey means most climate models don’t reach that point before 2090.</dd>
+          <dt>Hotter than past records</dt><dd>The share of late-century fire-season days hotter than anything that place saw in 1992–2014. Where it is high, the model is working beyond the weather it learned from.</dd>
+        </dl>
+      </details>
+
+      <div class="stage-body">
+        <div class="map-col">
+          <div class="map-wrap" id="map-wrap">
+            <canvas id="map" tabindex="0" role="img" aria-describedby="map-desc"></canvas>
+            <p id="map-desc" class="vh"></p>
+            <div class="stamp" id="stamp" aria-hidden="true"><span class="stamp-big" id="stamp-big"></span><span class="stamp-small" id="stamp-small"></span></div>
+            <div class="tip" id="tip" aria-hidden="true"></div>
+            <div class="zoom" role="group" aria-label="Map zoom">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out" disabled>−</button>
+              <button type="button" id="zoom-reset" class="zoom-reset" hidden>Reset</button>
+            </div>
+          </div>
+          <p class="map-hint">On a phone, tap the map to zoom in, then tap a place. Drag to move.</p>
+          <p class="vh" id="live" aria-live="polite"></p>
+
+          <div class="player" id="player">
+            <button class="play" id="play" type="button" aria-label="Play decades">
+              <svg viewBox="0 0 20 20" aria-hidden="true" id="play-icon"><path d="M5 3.5v13l11-6.5z" fill="currentColor"/></svg>
+            </button>
+            <div class="scrub">
+              <label for="decade" class="vh">Decade (each frame is a 10-year mean)</label>
+              <input type="range" id="decade" min="0" max="10" step="1" value="0">
+              <div class="ticks" id="ticks" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </section>
+
+    <div class="rail">
+      <section class="panel controls" aria-labelledby="ctl-h" data-enter="support">
+        <h2 id="ctl-h" class="vh">Map settings</h2>
+        <div class="control" id="c-window">
+          <fieldset class="seg" id="f-window">
+            <legend class="control-label">Warming level or period</legend>
+            <div class="seg-track">
+              <input type="radio" name="window" id="w-15" value="GWL 1.5C"><label for="w-15">+1.5&nbsp;°C</label>
+              <input type="radio" name="window" id="w-20" value="GWL 2.0C" checked><label for="w-20">+2&nbsp;°C</label>
+              <input type="radio" name="window" id="w-30" value="GWL 3.0C"><label for="w-30">+3&nbsp;°C</label>
+              <input type="radio" name="window" id="w-40" value="GWL 4.0C"><label for="w-40">+4&nbsp;°C</label>
+              <input type="radio" name="window" id="w-mid" value="mid_century"><label for="w-mid" class="span2">2041–70</label>
+              <input type="radio" name="window" id="w-late" value="late_century"><label for="w-late" class="span2">2071–2100</label>
+            </div>
+          </fieldset>
+          <p class="control-note" id="window-note"></p>
+        </div>
+        <div class="control">
+          <fieldset class="seg" id="f-scen">
+            <legend class="control-label">Emissions</legend>
+            <div class="seg-track">
+              <input type="radio" name="scen" id="s-245" value="ssp245"><label for="s-245">Middle (SSP2-4.5)</label>
+              <input type="radio" name="scen" id="s-585" value="ssp585" checked><label for="s-585">High (SSP5-8.5)</label>
+            </div>
+          </fieldset>
+          <p class="control-note" id="scen-note"></p>
+          <details class="help">
+            <summary>What are these scenarios?</summary>
+            <p>The climate models are run under standard futures used by the UN climate panel (IPCC), called Shared Socioeconomic Pathways (SSPs). <b>Middle (SSP2-4.5):</b> emissions stay near today’s levels until mid-century, then slowly fall. <b>High (SSP5-8.5):</b> emissions roughly double from today’s levels by 2050 and stay high. The number after the dash is how strongly the climate is pushed toward warming by 2100 (in watts per square metre).</p>
+          </details>
+        </div>
+        <div class="control">
+          <fieldset class="seg" id="f-ver">
+            <legend class="control-label">Fire model</legend>
+            <div class="seg-track">
+              <input type="radio" name="ver" id="m-free" value="tfree" checked><label for="m-free">Temperature-free</label>
+              <input type="radio" name="ver" id="m-cons" value="tcons"><label for="m-cons">Temperature-constrained</label>
+            </div>
+          </fieldset>
+          <details class="help">
+            <summary>What is the difference?</summary>
+            <p>Two fire models are carried as a range. The temperature-free model learns any effect of heat from the data; the constrained model is not allowed to lower risk when it gets hotter. The data can’t choose between them. Most of the gap between them comes from the models’ dry-spell safeguards.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel place" id="place" aria-labelledby="place-h" data-enter="support"></section>
+      <section class="panel glance" id="glance" aria-labelledby="glance-h" data-enter="support"></section>
+      <section class="panel strain" id="strain" aria-labelledby="strain-h" data-enter="support"></section>
+    </div>
+  </main>
+</section>
+
+<!-- 3. Key findings (always visible) -->
+<section class="band findings" id="findings" aria-labelledby="findings-h">
+  <div class="band-head reveal">
+    <h2 id="findings-h">Key findings</h2>
+    <p>Medians of six climate models. Each range runs between the two fire models.</p>
+  </div>
+  <div class="finding reveal" id="f1">
+    <div class="f-text"><h3 id="f1-h">California’s risk rises with every degree of warming</h3><p id="f1-p"></p></div>
+    <div class="f-fig" id="f1-fig"></div>
+  </div>
+  <div class="finding reveal" id="f2">
+    <div class="f-text"><h3 id="f2-h">In the Southeast, much of the rise falls outside today’s fire season</h3><p id="f2-p"></p></div>
+    <div class="f-fig" id="f2-fig"></div>
+  </div>
+  <div class="finding reveal" id="f3">
+    <div class="f-text"><h3 id="f3-h">Change stands out from normal year-to-year swings far sooner in California</h3><p id="f3-p"></p></div>
+    <div class="f-fig" id="f3-fig"></div>
+  </div>
+  <div class="finding reveal" id="f4">
+    <div class="f-text"><h3 id="f4-h">More days of extreme fire weather in many places at once</h3><p id="f4-p"></p></div>
+    <div class="f-fig" id="f4-fig"></div>
+  </div>
+</section>
+
+<!-- 4. More detail, folded away -->
+<section class="band more" id="more" aria-labelledby="more-h">
+  <div class="band-head reveal">
+    <h2 id="more-h">More detail</h2>
+    <p>Open any section to read more.</p>
+  </div>
+
+  <details class="fold reveal" id="d-question">
+    <summary><span>The question and what is predicted</span></summary>
+    <div class="fold-body">
+      <p>The model predicts the daily chance that a fire which grows to at least 100 acres <em>starts</em> in each 25&nbsp;km grid cell. It then asks how that chance changes as the climate warms.</p>
+      <ul>
+        <li><b>Two regions.</b> California, where fire closely follows dry air, and the Southeastern US, where people start most fires. Comparing them shows where climate is, and isn’t, a strong driver.</li>
+        <li><b>Not predicted:</b> fire size or burned area. Weather did not explain California’s rising share of big fires, so size is left out rather than guessed.</li>
+        <li><b>How results are read:</b> as ratios to each climate model’s own recent past (<span id="bl-ca"></span> in California, <span id="bl-se"></span> in the Southeast). “×1.2” means 20&nbsp;% more modelled risk.</li>
+        <li><b>Raw model scores,</b> not calibrated probabilities: compare places and periods, not absolute chances.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold reveal" id="d-data">
+    <summary><span>Data</span></summary>
+    <div class="fold-body">
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Source</th><th scope="col">What it gives</th><th scope="col">Coverage</th></tr></thead>
+          <tbody>
+            <tr><td>USFS Fire Program Analysis fire-occurrence database (FPA-FOD), 7th edition</td><td>Where and when large fires started: the outcome the model learns</td><td>1992–2024</td></tr>
+            <tr><td>gridMET</td><td>Observed daily weather: heat, dry air (vapour-pressure deficit), wind and rain</td><td>1992–2024, regridded to 0.25°</td></tr>
+            <tr><td>NASA NEX-GDDP-CMIP6</td><td>Future daily weather from six climate models under a middle and a high emissions scenario</td><td>1991–2100, 0.25°</td></tr>
+            <tr><td>NIFC Predictive Service Areas</td><td>The firefighting areas used to count simultaneous extreme fire weather</td><td>Current boundaries</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One row in the model is one grid cell on one day: <span id="n-ca"></span> cells in California and <span id="n-se"></span> in the Southeast. All sources are public.</p>
+    </div>
+  </details>
+
+  <details class="fold reveal" id="d-model">
+    <summary><span>How the model works</span></summary>
+    <div class="fold-body">
+      <ol class="steps">
+        <li><b>Learn from the past.</b> A gradient-boosted model learns how daily weather and vegetation relate to observed fire starts. Two versions are kept as a range: one free to learn any effect of heat, one where hotter can never lower risk.</li>
+        <li><b>Correct the climate models.</b> Each climate model’s weather is corrected toward observed weather before use. California uses quantile delta mapping. The Southeast uses a hybrid that keeps each model’s rain sequence and repairs the links between heat, dry air and wind.</li>
+        <li><b>Project.</b> The fire model scores every day to 2100 under each climate model and scenario.</li>
+        <li><b>Compare like with like.</b> “+2&nbsp;°C” is each climate model’s 20 years at 2&nbsp;°C above 1850–1900. Our fire model is run on each climate model’s future weather, and each run counts once. “Consistent” means at least 5 of the 6 runs point the same way.</li>
+        <li><b>When change emerges.</b> The first year a place’s 21-year average stays more than one typical year-to-year swing above today’s, through 2090. At that point about half of individual years still look normal, so the stricter two-swing share is shown too.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="fold reveal" id="d-accuracy">
+    <summary><span>How accurate is it?</span></summary>
+    <div class="fold-body">
+      <p id="acc-lead"></p>
+      <div class="table-scroll"><table class="data-table" id="acc-table"></table></div>
+      <p class="note">ROC-AUC measures how well risky days and places are ranked above quiet ones: 0.5 is a coin toss, 1 is perfect. Scored on 2020–2024, years the model never saw.</p>
+      <h3 class="fold-h3">Replay: the model against real fire seasons</h3>
+      <p>Daily modelled risk on observed weather, with real large fires appearing as they were discovered. These years were never used to fit the model. One season where it did well and one where it did poorly, chosen by a rule written in advance.</p>
+      <div class="replay-embed">
+        <fieldset class="seasons" id="seasons">
+          <legend class="vh">Season</legend>
+        </fieldset>
+        <div class="replay-grid">
+          <section class="stage replay-stage" aria-labelledby="season-title">
+            <div class="map-wrap" id="rp-wrap">
+              <canvas id="rp-map" role="img" aria-describedby="rp-desc"></canvas>
+              <p class="vh" id="rp-desc"></p>
+              <div class="datestamp" aria-hidden="true"><span class="d-big" id="rp-date"></span><span class="d-small" id="rp-count"></span></div>
+            </div>
+            <div class="rp-controls">
+              <button class="play" id="rp-play" type="button" aria-label="Play season">
+                <svg viewBox="0 0 20 20" aria-hidden="true" id="rp-icon"><path d="M5 3.5v13l11-6.5z" fill="currentColor"/></svg>
+              </button>
+              <button class="step" id="rp-prev" type="button" aria-label="Previous day">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="scrub">
+                <label for="rp-scrub" class="vh">Day of the season</label>
+                <input type="range" id="rp-scrub" min="0" max="1" step="1" value="0">
+                <div class="ticks" id="rp-ticks" aria-hidden="true"></div>
+              </div>
+              <button class="step" id="rp-next" type="button" aria-label="Next day">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="vh" id="rp-live" aria-live="polite"></p>
+          </section>
+          <aside class="panel" aria-label="About this season">
+            <h2 class="season-title" id="season-title"></h2>
+            <p class="note" id="season-caption"></p>
+            <p class="note" id="season-gap" hidden></p>
+            <div class="legend" id="rp-legend"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<footer class="site-foot">
+  <p>Data: NEX-GDDP-CMIP6 (6 climate models), gridMET, FPA-FOD 7th edition, NIFC. Code: <a href="https://github.com/ABursting/wildfire-risk-v2" translate="no">wildfire-risk-v2</a>.</p>
+</footer>
+</body>
+</html>

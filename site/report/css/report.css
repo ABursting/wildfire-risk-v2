@@ -1,0 +1,169 @@
+/* Report layout on top of version B's site.css: one long page.
+   Order: opening (question + three California cards) → explorer → key findings → folded detail. */
+
+:root {
+  --ca: #b23a1d;      /* California series */
+  --se: #2f6aa3;      /* Southeast series */
+  --yr: #7a5a12;      /* Southeast whole-year series */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ca: #f07a52; --se: #79a9e0; --yr: #e0b85a; }
+}
+/* An explicit theme (set by a host or a toggle) wins over the system setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14191d; --surface: #1c2227; --surface-2: #232a30; --ink: #e6ebee; --ink-2: #c0c9cf; --muted: #9aa6ae;
+  --line: rgba(230, 235, 238, 0.13); --line-strong: rgba(230, 235, 238, 0.3);
+  --accent: #f0709f; --accent-ink: #1d0a13; --accent-wash: rgba(240, 112, 159, 0.14);
+  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+  --ca: #f07a52; --se: #79a9e0; --yr: #e0b85a;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #e9ecea; --surface: #f6f7f5; --surface-2: #eef0ee; --ink: #172027; --ink-2: #3f4a53; --muted: #56616a;
+  --line: rgba(23, 32, 39, 0.14); --line-strong: rgba(23, 32, 39, 0.28);
+  --accent: #b4235a; --accent-ink: #ffffff; --accent-wash: rgba(180, 35, 90, 0.1);
+  --ca: #b23a1d; --se: #2f6aa3; --yr: #7a5a12;
+}
+
+body { padding-left: 0; padding-right: 0; }
+
+/* ---------------------------------------------------------------- opening */
+.hero {
+  min-height: min(92vh, 900px);
+  display: grid; align-items: center;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+  background:
+    radial-gradient(120% 80% at 85% 0%, color-mix(in srgb, var(--ca) 22%, transparent), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  overflow: hidden;
+}
+.hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; gap: 18px; will-change: transform, opacity; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+.hero-title { font-size: clamp(44px, 9vw, 112px); font-weight: 860; font-stretch: 125%; letter-spacing: -0.045em; line-height: 0.92; }
+.hero-sub { font-size: clamp(17px, 2vw, 21px); line-height: 1.45; max-width: 52ch; color: var(--ink-2); }
+.views-help { margin: -2px 0 2px; }
+.gloss { margin: 6px 0 0; display: grid; gap: 6px; }
+.gloss dt { font-weight: 700; color: var(--ink); }
+.gloss dd { margin: 0 0 4px; }
+.hero-q { font-size: clamp(19px, 2.6vw, 28px); line-height: 1.3; max-width: 30ch; color: var(--ink); font-weight: 500; text-wrap: balance; }
+.cards { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card {
+  background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; box-shadow: var(--shadow);
+  backdrop-filter: blur(6px);
+}
+.card-num { white-space: nowrap; font-size: clamp(30px, 3.5vw, 46px); font-weight: 850; font-stretch: 125%; letter-spacing: -0.04em; line-height: 1; color: var(--ca); font-variant-numeric: tabular-nums; }
+.card-txt { font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+.fineprint { font-size: 12px; color: var(--muted); max-width: 80ch; line-height: 1.45; }
+.scroll-cue {
+  justify-self: start; text-decoration: none; font-weight: 650; font-size: 15px; color: var(--ink);
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-strong); min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
+}
+.scroll-cue span { display: inline-block; animation: nudge 2.2s var(--ease-in-out) infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: translateY(0); } 35% { transform: translateY(4px); } }
+@media (max-width: 760px) {
+  .hero { min-height: auto; padding-top: calc(36px + env(safe-area-inset-top, 0px)); }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------------------------------------------------------------- bands */
+.band { padding: 56px 0 8px; }
+.band-head {
+  max-width: 1480px; margin: 0 auto 18px; display: grid; gap: 6px;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.band-head h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 820; }
+.band-head p { color: var(--ink-2); max-width: 70ch; }
+.explorer { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* zoom controls on the map */
+.zoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; z-index: 4; }
+.zoom button {
+  min-width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--surface) 92%, transparent); color: var(--ink); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer;
+}
+.zoom .zoom-reset { font-size: 13px; padding: 0 8px; }
+.zoom button:disabled { opacity: 0.4; cursor: default; }
+.map-hint { font-size: 13px; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .map-hint { display: none; } }
+
+/* ---------------------------------------------------------------- findings */
+.findings .finding {
+  max-width: 1180px; margin: 0 auto 28px; display: grid; gap: 18px 36px; align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+}
+.finding + .finding { padding-top: 28px; border-top: 1px solid var(--line); }
+.f-text h3 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; margin-bottom: 10px; }
+.f-text p { color: var(--ink-2); font-size: 16.5px; line-height: 1.6; }
+.f-fig { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; min-width: 0; }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fig text { fill: var(--muted); font-size: 13px; font-family: var(--font); font-variant-numeric: tabular-nums; }
+.fig .xlab { fill: var(--ink-2); font-weight: 650; }
+.fig .rlab { fill: var(--ink); font-weight: 650; }
+.fig .rsub { fill: var(--muted); font-size: 12px; }
+.fig .vlab { fill: var(--ink); font-weight: 700; }
+.fig .grid { stroke: var(--line); }
+.fig .ref { stroke: var(--ink-2); opacity: 0.6; }
+.fig-note { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+.fig-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-2); margin-bottom: 6px; }
+.fig-key span { display: inline-flex; align-items: center; gap: 6px; }
+.fig-key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.fig-key i.hollow { border: 2px solid var(--ink-2); border-radius: 50%; background: transparent; }
+.fig-key i.solid { background: var(--ink-2); border-radius: 50%; }
+.day-bars { display: grid; gap: 16px; }
+.db-name { font-weight: 750; font-size: 15px; margin-bottom: 4px; }
+.db-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 34px; gap: 10px; align-items: center; font-size: 13.5px; color: var(--ink-2); margin: 3px 0; }
+.db-row b { color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+.db-track { height: 12px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.db-fill { display: block; height: 100%; border-radius: 6px; transform-origin: left; }
+@media (max-width: 860px) {
+  .findings .finding { grid-template-columns: minmax(0, 1fr); }
+  .db-row { grid-template-columns: 112px minmax(0, 1fr) 30px; }
+}
+
+/* ---------------------------------------------------------------- folded detail */
+.fold {
+  max-width: 960px; margin: 0 auto 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.more { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.more .band-head { padding: 0; max-width: 960px; }
+.fold summary {
+  list-style: none; cursor: pointer; padding: 18px 20px; min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 18px; font-weight: 750; font-stretch: 110%;
+}
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after {
+  content: ""; width: 12px; height: 12px; flex-shrink: 0; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2);
+  transform: rotate(45deg) translateY(-3px); transition: transform 220ms var(--ease-out);
+}
+.fold[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+.fold-body { padding: 0 20px 20px; display: grid; gap: 12px; color: var(--ink-2); line-height: 1.6; }
+.fold[open] .fold-body { animation: unfold 320ms var(--ease-out); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.fold-body ul, .fold-body ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.fold-body b { color: var(--ink); }
+.fold-h3 { font-size: 18px; font-weight: 750; margin-top: 10px; color: var(--ink); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th, .data-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table thead th { color: var(--ink); font-weight: 650; }
+.data-table td { font-variant-numeric: tabular-nums; }
+.replay-embed { display: grid; gap: 12px; }
+.replay-embed .seasons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 900px) { .replay-embed .seasons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- scroll reveals
+   Only elements below the first screen get .pre (set by js/report.js), so the page is complete at rest. */
+.reveal { transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.reveal.pre { opacity: 0; transform: translateY(28px); }
+.finding.in .db-fill { animation: grow 900ms var(--ease-out) both; }
+.finding.in .db { animation: rise 700ms var(--ease-out) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.pre { opacity: 1; transform: none; transition: none; }
+  .scroll-cue span, .fold[open] .fold-body, .finding.in .db-fill, .finding.in .db { animation: none; }
+}

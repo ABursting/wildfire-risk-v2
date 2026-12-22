@@ -93,3 +93,30 @@ def test_replay_frames_round_trip():
     ok = q < 254
     ok &= (q > 0)
     assert np.all(np.abs(back[ok] - np.log10(risk[sel])[ok]) <= (hi - lo) / 254)
+
+
+def test_site_validation_and_strain_base(tmp_path):
+    import pandas as pd
+    from wildfire import site_data
+    d = tmp_path / "published" / "x" / "milestone4" / "milestone4_v1"
+    d.mkdir(parents=True)
+    pd.DataFrame({"block_deg": [2.0, 2.0, 1.0], "split": ["test", "test", "test"],
+                  "forecast": ["ordinary model (all cells)", "reference_cell_climatology (has seen the place)", "ordinary model (all cells)"],
+                  "subset": ["fire season"] * 3, "roc_auc": [0.81234, 0.7, 0.9]}).to_csv(d / "spatial_cv.csv", index=False)
+    pd.DataFrame({"year": [2015, 2015, 2016, 2016], "model": ["hgb_main", "benchmark_climatology"] * 2,
+                  "roc_auc": [0.8, 0.7, 0.6, 0.7]}).to_csv(d / "per_year.csv", index=False)
+    cfg = {"projections": {"feature_set": "main"}}
+    import wildfire.site_data as sd
+    orig = sd.published_dir
+    sd.published_dir = lambda c: tmp_path / "published" / "x"
+    try:
+        v = site_data.validation_summary(cfg)
+    finally:
+        sd.published_dir = orig
+    assert {"forecast": "model", "subset": "fire season", "roc_auc": 0.812} in v["forecasts"]
+    assert all(r["roc_auc"] != 0.9 for r in v["forecasts"])          # 1-degree blocks excluded
+    assert v["years"] == {"n": 2, "beats_cell_history": 1, "first": 2015, "last": 2016}
+    m6 = tmp_path / "m6"; m6.mkdir()
+    pd.DataFrame({"method": ["qdm"] * 3, "index_variant": ["starts"] * 3, "window": ["GWL 2.0C"] * 3,
+                  "version": ["tfree", "tfree", "tcons"], "high_days_base": [17.0, 19.0, 18.0]}).to_csv(m6 / "strain_changes.csv", index=False)
+    assert site_data.strain_base(m6, "qdm") == {"tcons": 18.0, "tfree": 18.0}

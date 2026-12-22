@@ -9,6 +9,35 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-22: Going public, with the website on GitHub Pages
+- **What changed:**
+  - The repository goes public.
+  - The report site is published to GitHub Pages by a workflow (`.github/workflows/pages.yml`, `scripts/build_pages.py`) on every push to `main`. Only `site/report/` and the data it reads are published; the prototypes stay in the repository.
+  - The README links the live site, and its description of the owner's role now matches the record (backlog item fixed).
+- **Privacy sweep re-run** over all 158 commits:
+  - no credentials, no data or model files, and nothing over 5 MB;
+  - nothing from the private decision log or interview materials;
+  - the owner had already accepted the email on 4 early commits and the legacy v1 paths.
+- **Deliberately not done:**
+  - the remaining wording backlog (owner: low priority);
+  - a licence (owner: the code stays under default copyright).
+- **Who decided:** the owner (go public now, keep refining the site in public, no licence, skip the wording pass except the role sentence). The agent set up the publishing.
+
+## 2026-12-08: Website report version built to the owner's structure
+- **What changed:** `site/report/`, built on prototype B. The page runs, in order:
+  - the question, three California finding cards and a small notice;
+  - the full explorer;
+  - the key findings (four charts);
+  - expandable sections: the question, data, how the model works, and accuracy, which holds the replays.
+- **Removed from the site, still in the repository docs:** separate sections on the audits, the limits and "Built with AI". The key caveats stay next to the findings they qualify.
+- **Phone fixes:**
+  - tap to zoom, drag and pinch on the map;
+  - "no change" shown as a neutral grey in dark mode;
+  - dark mode follows the page theme.
+- **Data:** the site files gained the accuracy numbers (from the Milestone 4 tables) and the strain baselines. Nothing else changed.
+- **Why:** the owner's structure (2026-12-08), from their analysis-report format, so visitors see the findings first without every control at once.
+- **Who decided:** the owner set the structure; the agent built and tested it.
+
 ## 2026-11-24: Website prototypes A and B; final format to be an analysis report
 - **What changed:**
   - Two website prototypes were built from one shared brief:

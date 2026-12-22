@@ -107,7 +107,7 @@ v1 aims for a good, credible product without waiting for every extension. In ord
 Everything else is in **After v1** at the end of this file, so nothing is lost.
 
 ## ☑ Milestone 6: Ensemble and uncertainty (branch `milestone-6-ensemble`)
-> Steps 1–3 done 2026-11-19 (PR pending owner review): the hybrid passed every check and is the Southeast's main input; results in `docs/ENSEMBLE.md`. Step 4 (optional) not run: it needs about 6.6 GB more data; owner to decide whether it stays in v1.
+> Steps 1–3 done 2026-11-19, merged (PR #10): the hybrid passed every check and is the Southeast's main input; results in `docs/ENSEMBLE.md`. Step 4 (optional) not run: it needs about 6.6 GB more data; owner to decide whether it stays in v1.
 - **Step 1, the Southeast MBCn hybrid** (owner decision B, 2026-11-15, after 5b's pre-stated rule fired):
   - **Method:** keep QDM's rain sequence; apply MBCn to heat, minimum temperature, VPD and wind separately on wet and dry days, reshuffling only within those groups.
   - **Design check first:** a new method, and a > 5 GB download.
@@ -134,6 +134,7 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - GitHub Actions CI: run `pytest` on every PR; add a status badge to the README.
 
 ### ☐ Milestone 9: Interactive website, core (needs Milestone 6 and the audit)
+> **Status 2026-12-08:** the report version is built in `site/report/` to the owner's structure: one long page; California headlines; no code; opening question with three finding cards and a small notice; the full explorer next; key findings; then sections to expand (the question, data, how the model works, accuracy with the replays). Phone-ready (tap/pinch zoom). Awaiting the owner's review.
 > **Status 2026-11-24:** prototypes A and B were built from one brief (`docs/site/BRIEF.md`, comparison in `docs/site/COMPARISON.md`). **Owner decision 2026-11-24: the final site becomes an analysis report.** It opens with the key findings and trends, with figures, and the interactive explorers and model outputs sit further down for readers who want depth, so visitors aren't met with every control at once. The design work is **deferred to just before publication** (`docs/PRESENTATION_BACKLOG.md`); the planned merge of B with A's pieces is paused, since the report format would redo most of it. The layers listed below remain the content inventory.
 - **Hosting:** a static site on GitHub Pages, with no server and no running costs. Uses a web map library (e.g. MapLibre GL) with pre-built tiles.
 - **Layers and controls:**
@@ -152,6 +153,8 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - **Output:** embedded on the site and exported as a short GIF for the README and LinkedIn.
 
 ## ☐ Milestone 12: Portfolio polish
+> **2026-12-22:** going public. Privacy sweep re-run (clean); the site is published to GitHub Pages from `site/report/`. The wording backlog is deferred by the owner, except the README role sentence (fixed).
+> **In progress 2026-11-26** (branch `milestone-12-readme`): README brought up to date (audit status, validation table, website status, corrected label sources and repo layout). The privacy sweep ran on 2026-11-23 (owner kept history as is; rerun just before the repository goes public). The final pass on `AI_PROCESS.md` and `CHANGELOG.md` waits until the website and wording backlog are done.
 - README results section with key figures, a link to the live site, the replay GIF, and an honest limitations section.
 - **Before the repository goes public:** sweep for anything private (credentials, data and model files, private notes).
 - Final pass on `docs/AI_PROCESS.md` and `docs/CHANGELOG.md`.
