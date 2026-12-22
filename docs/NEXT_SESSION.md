@@ -1,27 +1,90 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-11-19.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-12-22.*
 
-## Website status (2026-12-08)
-- **Report version built** in `site/report/` (branch `milestone-9-report`) to the owner's structure. Waiting on the owner's review; the A vs B review reminder still applies.
+## Current state (2026-12-22)
+- **`main`:** at the merge of PR #13 (`fc558a9`). Merged so far: Milestones 0–6 (5a #8, 5b #9, M6 #10), the combined-audit fixes (#11), the website prototypes (#12), and the report website with Pages publishing (#13).
+- **Results:** the README and `docs/ENSEMBLE.md` hold the audited numbers.
+  - The Southeast summary baseline is 1993–2020 (`milestone6/milestone6_v2/`).
+  - California's is 1991–2020 (`milestone6_v1/`).
+- **Going public:** waiting on the owner's two clicks in GitHub settings.
+  1. **Settings → General → Change visibility → Public.**
+  2. **Settings → Pages → Source: GitHub Actions.**
+  3. Then re-run the **website** workflow (Actions tab, or `gh api -X POST repos/ABursting/wildfire-risk-v2/actions/workflows/pages.yml/dispatches -f ref=main`). The first run, after the PR #13 merge, fails until both settings are on.
+  - **Expected URL:** https://abursting.github.io/wildfire-risk-v2/
+  - **Before going public:** the privacy sweep was re-run on 2026-12-22 and came back clean. The owner chose: no licence; the wording backlog deferred, except the README sentence on their role (fixed).
+  - **Agent sessions can't do these steps:** they can't change visibility or the Pages settings, because the proxy blocks those GitHub API paths.
+- **Private preview:** https://claude.ai/artifact/4WByVPSoowDQdYNT4tiakJ, built from the `scripts/build_pages.py` output. Another session must `read` it before it can publish an update to it.
 
-### Earlier (2026-11-24, branch `milestone-9-sites`)
-- Prototypes A (default approach) and B (with design skill packs) are built; the comparison is in `docs/site/COMPARISON.md`.
-- **Owner decision:** the final site will be an analysis report (findings first, explorers further down). The design step is deferred to just before publication.
-- **When it starts, remind the owner** to go through the A vs B comparison thoroughly, with the aim of understanding how the design skills changed the interface. The items are listed in `docs/PRESENTATION_BACKLOG.md`.
+## Website: how to keep working on it
+- **First task (owner, 2026-12-22):** add a **"Why this matters / what this means"** section that explains the findings' implications in plain language, for example for fire seasons, firefighting resources and the people living in each region.
+  - Propose its placement and content to the owner before building it.
+  - Keep every claim within what the results support. The model predicts large-fire *starts*, not size or damage, and the Southeast strain index is validated only for Feb–Apr and Oct–Nov.
+  - Don't introduce numbers that aren't in the data files.
+- **Where it lives:** the published site is `site/report/` only. `site/a/`, `site/b/` and `site/v0/` are prototypes kept for the record.
+- **What publishes it:** `scripts/build_pages.py` copies the report plus the data it reads into `_site/` and rewrites `../data/` to `data/`. `.github/workflows/pages.yml` runs that build on every push to `main` that touches `site/report/**`, `site/data/**` or the build script.
+- **View it locally:** run `python -m http.server 8000` inside `site/`, then open `http://localhost:8000/report/`. To test exactly what Pages serves, run `python scripts/build_pages.py --out <tmp>/wildfire-risk-v2` and serve `<tmp>` (this catches path mistakes).
+- **Code map** (built on prototype B):
+  - `js/core.js`: colour scales; the grid-map renderer with zoom; theme following `data-theme`.
+  - `js/explorer.js`: the map explorer. The decade timing is `HOLD = 0.55, FADE = 0.5`, set by the owner on 2026-12-22.
+  - `js/report.js`: the opening cards, the four key-findings charts, the scroll reveals, and lazy loading of the replay.
+  - `js/replay.js`: the replays, which load only when "How accurate is it?" is opened.
+  - `css/report.css`: the report layout on top of B's `css/site.css`.
+- **Data files:** `site/data/<region>.json` and `replay_<region>.json`, built by `scripts/build_site.py` (`src/wildfire/site_data.py`).
+  - **Rebuilding them** needs `data/processed/<region>/milestone5a_v1/yearly_summary*.nc`. These are about 430 MB in total. Pull them from the private Hugging Face dataset with `allow_patterns=['derived/*/milestone5a_v1/yearly_summary*.nc']` and move them into `data/processed/<region>/milestone5a_v1/`.
+  - **A known harmless failure:** the state-outline step fails without `data/raw/<region>/boundaries/states.gpkg`. The committed `states_*.geojson` don't change, so it can be skipped.
+- **Owner's structure (2026-12-08), keep it:**
+  - one long page with scroll effects;
+  - California as the headline region;
+  - no code shown;
+  - the opening question with three finding cards and a very small notice;
+  - the full explorer next;
+  - then the key findings;
+  - then sections that open on demand (the question, data, how the model works, how accurate it is, with the replays);
+  - no sections for the checks, the limits or "Built with AI";
+  - must work well on phones.
+- **Plain-language pass (owner, 2026-12-22):**
+  - the subtitle "Using six of the world’s leading climate models, I projected how wildfire risk changes under two emissions scenarios";
+  - tap-to-open explanations for the views and for the SSP scenarios;
+  - the views renamed "When change stands out" and "Hotter than past records";
+  - a faster decade animation;
+  - "agreement" written as runs of our fire model on each climate model's future weather. The 6 climate models are not ours. Our fire model is trained only on *observed* weather and fires.
+- **Rules that still apply:**
+  - every number on the page is read from the data files, never typed in;
+  - fixed colour scales;
+  - keep the short caveats next to the findings (fire starts only; raw scores; the Southeast strain index is validated only for Feb–Apr and Oct–Nov) (`docs/site/BRIEF.md`);
+  - wording-only choices go in `docs/PRESENTATION_BACKLOG.md`.
+  - Test on desktop (1400×950) and on a phone (iPhone 13 in Playwright), in light and dark mode, with zero console errors.
+- **Reminder for the owner:** go through the A vs B comparison (`docs/site/COMPARISON.md`) to see what the design skills changed. The version B skill files are not in the repo; they're public (emilkowalski/skills, greensock/gsap-skills, anthropics/skills `frontend-design`, vercel-labs agent-skills `web-design-guidelines`).
 
-## Milestone 6 status (branch `milestone-6-ensemble`, no PR yet)
-- **Hybrid:** passed all pre-stated checks (A–E, P1, P2) in all 6 SE models; it is the Southeast's main input (`docs/analysis/m6_hybrid_design.md`, results section).
-- **Stage 2 done:** SE hybrid projections (24 risk files, backed up to HF `derived/southeast/milestone5a_v1/`), strain index (`*_hybrid` tables in `milestone5b_v1/`), SE ensemble and emergence (`docs/ENSEMBLE.md`), SE site data (`site/data/southeast.json`).
-- **Data budget:** 13 GB downloaded for M6 (20 GB limit). Scenario files were deleted after use; the SE historical NEX files (1.5 GB) are still local.
-- **Not done in M6:** optional step 4 (change drivers) is on hold: it needs about 6.6 GB of California NEX files and its value for v1 is small [Likely]. Owner to decide.
-- **Waiting on the owner:**
-  1. Open/merge the Milestone 6 PR.
-  2. Launch the combined independent audit (`PLAN.md`).
-  3. Publishing: GitHub Pages on a private repo may need a paid plan or a public repo; the privacy sweep (M12) comes first.
+## Next science step: more CMIP6 climate models (After v1 in `PLAN.md`)
+- **The plan** (rules already written; follow them as written):
+  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) for historical, ssp245 and ssp585. Not on the Gallo et al. 2023 "consistently poor" list. Not a near-duplicate of the current six.
+  2. **Screen on historical runs only:** about 0.4 GB per model, with the project's own checks after bias adjustment.
+  3. **Choose 3–5 that pass,** keeping the spread of projected warming.
+  4. **Only then** download their futures (about 3 GB per model).
+- **Candidates named by the reviewer:** GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
+- **Constraints:**
+  - The **data budget** is 20 GB: stop and report before exceeding it.
+  - Work one model at a time and delete raw files after projecting (as in Milestone 6 stage 2).
+  - New results get **new versioned outputs**. Rerun the ensemble and emergence, and the Southeast hybrid for new models (the hybrid checks run first).
+  - Then the site data and the website numbers change, so plan an independent results audit before they go on the public site.
+- **Also in After v1:**
+  - a Southeast drought input (KBDI);
+  - a pre-stated California strain-index test on 2025 data, plus a summer test of the Southeast index;
+  - firefighting capacity and fire size;
+  - a live daily map;
+  - a yearly slider (needs per-cell yearly data in the site files);
+  - the optional change-drivers step from Milestone 6.
 
-**Next session prompt:**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md`, `docs/NEXT_SESSION.md`, `docs/ENSEMBLE.md`, `docs/analysis/m6_hybrid_design.md`, `docs/audits/README.md` and the latest `docs/CHANGELOG.md` / `docs/AI_PROCESS.md` entries. Continue from the Milestone 6 status above. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+## Next session prompts (paste one)
+**Website session:**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` (sections "Current state" and "Website: how to keep working on it"), `docs/site/BRIEF.md`, `docs/site/COMPARISON.md` and `docs/PRESENTATION_BACKLOG.md`. I want to keep refining the report website in `site/report/`. First, add a "Why this matters / what this means" section on the implications of the findings: propose its placement and content to me before building it. Work on a branch, test on desktop and phone (light and dark, no console errors, every number read from the data files), update the private preview, and open a PR for me to review. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
+
+**Climate-model expansion session:**
+> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md` ("After v1": more climate models, and Milestone 6's selection rules), `docs/NEXT_SESSION.md` ("Next science step"), `docs/ENSEMBLE.md`, `docs/analysis/m6_hybrid_design.md` and the latest `docs/CHANGELOG.md` / `docs/AI_PROCESS.md` entries. Start the climate-model expansion. Write the selection and screening rules down before downloading anything, screen candidates on historical runs only, and stop and report before any download beyond the 20 GB budget. Follow my response preferences.
+
+## History (older status notes, kept for the record)
 
 ## Inputs from 5a (used by 5b; kept for reference)
 - **Daily risk files:** Hugging Face `derived/<region>/milestone5a_v1/risk_<model>_<scenario>_<method>_<version>.nc`.
