@@ -25,6 +25,7 @@
   <div class="hero-inner">
     <p class="eyebrow">California and the Southeastern US · 1990s to 2090s</p>
     <h1 class="hero-title">Wildfire Risk Futures</h1>
+    <p class="hero-sub">Using six of the world’s leading climate models, I projected how wildfire risk changes under two emissions scenarios. Here is what I found.</p>
     <p class="hero-q">How does the chance of a large wildfire starting change as the climate warms?</p>
     <ul class="cards" id="cards" aria-label="Headline findings for California">
       <li class="card"><span class="card-num" id="c1-num">&nbsp;</span><span class="card-txt" id="c1-txt">California fire-season risk at +2&nbsp;°C of global warming</span></li>
@@ -58,11 +59,21 @@
           <div class="seg-track">
             <input type="radio" name="view" id="v-change" value="change"><label for="v-change">Change</label>
             <input type="radio" name="view" id="v-decade" value="decade" checked><label for="v-decade">By decade</label>
-            <input type="radio" name="view" id="v-emerge" value="emergence"><label for="v-emerge">When it emerges</label>
-            <input type="radio" name="view" id="v-novel" value="novelty"><label for="v-novel">Beyond past weather</label>
+            <input type="radio" name="view" id="v-emerge" value="emergence"><label for="v-emerge">When change stands out</label>
+            <input type="radio" name="view" id="v-novel" value="novelty"><label for="v-novel">Hotter than past records</label>
           </div>
         </fieldset>
       </div>
+
+      <details class="help views-help">
+        <summary>What do these views show?</summary>
+        <dl class="gloss">
+          <dt>Change</dt><dd>How much the chance of a large fire starting changes compared with today, at a chosen amount of global warming (for example +2&nbsp;°C) or in a chosen period. ×1.2 means 20&nbsp;% higher.</dd>
+          <dt>By decade</dt><dd>The same change, decade by decade from the 1990s to the 2090s. Press play to watch it unfold.</dd>
+          <dt>When change stands out</dt><dd>The year a place’s risk rises beyond its normal ups and downs from one year to the next, and stays there. Grey means most climate models don’t reach that point before 2090.</dd>
+          <dt>Hotter than past records</dt><dd>The share of late-century fire-season days hotter than anything that place saw in 1992–2014. Where it is high, the model is working beyond the weather it learned from.</dd>
+        </dl>
+      </details>
 
       <div class="stage-body">
         <div class="map-col">
@@ -121,6 +132,10 @@
             </div>
           </fieldset>
           <p class="control-note" id="scen-note"></p>
+          <details class="help">
+            <summary>What are these scenarios?</summary>
+            <p>The climate models are run under standard futures used by the UN climate panel (IPCC), called Shared Socioeconomic Pathways (SSPs). <b>Middle (SSP2-4.5):</b> emissions stay near today’s levels until mid-century, then slowly fall. <b>High (SSP5-8.5):</b> emissions roughly double from today’s levels by 2050 and stay high. The number after the dash is how strongly the climate is pushed toward warming by 2100 (in watts per square metre).</p>
+          </details>
         </div>
         <div class="control">
           <fieldset class="seg" id="f-ver">

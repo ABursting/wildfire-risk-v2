@@ -133,7 +133,7 @@ function swapTo(f, { animate = true } = {}) {
    Each frame is a 10-year mean. The timeline holds a frame, then dissolves to
    the next (power2.inOut, 0.75 s). The decade label switches once per frame,
    so nothing suggests year-by-year data. */
-const HOLD = 1.05, FADE = 0.75;
+const HOLD = 0.55, FADE = 0.5;   // owner 2026-12-22: faster than the first version (1.05 s hold, 0.75 s dissolve)
 const proxy = { pos: 0 };
 let tl = null, playing = false;
 function buildTimeline() {
@@ -451,7 +451,7 @@ function renderControls() {
   $("#map-desc").textContent = desc;
   $("#map").setAttribute("aria-label", `${REGION_NAME[state.region]}: ${viewName()} map`);
 }
-const viewName = () => ({ change: "change", decade: "by decade", emergence: "when it emerges", novelty: "beyond past weather" })[state.view];
+const viewName = () => ({ change: "change", decade: "by decade", emergence: "when change stands out", novelty: "hotter than past records" })[state.view];
 
 /* ------------------------------------------------------------ chart tooltip helper */
 function ctipFor(container) {
