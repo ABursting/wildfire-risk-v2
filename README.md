@@ -71,7 +71,7 @@ All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**
   - +2 °C: ×1.19 (1.09–1.24) to ×1.32 (1.22–1.47);
   - +3 °C: ×1.29 to ×1.54.
 
-  All six climate models agree on an increase at every warming level (three models reach +4 °C) ([docs/ENSEMBLE.md](docs/ENSEMBLE.md)).
+  Run on future weather from each of the six climate models, the fire model shows an increase every time, at every warming level (three models reach +4 °C) ([docs/ENSEMBLE.md](docs/ENSEMBLE.md)).
 - **When change becomes clear:** by 2090 under high emissions, 61–89 % of the state's grid cells have a 21-year average more than one year-to-year standard deviation above today's (28–53 % with the stricter two-standard-deviation test). The northern mountains and the Sierra go first; the Central Valley goes last.
 - **Days of simultaneous extreme fire weather** across firefighting areas rise from about 18 to 35–43 per year at +2 °C. This is **not validated as firefighting strain**: it caught the ignition bursts of 2008 and 2020, but not the weeks of burning after them ([docs/STRAIN_INDEX.md](docs/STRAIN_INDEX.md)).
 
@@ -79,7 +79,7 @@ All numbers are **changes in modelled risk of large (≥ 100-acre) fire starts**
 
 ### Southeast
 - **Weather correction:** a rain-preserving hybrid (see [docs/analysis/m6_hybrid_design.md](docs/analysis/m6_hybrid_design.md)). It passed every check set before it was run; plain QDM and MBCn are kept as comparisons.
-- **Fire-season risk** (Feb–Apr, Oct–Nov) rises little at +2 °C: ×1.04 (temperature-free; only 4 of 6 climate models agree it rises) to ×1.15 (constrained). The whole year rises more, ×1.14–1.24, because risk shifts into May–October. By late century under high emissions: ×1.30–1.63 in the fire season, ×1.67–2.00 over the whole year ([docs/ENSEMBLE.md](docs/ENSEMBLE.md); baseline 1993–2020 because 1992's spring is missing).
+- **Fire-season risk** (Feb–Apr, Oct–Nov) rises little at +2 °C: ×1.04 (temperature-free; only 4 of the 6 climate models' futures give an increase) to ×1.15 (constrained). The whole year rises more, ×1.14–1.24, because risk shifts into May–October. By late century under high emissions: ×1.30–1.63 in the fire season, ×1.67–2.00 over the whole year ([docs/ENSEMBLE.md](docs/ENSEMBLE.md); baseline 1993–2020 because 1992's spring is missing).
 - **When change becomes clear:** much later than in California. By 2090 under high emissions, 10–48 % of cells pass the one-standard-deviation test (1–3 % pass the stricter two-standard-deviation test), first in southern Florida and the Louisiana coast; almost none by 2050.
 - **Days of simultaneous extreme fire weather** rise from about 19 to 24–29 per year at +2 °C. The Southeast's index is **validated for Feb–Apr and Oct–Nov** against large fires burning at once in the region (rank correlation 0.39–0.47); in May–September, where most of the projected increase falls, the link is weak (0.19–0.20).
 

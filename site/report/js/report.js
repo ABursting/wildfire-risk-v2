@@ -46,7 +46,7 @@ function cards(ca) {
       }, onComplete: () => { el.textContent = final; } });
     }
   }
-  if (n < of) $("#c2-txt").textContent = "climate models agree it rises (the rest disagree)";
+  if (n < of) $("#c2-txt").textContent = "climate models’ future weather, run through our fire model, point to higher risk";
 }
 
 /* ------------------------------------------------------------ chart helpers */
@@ -118,7 +118,7 @@ function findings(ca, se) {
   // 1. California rises with every degree (Southeast alongside)
   const c2 = pair(ca, "risk_season_mean_ratio")("GWL 2.0C"), s2 = pair(se, "risk_season_mean_ratio")("GWL 2.0C");
   const caAgree = LEVELS.every(([k]) => ["tfree", "tcons"].every((v) => { const r = ens(ca, "risk_season_mean_ratio", k, "both", v); return r && agreeCount(r) === r.n_models; }));
-  $("#f1-p").textContent = `At +2 °C, fire-season risk in California is ${range(c2[0], c2[1], x2)}, against ${range(s2[0], s2[1], x2)} in the Southeast. ${caAgree ? "In California, every climate model agrees it rises, at every warming level." : ""}`;
+  $("#f1-p").textContent = `At +2 °C, fire-season risk in California is ${range(c2[0], c2[1], x2)}, against ${range(s2[0], s2[1], x2)} in the Southeast. ${caAgree ? "In California, the fire model shows higher risk with every climate model’s future weather, at every warming level." : ""}`;
   const four = ens(ca, "risk_season_mean_ratio", "GWL 4.0C", "both", "tfree");
   dumbbells($("#f1-fig"), [
     { label: "California", color: caCol, get: pair(ca, "risk_season_mean_ratio") },
@@ -129,7 +129,7 @@ function findings(ca, se) {
   const sy = pair(se, "risk_annual_mean_ratio")("GWL 2.0C");
   const seFree = ens(se, "risk_season_mean_ratio", "GWL 2.0C", "both", "tfree");
   const months = se.fire_season_months.length ? "today’s fire season (Feb–Apr, Oct–Nov)" : "today’s fire season";
-  $("#f2-p").textContent = `At +2 °C, risk in ${months} is ${range(s2[0], s2[1], x2)}, but over the whole year it is ${range(sy[0], sy[1], x2)}: risk shifts into May–October.${seFree && agreeCount(seFree) < seFree.n_models ? ` For the temperature-free model, only ${agreeCount(seFree)} of ${seFree.n_models} climate models agree the fire-season risk rises at +2 °C.` : ""}`;
+  $("#f2-p").textContent = `At +2 °C, risk in ${months} is ${range(s2[0], s2[1], x2)}, but over the whole year it is ${range(sy[0], sy[1], x2)}: risk shifts into May–October.${seFree && agreeCount(seFree) < seFree.n_models ? ` With the temperature-free model, only ${agreeCount(seFree)} of the ${seFree.n_models} climate models’ futures give a fire-season increase at +2 °C.` : ""}`;
   dumbbells($("#f2-fig"), [
     { label: "Fire season", color: seCol, get: pair(se, "risk_season_mean_ratio") },
     { label: "Whole year", color: yrCol, get: pair(se, "risk_annual_mean_ratio") },

@@ -250,7 +250,7 @@ function cellText(i) {
   if (state.view === "change") {
     const L = d.layers[`change|${state.ver}|${winKey()}`];
     out.main = `${fmtRatio(L.ratio[i])} fire-season risk vs ${bl}`;
-    if (L.ratio[i] != null && L.agree[i] === false) out.sub.push("Fewer than 5 of 6 climate models agree on the direction.");
+    if (L.ratio[i] != null && L.agree[i] === false) out.sub.push("Results from fewer than 5 of the 6 climate models’ futures point the same way.");
   } else if (state.view === "decade") {
     const D = d.decades[`${state.ver}|${state.scen}`], k = shownDecade();
     out.main = `${d.decade_starts[k]}s: ${fmtRatio(D.median[i][k])}`;
@@ -400,7 +400,7 @@ function renderLegend() {
   const f = show.b || show.a;
   if (state.view === "change") {
     kids.push(h("p", { class: "legend-title" }, `Fire-season risk relative to ${bl} (median of 6 climate models)`), rampLegend("ratio"));
-    keys.push(h("div", { class: "key" }, h("span", { class: "key-sw dot", "aria-hidden": "true" }), h("span", {}, "Dots: fewer than 5 of 6 climate models agree on the direction.")));
+    keys.push(h("div", { class: "key" }, h("span", { class: "key-sw dot", "aria-hidden": "true" }), h("span", {}, "Dots: results from fewer than 5 of the 6 climate models’ futures point the same way.")));
     if (state.win === "GWL 4.0C" && fewRuns()) keys.push(h("div", { class: "key flag" }, h("span", { class: "key-sw", "aria-hidden": "true" }), h("span", {}, "At +4 °C: rests on only 3 model runs.")));
     if (state.region === "southeast") keys.push(seNote());
   } else if (state.view === "decade") {
@@ -592,7 +592,7 @@ function renderGlance() {
       h("div", { class: "g-top" }, h("span", { class: "g-label" }, label),
         h("span", { class: "g-nums" }, h("b", {}, fmtRatio(r.median)), ` (${fmtRatio(r.min)}–${fmtRatio(r.max)})`, y ? h("span", {}, h("br"), `whole year ${fmtRatio(y.median)}`) : "")),
       h("div", { class: "g-plot" }, plot),
-      r.models_agree === false ? h("p", { class: "g-flag" }, "Fewer than 5 of 6 climate models agree on the direction.") : null,
+      r.models_agree === false ? h("p", { class: "g-flag" }, "Results from fewer than 5 of the 6 climate models’ futures point the same way.") : null,
       r.few_runs ? h("p", { class: "g-flag" }, "Rests on only 3 model runs.") : null);
   });
   const axis = s("svg", { viewBox: `0 0 ${W} 14`, "aria-hidden": "true" },

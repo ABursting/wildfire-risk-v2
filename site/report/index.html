@@ -29,7 +29,7 @@
     <p class="hero-q">How does the chance of a large wildfire starting change as the climate warms?</p>
     <ul class="cards" id="cards" aria-label="Headline findings for California">
       <li class="card"><span class="card-num" id="c1-num">&nbsp;</span><span class="card-txt" id="c1-txt">California fire-season risk at +2&nbsp;°C of global warming</span></li>
-      <li class="card"><span class="card-num" id="c2-num">&nbsp;</span><span class="card-txt" id="c2-txt">climate models agree it rises</span></li>
+      <li class="card"><span class="card-num" id="c2-num">&nbsp;</span><span class="card-txt" id="c2-txt">climate models’ future weather, run through our fire model, all point to higher risk</span></li>
       <li class="card"><span class="card-num" id="c3-num">&nbsp;</span><span class="card-txt" id="c3-txt">of California’s grid cells, by 2090 under high emissions, see risk rise beyond a typical year-to-year swing</span></li>
     </ul>
     <p class="fineprint" role="note">Research model, not an official fire-danger forecast. Numbers are relative changes in modelled risk of large (≥&nbsp;100-acre) fire <em>starts</em>; fire size and burned area are not projected.</p>
@@ -228,7 +228,7 @@
         <li><b>Learn from the past.</b> A gradient-boosted model learns how daily weather and vegetation relate to observed fire starts. Two versions are kept as a range: one free to learn any effect of heat, one where hotter can never lower risk.</li>
         <li><b>Correct the climate models.</b> Each climate model’s weather is corrected toward observed weather before use. California uses quantile delta mapping. The Southeast uses a hybrid that keeps each model’s rain sequence and repairs the links between heat, dry air and wind.</li>
         <li><b>Project.</b> The fire model scores every day to 2100 under each climate model and scenario.</li>
-        <li><b>Compare like with like.</b> “+2&nbsp;°C” is each climate model’s 20 years at 2&nbsp;°C above 1850–1900. Each climate model gets one vote; “models agree” means at least 5 of 6 point the same way.</li>
+        <li><b>Compare like with like.</b> “+2&nbsp;°C” is each climate model’s 20 years at 2&nbsp;°C above 1850–1900. Our fire model is run on each climate model’s future weather, and each run counts once. “Consistent” means at least 5 of the 6 runs point the same way.</li>
         <li><b>When change emerges.</b> The first year a place’s 21-year average stays more than one typical year-to-year swing above today’s, through 2090. At that point about half of individual years still look normal, so the stricter two-swing share is shown too.</li>
       </ol>
     </div>
