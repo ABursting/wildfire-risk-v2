@@ -128,18 +128,18 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - the site and README text against the published tables.
 
 ## ◐ Milestone 13: More climate models (branch `milestone-13-more-models`)
-> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. **Waiting for the owner's approval of those rules.**
+> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions of 2026-12-25 included; the design check comes next.
 
 Adds 3–5 climate models to the current six and reports how the headline results change. The fire model is not retrained, and the bias corrections stay as they are (QDM in California, the hybrid in the Southeast).
 1. **Rules first:** hard filters, screening limits, selection rule and download estimate. *Owner approves.*
 2. **Hard filters** from the NEX-GDDP file listings and file headers only.
 3. **Screen on historical runs** (1991–2014), both regions; pass/fail table. *Owner chooses the models.*
-4. **Futures, one model at a time:** download, crop, project daily risk with both fire-model versions, back up to the private dataset, delete the raw files.
+4. **Futures, one model at a time:** download, crop, project daily risk with both fire-model versions, back up to the private dataset. Keep the cropped climate files until the results audit is finished, then delete them (owner, 2026-12-25).
 5. **Re-run** the ensemble, time of emergence and strain index as `milestone13_v1`. Milestone 5a, 5b and 6 outputs are never overwritten.
 6. **Compare** the 6-model and N-model headline numbers, in plain English.
 7. **Tests, docs, PR.** The website (`site/data`, `site/report`) doesn't change in this milestone.
 
-🔍 **Audit, ☐ design check** of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Owner to start or waive.
+🔍 **Audit, ☐ design check** of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
 
 🔍 **Audit, ☐ results audit** after the PR merges and before any new number goes on the website.
 

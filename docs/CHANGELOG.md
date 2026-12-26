@@ -16,7 +16,11 @@ How this differs from the other docs:
   - a limit on how fast a model warms (TCR 1.2–2.4 °C);
   - a working definition of "near-duplicate" (same atmosphere generation);
   - per-model versions of the Milestone 6 checks, which tested the six models together.
-- **Who decided:** the owner started the milestone; the agent drafted the rules, which wait for the owner's approval.
+- **Owner decisions (same day):**
+  - exclude models outside the TCR range (confirms the first addition above);
+  - data: no hard limit, around 80 GB for the whole project; delete raw files when done unless they're likely to be needed again (`CLAUDE.md` updated);
+  - an independent design check before any download.
+- **Who decided:** the owner, as listed; the agent drafted the rules.
 
 ## 2026-12-22: Going public, with the website on GitHub Pages
 - **What changed:**

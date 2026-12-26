@@ -220,6 +220,7 @@ The options considered for K and L:
 | 2026-12-22 | **Owner:** make the repository public now and host the site on GitHub Pages; keep refining the visuals in public; no licence; skip the wording backlog except the README sentence on the owner's role | Owner | Agent laid out the downsides (irreversible, everything visible, no licence, wording overstatements) |
 | 2026-12-22 | Privacy sweep re-run before going public (all 158 commits): clean apart from items the owner accepted on 2026-11-23; one commit message and a .gitignore comment mention that private interview notes are kept out of the repository (existence only) | Agent | Read-only check |
 | 2026-12-25 | Milestone 13 rules drafted before any download. Found while drafting: Milestone 6's checks C, P1, P2 and E tested the six-model median (D a count across the six), and C, P1, P2 and E applied per model would reject models already in use, so per-model limits were written (proposed, owner to approve) | Agent | `docs/analysis/m13_model_selection.md` |
+| 2026-12-25 | **Owner:** (1) exclude climate models that warm outside the IPCC "very likely" TCR range; (2) data budget around 80 GB for the whole project with no hard limit, and keep files that may be needed again; (3) independent design check of the Milestone 13 rules | Owner | The agent had recommended a per-milestone 20 GB count; the owner set a project-wide guideline and the keep-or-delete rule |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |

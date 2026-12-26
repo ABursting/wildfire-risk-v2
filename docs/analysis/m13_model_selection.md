@@ -1,6 +1,6 @@
 # Milestone 13: choosing 3–5 more climate models (rules, before any download)
 
-Written 2026-12-25, before any climate data was downloaded and before the NEX-GDDP listings were re-read. **Status: proposed, waiting for the owner's approval.** It makes the rules in `PLAN.md` ("After v1") testable. Where it adds to them, it says so.
+Written 2026-12-25, before any climate data was downloaded and before the NEX-GDDP listings were re-read. **Status: proposed. Owner decisions of 2026-12-25 are included (F4, data budget, design check); the independent design check comes before any download.** It makes the rules in `PLAN.md` ("After v1") testable. Where it adds to them, it says so.
 
 Tags: **[Certain]** = read from this repository or a source opened for this document; **[Likely]** = strong inference; **[Guessing]** = filling a gap.
 
@@ -27,7 +27,7 @@ A model must pass all of them.
 | F1 | `tasmax`, `tasmin`, `pr`, `hurs`, `sfcWind` present for every year of historical 1991–2014 and of ssp245 and ssp585 2015–2100, all from one member and one grid | `PLAN.md` |
 | F2 | Not on the "consistently poor" list of Gallo et al. 2023: INM-CM4-8, INM-CM5-0, IPSL-CM6A-LR, MPI-ESM-1-2-HAM | `PLAN.md` |
 | F3 | Doesn't use the same atmosphere model generation as one of the current six. Of two candidates that share one, only one can be chosen | `PLAN.md` says "same model family"; **this is the working definition** |
-| F4 | Transient climate response (TCR) inside 1.2–2.4 °C, the IPCC AR6 "very likely" range | **New; owner to confirm** |
+| F4 | Transient climate response (TCR) inside 1.2–2.4 °C, the IPCC AR6 "very likely" range | **New; confirmed by the owner, 2026-12-25** |
 | F5 | Published warming-level years (Hauser et al., the table already used) cover the exact member. Not reaching +2 °C in a scenario is not a failure: the model then votes with the scenario that does, as now | **New;** without them the +2 °C headline can't be computed |
 
 **TCR** is how much a model has warmed when CO₂ has doubled gradually. It describes this century better than long-run sensitivity (ECS) does.
@@ -139,7 +139,8 @@ Based on the actual transfers in `data/manifest/*.csv`: 0.43 GB per model for hi
 | Futures | 4 models: 12.4 GB | 5 models: 15.5 GB |
 | **Total for this milestone** | **about 16 GB** | **about 20 GB, at the limit** |
 
-- **Per milestone or whole project: owner to decide.** `config/default.yaml` already counts per milestone. A whole-project cap of 20 GB can't be met: Milestone 1 alone transferred 38.95 GB, with your approval.
+- **Budget (owner, 2026-12-25):** no hard limit. The whole project can use around 80 GB, or more if needed. The documents record about 57 GB of downloads so far (38.95 in Milestone 1, 4.77 in Milestone 4, 0.59 in Milestone 5b, 13 in Milestone 6), plus a 13 GB re-pull in Milestone 5a. This milestone stays under the downloader's 20 GB stop.
+- **Keeping files (owner, 2026-12-25):** delete raw files once they aren't needed, but keep them if there's a decent chance of needing them again. The Southeast climate files have already had to be fetched again twice (Milestones 5a and 6), so the new models' cropped files (about 15 GB) are **kept until the results audit is finished**, then deleted. This replaces "delete after each model".
 - **Running total:** reported after every download, under `milestone_13` in the transfer ledger. The ledger file isn't on this computer, so it starts from zero here.
 - **Guard to add:** if NASA's cropping service fails, the downloader falls back to whole-globe files of about 0.25 GB each, roughly 30 GB for one model's historical run. That fallback will be turned off for this milestone, so a failure stops the run.
 - **Uploads** to the private dataset: about 2 GB of risk files per model. Not counted as downloads.
