@@ -94,3 +94,15 @@ Owner, 2026-11-10: adopt every change the reviewer and the agent agreed on. 3.1�
 | 6.8 | A few public sentences overstate: "every range" from one assumption; methods page's "validated on years it never saw" (refit model); only the "understated" direction of error; "every stage audited"; 2015–2019 called unseen; CA note leads with an anecdote | Low-Medium | Planned (owner 2026-11-23): `docs/PRESENTATION_BACKLOG.md`, before publishing | Text fixes |
 | 6.9 | Process: website and replays built before this audit without a CHANGELOG entry; +2 °C spread split adds a scenario factor not in the rules; ensemble rules committed 2 minutes before results (can't be proven first) | Low | Fixed: recorded in CHANGELOG.md and AI_PROCESS.md | Record in CHANGELOG / AI_PROCESS |
 
+## Audit 7: 2026-12-25, design check of Milestone 13, more climate models ([report](2026-12-25_milestone-13-design/report.md))
+| # | Finding (plain language) | Severity | Status | Where / how |
+|---|---|---|---|---|
+| 7.1 | The old-versus-new comparison over groups of six models can never report a real change, because medians tie at 9 or 10 models (building agent confirmed with its own simulation) | High | Open (owner to decide) | Reviewer: Run the comparison on the mean of log ratios; keep the median as the headline; say "can't tell apart", not "luck" |
+| 7.2 | The current computer has 8 GB of memory (code sized for ~15 GB), lacks the fast scoring tool, and the plan gives no run time | Medium | Open (owner to decide) | Reviewer: Decide where it runs; time one existing model first |
+| 7.3 | Scripts have old run names written in and could overwrite the published six-model tables | Medium | Open (owner to decide) | Reviewer: Make run names settings, refuse to overwrite, add a test; before screening |
+| 7.4 | The emergence count is easier to reach with 9 models than with 6 | Medium | Open (owner to decide) | Reviewer: Prefer 10 models; compare like with like using groups of six |
+| 7.5 | The Southeast screen has no limit for summer, where most of the projected increase falls | Medium | Open (owner to decide) | Reviewer: Add summer versions of P1 and P2, or state the gap |
+| 7.6 | The same-fire-model test has no plan for a near miss | Medium | Open (owner to decide) | Reviewer: Look for the saved model first; pre-state what a near miss means |
+| 7.7 | The selection step rarely has a choice to make; NorESM2-MM and TaiESM1 are related | Low-Medium | Open (owner to decide) | Reviewer: Say so; repeat the headlines without each of the pair |
+| 7.8 | Limits are lenient, and two pairs of checks overlap | Low | Open (owner to decide) | Reviewer: Two misses from one pair count as borderline |
+| 7.9 | Smaller disclosures: slower-warming lean, +4 °C could rest on 6 models, CNRM models' weaker fire-weather skill | Low | Open (owner to decide) | Reviewer: State in the write-up |

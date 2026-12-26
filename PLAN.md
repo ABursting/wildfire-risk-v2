@@ -139,7 +139,7 @@ Adds 3–5 climate models to the current six and reports how the headline result
 6. **Compare** the 6-model and N-model headline numbers, in plain English.
 7. **Tests, docs, PR.** The website (`site/data`, `site/report`) doesn't change in this milestone.
 
-🔍 **Audit, ☐ design check** of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
+🔍 **Audit, ☑ design check** (done 2026-12-25, go with changes; findings 7.1–7.9 pending owner; `docs/audits/2026-12-25_milestone-13-design/`) of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
 
 🔍 **Audit, ☐ results audit** after the PR merges and before any new number goes on the website.
 
