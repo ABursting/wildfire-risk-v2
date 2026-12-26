@@ -127,6 +127,22 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - the stated limits;
 - the site and README text against the published tables.
 
+## ◐ Milestone 13: More climate models (branch `milestone-13-more-models`)
+> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. **Waiting for the owner's approval of those rules.**
+
+Adds 3–5 climate models to the current six and reports how the headline results change. The fire model is not retrained, and the bias corrections stay as they are (QDM in California, the hybrid in the Southeast).
+1. **Rules first:** hard filters, screening limits, selection rule and download estimate. *Owner approves.*
+2. **Hard filters** from the NEX-GDDP file listings and file headers only.
+3. **Screen on historical runs** (1991–2014), both regions; pass/fail table. *Owner chooses the models.*
+4. **Futures, one model at a time:** download, crop, project daily risk with both fire-model versions, back up to the private dataset, delete the raw files.
+5. **Re-run** the ensemble, time of emergence and strain index as `milestone13_v1`. Milestone 5a, 5b and 6 outputs are never overwritten.
+6. **Compare** the 6-model and N-model headline numbers, in plain English.
+7. **Tests, docs, PR.** The website (`site/data`, `site/report`) doesn't change in this milestone.
+
+🔍 **Audit, ☐ design check** of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Owner to start or waive.
+
+🔍 **Audit, ☐ results audit** after the PR merges and before any new number goes on the website.
+
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).
 
@@ -160,7 +176,7 @@ Turns the research model into a working, public product. Added 2026-11-01 (see `
 - Final pass on `docs/AI_PROCESS.md` and `docs/CHANGELOG.md`.
 
 ## After v1 (moved out of the first version, owner 2026-11-18; not dropped)
-- **3–5 more climate models** (Milestone 6's selection rules above stay as written):
+- **3–5 more climate models: now Milestone 13** (these selection rules stay as written; `docs/analysis/m13_model_selection.md` makes them testable):
   1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) exist for historical, ssp245 and ssp585; the model is not on the "consistently poor" list of Gallo et al. 2023 (GMD 16:3103: INM models, IPSL-CM6A-LR, MPI-ESM-1-2-HAM); and it is not a near-duplicate of the current six (same model family). Candidates named by the reviewer: GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
   2. **Screen on historical runs only** (~0.4 GB per model for both regions), with the project's own checks after bias adjustment.
   3. **Choose 3–5 that pass**, keeping the spread of projected warming (McSweeney et al. 2015).

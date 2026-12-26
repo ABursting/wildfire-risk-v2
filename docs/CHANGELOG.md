@@ -9,6 +9,15 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-25: Milestone 13 started (more climate models), rules proposed
+- **What changed:** `PLAN.md` gains Milestone 13, moved up from "After v1". `docs/analysis/m13_model_selection.md` proposes the filters, per-model screening limits, selection rule and download estimate. Nothing has been downloaded.
+- **Why:** six models is a small ensemble, and results such as the Southeast's +2 °C fire season turn on one or two of them.
+- **Additions to the earlier rules, not yet approved:**
+  - a limit on how fast a model warms (TCR 1.2–2.4 °C);
+  - a working definition of "near-duplicate" (same atmosphere generation);
+  - per-model versions of the Milestone 6 checks, which tested the six models together.
+- **Who decided:** the owner started the milestone; the agent drafted the rules, which wait for the owner's approval.
+
 ## 2026-12-22: Going public, with the website on GitHub Pages
 - **What changed:**
   - The repository goes public.

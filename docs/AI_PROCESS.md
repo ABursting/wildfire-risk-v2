@@ -219,6 +219,7 @@ The options considered for K and L:
 | 2026-12-08 | Kept short caveats (starts only, raw scores, the Southeast validation months) next to the findings they qualify, although the limits section was cut, so no headline reads stronger than the audited tables. The opening card uses the audited emergence wording, not "clearly left today's range" (audit finding 6.3) | Agent | Honesty rules in `docs/site/BRIEF.md` |
 | 2026-12-22 | **Owner:** make the repository public now and host the site on GitHub Pages; keep refining the visuals in public; no licence; skip the wording backlog except the README sentence on the owner's role | Owner | Agent laid out the downsides (irreversible, everything visible, no licence, wording overstatements) |
 | 2026-12-22 | Privacy sweep re-run before going public (all 158 commits): clean apart from items the owner accepted on 2026-11-23; one commit message and a .gitignore comment mention that private interview notes are kept out of the repository (existence only) | Agent | Read-only check |
+| 2026-12-25 | Milestone 13 rules drafted before any download. Found while drafting: Milestone 6's checks C, P1, P2 and E tested the six-model median (D a count across the six), and C, P1, P2 and E applied per model would reject models already in use, so per-model limits were written (proposed, owner to approve) | Agent | `docs/analysis/m13_model_selection.md` |
 
 ## Agent-side notes: Milestone 3 revisions after audit 2
 | Date | What happened | Caught by | Fix |
