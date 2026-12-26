@@ -20,6 +20,8 @@ climate:
   # Requests MUST include time_start/time_end or the server returns a single day.
   ncss_base: https://ds.nccs.nasa.gov/thredds/ncss/grid/AMES/NEX/GDDP-CMIP6
   # Fallback: anonymous S3 (whole-globe chunks, so every file is fully transferred).
+  # Whole-globe files are ~0.25 GB each; a profile can turn this off so a failure stops the run.
+  s3_fallback: true
   s3_bucket: s3://nex-gddp-cmip6/NEX-GDDP-CMIP6
   s3_https: https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6
   file_version: latest          # pick the highest _vX.Y suffix per file (currently v2.0)
@@ -357,4 +359,18 @@ projections:
   raw_sign_check: {scenario: ssp585}
 
 ensemble:
-  run: milestone6_v1     # Milestone 6 output folder (data/published/<region>/milestone6/<run>/)
+  group: milestone6
+  run: milestone6_v1     # output folder: data/published/<region>/<group>/<run>/
+  agree_share: 0.8       # "models agree": at least this share has the sign of the median change
+  emergence_window: 21   # years in the centred running mean
+  min_models: 4          # emergence: models needed. A number, or more_than_half / two_thirds
+
+# Which run folders each step reads and writes. Published tables: data/published/<region>/<group>/<name>/;
+# large files: data/processed/<region>/<name>/. A profile (config/profiles/) points these somewhere new.
+runs:
+  risk: {group: milestone5a, name: null}      # null = the newest fitted fire model's name
+  strain: {group: milestone5b, name: milestone5b_v1}
+  hindcast: milestone5b_v1                    # observed-weather risk (reference for realism checks)
+  strain_reads_risk: milestone5a_v1
+  ensemble_reads_risk: [milestone5a_v1]
+  ensemble_reads_strain: [{group: milestone5b, name: milestone5b_v1}]

@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from wildfire import projections as pj  # noqa: E402
-from wildfire import storage  # noqa: E402
+from wildfire import runs, storage  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 from wildfire.milestone2 import published_dir, versioned_path  # noqa: E402
 
@@ -56,9 +56,12 @@ def audit_risk_files(folder: Path) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def run_region(region: str, steps, models, log, methods=None, resume=False) -> None:
+def run_region(region: str, steps, models, log, methods=None, resume=False, profile=None) -> None:
     t0 = time.time()
-    config = load_config(region)
+    config = runs.apply_added_models(load_config(region, profile))
+    fire_model = config["runs"].get("fire_model")     # a profile names the fitted model to reuse
+    if fire_model and "train" in steps:
+        raise SystemExit(f"Profile {profile} reuses {fire_model}; it never trains a fire model")
     # --methods: add bias-adjustment methods to an existing run without redoing the others (e.g.
     # MBCn for California after its trigger fired). Their tables get a "_<methods>" suffix.
     sfx = ""
@@ -68,18 +71,31 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         sfx = "_" + "_".join(methods)
     if "train" in steps:
         path = versioned_path(config["paths"]["models"], "milestone5a", ".joblib")
+        out = published_dir(config) / "milestone5a" / path.stem
+        if out.exists():       # before fitting: a missing model file must not reuse a published name
+            raise FileExistsError(f"{out} is already published but {path} is missing. Restore the model file")
         bundle, warm = pj.train_projection_models(config)
         joblib.dump(bundle, path)
-        out = published_dir(config) / "milestone5a" / path.stem
         out.mkdir(parents=True, exist_ok=False)
         warm.to_csv(out / "warming_test.csv", index=False)
         pd.DataFrame(bundle["fit_info"]).to_csv(out / "fit_info.csv", index=False)
         log.info("%s: trained -> %s (%.1f min)\n%s", region, path, (time.time() - t0) / 60, warm.to_string())
-    run = latest_run(config)
-    out = published_dir(config) / "milestone5a" / run
+    fire_model = fire_model or latest_run(config)
+    run = config["runs"]["risk"]["name"] or fire_model
+    out = published_dir(config) / config["runs"]["risk"]["group"] / run
     risk_dir = config["paths"]["processed"] / run
     if "project" in steps:
-        bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
+        bundle = joblib.load(config["paths"]["models"] / f"{fire_model}.joblib")
+        names = models or runs.models_to_run(config)
+        tables = [f"{n}{sfx}.csv" for n in ("pipeline_consistency", "observed_vs_predicted_by_month",
+                                            "monthly_regional_risk", "cleaning_counts", "mbcn_stats",
+                                            "historical_check", "audit_risk_files")]
+        if config["projections"].get("raw_sign_check"):
+            tables.append("raw_weather_late_change.csv")
+        if resume:
+            runs.check_resume(risk_dir / f"parts{sfx}", names)
+        else:
+            runs.refuse_overwrite(out, tables)
         out.mkdir(parents=True, exist_ok=True)
         # Resumable: each finished climate model is saved to parts/; a restarted run (--resume)
         # skips those and never rewrites their risk files.
@@ -107,7 +123,6 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         import gc
         gc.collect()
         yearly, monthly, counts, raw_check, mstats, diags = [], [], [], [], [], {}
-        names = models or [m["name"] for m in config["climate"]["models"]]
         for m in names:
             part = parts / f"{m}.joblib"
             if part.exists():
@@ -150,9 +165,8 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         yearly = [s for f in files for s in pj.load_yearly(f)]
         config["projections"]["bias_methods"] = sorted({k[2] for k, _, _ in yearly}, key=lambda m: m != "qdm")
         changes, cells = pj.change_tables(config, yearly)
-        for name in ("changes", "ensemble_summary", "cell_changes_median"):
-            if methods and (out / f"{name}{sfx}.csv").exists():
-                raise FileExistsError(out / f"{name}{sfx}.csv")
+        runs.refuse_overwrite(out, [f"{n}{sfx}.csv" for n in ("changes", "ensemble_summary", "cell_changes_median")]
+                              + ([] if methods else ["clustering_check.csv", "mbcn_trigger.csv"]))
         changes.to_csv(out / f"changes{sfx}.csv", index=False)
         pj.ensemble_summary(changes).to_csv(out / f"ensemble_summary{sfx}.csv", index=False)
         pj.cell_map_table(cells, config).to_csv(out / f"cell_changes_median{sfx}.csv", index=False)
@@ -169,13 +183,15 @@ def run_region(region: str, steps, models, log, methods=None, resume=False) -> N
         if methods:
             log.info("%s: summaries for %s written with suffix %s", region, methods, sfx)
         else:
-            bundle = joblib.load(config["paths"]["models"] / f"{run}.joblib")
+            bundle = joblib.load(config["paths"]["models"] / f"{fire_model}.joblib")
             pj.clustering_check(config, bundle, risk_dir).to_csv(out / "clustering_check.csv", index=False)
-            trig = pj.trigger(config, out)
-            trig.to_csv(out / "mbcn_trigger.csv", index=False)
-            log.info("Trigger:\n%s", trig.to_string())
+            if not profile:        # the trigger's "3 of 6 models" rule was for the original six
+                trig = pj.trigger(config, out)
+                trig.to_csv(out / "mbcn_trigger.csv", index=False)
+                log.info("Trigger:\n%s", trig.to_string())
     if "residual_checks" in steps:
         from wildfire import residuals
+        runs.refuse_overwrite(out, ["residual_checks.csv"])
         rc = residuals.follow_up_checks(config)
         rc.to_csv(out / "residual_checks.csv", index=False)
         log.info("Residual follow-up checks:\n%s", rc.drop(columns="rel_top_by_year").round(3).to_string())
@@ -189,16 +205,17 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--region", nargs="+", required=True)
     p.add_argument("--steps", nargs="+", default=["train", "project", "summarize"], choices=STEPS)
-    p.add_argument("--models", nargs="+", help="climate models (default: all six from config)")
+    p.add_argument("--models", nargs="+", help="climate models (default: all in config, or only the added ones with a profile)")
     p.add_argument("--resume", action="store_true", help="continue an interrupted project step")
     p.add_argument("--methods", nargs="+", choices=["qdm", "mbcn", "hybrid"],
                    help="only these bias-adjustment methods, added to the latest run")
+    p.add_argument("--profile", help="settings in config/profiles/, e.g. milestone13")
     args = p.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     log = logging.getLogger("projections")
     for r in args.region:
-        run_region(r, args.steps, args.models, log, args.methods, args.resume)
+        run_region(r, args.steps, args.models, log, args.methods, args.resume, args.profile)
     return 0
 
 

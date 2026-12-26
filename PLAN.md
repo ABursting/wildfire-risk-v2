@@ -128,7 +128,7 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - the site and README text against the published tables.
 
 ## ◐ Milestone 13: More climate models (branch `milestone-13-more-models`)
-> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions of 2026-12-25 included; the design check comes next.
+> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions and the design check's fixes (2026-12-25) are included. Next: where it runs, then the hard filters.
 
 Adds 3–5 climate models to the current six and reports how the headline results change. The fire model is not retrained, and the bias corrections stay as they are (QDM in California, the hybrid in the Southeast).
 1. **Rules first:** hard filters, screening limits, selection rule and download estimate. *Owner approves.*
@@ -139,7 +139,7 @@ Adds 3–5 climate models to the current six and reports how the headline result
 6. **Compare** the 6-model and N-model headline numbers, in plain English.
 7. **Tests, docs, PR.** The website (`site/data`, `site/report`) doesn't change in this milestone.
 
-🔍 **Audit, ☑ design check** (done 2026-12-25, go with changes; findings 7.1–7.9 pending owner; `docs/audits/2026-12-25_milestone-13-design/`) of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
+🔍 **Audit, ☑ design check** (done 2026-12-25, go with changes; fixes made with the owner's approval; where it runs is open; `docs/audits/2026-12-25_milestone-13-design/`) of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
 
 🔍 **Audit, ☐ results audit** after the PR merges and before any new number goes on the website.
 

@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-25: Milestone 13 design check, fixes made
+- **What changed in the rules** (`docs/analysis/m13_model_selection.md`; report in `docs/audits/2026-12-25_milestone-13-design/`):
+  - old-versus-new comparison uses the average of the models; the first version could never report a real change;
+  - emergence shares are compared only between groups of six models under one rule;
+  - Southeast summer dryness is now screened; overlapping checks can't fail a model on their own;
+  - a near-miss rule for a rebuilt fire model, and a timing run on one current model before futures are downloaded (expected total about 18 GB).
+- **What changed in the code:** run names moved to `config/` (`runs`, `ensemble`, `config/profiles/`); scripts take `--profile` and refuse to overwrite finished tables; the download manifest keeps rows for files that aren't on the disk; the whole-globe download fallback can be turned off. The default settings still describe the published six-model run.
+- **Why:** an independent reviewer found one test that couldn't fail and scripts that could replace the tables behind the website.
+- **Who decided:** the owner approved all the reviewer's fixes. Where the milestone runs is still open.
+
 ## 2026-12-25: Milestone 13 started (more climate models), rules proposed
 - **What changed:** `PLAN.md` gains Milestone 13, moved up from "After v1". `docs/analysis/m13_model_selection.md` proposes the filters, per-model screening limits, selection rule and download estimate. Nothing has been downloaded.
 - **Why:** six models is a small ensemble, and results such as the Southeast's +2 °C fire season turn on one or two of them.

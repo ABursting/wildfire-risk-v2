@@ -1,0 +1,12 @@
+# Milestone 13, screening only: the candidates expected to pass the hard filters
+# (docs/analysis/m13_model_selection.md). Historical runs only; nothing here touches the current six.
+# Members and grids are from the design check's reading of the public file listing (2026-12-25);
+# confirm them in the hard-filter step before downloading.
+climate:
+  s3_fallback: false
+  models:
+    - {name: NorESM2-MM,  member: r1i1p1f1, grid: gn}
+    - {name: GFDL-ESM4,   member: r1i1p1f1, grid: gr1}
+    - {name: CNRM-ESM2-1, member: r1i1p1f2, grid: gr}
+    - {name: GFDL-CM4,    member: r1i1p1f1, grid: gr1}
+    - {name: TaiESM1,     member: r1i1p1f1, grid: gn}

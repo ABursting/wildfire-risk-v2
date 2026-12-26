@@ -358,6 +358,8 @@ def fetch_nex_year(config: dict, model: dict, scenario: str, var: str, year: int
         except BudgetExceeded:
             raise
         except Exception as err:  # fall back to the whole global file on S3
+            if not c.get("s3_fallback", True):
+                raise RuntimeError(f"NCSS failed for {fname}; the whole-globe fallback is off") from err
             log.warning("NCSS failed for %s (%s); falling back to S3", fname, err)
             url = f"{c['s3_https']}/{model['name']}/{scenario}/{model['member']}/{var}/{fname}"
             budget.check(3e8)
@@ -677,7 +679,10 @@ def fetch_landfire_frg(configs: list[dict], budget: Budget) -> list[Path]:
 # Manifest and audit
 # --------------------------------------------------------------------------------------
 def build_manifest(config: dict) -> Path:
-    """One row per saved file (from its sidecar): what, where from, size, checksum."""
+    """One row per saved file (from its sidecar): what, where from, size, checksum.
+
+    Rows for files that aren't on this disk are kept: disks don't persist, so a rebuild from local
+    files alone would drop most of the committed manifest."""
     raw = config["paths"]["raw"]
     rows = []
     for side in sorted(raw.rglob("*.json")):
@@ -686,7 +691,14 @@ def build_manifest(config: dict) -> Path:
         rows.append(meta)
     out = REPO_ROOT / config["storage"]["manifest_dir"] / f"{config['region']['name']}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(out, index=False)
+    new = pd.DataFrame(rows)
+    if out.exists():
+        old = pd.read_csv(out, low_memory=False)
+        if len(new):
+            new = pd.concat([old[~old["path"].isin(new["path"])], new], ignore_index=True).sort_values("path")
+        else:
+            new = old
+    new.to_csv(out, index=False)
     return out
 
 
