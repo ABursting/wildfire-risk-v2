@@ -9,6 +9,16 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-29: Milestone 13, candidate climate models screened
+- **What changed:**
+  - Seven candidate climate models were checked against the rules of 2026-12-25. Two are out before screening (CanESM5 and UKESM1-0-LL warm too fast). Four pass: NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1. GFDL-ESM4 is borderline (its California fire season runs too long). Results: `docs/analysis/m13_screening_results.md`.
+  - The final fire model had never been backed up. It was rebuilt, reproduces the stored risk exactly in both regions, and is now in the private dataset.
+  - New code: `scripts/screen_models.py`, `scripts/fire_model_check.py`, and `scripts/download.py --pull --include` (restores only the files asked for).
+- **What we learned:** the screen hardly selects, as the rules predicted. The four that pass are the four expected before downloading, and they lean towards slower warming.
+- **Not changed:** no limit was moved. No future climate data has been downloaded, and no published result or website number has changed.
+- **Downloads:** 4.27 GB so far for this milestone; about 19 GB expected in total, close to the 20 GB stop.
+- **Who decided:** the limits were approved by the owner on 2026-12-25. The choice of models is open (owner).
+
 ## 2026-12-25: Milestone 13 design check, fixes made
 - **What changed in the rules** (`docs/analysis/m13_model_selection.md`; report in `docs/audits/2026-12-25_milestone-13-design/`):
   - old-versus-new comparison uses the average of the models; the first version could never report a real change;

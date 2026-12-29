@@ -1,6 +1,6 @@
 # Handoff for the next session
 
-*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-12-22.*
+*Kept current by the agent after every meaningful step, so it's valid whenever a session ends. Last updated: 2026-12-29.*
 
 ## Current state (2026-12-22)
 - **`main`:** at the merge of PR #13 (`fc558a9`). Merged so far: Milestones 0–6 (5a #8, 5b #9, M6 #10), the combined-audit fixes (#11), the website prototypes (#12), and the report website with Pages publishing (#13).
@@ -57,18 +57,19 @@
   - Test on desktop (1400×950) and on a phone (iPhone 13 in Playwright), in light and dark mode, with zero console errors.
 - **Reminder for the owner:** go through the A vs B comparison (`docs/site/COMPARISON.md`) to see what the design skills changed. The version B skill files are not in the repo; they're public (emilkowalski/skills, greensock/gsap-skills, anthropics/skills `frontend-design`, vercel-labs agent-skills `web-design-guidelines`).
 
-## Next science step: more CMIP6 climate models (After v1 in `PLAN.md`)
-- **The plan** (rules already written; follow them as written):
-  1. **Hard filters:** all five variables (tasmax, tasmin, pr, hurs, sfcWind) for historical, ssp245 and ssp585. Not on the Gallo et al. 2023 "consistently poor" list. Not a near-duplicate of the current six.
-  2. **Screen on historical runs only:** about 0.4 GB per model, with the project's own checks after bias adjustment.
-  3. **Choose 3–5 that pass,** keeping the spread of projected warming.
-  4. **Only then** download their futures (about 3 GB per model).
-- **Candidates named by the reviewer:** GFDL-CM4, GFDL-ESM4, NorESM2-MM, CNRM-ESM2-1, TaiESM1, UKESM1-0-LL, CanESM5.
-- **Constraints:**
-  - The **data budget** is 20 GB: stop and report before exceeding it.
-  - Work one model at a time and delete raw files after projecting (as in Milestone 6 stage 2).
-  - New results get **new versioned outputs**. Rerun the ensemble and emergence, and the Southeast hybrid for new models (the hybrid checks run first).
-  - Then the site data and the website numbers change, so plan an independent results audit before they go on the public site.
+## Milestone 13 in progress: more climate models (branch `milestone-13-more-models`, no PR yet)
+- **Waiting on the owner:** which models to add. Recommended: NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1 (10 models in total). Table: `docs/analysis/m13_screening_results.md`. Rules: `docs/analysis/m13_model_selection.md`; don't change a limit.
+- **Don't download futures or run the timing run before the owner has chosen.**
+- **Then, in order:**
+  1. Record the choice in `docs/AI_PROCESS.md` and make a `milestone13` profile with the chosen models (members and grids are in `config/profiles/milestone13_screen.yaml`).
+  2. Timing run: ACCESS-CM2, Southeast, start to finish (about 2.3 GB). It must match the stored Milestone 5a tables. Report time and peak memory.
+  3. Futures, one model at a time (about 3.1 GB each), then the re-runs in `PLAN.md`.
+- **Downloads:** 4.27 GB so far; about 19 GB expected. Stop and ask before 20 GB. The count is in `data/raw/_transfer_ledger.json`, which is not in git: in a fresh container, start it at 4.27 GB under `milestone_13`, and use the milestone profile, or the default profile books downloads under Milestone 1.
+- **Final fire model:** `models/<region>/milestone5a_v1.joblib` in the private dataset (`models/<region>/`). Don't refit it.
+- **Traps:**
+  - Southeast jobs use 6-9 GB of memory: don't run two at once in 15 GB.
+  - `scripts/download.py` reorders `data/manifest/*.csv`: commit only the new rows.
+  - The candidates' historical files are on the container's disk only; a new container has to download them again (2.1 GB, on top of the estimate).
 - **Also in After v1:**
   - a Southeast drought input (KBDI);
   - a pre-stated California strain-index test on 2025 data, plus a summer test of the Southeast index;
@@ -81,8 +82,8 @@
 **Website session:**
 > Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` (sections "Current state" and "Website: how to keep working on it"), `docs/site/BRIEF.md`, `docs/site/COMPARISON.md` and `docs/PRESENTATION_BACKLOG.md`. I want to keep refining the report website in `site/report/`. First, add a "Why this matters / what this means" section on the implications of the findings: propose its placement and content to me before building it. Work on a branch, test on desktop and phone (light and dark, no console errors, every number read from the data files), update the private preview, and open a PR for me to review. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
 
-**Climate-model expansion session:**
-> Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `PLAN.md` ("After v1": more climate models, and Milestone 6's selection rules), `docs/NEXT_SESSION.md` ("Next science step"), `docs/ENSEMBLE.md`, `docs/analysis/m6_hybrid_design.md` and the latest `docs/CHANGELOG.md` / `docs/AI_PROCESS.md` entries. Start the climate-model expansion. Write the selection and screening rules down before downloading anything, screen candidates on historical runs only, and stop and report before any download beyond the 20 GB budget. Follow my response preferences.
+**Climate-model expansion session (after choosing the models):**
+> Repo `ABursting/wildfire-risk-v2`, branch `milestone-13-more-models`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` ("Milestone 13 in progress"), `docs/analysis/m13_model_selection.md` and `docs/analysis/m13_screening_results.md`. I choose these climate models: <list>. Record the choice, do the timing run, report, then go on with the futures one model at a time. Stop and report before the milestone's downloads cross 20 GB. Follow my response preferences.
 
 ## History (older status notes, kept for the record)
 

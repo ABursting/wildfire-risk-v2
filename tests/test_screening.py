@@ -248,3 +248,14 @@ def test_corrections_do_not_depend_on_pieces_or_processes():
     assert any(not np.array_equal(whole[v], hist[v]) for v in pj.VARS)      # it did reorder something
     for v in pj.VARS:
         np.testing.assert_array_equal(whole[v], parts[v])
+
+
+def test_published_verdict_follows_from_the_published_statistics():
+    """The committed pass/fail table is what the rules give for the committed numbers."""
+    cfg = load_config("california", "milestone13_screen")
+    names = [m["name"] for m in cfg["climate"]["models"]]
+    pub = REPO_ROOT / "data/published"
+    stats = pd.concat([sc.read_stats(pub / r / "milestone13/screen_v1", names) for r in REGIONS])
+    got = sc.verdicts(sc.evaluate(stats, cfg["screening"]), cfg["screening"]["overlapping_pairs"], REGIONS)
+    want = pd.read_csv(pub / "milestone13/screen_v1/verdict.csv", keep_default_na=False)
+    assert dict(zip(got["model"], got["result"])) == dict(zip(want["model"], want["result"]))

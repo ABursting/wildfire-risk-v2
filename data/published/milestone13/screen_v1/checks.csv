@@ -1,0 +1,146 @@
+region,model,check,kind,what,version,value,limit,missed
+california,NorESM2-MM,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+california,NorESM2-MM,cleaning,must,Largest share of values masked or clipped,,1.8382488106530195e-05,0.001,False
+california,NorESM2-MM,impossible days,must,Share of cell-days with tmin > tmax,,0.0006073535716473,0.001,False
+california,NorESM2-MM,CA1,scored,Fire-season mean risk,tfree,-0.03799638339393005,0.11,False
+california,NorESM2-MM,CA1,scored,Fire-season mean risk,tcons,-0.060079909675227645,0.11,False
+california,NorESM2-MM,CA2,scored,90th percentile of daily regional risk,tfree,-0.0015820637024073314,0.19,False
+california,NorESM2-MM,CA2,scored,90th percentile of daily regional risk,tcons,0.007774777733175821,0.19,False
+california,NorESM2-MM,CA3,scored,Mean number of extreme cells,tfree,-0.09268012378441248,0.28,False
+california,NorESM2-MM,CA3,scored,Mean number of extreme cells,tcons,-0.1384561757881063,0.31,False
+california,NorESM2-MM,CA4,scored,Clustering of extremes,tfree,0.046529811825153436,0.32,False
+california,NorESM2-MM,CA4,scored,Clustering of extremes,tcons,0.1659698386499758,0.38,False
+california,NorESM2-MM,CA5,scored,Day-to-day persistence of VPD,,-0.005545085545928585,0.09,False
+california,NorESM2-MM,CA6,scored,Year-to-year swings of fire-season VPD,,-0.06489381524444669,0.72,False
+california,NorESM2-MM,CA7,scored,Strain realism,both,0.0,1.0,False
+california,GFDL-ESM4,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+california,GFDL-ESM4,cleaning,must,Largest share of values masked or clipped,,3.786792549945221e-05,0.001,False
+california,GFDL-ESM4,impossible days,must,Share of cell-days with tmin > tmax,,0.0004265085165601,0.001,False
+california,GFDL-ESM4,CA1,scored,Fire-season mean risk,tfree,0.024724561126579073,0.11,False
+california,GFDL-ESM4,CA1,scored,Fire-season mean risk,tcons,0.023150640285220424,0.11,False
+california,GFDL-ESM4,CA2,scored,90th percentile of daily regional risk,tfree,0.04870975681832657,0.19,False
+california,GFDL-ESM4,CA2,scored,90th percentile of daily regional risk,tcons,0.06903489183873439,0.19,False
+california,GFDL-ESM4,CA3,scored,Mean number of extreme cells,tfree,0.0909334878269528,0.28,False
+california,GFDL-ESM4,CA3,scored,Mean number of extreme cells,tcons,0.11061129027315476,0.31,False
+california,GFDL-ESM4,CA4,scored,Clustering of extremes,tfree,0.1393870595216579,0.32,False
+california,GFDL-ESM4,CA4,scored,Clustering of extremes,tcons,0.22080010537779426,0.38,False
+california,GFDL-ESM4,CA5,scored,Day-to-day persistence of VPD,,0.01492835527470715,0.09,False
+california,GFDL-ESM4,CA6,scored,Year-to-year swings of fire-season VPD,,0.23655386169699577,0.72,False
+california,GFDL-ESM4,CA7,scored,Strain realism,both,2.0,1.0,True
+california,CNRM-ESM2-1,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+california,CNRM-ESM2-1,cleaning,must,Largest share of values masked or clipped,,2.764670849861656e-05,0.001,False
+california,CNRM-ESM2-1,impossible days,must,Share of cell-days with tmin > tmax,,0.00065981115902,0.001,False
+california,CNRM-ESM2-1,CA1,scored,Fire-season mean risk,tfree,0.012425467180379403,0.11,False
+california,CNRM-ESM2-1,CA1,scored,Fire-season mean risk,tcons,0.008665773845171348,0.11,False
+california,CNRM-ESM2-1,CA2,scored,90th percentile of daily regional risk,tfree,0.05270363660313839,0.19,False
+california,CNRM-ESM2-1,CA2,scored,90th percentile of daily regional risk,tcons,0.0749487872166312,0.19,False
+california,CNRM-ESM2-1,CA3,scored,Mean number of extreme cells,tfree,-0.026983897906304066,0.28,False
+california,CNRM-ESM2-1,CA3,scored,Mean number of extreme cells,tcons,-0.032637691838767,0.31,False
+california,CNRM-ESM2-1,CA4,scored,Clustering of extremes,tfree,0.16766729183867404,0.32,False
+california,CNRM-ESM2-1,CA4,scored,Clustering of extremes,tcons,0.2549681028420228,0.38,False
+california,CNRM-ESM2-1,CA5,scored,Day-to-day persistence of VPD,,0.04249573205730495,0.09,False
+california,CNRM-ESM2-1,CA6,scored,Year-to-year swings of fire-season VPD,,0.04706331351150534,0.72,False
+california,CNRM-ESM2-1,CA7,scored,Strain realism,both,0.0,1.0,False
+california,GFDL-CM4,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+california,GFDL-CM4,cleaning,must,Largest share of values masked or clipped,,3.9246612107441966e-05,0.001,False
+california,GFDL-CM4,impossible days,must,Share of cell-days with tmin > tmax,,0.0003576070609531,0.001,False
+california,GFDL-CM4,CA1,scored,Fire-season mean risk,tfree,-0.03763297616647379,0.11,False
+california,GFDL-CM4,CA1,scored,Fire-season mean risk,tcons,-0.03701283651238408,0.11,False
+california,GFDL-CM4,CA2,scored,90th percentile of daily regional risk,tfree,-0.07118987608736825,0.19,False
+california,GFDL-CM4,CA2,scored,90th percentile of daily regional risk,tcons,-0.03796982358522631,0.19,False
+california,GFDL-CM4,CA3,scored,Mean number of extreme cells,tfree,-0.2118541766239914,0.28,False
+california,GFDL-CM4,CA3,scored,Mean number of extreme cells,tcons,-0.1902706904572932,0.31,False
+california,GFDL-CM4,CA4,scored,Clustering of extremes,tfree,0.04364559062507476,0.32,False
+california,GFDL-CM4,CA4,scored,Clustering of extremes,tcons,0.16358035125259401,0.38,False
+california,GFDL-CM4,CA5,scored,Day-to-day persistence of VPD,,-0.004454623538327596,0.09,False
+california,GFDL-CM4,CA6,scored,Year-to-year swings of fire-season VPD,,0.3007970216117693,0.72,False
+california,GFDL-CM4,CA7,scored,Strain realism,both,1.0,1.0,False
+california,TaiESM1,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+california,TaiESM1,cleaning,must,Largest share of values masked or clipped,,2.9871543173111567e-05,0.001,False
+california,TaiESM1,impossible days,must,Share of cell-days with tmin > tmax,,0.0005350495750226,0.001,False
+california,TaiESM1,CA1,scored,Fire-season mean risk,tfree,0.004134815251438185,0.11,False
+california,TaiESM1,CA1,scored,Fire-season mean risk,tcons,-0.006148071274983002,0.11,False
+california,TaiESM1,CA2,scored,90th percentile of daily regional risk,tfree,-0.006970210868588811,0.19,False
+california,TaiESM1,CA2,scored,90th percentile of daily regional risk,tcons,-0.02297177263818886,0.19,False
+california,TaiESM1,CA3,scored,Mean number of extreme cells,tfree,-0.02282549068463861,0.28,False
+california,TaiESM1,CA3,scored,Mean number of extreme cells,tcons,-0.05791534504094787,0.31,False
+california,TaiESM1,CA4,scored,Clustering of extremes,tfree,0.19516969927180358,0.32,False
+california,TaiESM1,CA4,scored,Clustering of extremes,tcons,0.21399913749521107,0.38,False
+california,TaiESM1,CA5,scored,Day-to-day persistence of VPD,,0.01919557318973175,0.09,False
+california,TaiESM1,CA6,scored,Year-to-year swings of fire-season VPD,,0.08346512393940093,0.72,False
+california,TaiESM1,CA7,scored,Strain realism,both,0.0,1.0,False
+southeast,NorESM2-MM,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+southeast,NorESM2-MM,cleaning,must,Largest share of values masked or clipped,,0.0002657604400728,0.001,False
+southeast,NorESM2-MM,impossible days,must,Share of cell-days with tmin > tmax,,0.0001993871426841,0.001,False
+southeast,NorESM2-MM,A,must,Rain identical to QDM,,1.0,1.0,False
+southeast,NorESM2-MM,B,must,Share of the heat / dry-air gap closed,,0.8372765106994401,0.5,False
+southeast,NorESM2-MM,C,scored,"Clustering kept, against QDM",tfree,-0.06935752965884959,-0.17,False
+southeast,NorESM2-MM,C,scored,"Clustering kept, against QDM",tcons,-0.023684697379457113,-0.1,False
+southeast,NorESM2-MM,P1,scored,Fire-season VPD persistence,,0.02765922797836351,0.16,False
+southeast,NorESM2-MM,P2,scored,"Swings of 30-day VPD, fire season",,-0.06953984204992383,0.4,False
+southeast,NorESM2-MM,D,scored,Strain realism,both,0.0,1.0,False
+southeast,NorESM2-MM,P1s,scored,Summer VPD persistence,,-0.12619239414852623,0.22,False
+southeast,NorESM2-MM,P2s,scored,"Swings of 30-day VPD, summer",,-0.47042427328509234,0.59,False
+southeast,NorESM2-MM,E,scored,Fire-season mean risk,tfree,-0.021584493298206935,0.18,False
+southeast,NorESM2-MM,E,scored,Fire-season mean risk,tcons,-0.09242159560827569,0.23,False
+southeast,NorESM2-MM,SE6,scored,Year-to-year swings of fire-season VPD (QDM),,-0.32628247298550983,0.8,False
+southeast,GFDL-ESM4,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+southeast,GFDL-ESM4,cleaning,must,Largest share of values masked or clipped,,0.0002776763293696,0.001,False
+southeast,GFDL-ESM4,impossible days,must,Share of cell-days with tmin > tmax,,0.0001520930247948,0.001,False
+southeast,GFDL-ESM4,A,must,Rain identical to QDM,,1.0,1.0,False
+southeast,GFDL-ESM4,B,must,Share of the heat / dry-air gap closed,,0.8601570291772606,0.5,False
+southeast,GFDL-ESM4,C,scored,"Clustering kept, against QDM",tfree,-0.029840749983723176,-0.17,False
+southeast,GFDL-ESM4,C,scored,"Clustering kept, against QDM",tcons,0.04515944761145079,-0.1,False
+southeast,GFDL-ESM4,P1,scored,Fire-season VPD persistence,,-0.024971751829723554,0.16,False
+southeast,GFDL-ESM4,P2,scored,"Swings of 30-day VPD, fire season",,-0.022393329408630782,0.4,False
+southeast,GFDL-ESM4,D,scored,Strain realism,both,0.0,1.0,False
+southeast,GFDL-ESM4,P1s,scored,Summer VPD persistence,,-0.051805882769561995,0.22,False
+southeast,GFDL-ESM4,P2s,scored,"Swings of 30-day VPD, summer",,-0.21356566703233842,0.59,False
+southeast,GFDL-ESM4,E,scored,Fire-season mean risk,tfree,-0.16000792604681124,0.18,False
+southeast,GFDL-ESM4,E,scored,Fire-season mean risk,tcons,-0.16021022792153042,0.23,False
+southeast,GFDL-ESM4,SE6,scored,Year-to-year swings of fire-season VPD (QDM),,-0.38578409159483024,0.8,False
+southeast,CNRM-ESM2-1,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+southeast,CNRM-ESM2-1,cleaning,must,Largest share of values masked or clipped,,0.0003064565998173,0.001,False
+southeast,CNRM-ESM2-1,impossible days,must,Share of cell-days with tmin > tmax,,0.0001894449894622,0.001,False
+southeast,CNRM-ESM2-1,A,must,Rain identical to QDM,,1.0,1.0,False
+southeast,CNRM-ESM2-1,B,must,Share of the heat / dry-air gap closed,,0.8602585769985384,0.5,False
+southeast,CNRM-ESM2-1,C,scored,"Clustering kept, against QDM",tfree,-0.0394927561982139,-0.17,False
+southeast,CNRM-ESM2-1,C,scored,"Clustering kept, against QDM",tcons,0.023345163587809387,-0.1,False
+southeast,CNRM-ESM2-1,P1,scored,Fire-season VPD persistence,,0.010567322463571838,0.16,False
+southeast,CNRM-ESM2-1,P2,scored,"Swings of 30-day VPD, fire season",,0.08091867552797725,0.4,False
+southeast,CNRM-ESM2-1,D,scored,Strain realism,both,0.0,1.0,False
+southeast,CNRM-ESM2-1,P1s,scored,Summer VPD persistence,,-0.06457984162580943,0.22,False
+southeast,CNRM-ESM2-1,P2s,scored,"Swings of 30-day VPD, summer",,-0.16661794825269485,0.59,False
+southeast,CNRM-ESM2-1,E,scored,Fire-season mean risk,tfree,0.025231659393821725,0.18,False
+southeast,CNRM-ESM2-1,E,scored,Fire-season mean risk,tcons,-0.006585881945375935,0.23,False
+southeast,CNRM-ESM2-1,SE6,scored,Year-to-year swings of fire-season VPD (QDM),,0.058981959859814075,0.8,False
+southeast,GFDL-CM4,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+southeast,GFDL-CM4,cleaning,must,Largest share of values masked or clipped,,0.0002773152418151,0.001,False
+southeast,GFDL-CM4,impossible days,must,Share of cell-days with tmin > tmax,,0.000165956099962,0.001,False
+southeast,GFDL-CM4,A,must,Rain identical to QDM,,1.0,1.0,False
+southeast,GFDL-CM4,B,must,Share of the heat / dry-air gap closed,,0.8457116081840723,0.5,False
+southeast,GFDL-CM4,C,scored,"Clustering kept, against QDM",tfree,-0.008452977800352254,-0.17,False
+southeast,GFDL-CM4,C,scored,"Clustering kept, against QDM",tcons,0.03282912387560965,-0.1,False
+southeast,GFDL-CM4,P1,scored,Fire-season VPD persistence,,-0.047646549951938955,0.16,False
+southeast,GFDL-CM4,P2,scored,"Swings of 30-day VPD, fire season",,0.008674331832549205,0.4,False
+southeast,GFDL-CM4,D,scored,Strain realism,both,0.0,1.0,False
+southeast,GFDL-CM4,P1s,scored,Summer VPD persistence,,-0.05839600873541473,0.22,False
+southeast,GFDL-CM4,P2s,scored,"Swings of 30-day VPD, summer",,-0.1685305157276654,0.59,False
+southeast,GFDL-CM4,E,scored,Fire-season mean risk,tfree,-0.04749490486257818,0.18,False
+southeast,GFDL-CM4,E,scored,Fire-season mean risk,tcons,-0.043816074674954825,0.23,False
+southeast,GFDL-CM4,SE6,scored,Year-to-year swings of fire-season VPD (QDM),,-0.2980702407561533,0.8,False
+southeast,TaiESM1,files,must,"Files complete, no missing days, expected units",,120.0,120.0,False
+southeast,TaiESM1,cleaning,must,Largest share of values masked or clipped,,0.0002527612881127,0.001,False
+southeast,TaiESM1,impossible days,must,Share of cell-days with tmin > tmax,,0.0002405195724798,0.001,False
+southeast,TaiESM1,A,must,Rain identical to QDM,,1.0,1.0,False
+southeast,TaiESM1,B,must,Share of the heat / dry-air gap closed,,0.7914247785607939,0.5,False
+southeast,TaiESM1,C,scored,"Clustering kept, against QDM",tfree,-0.08918768714499285,-0.17,False
+southeast,TaiESM1,C,scored,"Clustering kept, against QDM",tcons,-0.030778538919395772,-0.1,False
+southeast,TaiESM1,P1,scored,Fire-season VPD persistence,,-0.04452937490937592,0.16,False
+southeast,TaiESM1,P2,scored,"Swings of 30-day VPD, fire season",,-0.26401019147050125,0.4,False
+southeast,TaiESM1,D,scored,Strain realism,both,0.0,1.0,False
+southeast,TaiESM1,P1s,scored,Summer VPD persistence,,-0.079700927098175,0.22,False
+southeast,TaiESM1,P2s,scored,"Swings of 30-day VPD, summer",,-0.3223672851759047,0.59,False
+southeast,TaiESM1,E,scored,Fire-season mean risk,tfree,-0.031046873463357934,0.18,False
+southeast,TaiESM1,E,scored,Fire-season mean risk,tcons,-0.08797863440733011,0.23,False
+southeast,TaiESM1,SE6,scored,Year-to-year swings of fire-season VPD (QDM),,-0.3782234999725452,0.8,False

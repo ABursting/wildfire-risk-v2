@@ -1,0 +1,6 @@
+model,result,scored_checks_missed,missed,must_pass_failed
+NorESM2-MM,Pass,0,,
+GFDL-ESM4,Borderline,1,CA7,
+CNRM-ESM2-1,Pass,0,,
+GFDL-CM4,Pass,0,,
+TaiESM1,Pass,0,,
