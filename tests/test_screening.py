@@ -213,3 +213,38 @@ def test_file_audit_reports_gaps_units_and_calendar(tmp_path):
     assert "2001: missing or repeated days" in bad and "units" in bad
     (folder / "tasmax_day_M_historical_r1i1p1f1_gn_2001_v2.0.nc").unlink()
     assert "1 files" in sc.audit_files(cfg, "M").iloc[0].problems
+
+
+def test_group_checks_reproduce_milestone_6(six):
+    """Milestone 6's median checks, run on its own six models, give its published numbers."""
+    pub = pd.read_csv(REPO_ROOT / "data/published/southeast/milestone6/milestone6_v1/hybrid_checks.csv").set_index("check")
+    got = sc.group_checks(six).set_index("check")
+    assert set(got.index) == set(pub.index) - {"A", "B"}
+    for c in got.index:
+        assert got.loc[c, "value"] == pytest.approx(float(pub.loc[c, "value"]), rel=1e-9)
+        assert got.loc[c, "within"]
+    assert got.loc["E", "limit"] == pytest.approx(0.164, abs=5e-4)
+    worse = change(six, "southeast", "MIROC6", "hybrid", "tfree", "strain_flags", 1)
+    worse = change(worse, "southeast", "MIROC6", "hybrid", "tcons", "strain_flags", 1)
+    worse = change(worse, "southeast", "ACCESS-CM2", "hybrid", "tcons", "strain_flags", 1)
+    assert not sc.group_checks(worse).set_index("check").loc["D", "within"]
+
+
+def test_corrections_do_not_depend_on_pieces_or_processes():
+    """The Southeast hybrid done in one go equals the same cells done in pieces by two processes."""
+    from wildfire import hybrid as hy
+    from wildfire import projections as pj
+    rng = np.random.default_rng(1)
+    n, cells = 4000, 5
+    mo = {"obs": np.resize(np.repeat(np.arange(1, 13), 30), n), "blocks": []}
+    mo["hist"] = mo["obs"]
+    make = lambda: {v: rng.gamma(2.0, 1.0, (n, cells)).astype("float32") for v in pj.VARS}  # noqa: E731
+    obs, hist = make(), make()
+    run = lambda c: hy.apply_hybrid({v: obs[v][:, c] for v in obs}, {v: hist[v][:, c] for v in hist}, [], mo,  # noqa: E731
+                                    n_iter=3, seed=7, pooled=True, min_group=5, first_cell=int(c[0]))
+    whole, _ = run(np.arange(cells))
+    parts, counts = sc.in_pieces(lambda c: (run(c)[0], {"pieces": 1}), np.array_split(np.arange(cells), 3), hist, 2)
+    assert counts == {"pieces": 3}
+    assert any(not np.array_equal(whole[v], hist[v]) for v in pj.VARS)      # it did reorder something
+    for v in pj.VARS:
+        np.testing.assert_array_equal(whole[v], parts[v])

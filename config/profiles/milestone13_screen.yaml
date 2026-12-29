@@ -32,6 +32,7 @@ screening:
   # Step 2 (src/wildfire/screening.py). Limits copied from the rules, which were written before any
   # candidate was downloaded. They do not move after results are seen.
   run: screen_v1
+  workers: {hybrid: 4, mbcn: 2}   # processes for the Southeast corrections; results do not depend on them
   must_pass:
     files_per_region: 120          # 5 variables x 24 years
     cleaned_share_max: 0.001

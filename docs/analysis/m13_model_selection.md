@@ -178,6 +178,7 @@ Based on the actual transfers in `data/manifest/*.csv`: 0.43 GB per model for hi
 - **Not opened:** McSweeney et al. 2015, *Climate Dynamics* 44:3237. The site blocked access, so its method is described from search-result excerpts of the abstract.
 
 ## Still to build before screening
-- The hard-filter record (members, grids, calendars) and warming-level rows for the new models.
-- The screening script with the limits above. `m6_hybrid_checks.py` can't be reused: it writes to Milestone 6's folder and re-chooses the hybrid's form.
-- The fire-model identity check, and a file filter for `storage.pull`.
+**All built (2026-12-29).** Results: `docs/analysis/m13_screening_results.md`. The rules and limits above were not changed.
+- The hard-filter record and warming-level rows: `src/wildfire/hard_filters.py`, `data/published/milestone13/hard_filters_v1/`, `data/published/warming_levels_cmip6.csv`.
+- The screening script with the limits above: `scripts/screen_models.py`, `src/wildfire/screening.py`, `config/profiles/milestone13_screen.yaml`.
+- The fire-model identity check (`scripts/fire_model_check.py`) and a file filter for `storage.pull` (`scripts/download.py --pull --include`).

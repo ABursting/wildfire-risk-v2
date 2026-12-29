@@ -17,6 +17,7 @@ those numbers with the limits, so they can be tested without climate data.
 from __future__ import annotations
 
 import logging
+import multiprocessing
 import time
 from pathlib import Path
 
@@ -204,14 +205,22 @@ def measure_model(ref: Reference, model: str) -> dict:
     rows += [(model, "files", v, "cleaned_share", s) for v, s in cleaned_shares(counts).items()]
     q, _ = pj.qdm(ref.t, ref.obs, t, raw, [])
     del raw
-    methods, notes = {"qdm": q}, {}
+    methods = {"qdm": q}
     if southeast:
         pc = config["projections"]
         methods["mbcn"], _ = mbcn_in_chunks(config, ref, t, q)
-        methods["hybrid"], _ = hy.apply_hybrid(
-            ref.obs, q, [], {"obs": pj._months(ref.t), "hist": pj._months(t), "blocks": []},
-            n_iter=pc["mbcn"]["n_iter"], seed=config["model"]["random_state"], pooled=pc["hybrid"]["pooled"],
-            wet_mm=pc["hybrid"]["wet_mm"], min_group=pc["hybrid"]["min_group"], stats=notes)
+        months = {"obs": pj._months(ref.t), "hist": pj._months(t), "blocks": []}
+
+        def hybrid_piece(cells):
+            st = {}
+            h, _ = hy.apply_hybrid(
+                {v: ref.obs[v][:, cells] for v in pj.VARS}, {v: q[v][:, cells] for v in pj.VARS}, [], months,
+                n_iter=pc["mbcn"]["n_iter"], seed=config["model"]["random_state"], pooled=pc["hybrid"]["pooled"],
+                wet_mm=pc["hybrid"]["wet_mm"], min_group=pc["hybrid"]["min_group"], stats=st,
+                first_cell=int(cells[0]))
+            return h, st
+        pieces = np.array_split(np.arange(q["vpd"].shape[1]), 20)
+        methods["hybrid"], notes = in_pieces(hybrid_piece, pieces, q, config["screening"]["workers"]["hybrid"])
         rows.append((model, "hybrid", "", "rain_identical",
                      float(np.array_equal(methods["hybrid"]["pr"], q["pr"], equal_nan=True))))
         rows += [(model, "hybrid", "", k, float(v)) for k, v in notes.items()]
@@ -240,15 +249,39 @@ def measure_model(ref: Reference, model: str) -> dict:
             "files": files, "realism": pd.concat(real, ignore_index=True), "seasonal": hist}
 
 
+_piece = None      # the function the worker processes run; set just before they start, so they inherit it
+
+
+def _run_piece(cells):
+    return _piece(cells)
+
+
+def in_pieces(piece, chunks: list, like: dict, workers: int) -> tuple[dict, dict]:
+    """Run ``piece(cells) -> (arrays, counts)`` on groups of cells in ``workers`` processes and put
+    the arrays back together. Forked workers share the parent's memory instead of copying it."""
+    global _piece
+    out, counts, _piece = {v: like[v].copy() for v in pj.VARS}, {}, piece
+    try:
+        with multiprocessing.get_context("fork").Pool(workers) as pool:
+            for cells, (h, st) in zip(chunks, pool.imap(_run_piece, chunks)):
+                for v in pj.VARS:
+                    out[v][:, cells] = h[v]
+                for k, n in st.items():
+                    counts[k] = counts.get(k, 0) + n
+    finally:
+        _piece = None
+    return out, counts
+
+
 def mbcn_in_chunks(config: dict, ref: Reference, t, q: dict) -> tuple[dict, dict]:
     """MBCn in the region's usual cell groups (memory). Only for Milestone 6's original checks."""
-    out, stats = {v: q[v].copy() for v in pj.VARS}, {}
-    for chunk in np.array_split(np.arange(q["vpd"].shape[1]), config["projections"]["cell_chunks"]):
-        sub = lambda d: {v: d[v][:, chunk] for v in pj.VARS}  # noqa: E731,B023
+    def piece(cells):
+        stats = {}
+        sub = lambda d: {v: d[v][:, cells] for v in pj.VARS}  # noqa: E731
         h, _ = pj.apply_mbcn(config, ref.t, sub(ref.obs), t, sub(q), [], [], stats)
-        for v in pj.VARS:
-            out[v][:, chunk] = h[v]
-    return out, stats
+        return h, stats
+    chunks = np.array_split(np.arange(q["vpd"].shape[1]), config["projections"]["cell_chunks"])
+    return in_pieces(piece, chunks, q, config["screening"]["workers"]["mbcn"])
 
 
 def observed_stats(ref: Reference) -> pd.DataFrame:
@@ -385,4 +418,34 @@ def verdicts(checks: pd.DataFrame, pairs, regions) -> pd.DataFrame:
                   else "Borderline" if len(miss) == 1 or one_pair else "Fail")
         rows.append({"model": model, "result": result, "scored_checks_missed": len(miss), "missed": ";".join(miss),
                      "must_pass_failed": ";".join(f"{r.region}:{r.check}" for r in must.itertuples())})
+    return pd.DataFrame(rows)
+
+
+def group_checks(stats: pd.DataFrame, region: str = "southeast") -> pd.DataFrame:
+    """Milestone 6's original checks, which judge a *group* of models by its median
+    (docs/analysis/m6_hybrid_design.md). Reported only: they never decide whether one model passes.
+    Check D's "at most 2 of 12" is kept as the same share, one flag in six comparisons."""
+    s = stats[(stats["region"] == region) & (stats["method"] != "files")]
+    obs = s[s["method"] == "obs"].set_index(["version", "stat"])["value"].astype(float)
+    w = s[s["method"] != "obs"].pivot(index="model", columns=["method", "version", "stat"], values="value").astype(float)
+    rows = []
+
+    def add(check, value, limit, ok, note=""):
+        rows.append({"check": check, "models": len(w), "value": float(value), "limit": float(limit),
+                     "within": bool(ok), "note": note})
+
+    def paired(check, change):
+        hyb, half = change("hybrid").median(), 0.5 * change("mbcn").median()
+        add(check, hyb, half, half >= 0 or hyb >= half, "MBCn shows no loss: passes automatically" if half >= 0 else "")
+
+    for v in VERSIONS:
+        paired(f"C ({v})", lambda m, v=v: np.log(w[(m, v, "cluster_p99")] / w[("qdm", v, "cluster_p99")]))
+    paired("P1", lambda m: w[(m, "", "lag1_vpd_season")] - w[("qdm", "", "lag1_vpd_season")])
+    paired("P2", lambda m: w[(m, "", "sd_vpd30_season")] - w[("qdm", "", "sd_vpd30_season")])
+    flagged = sum(int((w[("hybrid", v, "strain_flags")] > 0).sum()) for v in VERSIONS)
+    add("D", flagged, 2 * len(w) / 6, flagged <= 2 * len(w) / 6, f"of {2 * len(w)} comparisons")
+    err = {m: np.log(w[(m, "tfree", "season_mean")] / obs[("tfree", "season_mean")]).abs().median()
+           for m in ("qdm", "mbcn", "hybrid")}
+    limit = min(err["qdm"], err["mbcn"]) + 0.042     # gridMET odd/even noise floor, Milestone 6
+    add("E", err["hybrid"], limit, err["hybrid"] <= limit)
     return pd.DataFrame(rows)

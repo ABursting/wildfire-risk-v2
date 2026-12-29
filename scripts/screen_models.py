@@ -80,14 +80,17 @@ def main(argv=None) -> int:
                 screening.screen_region(c, names, published_dir(c) / "milestone13" / run)
         if "verdict" in a.steps:
             out = REPO_ROOT / configs[0]["storage"]["published_dir"] / "milestone13" / run
-            runs.refuse_overwrite(out, ["checks.csv", "verdict.csv"])
+            runs.refuse_overwrite(out, ["checks.csv", "verdict.csv", "group_checks.csv"])
             stats = pd.concat([screening.read_stats(published_dir(c) / "milestone13" / run, names) for c in configs])
             checks = screening.evaluate(stats, configs[0]["screening"])
             verdict = screening.verdicts(checks, configs[0]["screening"]["overlapping_pairs"], a.region)
             out.mkdir(parents=True, exist_ok=True)
             checks.to_csv(out / "checks.csv", index=False)
             verdict.to_csv(out / "verdict.csv", index=False)
-            log.info("checks:\n%s\n\nverdict:\n%s", checks.to_string(), verdict.to_string())
+            group = screening.group_checks(stats)
+            group.to_csv(out / "group_checks.csv", index=False)
+            log.info("checks:\n%s\n\nreported only, all models together:\n%s\n\nverdict:\n%s",
+                     checks.to_string(), group.to_string(), verdict.to_string())
     return 0
 
 
