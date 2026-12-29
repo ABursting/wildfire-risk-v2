@@ -1,7 +1,7 @@
-# Milestone 13, screening only: the candidates expected to pass the hard filters
+# Milestone 13, screening only: the candidates that passed the hard filters
 # (docs/analysis/m13_model_selection.md). Historical runs only; nothing here touches the current six.
-# Members and grids are from the design check's reading of the public file listing (2026-12-25);
-# confirm them in the hard-filter step before downloading.
+# Members, grids and calendars confirmed from the file listing and headers on 2026-12-29
+# (data/published/milestone13/hard_filters_v1/).
 climate:
   s3_fallback: false
   models:
@@ -10,3 +10,51 @@ climate:
     - {name: CNRM-ESM2-1, member: r1i1p1f2, grid: gr}
     - {name: GFDL-CM4,    member: r1i1p1f1, grid: gr1}
     - {name: TaiESM1,     member: r1i1p1f1, grid: gn}
+
+hard_filters:
+  # Step 1 (src/wildfire/hard_filters.py). TCR in degC from Hausfather et al. 2022 (Zenodo 6476375).
+  tcr_range: [1.2, 2.4]          # IPCC AR6 "very likely"; owner, 2026-12-25
+  consistently_poor: [INM-CM4-8, INM-CM5-0, IPSL-CM6A-LR, MPI-ESM-1-2-HAM]   # Gallo et al. 2023
+  current_atmospheres: {ACCESS-CM2: GA7.1, MPI-ESM1-2-HR: ECHAM6.3, EC-Earth3: IFS-36r4,
+                        FGOALS-g3: GAMIL3, MIROC6: MIROC-AGCM6, MRI-ESM2-0: MRI-AGCM3.5}
+  candidates:
+    - {name: NorESM2-MM,  tcr: 1.22, atmosphere: CAM6}
+    - {name: GFDL-ESM4,   tcr: 1.63, atmosphere: AM4}
+    - {name: CNRM-ESM2-1, tcr: 1.83, atmosphere: ARPEGE-Climat-6.3}
+    - {name: GFDL-CM4,    tcr: 2.00, atmosphere: AM4}
+    - {name: TaiESM1,     tcr: 2.27, atmosphere: CAM5}
+    - {name: CanESM5,     tcr: 2.71, atmosphere: CanAM5}
+    - {name: UKESM1-0-LL, tcr: 2.77, atmosphere: GA7.1}
+  # Hauser et al. (doi:10.5281/zenodo.3591806), the source of data/published/warming_levels_cmip6.csv
+  warming_level_source: https://raw.githubusercontent.com/mathause/cmip_warming_levels/main/warming_levels/cmip6_all_ens/csv/cmip6_warming_levels_all_ens_1850_1900.csv
+
+screening:
+  # Step 2 (src/wildfire/screening.py). Limits copied from the rules, which were written before any
+  # candidate was downloaded. They do not move after results are seen.
+  run: screen_v1
+  must_pass:
+    files_per_region: 120          # 5 variables x 24 years
+    cleaned_share_max: 0.001
+    impossible_days_max: 0.001
+    b_gap_closed_min: 0.5
+  # sense "abs": |value| must be <= limit; "min": value must be >= limit; "flags": missed only if
+  # flagged in both fire-model versions. Two limits = [temperature free, constrained].
+  scored:
+    california:
+      CA1: {stat: season_mean,          sense: abs, limit: [0.11, 0.11], what: "Fire-season mean risk"}
+      CA2: {stat: p90,                  sense: abs, limit: [0.19, 0.19], what: "90th percentile of daily regional risk"}
+      CA3: {stat: extreme_cells_mean,   sense: abs, limit: [0.28, 0.31], what: "Mean number of extreme cells"}
+      CA4: {stat: cluster_p99,          sense: abs, limit: [0.32, 0.38], what: "Clustering of extremes"}
+      CA5: {stat: lag1_vpd,             sense: abs, limit: 0.09, what: "Day-to-day persistence of VPD"}
+      CA6: {stat: interannual_sd_vpd,   sense: abs, limit: 0.72, what: "Year-to-year swings of fire-season VPD"}
+      CA7: {stat: strain_flags,         sense: flags, what: "Strain realism"}
+    southeast:
+      C:   {stat: cluster_vs_qdm,       sense: min, limit: [-0.17, -0.10], what: "Clustering kept, against QDM"}
+      P1:  {stat: lag1_vpd_season,      sense: abs, limit: 0.16, what: "Fire-season VPD persistence"}
+      P2:  {stat: sd_vpd30_season,      sense: abs, limit: 0.40, what: "Swings of 30-day VPD, fire season"}
+      D:   {stat: strain_flags,         sense: flags, what: "Strain realism"}
+      P1s: {stat: lag1_vpd_summer,      sense: abs, limit: 0.22, what: "Summer VPD persistence"}
+      P2s: {stat: sd_vpd30_summer,      sense: abs, limit: 0.59, what: "Swings of 30-day VPD, summer"}
+      E:   {stat: season_mean,          sense: abs, limit: [0.18, 0.23], what: "Fire-season mean risk"}
+      SE6: {stat: interannual_sd_vpd,   sense: abs, limit: 0.80, what: "Year-to-year swings of fire-season VPD (QDM)"}
+  overlapping_pairs: [[CA3, CA4], [P2, SE6], [P1s, P2s]]

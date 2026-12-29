@@ -3,6 +3,8 @@
 # Source: Hauser, Engelbrecht & Fischer, cmip_warming_levels, doi:10.5281/zenodo.3591806
 # (file cmip6_all_ens/csv/cmip6_warming_levels_all_ens_1850_1900.csv, executed 2025-11-07),
 # CC BY-SA 4.0. Retrieved 2026-11-05. Only the members NEX-GDDP uses; rows below 1.5 C omitted.
+# Milestone 13 (2026-12-29): rows added at the end for the 5 screening candidates, from the same source
+# (executed 2026-12-03; the original 35 rows are unchanged there).
 model,ensemble,exp,warming_level,start_year,end_year
 ACCESS-CM2,r1i1p1f1,ssp245,1.5,2019,2038
 EC-Earth3,r1i1p1f1,ssp245,1.5,2013,2032
@@ -39,3 +41,33 @@ MRI-ESM2-0,r1i1p1f1,ssp585,3.0,2055,2074
 ACCESS-CM2,r1i1p1f1,ssp585,4.0,2062,2081
 EC-Earth3,r1i1p1f1,ssp585,4.0,2064,2083
 MRI-ESM2-0,r1i1p1f1,ssp585,4.0,2074,2093
+CNRM-ESM2-1,r1i1p1f2,ssp245,1.5,2028,2047
+GFDL-CM4,r1i1p1f1,ssp245,1.5,2022,2041
+GFDL-ESM4,r1i1p1f1,ssp245,1.5,2037,2056
+NorESM2-MM,r1i1p1f1,ssp245,1.5,2037,2056
+TaiESM1,r1i1p1f1,ssp245,1.5,2022,2041
+CNRM-ESM2-1,r1i1p1f2,ssp585,1.5,2023,2042
+GFDL-CM4,r1i1p1f1,ssp585,1.5,2020,2039
+GFDL-ESM4,r1i1p1f1,ssp585,1.5,2030,2049
+NorESM2-MM,r1i1p1f1,ssp585,1.5,2030,2049
+TaiESM1,r1i1p1f1,ssp585,1.5,2019,2038
+CNRM-ESM2-1,r1i1p1f2,ssp245,2.0,2046,2065
+GFDL-CM4,r1i1p1f1,ssp245,2.0,2040,2059
+GFDL-ESM4,r1i1p1f1,ssp245,2.0,2064,2083
+NorESM2-MM,r1i1p1f1,ssp245,2.0,2069,2088
+TaiESM1,r1i1p1f1,ssp245,2.0,2034,2053
+CNRM-ESM2-1,r1i1p1f2,ssp585,2.0,2036,2055
+GFDL-CM4,r1i1p1f1,ssp585,2.0,2032,2051
+GFDL-ESM4,r1i1p1f1,ssp585,2.0,2043,2062
+NorESM2-MM,r1i1p1f1,ssp585,2.0,2045,2064
+TaiESM1,r1i1p1f1,ssp585,2.0,2027,2046
+CNRM-ESM2-1,r1i1p1f2,ssp245,3.0,2079,2098
+TaiESM1,r1i1p1f1,ssp245,3.0,2059,2078
+CNRM-ESM2-1,r1i1p1f2,ssp585,3.0,2055,2074
+GFDL-CM4,r1i1p1f1,ssp585,3.0,2050,2069
+GFDL-ESM4,r1i1p1f1,ssp585,3.0,2066,2085
+NorESM2-MM,r1i1p1f1,ssp585,3.0,2067,2086
+TaiESM1,r1i1p1f1,ssp585,3.0,2043,2062
+CNRM-ESM2-1,r1i1p1f2,ssp585,4.0,2070,2089
+GFDL-CM4,r1i1p1f1,ssp585,4.0,2070,2089
+TaiESM1,r1i1p1f1,ssp585,4.0,2058,2077

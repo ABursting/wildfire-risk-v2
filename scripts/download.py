@@ -40,6 +40,8 @@ def main(argv=None) -> int:
     p.add_argument("--years", nargs="+", type=int, help="only these years (for test runs)")
     p.add_argument("--workers", type=int, default=4, help="parallel NEX-GDDP requests")
     p.add_argument("--pull", action="store_true", help="restore data/raw from Hugging Face first")
+    p.add_argument("--include", nargs="+", metavar="PATTERN",
+                   help='with --pull: restore only matching files, e.g. "gridmet/*" "fpa_fod/*"')
     p.add_argument("--push", action="store_true", help="upload data/raw to Hugging Face at the end")
     p.add_argument("--milestone", default="milestone_1",
                    help="which milestone's transfer budget to count against (config data_budget)")
@@ -47,6 +49,8 @@ def main(argv=None) -> int:
     p.add_argument("--no-audit", action="store_true", help="skip the (slow) audit table")
     p.add_argument("--no-download", action="store_true", help="skip downloading (e.g. push/audit only)")
     args = p.parse_args(argv)
+    if args.include and not args.pull:
+        p.error("--include needs --pull")
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log = logging.getLogger("download")
@@ -58,7 +62,8 @@ def main(argv=None) -> int:
 
     if args.pull:
         for c in configs:
-            log.info("Restored %d files for %s from Hugging Face", storage.pull(c), c["region"]["name"])
+            log.info("Restored %d files for %s from Hugging Face", storage.pull(c, args.include, budget),
+                     c["region"]["name"])
 
     t0 = time.time()
     try:

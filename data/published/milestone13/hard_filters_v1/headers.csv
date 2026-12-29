@@ -1,0 +1,106 @@
+model,scenario,variable,year,file,calendar,units,header_model,header_member
+NorESM2-MM,historical,tasmax,1991,tasmax_day_NorESM2-MM_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,historical,tasmin,1991,tasmin_day_NorESM2-MM_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,historical,pr,1991,pr_day_NorESM2-MM_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,kg m-2 s-1,NorESM2-MM,r1i1p1f1
+NorESM2-MM,historical,hurs,1991,hurs_day_NorESM2-MM_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,%,NorESM2-MM,r1i1p1f1
+NorESM2-MM,historical,sfcWind,1991,sfcWind_day_NorESM2-MM_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,m s-1,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp245,tasmax,2015,tasmax_day_NorESM2-MM_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp245,tasmin,2015,tasmin_day_NorESM2-MM_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp245,pr,2015,pr_day_NorESM2-MM_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp245,hurs,2015,hurs_day_NorESM2-MM_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp245,sfcWind,2015,sfcWind_day_NorESM2-MM_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp585,tasmax,2015,tasmax_day_NorESM2-MM_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp585,tasmin,2015,tasmin_day_NorESM2-MM_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp585,pr,2015,pr_day_NorESM2-MM_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp585,hurs,2015,hurs_day_NorESM2-MM_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,NorESM2-MM,r1i1p1f1
+NorESM2-MM,ssp585,sfcWind,2015,sfcWind_day_NorESM2-MM_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,NorESM2-MM,r1i1p1f1
+GFDL-ESM4,historical,tasmax,1991,tasmax_day_GFDL-ESM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,historical,tasmin,1991,tasmin_day_GFDL-ESM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,historical,pr,1991,pr_day_GFDL-ESM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,kg m-2 s-1,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,historical,hurs,1991,hurs_day_GFDL-ESM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,%,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,historical,sfcWind,1991,sfcWind_day_GFDL-ESM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,m s-1,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp245,tasmax,2015,tasmax_day_GFDL-ESM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp245,tasmin,2015,tasmin_day_GFDL-ESM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp245,pr,2015,pr_day_GFDL-ESM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,kg m-2 s-1,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp245,hurs,2015,hurs_day_GFDL-ESM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,%,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp245,sfcWind,2015,sfcWind_day_GFDL-ESM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,m s-1,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp585,tasmax,2015,tasmax_day_GFDL-ESM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp585,tasmin,2015,tasmin_day_GFDL-ESM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp585,pr,2015,pr_day_GFDL-ESM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,kg m-2 s-1,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp585,hurs,2015,hurs_day_GFDL-ESM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,%,GFDL-ESM4,r1i1p1f1
+GFDL-ESM4,ssp585,sfcWind,2015,sfcWind_day_GFDL-ESM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,m s-1,GFDL-ESM4,r1i1p1f1
+CNRM-ESM2-1,historical,tasmax,1991,tasmax_day_CNRM-ESM2-1_historical_r1i1p1f2_gr_1991_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,historical,tasmin,1991,tasmin_day_CNRM-ESM2-1_historical_r1i1p1f2_gr_1991_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,historical,pr,1991,pr_day_CNRM-ESM2-1_historical_r1i1p1f2_gr_1991_v2.0.nc,standard,kg m-2 s-1,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,historical,hurs,1991,hurs_day_CNRM-ESM2-1_historical_r1i1p1f2_gr_1991_v2.0.nc,standard,%,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,historical,sfcWind,1991,sfcWind_day_CNRM-ESM2-1_historical_r1i1p1f2_gr_1991_v2.0.nc,standard,m s-1,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp245,tasmax,2015,tasmax_day_CNRM-ESM2-1_ssp245_r1i1p1f2_gr_2015_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp245,tasmin,2015,tasmin_day_CNRM-ESM2-1_ssp245_r1i1p1f2_gr_2015_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp245,pr,2015,pr_day_CNRM-ESM2-1_ssp245_r1i1p1f2_gr_2015_v2.0.nc,standard,kg m-2 s-1,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp245,hurs,2015,hurs_day_CNRM-ESM2-1_ssp245_r1i1p1f2_gr_2015_v2.0.nc,standard,%,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp245,sfcWind,2015,sfcWind_day_CNRM-ESM2-1_ssp245_r1i1p1f2_gr_2015_v2.0.nc,standard,m s-1,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp585,tasmax,2015,tasmax_day_CNRM-ESM2-1_ssp585_r1i1p1f2_gr_2015_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp585,tasmin,2015,tasmin_day_CNRM-ESM2-1_ssp585_r1i1p1f2_gr_2015_v2.0.nc,standard,K,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp585,pr,2015,pr_day_CNRM-ESM2-1_ssp585_r1i1p1f2_gr_2015_v2.0.nc,standard,kg m-2 s-1,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp585,hurs,2015,hurs_day_CNRM-ESM2-1_ssp585_r1i1p1f2_gr_2015_v2.0.nc,standard,%,CNRM-ESM2-1,r1i1p1f2
+CNRM-ESM2-1,ssp585,sfcWind,2015,sfcWind_day_CNRM-ESM2-1_ssp585_r1i1p1f2_gr_2015_v2.0.nc,standard,m s-1,CNRM-ESM2-1,r1i1p1f2
+GFDL-CM4,historical,tasmax,1991,tasmax_day_GFDL-CM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,historical,tasmin,1991,tasmin_day_GFDL-CM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,historical,pr,1991,pr_day_GFDL-CM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,kg m-2 s-1,GFDL-CM4,r1i1p1f1
+GFDL-CM4,historical,hurs,1991,hurs_day_GFDL-CM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,%,GFDL-CM4,r1i1p1f1
+GFDL-CM4,historical,sfcWind,1991,sfcWind_day_GFDL-CM4_historical_r1i1p1f1_gr1_1991_v2.0.nc,365_day,m s-1,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp245,tasmax,2015,tasmax_day_GFDL-CM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp245,tasmin,2015,tasmin_day_GFDL-CM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp245,pr,2015,pr_day_GFDL-CM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,kg m-2 s-1,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp245,hurs,2015,hurs_day_GFDL-CM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,%,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp245,sfcWind,2015,sfcWind_day_GFDL-CM4_ssp245_r1i1p1f1_gr1_2015_v2.0.nc,365_day,m s-1,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp585,tasmax,2015,tasmax_day_GFDL-CM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp585,tasmin,2015,tasmin_day_GFDL-CM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,K,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp585,pr,2015,pr_day_GFDL-CM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,kg m-2 s-1,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp585,hurs,2015,hurs_day_GFDL-CM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,%,GFDL-CM4,r1i1p1f1
+GFDL-CM4,ssp585,sfcWind,2015,sfcWind_day_GFDL-CM4_ssp585_r1i1p1f1_gr1_2015_v2.0.nc,365_day,m s-1,GFDL-CM4,r1i1p1f1
+TaiESM1,historical,tasmax,1991,tasmax_day_TaiESM1_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,historical,tasmin,1991,tasmin_day_TaiESM1_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,historical,pr,1991,pr_day_TaiESM1_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,kg m-2 s-1,TaiESM1,r1i1p1f1
+TaiESM1,historical,hurs,1991,hurs_day_TaiESM1_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,%,TaiESM1,r1i1p1f1
+TaiESM1,historical,sfcWind,1991,sfcWind_day_TaiESM1_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,m s-1,TaiESM1,r1i1p1f1
+TaiESM1,ssp245,tasmax,2015,tasmax_day_TaiESM1_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,ssp245,tasmin,2015,tasmin_day_TaiESM1_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,ssp245,pr,2015,pr_day_TaiESM1_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,TaiESM1,r1i1p1f1
+TaiESM1,ssp245,hurs,2015,hurs_day_TaiESM1_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,TaiESM1,r1i1p1f1
+TaiESM1,ssp245,sfcWind,2015,sfcWind_day_TaiESM1_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,TaiESM1,r1i1p1f1
+TaiESM1,ssp585,tasmax,2015,tasmax_day_TaiESM1_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,ssp585,tasmin,2015,tasmin_day_TaiESM1_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,TaiESM1,r1i1p1f1
+TaiESM1,ssp585,pr,2015,pr_day_TaiESM1_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,TaiESM1,r1i1p1f1
+TaiESM1,ssp585,hurs,2015,hurs_day_TaiESM1_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,TaiESM1,r1i1p1f1
+TaiESM1,ssp585,sfcWind,2015,sfcWind_day_TaiESM1_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,TaiESM1,r1i1p1f1
+CanESM5,historical,tasmax,1991,tasmax_day_CanESM5_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,historical,tasmin,1991,tasmin_day_CanESM5_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,historical,pr,1991,pr_day_CanESM5_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,kg m-2 s-1,CanESM5,r1i1p1f1
+CanESM5,historical,hurs,1991,hurs_day_CanESM5_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,%,CanESM5,r1i1p1f1
+CanESM5,historical,sfcWind,1991,sfcWind_day_CanESM5_historical_r1i1p1f1_gn_1991_v2.0.nc,365_day,m s-1,CanESM5,r1i1p1f1
+CanESM5,ssp245,tasmax,2015,tasmax_day_CanESM5_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,ssp245,tasmin,2015,tasmin_day_CanESM5_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,ssp245,pr,2015,pr_day_CanESM5_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,CanESM5,r1i1p1f1
+CanESM5,ssp245,hurs,2015,hurs_day_CanESM5_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,CanESM5,r1i1p1f1
+CanESM5,ssp245,sfcWind,2015,sfcWind_day_CanESM5_ssp245_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,CanESM5,r1i1p1f1
+CanESM5,ssp585,tasmax,2015,tasmax_day_CanESM5_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,ssp585,tasmin,2015,tasmin_day_CanESM5_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,K,CanESM5,r1i1p1f1
+CanESM5,ssp585,pr,2015,pr_day_CanESM5_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,kg m-2 s-1,CanESM5,r1i1p1f1
+CanESM5,ssp585,hurs,2015,hurs_day_CanESM5_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,%,CanESM5,r1i1p1f1
+CanESM5,ssp585,sfcWind,2015,sfcWind_day_CanESM5_ssp585_r1i1p1f1_gn_2015_v2.0.nc,365_day,m s-1,CanESM5,r1i1p1f1
+UKESM1-0-LL,historical,tasmax,1991,tasmax_day_UKESM1-0-LL_historical_r1i1p1f2_gn_1991_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,historical,tasmin,1991,tasmin_day_UKESM1-0-LL_historical_r1i1p1f2_gn_1991_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,historical,pr,1991,pr_day_UKESM1-0-LL_historical_r1i1p1f2_gn_1991_v2.0.nc,360_day,kg m-2 s-1,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,historical,hurs,1991,hurs_day_UKESM1-0-LL_historical_r1i1p1f2_gn_1991_v2.0.nc,360_day,%,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,historical,sfcWind,1991,sfcWind_day_UKESM1-0-LL_historical_r1i1p1f2_gn_1991_v2.0.nc,360_day,m s-1,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp245,tasmax,2015,tasmax_day_UKESM1-0-LL_ssp245_r1i1p1f2_gn_2015_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp245,tasmin,2015,tasmin_day_UKESM1-0-LL_ssp245_r1i1p1f2_gn_2015_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp245,pr,2015,pr_day_UKESM1-0-LL_ssp245_r1i1p1f2_gn_2015_v2.0.nc,360_day,kg m-2 s-1,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp245,hurs,2015,hurs_day_UKESM1-0-LL_ssp245_r1i1p1f2_gn_2015_v2.0.nc,360_day,%,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp245,sfcWind,2015,sfcWind_day_UKESM1-0-LL_ssp245_r1i1p1f2_gn_2015_v2.0.nc,360_day,m s-1,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp585,tasmax,2015,tasmax_day_UKESM1-0-LL_ssp585_r1i1p1f2_gn_2015_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp585,tasmin,2015,tasmin_day_UKESM1-0-LL_ssp585_r1i1p1f2_gn_2015_v2.0.nc,360_day,K,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp585,pr,2015,pr_day_UKESM1-0-LL_ssp585_r1i1p1f2_gn_2015_v2.0.nc,360_day,kg m-2 s-1,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp585,hurs,2015,hurs_day_UKESM1-0-LL_ssp585_r1i1p1f2_gn_2015_v2.0.nc,360_day,%,UKESM1-0-LL,r1i1p1f2
+UKESM1-0-LL,ssp585,sfcWind,2015,sfcWind_day_UKESM1-0-LL_ssp585_r1i1p1f2_gn_2015_v2.0.nc,360_day,m s-1,UKESM1-0-LL,r1i1p1f2

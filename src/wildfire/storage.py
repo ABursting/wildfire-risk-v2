@@ -152,12 +152,77 @@ def push_folder(config: dict, folder, prefix: str, batch_size: int | None = None
     return f"{repo}/{prefix}"
 
 
-def pull(config: dict) -> int:
+def fixed_prefix(pattern: str) -> str:
+    """The folder part of a pattern before its first wildcard ("gridmet/*.nc" -> "gridmet")."""
+    parts = []
+    for part in pattern.split("/")[:-1]:
+        if any(ch in part for ch in "*?["):
+            break
+        parts.append(part)
+    return "/".join(parts)
+
+
+def pull_folder(config: dict, prefix: str, folder, include=None, budget=None, workers: int = 8) -> dict:
+    """Download ``prefix`` of the dataset repo into ``folder`` (the reverse of ``push_folder``).
+
+    ``include``: patterns relative to ``prefix``, e.g. ``["gridmet/*", "fpa_fod/*"]``; only
+    matching files are fetched, and a pattern that matches nothing is an error. Files already on
+    disk with the same content are skipped. With ``budget`` (``download.Budget``), the total is
+    checked against the limit before anything is transferred, and added to the ledger after.
+    """
+    import shutil
+    import tempfile
+    from concurrent.futures import ThreadPoolExecutor
+
+    from huggingface_hub import HfApi, hf_hub_download
+
+    repo, folder = config["storage"]["hf_repo"], Path(folder)
+    api = HfApi(token=_token(config))
+    patterns = list(include) if include else ["*"]
+    remote = {}
+    # List only the folders the patterns name: a region's raw folder has ~12,000 files.
+    for sub in sorted({fixed_prefix(p) for p in patterns}):
+        for e in api.list_repo_tree(repo, path_in_repo=f"{prefix}/{sub}".rstrip("/"), repo_type="dataset",
+                                    recursive=True):
+            if getattr(e, "size", None) is not None:
+                h = ("sha256", e.lfs.sha256) if e.lfs else ("blob", e.blob_id)
+                remote[e.path[len(prefix) + 1:]] = (h, e.size)
+    unmatched = [p for p in patterns if not any(fnmatch.fnmatch(rel, p) for rel in remote)]
+    if unmatched:
+        raise FileNotFoundError(f"Nothing under {repo}/{prefix} matches {unmatched}")
+    want = [rel for rel in sorted(remote) if any(fnmatch.fnmatch(rel, p) for p in patterns)]
+    todo = [rel for rel in want if not ((folder / rel).is_file() and is_same(folder / rel, remote[rel][0]))]
+    size = sum(remote[rel][1] for rel in todo)
+    log.info("Pull %s: %d files match, %d to download (%.2f GB)", prefix, len(want), len(todo), size / 1e9)
+    if budget:
+        budget.check(size)
+    folder.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(dir=folder, prefix="tmp_pull_") as tmp:
+        def fetch(rel):
+            got = hf_hub_download(repo, f"{prefix}/{rel}", repo_type="dataset", token=_token(config), local_dir=tmp)
+            if not is_same(Path(got), remote[rel][0]):
+                raise OSError(f"{rel}: checksum differs from the Hub")
+            (folder / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(got, folder / rel)
+            if budget:
+                budget.add(remote[rel][1])
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(fetch, todo))       # re-raises the first failure
+    return {"matched": len(want), "downloaded": len(todo), "gb": size / 1e9}
+
+
+def pull(config: dict, include=None, budget=None) -> int:
     """Download raw/<region>/ from the dataset repo into data/raw/<region>/.
 
-    The repo layout (raw/<region>/...) mirrors data/, so it downloads straight into place.
-    Files already on disk with the same content are skipped. Returns the file count.
+    ``include`` limits it to matching files (see ``pull_folder``), so a run that needs only the
+    observed data doesn't also fetch ~20 GB of climate-model weather. Without it, everything is
+    restored: the repo layout (raw/<region>/...) mirrors data/, so it downloads straight into
+    place. Files already on disk with the same content are skipped. Returns the file count.
     """
+    if include:
+        return pull_folder(config, remote_prefix(config), config["paths"]["raw"], include, budget)["matched"]
     from huggingface_hub import snapshot_download
 
     snapshot_download(

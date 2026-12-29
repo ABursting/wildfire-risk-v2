@@ -374,3 +374,11 @@ runs:
   strain_reads_risk: milestone5a_v1
   ensemble_reads_risk: [milestone5a_v1]
   ensemble_reads_strain: [{group: milestone5b, name: milestone5b_v1}]
+
+identity_check:
+  # Milestone 13: a rebuilt fire model must reproduce the original's stored risk on observed weather
+  # (docs/analysis/m13_model_selection.md, written before any rebuild; src/wildfire/identity.py).
+  fire_model: milestone5a_v1
+  logit_tolerance: 0.001        # the files store steps of 0.0005
+  min_share_within: 0.999       # share of cell-days within the tolerance
+  max_season_mean_diff: 0.001   # regional fire-season mean risk, relative
