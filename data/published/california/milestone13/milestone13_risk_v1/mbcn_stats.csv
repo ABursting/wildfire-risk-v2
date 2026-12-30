@@ -2,3 +2,4 @@ model,cell_months_mbcn,cell_months_skipped
 NorESM2-MM,8052,0
 CNRM-ESM2-1,8032,20
 GFDL-CM4,8030,22
+TaiESM1,8040,12
