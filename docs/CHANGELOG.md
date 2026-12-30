@@ -9,6 +9,15 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-30: Milestone 13, ten climate models instead of six
+- **What changed:** the owner chose to add NorESM2-MM, CNRM-ESM2-1, GFDL-CM4 and TaiESM1. Their future weather was downloaded, turned into daily risk with the unchanged fire model, and the ensemble, emergence and strain results were re-run as new `milestone13` outputs. Nothing published was overwritten, and the README and website still show six models.
+- **What we learned** (`docs/analysis/m13_results.md`):
+  - The headline results hold. California at +2 °C: ×1.19 / ×1.34 (was ×1.19 / ×1.32), all 10 models up.
+  - The Southeast's present fire season under the temperature-free model is still unsettled (7 of 10 models up at +2 °C).
+  - TaiESM1 raises the top of the late-century range in both regions.
+- **Who decided:** the owner chose the models; the comparison rules were fixed on 2026-12-25.
+- **Still open:** the independent results audit, and whether the README and website move to ten models.
+
 ## 2026-12-29: Milestone 13, candidate climate models screened
 - **What changed:**
   - Seven candidate climate models were checked against the rules of 2026-12-25. Two are out before screening (CanESM5 and UKESM1-0-LL warm too fast). Four pass: NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1. GFDL-ESM4 is borderline (its California fire season runs too long). Results: `docs/analysis/m13_screening_results.md`.
