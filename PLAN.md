@@ -128,7 +128,7 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - the site and README text against the published tables.
 
 ## ◐ Milestone 13: More climate models (branch `milestone-13-more-models`)
-> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions and the design check's fixes (2026-12-25) are included. Screening done 2026-12-29 (`docs/analysis/m13_screening_results.md`): four models pass, one is borderline. The owner added all four (2026-12-30). Futures, re-runs and comparison are done: the headlines hold (`docs/analysis/m13_results.md`). **Next: the owner's review and a PR**, then the results audit.
+> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions and the design check's fixes (2026-12-25) are included. Screening done 2026-12-29 (`docs/analysis/m13_screening_results.md`): four models pass, one is borderline. The owner added all four (2026-12-30). Futures, re-runs and comparison are done: the headlines hold (`docs/analysis/m13_results.md`). The results audit is done too. **Next: a PR**, when the owner asks for it.
 
 Adds 3–5 climate models to the current six and reports how the headline results change. The fire model is not retrained, and the bias corrections stay as they are (QDM in California, the hybrid in the Southeast).
 1. **Rules first:** hard filters, screening limits, selection rule and download estimate. *Owner approves.*
@@ -141,7 +141,7 @@ Adds 3–5 climate models to the current six and reports how the headline result
 
 🔍 **Audit, ☑ design check** (done 2026-12-25, go with changes; fixes made with the owner's approval; where it runs is open; `docs/audits/2026-12-25_milestone-13-design/`) of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
 
-🔍 **Audit, ☑ results audit** (done 2026-12-30, before the PR at the owner's request; `docs/audits/2026-12-30_milestone-13-results/`): numbers confirmed, text corrections open.
+🔍 **Audit, ☑ results audit** (done 2026-12-30, before the PR at the owner's request; `docs/audits/2026-12-30_milestone-13-results/`): numbers confirmed, text corrections made.
 
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).

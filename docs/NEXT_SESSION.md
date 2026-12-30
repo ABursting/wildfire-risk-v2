@@ -59,10 +59,10 @@
 
 ## Milestone 13: more climate models (branch `milestone-13-more-models`, no PR yet)
 - **Done:** the four added models (NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1) are projected in both regions, and the ten-model ensemble, emergence and strain results are compared with the published six. Read `docs/analysis/m13_results.md` first.
-- **Results audit done (2026-12-30):** numbers and conclusion confirmed; corrections to `m13_results.md` are listed as 8.1–8.5 in `docs/audits/findings.md`.
-- **Waiting on the owner:** approving those corrections; opening the PR; whether the README and website move to ten models.
+- **Results audit done (2026-12-30):** numbers and conclusion confirmed; its corrections to `m13_results.md` are made.
+- **Waiting on the owner:** opening the PR; whether the README and website move to ten models.
 - **Where things are:** tables in `data/published/<region>/milestone13/`; daily risk files in the private dataset under `derived/<region>/milestone13_risk_v1`; the fire model under `models/<region>/`.
-- **The new models' cropped weather files are on the cloud container's disk only.** The plan is to keep them until the results audit, but a reclaimed container loses them, and fetching them again costs about 13 GB, which would cross the 20 GB stop.
+- **The new models' cropped weather files** (13 GB) are in the private dataset under `raw/<region>/nex_gddp/<model>`, beside the original six (owner, 2026-12-30). A full `--pull` without `--include` now fetches them too, so use `--include` for anything smaller.
 - **Downloads:** 18.91 GB. Stop and ask before 20 GB. The ledger isn't in git: in a fresh container, start it at 18.91 under `milestone_13`, and always pass `--milestone milestone_13`.
 - **Traps:** Southeast jobs use 6-10 GB of memory, so run one at a time. `scripts/download.py` reorders `data/manifest/*.csv`: commit only the new rows. The figures from `scripts/projections.py` label the baseline 1991-2020 in both regions, but the Southeast's is 1993-2020 (`src/wildfire/plots5a.py`); the Milestone 13 ones weren't kept.
 - **Also in After v1:**
