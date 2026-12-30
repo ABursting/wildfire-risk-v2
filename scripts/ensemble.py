@@ -193,6 +193,9 @@ def main(argv=None):
                             tag = {"method": m, "version": ver, "scenario": s, "threshold_sn": thr, "by_year": horizon}
                             compare.setdefault("compare_emergence", []).append(pd.DataFrame([{**tag, **en.emergence_subsets(
                                 per, models, old_models, rn.min_models(ec["min_models"], len(old_models)), horizon)}]))
+                            compare.setdefault("leave_one_out_emergence", []).append(pd.DataFrame(
+                                [{**tag, **r} for r in en.emergence_without(
+                                    per, models, ec["leave_out"], lambda n: rn.min_models(ec["min_models"], n), horizon)]))
                             med23, _ = en.ensemble_emergence(per, rn.min_models("two_thirds", len(models)))
                             em23 = np.isfinite(med23) & (med23 <= horizon)
                             compare.setdefault("emergence_two_thirds", []).append(pd.DataFrame([{

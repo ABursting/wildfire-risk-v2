@@ -42,3 +42,11 @@ def test_ensemble_emergence_needs_min_models():
     per = np.array([[2040, np.nan], [2050, np.nan], [2060, 2070], [np.nan, np.nan], [2045, np.nan], [2055, np.nan]])
     med, n = en.ensemble_emergence(per, 4)
     assert n.tolist() == [5, 1] and med[0] == 2052.5 and np.isnan(med[1])
+
+
+def test_emergence_without_a_model():
+    per = np.array([[2030.0, np.nan], [2040.0, np.nan], [np.nan, 2050.0], [np.nan, 2050.0]])
+    names = ["A", "B", "C", "D"]
+    rows = en.emergence_without(per, names, ["C", "Z"], lambda n: n // 2 + 1, 2090)
+    assert len(rows) == 1 and rows[0]["left_out"] == "C" and rows[0]["models_needed"] == 2
+    assert rows[0]["share_cells"] == 0.5          # cell 1 now emerges in 2 of 3; cell 2 in 1 of 3

@@ -32,6 +32,9 @@ ensemble:
 # New models get the same bias corrections the current six have.
 regions:
   california:
+    # GFDL-CM4 was flagged once for a season that is too long (screening results, 2026-12-29), so
+    # California is also repeated without it.
+    ensemble: {leave_out: [NorESM2-MM, TaiESM1, GFDL-CM4]}
     # The raw-weather sign check only decided whether California needed MBCn; that is settled.
     projections: {bias_methods: [qdm, mbcn], raw_sign_check: null}
   southeast:

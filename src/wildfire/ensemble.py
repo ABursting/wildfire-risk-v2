@@ -163,3 +163,15 @@ def emergence_subsets(per_model: np.ndarray, models: list[str], old_models: list
     lo, hi = np.quantile(subs, [(1 - coverage) / 2, (1 + coverage) / 2])
     return {"n_models": len(models), "share_old": old, "share_subsets_mean": float(subs.mean()),
             "subset_low": float(lo), "subset_high": float(hi)}
+
+
+def emergence_without(per_model: np.ndarray, models: list[str], leave_out: list[str], needed, horizon: int) -> list[dict]:
+    """Share of cells emerged by ``horizon`` with each of ``leave_out`` removed in turn. ``needed(n)``
+    gives how many of ``n`` models must emerge."""
+    rows = []
+    for m in [m for m in leave_out if m in models]:
+        keep = [i for i, x in enumerate(models) if x != m]
+        med, _ = ensemble_emergence(per_model[keep], needed(len(keep)))
+        rows.append({"left_out": m, "n_models": len(keep), "models_needed": needed(len(keep)),
+                     "share_cells": float(np.mean(np.isfinite(med) & (med <= horizon)))})
+    return rows
