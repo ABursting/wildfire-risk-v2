@@ -17,7 +17,6 @@ those numbers with the limits, so they can be tested without climate data.
 from __future__ import annotations
 
 import logging
-import multiprocessing
 import time
 from pathlib import Path
 
@@ -31,6 +30,7 @@ from wildfire import milestone2 as m2
 from wildfire import projections as pj
 from wildfire import strain as st
 from wildfire import strain_run as sr
+from wildfire.parallel import fork_map
 
 log = logging.getLogger(__name__)
 
@@ -249,27 +249,15 @@ def measure_model(ref: Reference, model: str) -> dict:
             "files": files, "realism": pd.concat(real, ignore_index=True), "seasonal": hist}
 
 
-_piece = None      # the function the worker processes run; set just before they start, so they inherit it
-
-
-def _run_piece(cells):
-    return _piece(cells)
-
-
 def in_pieces(piece, chunks: list, like: dict, workers: int) -> tuple[dict, dict]:
     """Run ``piece(cells) -> (arrays, counts)`` on groups of cells in ``workers`` processes and put
-    the arrays back together. Forked workers share the parent's memory instead of copying it."""
-    global _piece
-    out, counts, _piece = {v: like[v].copy() for v in pj.VARS}, {}, piece
-    try:
-        with multiprocessing.get_context("fork").Pool(workers) as pool:
-            for cells, (h, st) in zip(chunks, pool.imap(_run_piece, chunks)):
-                for v in pj.VARS:
-                    out[v][:, cells] = h[v]
-                for k, n in st.items():
-                    counts[k] = counts.get(k, 0) + n
-    finally:
-        _piece = None
+    the arrays back together."""
+    out, counts = {v: like[v].copy() for v in pj.VARS}, {}
+    for cells, (h, st) in zip(chunks, fork_map(piece, chunks, workers)):
+        for v in pj.VARS:
+            out[v][:, cells] = h[v]
+        for k, n in st.items():
+            counts[k] = counts.get(k, 0) + n
     return out, counts
 
 

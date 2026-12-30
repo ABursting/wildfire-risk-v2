@@ -3,8 +3,12 @@
 # Use with --profile milestone13.
 climate:
   s3_fallback: false
-  # Fill in after the owner's choice (name, member, grid). Scripts stop while this is empty.
-  added_models: []
+  # The owner's choice after screening, 2026-12-30 (docs/analysis/m13_screening_results.md).
+  added_models:
+    - {name: NorESM2-MM,  member: r1i1p1f1, grid: gn}
+    - {name: CNRM-ESM2-1, member: r1i1p1f2, grid: gr}
+    - {name: GFDL-CM4,    member: r1i1p1f1, grid: gr1}
+    - {name: TaiESM1,     member: r1i1p1f1, grid: gn}
 
 runs:
   fire_model: milestone5a_v1          # the same fitted fire model; never retrained here
@@ -31,4 +35,4 @@ regions:
     # The raw-weather sign check only decided whether California needed MBCn; that is settled.
     projections: {bias_methods: [qdm, mbcn], raw_sign_check: null}
   southeast:
-    projections: {bias_methods: [qdm, mbcn, hybrid]}
+    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4}

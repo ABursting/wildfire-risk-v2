@@ -1,0 +1,11 @@
+# Milestone 13 timing run: one climate model already in use, start to finish, to measure time and
+# memory and to prove the pipeline still gives the stored Milestone 5a numbers before any future
+# climate data is downloaded for the new models. Use with --profile milestone13_timing --models ACCESS-CM2.
+climate:
+  s3_fallback: false
+runs:
+  fire_model: milestone5a_v1
+  risk: {group: milestone13, name: milestone13_timing_v1}
+regions:
+  southeast:
+    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4}

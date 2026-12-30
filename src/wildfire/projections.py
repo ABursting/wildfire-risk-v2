@@ -39,6 +39,7 @@ from wildfire import milestone4 as m4
 from wildfire import train as tr
 from wildfire.config import REPO_ROOT
 from wildfire.milestone2 import load_gridmet, pr_caps, published_dir, region_mask, versioned_path
+from wildfire.parallel import fork_map
 
 log = logging.getLogger(__name__)
 
@@ -191,9 +192,22 @@ def apply_hybrid(config: dict, obs_t, obs: dict, hist_t, hist_adj: dict, series_
             block_months.append(_months(t)[sel])
             where.append((i, sel))
     months = {"obs": _months(obs_t), "hist": _months(hist_t), "blocks": block_months}
-    h_new, b_new = hybrid.apply_hybrid(obs, hist_adj, blocks, months, n_iter=pc["n_iter"],
-                                       seed=config["model"]["random_state"], pooled=hc["pooled"],
-                                       wet_mm=hc["wet_mm"], min_group=hc["min_group"], stats=stats)
+    # Cells are independent, so they can be shared between processors (projections.workers).
+    # first_cell ties the random numbers to the cell, so the result doesn't depend on the split.
+    def piece(cells):
+        st, sub = {}, lambda d: {v: d[v][:, cells] for v in VARS}
+        h, b = hybrid.apply_hybrid(sub(obs), sub(hist_adj), [sub(x) for x in blocks], months, n_iter=pc["n_iter"],
+                                   seed=config["model"]["random_state"], pooled=hc["pooled"],
+                                   wet_mm=hc["wet_mm"], min_group=hc["min_group"], stats=st,
+                                   first_cell=int(cells[0]))
+        return h, b, st
+    n, workers = obs["pr"].shape[1], config["projections"].get("workers", 1)
+    done = list(fork_map(piece, np.array_split(np.arange(n), min(n, 3 * workers if workers > 1 else 1)), workers))
+    h_new = {v: np.concatenate([h[v] for h, _, _ in done], axis=1) for v in VARS}
+    b_new = [{v: np.concatenate([b[i][v] for _, b, _ in done], axis=1) for v in VARS} for i in range(len(blocks))]
+    for _, _, st in done:
+        for k, x in st.items():
+            stats[k] = stats.get(k, 0) + x
     out = [{v: fut_adj[i][v].copy() for v in VARS} for i in range(len(series_t))]
     for (i, sel), b in zip(where, b_new):
         for v in VARS:
