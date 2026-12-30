@@ -8,4 +8,4 @@ runs:
   risk: {group: milestone13, name: milestone13_timing_v1}
 regions:
   southeast:
-    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4}
+    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4, score_parts: 3}

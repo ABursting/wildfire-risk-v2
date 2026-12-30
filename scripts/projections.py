@@ -120,8 +120,7 @@ def run_region(region: str, steps, models, log, methods=None, resume=False, prof
         # and the training-table columns. Normals, maxima and static inputs are kept in ctx.
         del cols
         ctx["data"].columns.clear()
-        import gc
-        gc.collect()
+        pj.release_memory()
         yearly, monthly, counts, raw_check, mstats, diags = [], [], [], [], [], {}
         for m in names:
             part = parts / f"{m}.joblib"

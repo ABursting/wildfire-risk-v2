@@ -25,7 +25,9 @@ California's rise in big-fire share (``docs/VALIDATION.md`` section 5).
 from __future__ import annotations
 
 import logging
+import tempfile
 import time
+from pathlib import Path
 
 import joblib
 import numpy as np
@@ -417,8 +419,33 @@ def monthly_regional(t, risk: np.ndarray) -> pd.DataFrame:
 
 
 # ============================================================================ 6. one climate model
+def on_disk(folder, name: str, a: np.ndarray) -> np.ndarray:
+    """The same array, read from a temporary file as needed instead of staying in memory."""
+    path = Path(folder) / f"{name}.npy"
+    np.save(path, a)
+    return np.load(path, mmap_mode="r")
+
+
+def release_memory() -> None:
+    """Give freed memory back to the system (the C library otherwise keeps much of it)."""
+    import ctypes
+    import gc
+    gc.collect()
+    try:
+        ctypes.CDLL("libc.so.6").malloc_trim(0)
+    except (OSError, AttributeError):          # not Linux/glibc: nothing to do
+        pass
+
+
 def project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, risk_dir,
                   cell_chunks: int = 1) -> dict:
+    """``_project_model`` with a temporary folder for its large arrays (several GB in the Southeast)."""
+    with tempfile.TemporaryDirectory(prefix=f"tmp_{model}_", dir=risk_dir) as tmp:
+        return _project_model(config, ctx, bundle, model, out_dir, risk_dir, cell_chunks, tmp)
+
+
+def _project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, risk_dir,
+                   cell_chunks: int, tmp) -> dict:
     """Everything for one climate model: QDM (+ MBCn), features, scoring, daily risk files,
     yearly summaries and historical diagnostics. Returns tables to concatenate."""
     pc = config["projections"]
@@ -430,11 +457,13 @@ def project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, ri
     in_overlap = (_years(obs_t_all) >= h0) & (_years(obs_t_all) <= h1)
     obs_t = obs_t_all[in_overlap]
     hist_t, hist_raw, c_hist = nex_cells(config, model, "historical", (h0, h1))
+    hist_raw = {v: on_disk(tmp, f"historical_{v}", hist_raw[v]) for v in VARS}
     fut = {}
     counts = [{"model": model, "scenario": "historical", **c_hist}]
     for s in pc["scenarios"]:
         t, d, c = nex_cells(config, model, s, tuple(config["climate"]["years"]["future"]))
-        fut[s] = (t, d)
+        fut[s] = (t, {v: on_disk(tmp, f"{s}_{v}", d[v]) for v in VARS})
+        del d
         counts.append({"model": model, "scenario": s, **c})
     log.info("%s: loaded raw weather (%.1f min)", model, (time.time() - t_start) / 60)
 
@@ -445,7 +474,9 @@ def project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, ri
     q_store = {k: None for k in keys}
     full_t = {s: concat_time(hist_t, fut[s][0]) for s in pc["scenarios"]}
     for k in keys:
-        q_store[k] = np.full((len(full_t[k[0]]), n_cells), INT16_FILL, dtype="int16")
+        q_store[k] = np.lib.format.open_memmap(f"{tmp}/risk_{'_'.join(k)}.npy", mode="w+", dtype="int16",
+                                               shape=(len(full_t[k[0]]), n_cells))
+        q_store[k][:] = INT16_FILL
     yearly = {k: [] for k in keys}
     monthly = {k: [] for k in keys}
     diag_rows, mbcn_stats = [], {}
@@ -472,38 +503,46 @@ def project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, ri
             log.info("%s: hybrid %.1f min", model, (time.time() - t_m) / 60)
         if pc.get("raw_sign_check"):
             versions["raw"] = (hist_c, [s[1] for s in series])
-        hist_cache = {}
-        for method, (h_adj, f_adj) in versions.items():
-            for si, s in enumerate(pc["scenarios"]):
-                if method == "raw" and s != pc["raw_sign_check"]["scenario"]:
-                    continue
-                t = full_t[s]
-                base = {v: np.concatenate([h_adj[v], f_adj[si][v]]) for v in VARS}
-                cols = scorer.features(t, base, chunk)
-                cols["pr_daily"] = base["pr"]
-                use_models = models if method != "raw" else {pc["primary_version"]: models[pc["primary_version"]]}
-                # 1991-2014 is the same historical run in every scenario: score it once and reuse
-                n_hist = len(hist_t)
-                reuse = hist_cache.get(method)
-                risks = scorer.risk(cols, chunk, use_models, first_day=n_hist if reuse else 0)
-                if reuse:
-                    for ver in risks:
-                        risks[ver][:n_hist] = reuse[ver]
-                else:
-                    hist_cache[method] = {ver: r[:n_hist].copy() for ver, r in risks.items()}
-                for ver, r in risks.items():
-                    if method == "raw":
-                        raw_check.append(_late_change(t, r, config, model, s, ver, chunk))
+        # Score part of the chunk's cells at a time, and drop each method when it is done: the
+        # inputs for ~40,000 days take several GB. Cells are scored independently, so the number of
+        # parts changes the memory needed, not the result.
+        del h_qdm, f_qdm
+        n_hist = len(hist_t)
+        parts = np.array_split(np.arange(len(chunk)), pc.get("score_parts", 1))
+        for method in list(versions):
+            h_adj, f_adj = versions.pop(method)
+            for local in parts:
+                cells, reuse = chunk[local], None
+                for si, s in enumerate(pc["scenarios"]):
+                    if method == "raw" and s != pc["raw_sign_check"]["scenario"]:
                         continue
-                    k = (s, method, ver)
-                    q_store[k][:, chunk] = encode_logit(r)
-                    ys = yearly_summary(t, r, cols, ctx["cell_max"], chunk, config)
-                    yearly[k].append((chunk, ys))
-                    monthly[k].append((len(chunk), monthly_regional(t, r)))
-                    if si == 0:     # the historical part is identical for both scenarios
-                        n_hist = len(hist_t)
-                        diag_rows.append((method, ver, chunk, t[:n_hist], r[:n_hist].copy()))
-                del cols, risks, base
+                    t = full_t[s]
+                    base = {v: np.concatenate([h_adj[v][:, local], f_adj[si][v][:, local]]) for v in VARS}
+                    cols = scorer.features(t, base, cells)
+                    cols["pr_daily"] = base["pr"]
+                    use_models = models if method != "raw" else {pc["primary_version"]: models[pc["primary_version"]]}
+                    # 1991-2014 is the same historical run in every scenario: score it once and reuse
+                    risks = scorer.risk(cols, cells, use_models, first_day=n_hist if reuse else 0)
+                    if reuse:
+                        for ver in risks:
+                            risks[ver][:n_hist] = reuse[ver]
+                    else:
+                        reuse = {ver: r[:n_hist].copy() for ver, r in risks.items()}
+                    for ver, r in risks.items():
+                        if method == "raw":
+                            raw_check.append(_late_change(t, r, config, model, s, ver, cells))
+                            continue
+                        k = (s, method, ver)
+                        q_store[k][:, cells] = encode_logit(r)
+                        ys = yearly_summary(t, r, cols, ctx["cell_max"], cells, config)
+                        yearly[k].append((cells, ys))
+                        monthly[k].append((len(cells), monthly_regional(t, r)))
+                        if si == 0:     # the historical part is identical for both scenarios
+                            diag_rows.append((method, ver, cells, t[:n_hist], r[:n_hist].copy()))
+                    del cols, risks, base
+            del h_adj, f_adj
+        del obs_c, hist_c, series
+        release_memory()
         log.info("%s: chunk of %d cells done (%.1f min)", model, len(chunk), (time.time() - t_start) / 60)
 
     # --- write daily risk files and assemble summaries

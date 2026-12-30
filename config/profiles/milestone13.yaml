@@ -38,4 +38,4 @@ regions:
     # The raw-weather sign check only decided whether California needed MBCn; that is settled.
     projections: {bias_methods: [qdm, mbcn], raw_sign_check: null}
   southeast:
-    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4}
+    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4, score_parts: 3}

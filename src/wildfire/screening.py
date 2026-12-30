@@ -40,13 +40,13 @@ VERSIONS = ["tfree", "tcons"]
 
 
 # ============================================================================ 1. files
-def audit_files(config: dict, model: str) -> pd.DataFrame:
+def audit_files(config: dict, model: str, scenario: str = "historical") -> pd.DataFrame:
     """One row per variable: files, days, calendar, units, NaN %, min / median / max (whole box).
     ``problems`` is empty when the files are complete."""
-    y0, y1 = config["climate"]["years"]["historical"]
+    y0, y1 = config["climate"]["years"]["historical" if scenario == "historical" else "future"]
     rows = []
     for var in config["climate"]["variables"]:
-        files = sorted((config["paths"]["raw"] / "nex_gddp" / model / "historical" / var).glob("*.nc"))
+        files = sorted((config["paths"]["raw"] / "nex_gddp" / model / scenario / var).glob("*.nc"))
         problems, parts, units, cal, days = [], [], set(), set(), 0
         years = [int(f.stem.split("_")[-2]) for f in files]
         if years != list(range(y0, y1 + 1)):
@@ -67,7 +67,7 @@ def audit_files(config: dict, model: str) -> pd.DataFrame:
         if units != {RAW_UNITS[var]}:
             problems.append(f"units {sorted(units)}")
         x = np.concatenate(parts) if parts else np.array([np.nan])
-        rows.append({"model": model, "scenario": "historical", "variable": var, "files": len(files),
+        rows.append({"model": model, "scenario": scenario, "variable": var, "files": len(files),
                      "shape": str(x.shape), "time_start": f"{years[0]}-01-01" if years else "",
                      "time_end": f"{years[-1]}-12-31" if years else "", "days": days,
                      "calendar": ";".join(sorted(cal)), "units": ";".join(sorted(units)),
