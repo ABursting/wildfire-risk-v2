@@ -53,6 +53,8 @@ def main(argv=None) -> int:
     p.add_argument("--model", required=True)
     p.add_argument("--profile", default="milestone13_timing")
     p.add_argument("--stored", default="milestone5a/milestone5a_v1")
+    p.add_argument("--stored-changes", default="milestone6/milestone6_v2/risk_changes.csv",
+                   help="stored changes with today's summary baseline (Milestone 5a's used 1991-2020 everywhere)")
     p.add_argument("--tol", type=float, default=1e-6)
     a = p.parse_args(argv)
     config = load_config(a.region, a.profile)
@@ -64,11 +66,15 @@ def main(argv=None) -> int:
         if not (new_dir / f"{t}.csv").exists():
             print("not in this run:", t)
             continue
-        old = pd.concat([pd.read_csv(f) for f in (old_dir / f"{t}.csv", old_dir / f"{t}_hybrid.csv") if f.exists()])
+        files = ([published_dir(config) / a.stored_changes] if t == "changes"
+                 else [f for f in (old_dir / f"{t}.csv", old_dir / f"{t}_hybrid.csv") if f.exists()])
+        old = pd.concat([pd.read_csv(f) for f in files])
         new = pd.read_csv(new_dir / f"{t}.csv")
         for col in ("climate_model", "model"):
             if col in new:
                 new = new[new[col] == a.model]
+        if t == "clustering_check":        # not stored for the hybrid
+            new = new[new["method"].isin(old["method"].unique())]
         rows += compare(old.drop_duplicates(), new, t)
     out = pd.DataFrame(rows)
     out.to_csv(new_dir / "timing_run_comparison.csv", index=False)

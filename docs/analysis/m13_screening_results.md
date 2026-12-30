@@ -87,6 +87,11 @@ The five screened models together stay inside every one: C −0.04 / 0.02 (limit
 
 The control runs were not in the original estimate of 18 GB. If the next steps would cross 20 GB, the run stops and the owner is asked.
 
-## What happens after the owner chooses
-1. The timing run on ACCESS-CM2 in the Southeast, which must match the stored Milestone 5a tables.
-2. The futures, one model at a time.
+## The owner's choice (2026-12-30)
+All four that passed, for 10 models in total: trial run first, then future data one model at a time.
+
+## Trial (timing) run: ACCESS-CM2, Southeast (2026-12-30)
+- **It matches** [Certain]. Every projected change is identical to the published table (`milestone6_v2/risk_changes.csv`), as are the 1991–2014 check, the cleaning counts and the clustering of extremes (`data/published/southeast/milestone13/milestone13_timing_v1/timing_run_comparison.csv`).
+- **One table differed, by at most 0.4 %** (average risk per month), and the cause is known: this run averaged smaller groups of cells, which gave a cell that never has data a different weight. Rebuilding the stored averages from the new daily risk files gives the stored numbers to 0.001 %. The averaging was fixed before the new models ran. No headline uses this table.
+- **Time:** 101 minutes, plus 5 for the summaries. **Memory:** about 10 GB at most, of 15 GB.
+- **It ran out of memory twice first.** The code was sized for two correction methods at a time and this run does three. Large arrays now sit in temporary files on disk, and scoring is done in smaller parts.

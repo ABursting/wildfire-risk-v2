@@ -413,8 +413,18 @@ def yearly_summary(t, risk: np.ndarray, cols: dict, cell_max: dict, cells: np.nd
 
 def monthly_regional(t, risk: np.ndarray) -> pd.DataFrame:
     """Mean raw risk per (year, month) over all cells: for seasonal cycles."""
-    df = pd.DataFrame({"year": _years(t), "month": _months(t), "risk": np.nanmean(risk, axis=1),
-                       "n": np.isfinite(risk).sum(1)})
+    return monthly_from_daily(t, *daily_sum(risk))
+
+
+def daily_sum(risk: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Per day: sum over cells and number of cells with a value. Sums of several groups of cells
+    can be added, which averages of averages cannot (a cell that never has data would shift them)."""
+    return np.nansum(risk, axis=1, dtype="float64"), np.isfinite(risk).sum(1)
+
+
+def monthly_from_daily(t, total: np.ndarray, n: np.ndarray) -> pd.DataFrame:
+    mean = np.divide(total, n, out=np.full(len(total), np.nan), where=n > 0)
+    df = pd.DataFrame({"year": _years(t), "month": _months(t), "risk": mean, "n": n})
     return df.groupby(["year", "month"], as_index=False).agg(risk=("risk", "mean"))
 
 
@@ -509,6 +519,7 @@ def _project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, r
         del h_qdm, f_qdm
         n_hist = len(hist_t)
         parts = np.array_split(np.arange(len(chunk)), pc.get("score_parts", 1))
+        daily = {}            # regional means are formed per chunk, not per part: same as the first runs
         for method in list(versions):
             h_adj, f_adj = versions.pop(method)
             for local in parts:
@@ -536,11 +547,15 @@ def _project_model(config: dict, ctx: dict, bundle: dict, model: str, out_dir, r
                         q_store[k][:, cells] = encode_logit(r)
                         ys = yearly_summary(t, r, cols, ctx["cell_max"], cells, config)
                         yearly[k].append((cells, ys))
-                        monthly[k].append((len(cells), monthly_regional(t, r)))
+                        tot, n = daily_sum(r)
+                        tot0, n0 = daily.get(k, (0.0, 0))
+                        daily[k] = (tot0 + tot, n0 + n)
                         if si == 0:     # the historical part is identical for both scenarios
                             diag_rows.append((method, ver, cells, t[:n_hist], r[:n_hist].copy()))
                     del cols, risks, base
             del h_adj, f_adj
+        for k, (tot, n) in daily.items():
+            monthly[k].append((len(chunk), monthly_from_daily(full_t[k[0]], tot, n)))
         del obs_c, hist_c, series
         release_memory()
         log.info("%s: chunk of %d cells done (%.1f min)", model, len(chunk), (time.time() - t_start) / 60)

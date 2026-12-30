@@ -211,3 +211,15 @@ def test_trigger_without_sign_check(tmp_path):
     df = pj.trigger(cfg, tmp_path)
     assert len(df) == 3 and not df["sign_disagrees"].any()
     assert int(df["region_models_failing"].iloc[0]) == 2 and not bool(df["region_trigger_fires"].iloc[0])
+
+
+def test_regional_mean_does_not_depend_on_the_parts():
+    t = pd.date_range("2000-01-01", "2000-03-31")
+    r = np.random.default_rng(0).random((len(t), 7)).astype("float32")
+    r[:, 2] = np.nan                   # a cell that never has data
+    r[:5] = np.nan
+    whole = pj.monthly_regional(t, r)
+    tot, n = [sum(x) for x in zip(*[pj.daily_sum(r[:, c]) for c in np.array_split(np.arange(7), 3)])]
+    pd.testing.assert_frame_equal(pj.monthly_from_daily(t, tot, n), whole, rtol=1e-12)
+    jan = np.nanmean(np.nanmean(r[5:31].astype(float), axis=1))
+    assert np.isclose(whole["risk"].iloc[0], jan)
