@@ -1,0 +1,4 @@
+model,scenario,tasmax_temp_spikes_masked,tasmax_tasmax_above_record_kept,tasmax_values,tasmin_temp_spikes_masked,tasmin_values,hurs_hurs_clipped,hurs_values,pr_pr_masked,pr_values,sfcWind_values
+NorESM2-MM,historical,0,0,10879920,0,10879920,200,10879920,0,10879920,10879920
+NorESM2-MM,ssp245,0,0,38986380,0,38986380,758,38986380,1,38986379,38986380
+NorESM2-MM,ssp585,0,2,38986380,0,38986380,843,38986380,0,38986380,38986380
