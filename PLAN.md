@@ -128,7 +128,7 @@ Everything else is in **After v1** at the end of this file, so nothing is lost.
 - the site and README text against the published tables.
 
 ## ◐ Milestone 13: More climate models (branch `milestone-13-more-models`)
-> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions and the design check's fixes (2026-12-25) are included. Screening done 2026-12-29 (`docs/analysis/m13_screening_results.md`): four models pass, one is borderline. **Next: the owner chooses the models**, then a timing run, then the futures.
+> Started 2026-12-25. Rules: `docs/analysis/m13_model_selection.md`, written before any download. Owner decisions and the design check's fixes (2026-12-25) are included. Screening done 2026-12-29 (`docs/analysis/m13_screening_results.md`): four models pass, one is borderline. The owner added all four (2026-12-30). Futures, re-runs and comparison are done: the headlines hold (`docs/analysis/m13_results.md`). **Next: the owner's review and a PR**, then the results audit.
 
 Adds 3–5 climate models to the current six and reports how the headline results change. The fire model is not retrained, and the bias corrections stay as they are (QDM in California, the hybrid in the Southeast).
 1. **Rules first:** hard filters, screening limits, selection rule and download estimate. *Owner approves.*
