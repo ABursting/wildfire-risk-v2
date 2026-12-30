@@ -2,3 +2,4 @@ model,cell_months_mbcn,cell_months_skipped,hybrid_groups_corrected,hybrid_groups
 NorESM2-MM,23833,191,48024,24
 CNRM-ESM2-1,23879,145,48024,24
 GFDL-CM4,23727,297,48024,24
+TaiESM1,23954,70,48024,24
