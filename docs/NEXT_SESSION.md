@@ -59,7 +59,8 @@
 
 ## Milestone 13: more climate models (branch `milestone-13-more-models`, no PR yet)
 - **Done:** the four added models (NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1) are projected in both regions, and the ten-model ensemble, emergence and strain results are compared with the published six. Read `docs/analysis/m13_results.md` first.
-- **Waiting on the owner:** opening the PR; the independent results audit; whether the README and website move to ten models (not before the audit).
+- **Results audit done (2026-12-30):** numbers and conclusion confirmed; corrections to `m13_results.md` are listed as 8.1–8.5 in `docs/audits/findings.md`.
+- **Waiting on the owner:** approving those corrections; opening the PR; whether the README and website move to ten models.
 - **Where things are:** tables in `data/published/<region>/milestone13/`; daily risk files in the private dataset under `derived/<region>/milestone13_risk_v1`; the fire model under `models/<region>/`.
 - **The new models' cropped weather files are on the cloud container's disk only.** The plan is to keep them until the results audit, but a reclaimed container loses them, and fetching them again costs about 13 GB, which would cross the 20 GB stop.
 - **Downloads:** 18.91 GB. Stop and ask before 20 GB. The ledger isn't in git: in a fresh container, start it at 18.91 under `milestone_13`, and always pass `--milestone milestone_13`.
@@ -75,9 +76,6 @@
 ## Next session prompts (paste one)
 **Website session:**
 > Repo `ABursting/wildfire-risk-v2`. Read `CLAUDE.md`, `docs/NEXT_SESSION.md` (sections "Current state" and "Website: how to keep working on it"), `docs/site/BRIEF.md`, `docs/site/COMPARISON.md` and `docs/PRESENTATION_BACKLOG.md`. I want to keep refining the report website in `site/report/`. First, add a "Why this matters / what this means" section on the implications of the findings: propose its placement and content to me before building it. Work on a branch, test on desktop and phone (light and dark, no console errors, every number read from the data files), update the private preview, and open a PR for me to review. Follow my response preferences: lead with problems, tag confidence, plain English for every step.
-
-**Milestone 13 results audit:**
-> Repo `ABursting/wildfire-risk-v2`. Follow `docs/audits/INSTRUCTIONS.md` and `docs/audits/README.md`. Independently audit the Milestone 13 results: `docs/analysis/m13_results.md` against the rules in `docs/analysis/m13_model_selection.md` and the tables in `data/published/<region>/milestone13/`.
 
 ## History (older status notes, kept for the record)
 

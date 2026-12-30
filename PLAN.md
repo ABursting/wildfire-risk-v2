@@ -141,7 +141,7 @@ Adds 3–5 climate models to the current six and reports how the headline result
 
 🔍 **Audit, ☑ design check** (done 2026-12-25, go with changes; fixes made with the owner's approval; where it runs is open; `docs/audits/2026-12-25_milestone-13-design/`) of `m13_model_selection.md` (before any download: new pass/fail limits and more than 5 GB; `docs/audits/INSTRUCTIONS.md`). Commissioned by the owner 2026-12-25.
 
-🔍 **Audit, ☐ results audit** after the PR merges and before any new number goes on the website.
+🔍 **Audit, ☑ results audit** (done 2026-12-30, before the PR at the owner's request; `docs/audits/2026-12-30_milestone-13-results/`): numbers confirmed, text corrections open.
 
 ## Product layer
 Turns the research model into a working, public product. Added 2026-11-01 (see `docs/CHANGELOG.md`).

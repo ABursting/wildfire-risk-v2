@@ -16,7 +16,8 @@ How this differs from the other docs:
   - The Southeast's present fire season under the temperature-free model is still unsettled (7 of 10 models up at +2 °C).
   - TaiESM1 raises the top of the late-century range in both regions.
 - **Who decided:** the owner chose the models; the comparison rules were fixed on 2026-12-25.
-- **Still open:** the independent results audit, and whether the README and website move to ten models.
+- **Results audit run early** (owner, 2026-12-30): before the merge, not after as `PLAN.md` planned. It confirmed the numbers and the conclusion, and asks for corrections to the write-up (`docs/audits/findings.md`, 8.1–8.5).
+- **Still open:** those corrections, and whether the README and website move to ten models.
 
 ## 2026-12-29: Milestone 13, candidate climate models screened
 - **What changed:**

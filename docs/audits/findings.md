@@ -106,3 +106,13 @@ Owner, 2026-11-10: adopt every change the reviewer and the agent agreed on. 3.1�
 | 7.7 | The selection step rarely has a choice to make; NorESM2-MM and TaiESM1 are related | Low-Medium | Fixed: stated in the rules; headlines repeated without each related model (`ensemble.leave_one_out`) | Reviewer: Say so; repeat the headlines without each of the pair |
 | 7.8 | Limits are lenient, and two pairs of checks overlap | Low | Fixed: two misses from one overlapping pair count as borderline | Reviewer: Two misses from one pair count as borderline |
 | 7.9 | Smaller disclosures: slower-warming lean, +4 °C could rest on 6 models, CNRM models' weaker fire-weather skill | Low | Stated in the rules; to be repeated in the write-up | Reviewer: State in the write-up |
+
+## Audit 8: 2026-12-30, results audit of Milestone 13, ten climate models ([report](2026-12-30_milestone-13-results/report.md))
+| # | Finding (plain language) | Severity | Status | Where / how |
+|---|---|---|---|---|
+| 8.1 | The Southeast 7-of-10 result (temperature free, fire season, +2 °C) is rightly called "no agreement", but the write-up doesn't say that the count depends on the weather correction (4, 7 or 9 of 10) or that most changes are within natural variability | Medium | Open (owner to decide) | Reviewer: Add both facts and use the suggested wording |
+| 8.2 | TaiESM1 is a much larger outlier than stated: already far above the old six in the Southeast by 2041–70 under high emissions (whole year ×1.86 / ×2.19 against ×1.32 / ×1.55); its files hold 449 cell-days above the world record temperature, kept on purpose but not mentioned | Medium | Open (owner to decide) | Reviewer: Keep the model; report both facts |
+| 8.3 | "No group stands out" is wrong for one emergence case: California, constrained, middle emissions, S/N ≥ 2 by 2090 (original six 3 %, average group 11 %) | Low-Medium | Open (owner to decide) | Reviewer: Correct the sentence |
+| 8.4 | Southeast fire-season medians that went down aren't shown (e.g. late century, high emissions, ×1.30 / ×1.63 to ×1.26 / ×1.58) | Low-Medium | Open (owner to decide) | Reviewer: Add the rows; soften "little changes" |
+| 8.5 | Small text errors: one main-version strain result does stand out; 28 % not 29 %; humidity below 0 isn't clipped; a second exception without TaiESM1 | Low | Open (owner to decide) | Reviewer: Fix the text |
+| 8.6 | The audit ran before the merge, not after as `PLAN.md` says | Low | Fixed: recorded in `CHANGELOG.md` | Reviewer: Record it |
