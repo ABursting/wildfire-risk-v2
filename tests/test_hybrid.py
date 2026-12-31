@@ -106,3 +106,11 @@ def test_projection_wrapper_keeps_rain_and_values_outside_blocks():
     inb = (fut_t.year <= 2024) & (fut_t.month == 7)
     assert np.allclose(np.sort(f["vpd"][inb], 0), np.sort(fut["vpd"][inb], 0))   # same values, reordered
     assert not np.array_equal(f["vpd"][inb], fut["vpd"][inb])
+    # the same cells shared between processors give exactly the same series
+    config["projections"]["workers"] = 2
+    st2 = {}
+    h2, (f2,) = pj.apply_hybrid(config, obs_t, obs, obs_t, hist, [fut_t], [fut], st2)
+    assert st2 == st
+    for v in h:
+        np.testing.assert_array_equal(h2[v], h[v])
+        np.testing.assert_array_equal(f2[v], f[v])

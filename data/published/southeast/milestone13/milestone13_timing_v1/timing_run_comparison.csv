@@ -1,0 +1,71 @@
+table,column,rows,max_relative_difference
+changes,years,66,0.0
+changes,warming_level,66,0.0
+changes,risk_annual_mean_ratio,66,0.0
+changes,risk_season_mean_ratio,66,0.0
+changes,season_length_days_base,66,0.0
+changes,season_length_days_future,66,0.0
+changes,extreme_days_base,66,0.0
+changes,extreme_days_future,66,0.0
+changes,vpd_season_change_pct,66,0.0
+changes,pr_wet_season_change_pct,66,0.0
+changes,pr_wateryear_anom_season_change_sd,66,0.0
+changes,pr_prev_wet_anom_season_change_sd,66,0.0
+changes,novel_vpd_share,66,0.0
+changes,novel_vpd_cells_over_10pct,66,0.0
+changes,novel_vpd_mean_30d_share,66,0.0
+changes,novel_vpd_mean_30d_cells_over_10pct,66,0.0
+changes,novel_tmax_mean_30d_share,66,0.0
+changes,novel_tmax_mean_30d_cells_over_10pct,66,0.0
+changes,(rows without a stored match),66,0.0
+monthly_regional_risk,risk,15840,0.004374002140823176
+monthly_regional_risk,(rows without a stored match),15840,0.0
+historical_check,abslog_season_mean,6,0.0
+historical_check,abslog_p50,6,0.0
+historical_check,abslog_p90,6,0.0
+historical_check,abslog_p99,6,0.0
+historical_check,abslog_extreme_cells_mean,6,0.0
+historical_check,abslog_extreme_cells_p90,6,0.0
+historical_check,abslog_cycle_max,6,0.0
+historical_check,season_mean,6,0.0
+historical_check,p50,6,0.0
+historical_check,p90,6,0.0
+historical_check,p99,6,0.0
+historical_check,extreme_cells_mean,6,0.0
+historical_check,extreme_cells_p90,6,0.0
+historical_check,cycle_m01,6,0.0
+historical_check,cycle_m02,6,0.0
+historical_check,cycle_m03,6,0.0
+historical_check,cycle_m04,6,0.0
+historical_check,cycle_m05,6,0.0
+historical_check,cycle_m06,6,0.0
+historical_check,cycle_m07,6,0.0
+historical_check,cycle_m08,6,0.0
+historical_check,cycle_m09,6,0.0
+historical_check,cycle_m10,6,0.0
+historical_check,cycle_m11,6,0.0
+historical_check,cycle_m12,6,0.0
+historical_check,exceeds_noise,6,0.0
+historical_check,n_exceed,6,0.0
+historical_check,(rows without a stored match),6,0.0
+cleaning_counts,tasmax_temp_spikes_masked,3,0.0
+cleaning_counts,tasmax_tasmax_above_record_kept,3,0.0
+cleaning_counts,tasmax_values,3,0.0
+cleaning_counts,tasmin_temp_spikes_masked,3,0.0
+cleaning_counts,tasmin_values,3,0.0
+cleaning_counts,hurs_hurs_clipped,3,0.0
+cleaning_counts,hurs_values,3,0.0
+cleaning_counts,pr_pr_masked,3,0.0
+cleaning_counts,pr_values,3,0.0
+cleaning_counts,sfcWind_values,3,0.0
+cleaning_counts,(rows without a stored match),3,0.0
+mbcn_stats,cell_months_mbcn,1,0.0
+mbcn_stats,cell_months_skipped,1,0.0
+mbcn_stats,hybrid_groups_corrected,1,0.0
+mbcn_stats,hybrid_groups_skipped,1,0.0
+mbcn_stats,(rows without a stored match),1,0.0
+clustering_check,count_p50,4,0.0
+clustering_check,count_p90,4,0.0
+clustering_check,count_p99,4,0.0
+clustering_check,share_days_over_15pct_cells,4,0.0
+clustering_check,(rows without a stored match),4,0.0

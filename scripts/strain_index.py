@@ -21,13 +21,13 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from wildfire import projections as pj  # noqa: E402
+from wildfire import runs  # noqa: E402
 from wildfire import strain as st  # noqa: E402
 from wildfire import strain_run as sr  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
 from wildfire.milestone2 import published_dir  # noqa: E402
 
 STEPS = ["hindcast", "validate", "realism", "project", "summarize"]
-RUN = "milestone5b_v1"
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 log = logging.getLogger("strain_index")
 
@@ -52,8 +52,11 @@ def main(argv=None):
     ap.add_argument("--methods", nargs="+", default=None,
                     help="only these bias-adjustment methods (a method added later, e.g. the M6 hybrid); "
                          "tables get a _<methods> suffix and existing ones are never overwritten")
+    ap.add_argument("--profile", help="settings in config/profiles/, e.g. milestone13 (realism project summarize)")
     a = ap.parse_args(argv)
-    config = load_config(a.region)
+    config = runs.apply_added_models(load_config(a.region, a.profile))
+    if a.profile and {"hindcast", "validate"} & set(a.steps):
+        raise SystemExit("--profile applies to realism, project and summarize only: the hindcast doesn't change")
     sfx = ""
     if a.methods:
         config["projections"]["bias_methods"] = list(a.methods)
@@ -61,21 +64,22 @@ def main(argv=None):
         if {"hindcast", "validate"} & set(a.steps):
             raise SystemExit("--methods applies to realism, project and summarize only")
     si = config["strain_index"]
-    out = published_dir(config) / "milestone5b" / RUN
+    out = published_dir(config) / config["runs"]["strain"]["group"] / config["runs"]["strain"]["name"]
+    hdir = config["paths"]["processed"] / config["runs"]["hindcast"]
+    risk5a = config["paths"]["processed"] / config["runs"]["strain_reads_risk"]
+    written = {"hindcast": ["audit_hindcast.csv"], "validate": ["validation.csv", "verdict.csv"],
+               "realism": [f"realism{sfx}.csv"],
+               "project": [f"yearly_runs{sfx}.csv.gz", f"months_runs{sfx}.csv.gz", f"unit_weights_runs{sfx}.csv"],
+               "summarize": [f"changes{sfx}.csv", f"ensemble_summary{sfx}.csv", f"high_days_by_month{sfx}.csv"]}
+    runs.refuse_overwrite(out, [n for s in a.steps for n in written[s]])
     out.mkdir(parents=True, exist_ok=True)
-    hdir = config["paths"]["processed"] / RUN
-    risk5a = config["paths"]["processed"] / "milestone5a_v1"
     rng = np.random.default_rng(config["model"]["random_state"])
     hbase = (1992, 2020)
     fires = sr.fire_tables(config)
     log.info("fire tables: %d PSAs with starts; scales: %s", len(fires["starts_by_unit"]),
              {k: (round(v.min(), 2), round(v.median(), 2), round(v.max(), 2)) for k, v in fires["scales"].items()})
-    if not a.methods:
+    if not a.methods and not (out / "unit_scales.csv").exists():
         pd.DataFrame(fires["scales"]).assign(starts_1992_2014=fires["starts_by_unit"]).rename_axis("psa").to_csv(out / "unit_scales.csv")
-    for name in ("realism.csv", "yearly_runs.csv.gz", "changes.csv"):
-        stem, ext = name.split(".", 1)
-        if a.methods and (out / f"{stem}{sfx}.{ext}").exists() and {"realism", "project", "summarize"} & set(a.steps):
-            raise FileExistsError(out / f"{stem}{sfx}.{ext}")
 
     if "hindcast" in a.steps:
         paths = sr.hindcast(config, hdir)
@@ -121,7 +125,7 @@ def main(argv=None):
             hs = sr.yearly_realism_stats(hres, (1992, 2014), core)
             hw = hres["weights"]
             for method in config["projections"]["bias_methods"]:
-                for cm in [m["name"] for m in config["climate"]["models"]]:
+                for cm in runs.models_to_run(config):
                     p = risk5a / f"risk_{cm}_ssp245_{method}_{ver}.nc"
                     res, _ = index_for(config, p, fires)
                     ms = sr.yearly_realism_stats(res, (1992, 2014), core)

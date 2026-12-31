@@ -9,6 +9,49 @@ How this differs from the other docs:
 
 ---
 
+## 2026-12-30: Milestone 13, ten climate models instead of six
+- **What changed:** the owner chose to add NorESM2-MM, CNRM-ESM2-1, GFDL-CM4 and TaiESM1. Their future weather was downloaded, turned into daily risk with the unchanged fire model, and the ensemble, emergence and strain results were re-run as new `milestone13` outputs. Nothing published was overwritten, and the README and website still show six models.
+- **What we learned** (`docs/analysis/m13_results.md`):
+  - The headline results hold. California at +2 °C: ×1.19 / ×1.34 (was ×1.19 / ×1.32), all 10 models up.
+  - The Southeast's present fire season under the temperature-free model is still unsettled (7 of 10 models up at +2 °C).
+  - TaiESM1 raises the top of the late-century range in both regions.
+- **Who decided:** the owner chose the models; the comparison rules were fixed on 2026-12-25.
+- **Results audit run early** (owner, 2026-12-30): before the merge, not after as `PLAN.md` planned. It confirmed the numbers and the conclusion. The owner approved its corrections to the write-up, now made (`docs/audits/findings.md`, 8.1–8.5).
+- **Still open:** whether the README and website move to ten models.
+
+## 2026-12-29: Milestone 13, candidate climate models screened
+- **What changed:**
+  - Seven candidate climate models were checked against the rules of 2026-12-25. Two are out before screening (CanESM5 and UKESM1-0-LL warm too fast). Four pass: NorESM2-MM, CNRM-ESM2-1, GFDL-CM4, TaiESM1. GFDL-ESM4 is borderline (its California fire season runs too long). Results: `docs/analysis/m13_screening_results.md`.
+  - The final fire model had never been backed up. It was rebuilt, reproduces the stored risk exactly in both regions, and is now in the private dataset.
+  - New code: `scripts/screen_models.py`, `scripts/fire_model_check.py`, and `scripts/download.py --pull --include` (restores only the files asked for).
+- **What we learned:** the screen hardly selects, as the rules predicted. The four that pass are the four expected before downloading, and they lean towards slower warming.
+- **Not changed:** no limit was moved. No future climate data has been downloaded, and no published result or website number has changed.
+- **Downloads:** 4.27 GB so far for this milestone; about 19 GB expected in total, close to the 20 GB stop.
+- **Who decided:** the limits were approved by the owner on 2026-12-25. The choice of models is open (owner).
+
+## 2026-12-25: Milestone 13 design check, fixes made
+- **What changed in the rules** (`docs/analysis/m13_model_selection.md`; report in `docs/audits/2026-12-25_milestone-13-design/`):
+  - old-versus-new comparison uses the average of the models; the first version could never report a real change;
+  - emergence shares are compared only between groups of six models under one rule;
+  - Southeast summer dryness is now screened; overlapping checks can't fail a model on their own;
+  - a near-miss rule for a rebuilt fire model, and a timing run on one current model before futures are downloaded (expected total about 18 GB).
+- **What changed in the code:** run names moved to `config/` (`runs`, `ensemble`, `config/profiles/`); scripts take `--profile` and refuse to overwrite finished tables; the download manifest keeps rows for files that aren't on the disk; the whole-globe download fallback can be turned off. The default settings still describe the published six-model run.
+- **Why:** an independent reviewer found one test that couldn't fail and scripts that could replace the tables behind the website.
+- **Who decided:** the owner approved all the reviewer's fixes. Where the milestone runs is still open.
+
+## 2026-12-25: Milestone 13 started (more climate models), rules proposed
+- **What changed:** `PLAN.md` gains Milestone 13, moved up from "After v1". `docs/analysis/m13_model_selection.md` proposes the filters, per-model screening limits, selection rule and download estimate. Nothing has been downloaded.
+- **Why:** six models is a small ensemble, and results such as the Southeast's +2 °C fire season turn on one or two of them.
+- **Additions to the earlier rules, not yet approved:**
+  - a limit on how fast a model warms (TCR 1.2–2.4 °C);
+  - a working definition of "near-duplicate" (same atmosphere generation);
+  - per-model versions of the Milestone 6 checks, which tested the six models together.
+- **Owner decisions (same day):**
+  - exclude models outside the TCR range (confirms the first addition above);
+  - data: no hard limit, around 80 GB for the whole project; delete raw files when done unless they're likely to be needed again (`CLAUDE.md` updated);
+  - an independent design check before any download.
+- **Who decided:** the owner, as listed; the agent drafted the rules.
+
 ## 2026-12-22: Going public, with the website on GitHub Pages
 - **What changed:**
   - The repository goes public.

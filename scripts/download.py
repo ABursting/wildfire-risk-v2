@@ -24,7 +24,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from wildfire import download as dl  # noqa: E402
 from wildfire import storage  # noqa: E402
+from wildfire import runs  # noqa: E402
 from wildfire.config import load_config  # noqa: E402
+from wildfire.milestone2 import versioned_path  # noqa: E402
 
 DATASETS = ["boundaries", "npl", "fpa", "gridmet", "nex", "landfire"]
 
@@ -38,16 +40,21 @@ def main(argv=None) -> int:
     p.add_argument("--years", nargs="+", type=int, help="only these years (for test runs)")
     p.add_argument("--workers", type=int, default=4, help="parallel NEX-GDDP requests")
     p.add_argument("--pull", action="store_true", help="restore data/raw from Hugging Face first")
+    p.add_argument("--include", nargs="+", metavar="PATTERN",
+                   help='with --pull: restore only matching files, e.g. "gridmet/*" "fpa_fod/*"')
     p.add_argument("--push", action="store_true", help="upload data/raw to Hugging Face at the end")
     p.add_argument("--milestone", default="milestone_1",
                    help="which milestone's transfer budget to count against (config data_budget)")
-    p.add_argument("--no-audit", action="store_true", help="skip the (slow) Milestone 1 audit")
+    p.add_argument("--profile", help="settings in config/profiles/, e.g. milestone13_screen")
+    p.add_argument("--no-audit", action="store_true", help="skip the (slow) audit table")
     p.add_argument("--no-download", action="store_true", help="skip downloading (e.g. push/audit only)")
     args = p.parse_args(argv)
+    if args.include and not args.pull:
+        p.error("--include needs --pull")
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log = logging.getLogger("download")
-    configs = [load_config(r) for r in args.region]
+    configs = [runs.apply_added_models(load_config(r, args.profile)) for r in args.region]
     for c in configs:
         c["paths"]["raw"].mkdir(parents=True, exist_ok=True)
     budget = dl.Budget.from_config(configs[0], args.milestone)
@@ -55,7 +62,8 @@ def main(argv=None) -> int:
 
     if args.pull:
         for c in configs:
-            log.info("Restored %d files for %s from Hugging Face", storage.pull(c), c["region"]["name"])
+            log.info("Restored %d files for %s from Hugging Face", storage.pull(c, args.include, budget),
+                     c["region"]["name"])
 
     t0 = time.time()
     try:
@@ -72,8 +80,9 @@ def main(argv=None) -> int:
 
     for c in configs if not args.no_audit else []:
         audit = dl.audit_region(c)
-        out = dl.REPO_ROOT / "data" / "published" / c["region"]["name"] / "audit" / "milestone1_audit.csv"
-        out.parent.mkdir(parents=True, exist_ok=True)
+        # a new file each time: the committed milestone1_audit.csv is never replaced
+        out = versioned_path(dl.REPO_ROOT / "data" / "published" / c["region"]["name"] / "audit",
+                             f"{args.milestone}_audit", ".csv")
         audit.to_csv(out, index=False)
         log.info("Audit for %s (%d rows) -> %s", c["region"]["name"], len(audit), out)
 

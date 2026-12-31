@@ -31,7 +31,7 @@ def _window(months: np.ndarray, m: int) -> np.ndarray:
 
 def apply_hybrid(obs: dict, hist: dict, blocks: list[dict], months: dict, n_iter: int = 20,
                  seed: int = 0, pooled: bool = False, wet_mm: float = 1.0, min_group: int = 30,
-                 stats: dict | None = None) -> tuple[dict, list[dict]]:
+                 stats: dict | None = None, first_cell: int = 0) -> tuple[dict, list[dict]]:
     """Hybrid reordering of QDM-corrected series.
 
     ``obs``: gridMET {var: (days, cells)}; ``hist``: the model's QDM-corrected historical run;
@@ -39,6 +39,8 @@ def apply_hybrid(obs: dict, hist: dict, blocks: list[dict], months: dict, n_iter
     "blocks": [...]} calendar months (1-12). All dicts need ``pr`` plus ``HYBRID_VARS``.
     Returns (hist, blocks) with ``pr`` unchanged and each other variable holding the same
     values per cell, month and (unless pooled) wet/dry group as the input.
+    ``first_cell``: position of these cells in the whole region. The random numbers depend on it,
+    so a region done in pieces gives exactly the same result as in one go.
     """
     variables = HYBRID_VARS
     is_ratio = np.array([v in RATIO_VARS for v in variables])
@@ -56,7 +58,7 @@ def apply_hybrid(obs: dict, hist: dict, blocks: list[dict], months: dict, n_iter
         ch = months["hist"] == m
         cb = [mb == m for mb in months["blocks"]]
         for c in range(n_cells):
-            rng = np.random.default_rng(seed + 1000 * m + c)
+            rng = np.random.default_rng(seed + 1000 * m + first_cell + c)
             iter_vals = {}        # per target: list of (rows, iterated values in original units)
             for g in (True, False):
                 fo = wo & (wet_o[:, c] == g) & np.isfinite(O[:, c]).all(1)
@@ -71,7 +73,7 @@ def apply_hybrid(obs: dict, hist: dict, blocks: list[dict], months: dict, n_iter
                 h_all = mbcn.jitter_zeros(H[:, c][:, None, :], is_ratio, rng)
                 h = h_all[fh]
                 proj = [h_all[th]] + [mbcn.jitter_zeros(b[t, c][:, None, :], is_ratio, rng) for b, t in zip(Bs, tb)]
-                _, it = mbcn.mbcn_ranks(o, h, proj, n_iter=n_iter, seed=seed + 7 * m + c)
+                _, it = mbcn.mbcn_ranks(o, h, proj, n_iter=n_iter, seed=seed + 7 * m + first_cell + c)
                 # iterated values live in the observed group's standardised space; back to units
                 mo, so = o.mean(0), o.std(0) + 1e-9
                 vals = [p * so + mo for p in it]

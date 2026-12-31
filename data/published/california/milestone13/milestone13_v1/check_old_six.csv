@@ -1,0 +1,17 @@
+table,quantity,statistic,rows,unmatched,max_rel_diff
+ensemble_risk,risk_season_mean_ratio,median,32,0,1.9164745103348907e-16
+ensemble_risk,risk_season_mean_ratio,min,32,0,0.0
+ensemble_risk,risk_season_mean_ratio,max,32,0,0.0
+ensemble_risk,risk_annual_mean_ratio,median,32,0,1.2692629020781937e-16
+ensemble_risk,risk_annual_mean_ratio,min,32,0,2.0240584376804527e-16
+ensemble_risk,risk_annual_mean_ratio,max,32,0,1.7050326993677533e-16
+ensemble_strain,high_days_change,median,192,0,1.9345084653772088e-16
+ensemble_strain,high_days_change,min,192,0,1.9400940906734681e-16
+ensemble_strain,high_days_change,max,192,0,1.8906949889473687e-16
+ensemble_strain,core_span_days_change,median,192,0,2.241541011354298e-16
+ensemble_strain,core_span_days_change,min,192,0,1.8993215353528354e-16
+ensemble_strain,core_span_days_change,max,192,0,2.1426369280485498e-16
+ensemble_strain,longest_run_days_change,median,192,0,1.9607707048285198e-16
+ensemble_strain,longest_run_days_change,min,192,0,2.036140250695939e-16
+ensemble_strain,longest_run_days_change,max,192,0,1.94724431459487e-16
+emergence_summary,share_cells,share,48,0,0.0

@@ -1,0 +1,6 @@
+model,scenario,variable,files,shape,time_start,time_end,days,calendar,units,nan_pct,min,median,max,median_sampled,problems,region
+ACCESS-CM2,historical,tasmax,24,"(8766, 38, 42)",1991-01-01,2014-12-31,8766,proleptic_gregorian,K,22.18,256.7557067871094,294.178466796875,324.9207458496094,False,,california
+ACCESS-CM2,historical,tasmin,24,"(8766, 38, 42)",1991-01-01,2014-12-31,8766,proleptic_gregorian,K,22.18,230.4479217529297,278.9631652832031,307.3878173828125,False,,california
+ACCESS-CM2,historical,pr,24,"(8766, 38, 42)",1991-01-01,2014-12-31,8766,proleptic_gregorian,kg m-2 s-1,22.18,0.0,0.0,0.007204629480838776,False,,california
+ACCESS-CM2,historical,hurs,24,"(8766, 38, 42)",1991-01-01,2014-12-31,8766,proleptic_gregorian,%,22.18,3.3937838077545166,57.35619354248047,102.52748107910156,False,,california
+ACCESS-CM2,historical,sfcWind,24,"(8766, 38, 42)",1991-01-01,2014-12-31,8766,proleptic_gregorian,m s-1,22.18,0.44937649369239807,3.0551929473876953,16.127683639526367,False,,california

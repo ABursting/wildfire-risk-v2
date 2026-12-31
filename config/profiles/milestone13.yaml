@@ -1,0 +1,41 @@
+# Milestone 13: the current six climate models plus the ones the owner chooses after screening.
+# Every output goes to a new folder; Milestone 5a, 5b and 6 outputs are only read.
+# Use with --profile milestone13.
+climate:
+  s3_fallback: false
+  # The owner's choice after screening, 2026-12-30 (docs/analysis/m13_screening_results.md).
+  added_models:
+    - {name: NorESM2-MM,  member: r1i1p1f1, grid: gn}
+    - {name: CNRM-ESM2-1, member: r1i1p1f2, grid: gr}
+    - {name: GFDL-CM4,    member: r1i1p1f1, grid: gr1}
+    - {name: TaiESM1,     member: r1i1p1f1, grid: gn}
+
+runs:
+  fire_model: milestone5a_v1          # the same fitted fire model; never retrained here
+  risk: {group: milestone13, name: milestone13_risk_v1}
+  strain: {group: milestone13, name: milestone13_strain_v1}
+  hindcast: milestone5b_v1
+  strain_reads_risk: milestone13_risk_v1
+  ensemble_reads_risk: [milestone5a_v1, milestone13_risk_v1]
+  ensemble_reads_strain:
+    - {group: milestone5b, name: milestone5b_v1}
+    - {group: milestone13, name: milestone13_strain_v1}
+
+ensemble:
+  group: milestone13
+  run: milestone13_v1
+  min_models: more_than_half
+  # Old-versus-new comparison (design-check findings 7.1, 7.4, 7.7)
+  compare_old_models: [ACCESS-CM2, MPI-ESM1-2-HR, EC-Earth3, FGOALS-g3, MIROC6, MRI-ESM2-0]
+  leave_out: [NorESM2-MM, TaiESM1]    # related pair: headlines repeated without each
+
+# New models get the same bias corrections the current six have.
+regions:
+  california:
+    # GFDL-CM4 was flagged once for a season that is too long (screening results, 2026-12-29), so
+    # California is also repeated without it.
+    ensemble: {leave_out: [NorESM2-MM, TaiESM1, GFDL-CM4]}
+    # The raw-weather sign check only decided whether California needed MBCn; that is settled.
+    projections: {bias_methods: [qdm, mbcn], raw_sign_check: null}
+  southeast:
+    projections: {bias_methods: [qdm, mbcn, hybrid], workers: 4, score_parts: 3}

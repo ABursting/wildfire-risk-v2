@@ -13,7 +13,7 @@ An applied-math / climate-studies student with limited hands-on coding experienc
 - **Outputs are versioned and never overwritten silently.** Write new filenames, and close datasets before writing.
 - **Store durations as float days** with `units="days"` (v1 lost `dry_streak` to `timedelta64[ns]`).
 - Add tests for new functions; `pytest` must pass before opening a PR.
-- **Data budget:** stop and report before downloading more than 20 GB in total. Subset to the region immediately and never keep global files.
+- **Data budget** (owner, 2026-12-25): no hard limit; around 80 GB for the whole project, more if needed. Still stop and report before one milestone downloads more than 20 GB. Subset to the region immediately and never keep global files. Delete raw files once they aren't needed, but keep them if there's a decent chance of needing them again.
 - Never commit data, models, or credentials (see `.gitignore`).
 - Append decisions and mistakes caught to `docs/AI_PROCESS.md` (agent side), but leave the owner's decisions for them to confirm.
 - **Defer wording-only decisions.** Choices about how findings are worded or displayed that nothing else depends on go in `docs/PRESENTATION_BACKLOG.md`, to be settled together once model development is final (owner, 2026-11-23). Anything that changes numbers or methods is not deferred.

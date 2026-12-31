@@ -30,6 +30,9 @@ log = logging.getLogger("hybrid")
 config = load_config("southeast")
 OUT = published_dir(config) / "milestone6" / "milestone6_v1"
 OUT.mkdir(parents=True, exist_ok=True)
+# Guard added 2026-12-25 (design-check finding 7.3): these published tables are never replaced.
+if any(OUT.glob("hybrid_*.csv")):
+    raise SystemExit(f"{OUT} already holds the Milestone 6 check tables; point OUT somewhere new to rerun")
 SEASON = config["region"]["fire_season_months"]
 SUMMER = [5, 6, 7, 8, 9]
 models = sys.argv[sys.argv.index("--models") + 1:] if "--models" in sys.argv else [m["name"] for m in config["climate"]["models"]]

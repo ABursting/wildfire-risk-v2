@@ -1,0 +1,6 @@
+model,scenario,variable,files,shape,time_start,time_end,days,calendar,units,nan_pct,min,median,max,median_sampled,problems,region
+GFDL-ESM4,historical,tasmax,24,"(8760, 38, 42)",1991-01-01,2014-12-31,8760,noleap,K,22.18,256.7786865234375,294.37371826171875,324.73382568359375,False,,california
+GFDL-ESM4,historical,tasmin,24,"(8760, 38, 42)",1991-01-01,2014-12-31,8760,noleap,K,22.18,230.9063262939453,279.13629150390625,310.1373291015625,False,,california
+GFDL-ESM4,historical,pr,24,"(8760, 38, 42)",1991-01-01,2014-12-31,8760,noleap,kg m-2 s-1,22.18,0.0,0.0,0.002162539167329669,False,,california
+GFDL-ESM4,historical,hurs,24,"(8760, 38, 42)",1991-01-01,2014-12-31,8760,noleap,%,22.18,2.8371734619140625,56.42560577392578,101.5368423461914,False,,california
+GFDL-ESM4,historical,sfcWind,24,"(8760, 38, 42)",1991-01-01,2014-12-31,8760,noleap,m s-1,22.18,0.2937817871570587,3.0504767894744873,18.1704158782959,False,,california

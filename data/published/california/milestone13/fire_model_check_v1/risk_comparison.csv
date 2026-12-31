@@ -1,0 +1,5 @@
+region,file,decides,cell_days,missing_mismatch,share_within_tolerance,max_abs_logit_diff,median_abs_logit_diff,season_mean_new,season_mean_stored,season_mean_rel_diff,outcome,model_file
+california,hindcast_Hall_tfree.nc,True,8007043,0,1.0,0.0,0.0,0.0014092806269450705,0.0014092806269450705,0.0,same,milestone5a_v1.candidate.joblib
+california,hindcast_Hall_tcons.nc,True,8007043,0,1.0,0.0,0.0,0.0014293001319431208,0.0014293001319431208,0.0,same,milestone5a_v1.candidate.joblib
+california,hindcast_H_tfree.nc,False,8007043,0,1.0,0.0,0.0,0.0015836880607790565,0.0015836880607790565,0.0,same,milestone5a_v1.candidate.joblib
+california,hindcast_H_tcons.nc,False,8007043,0,1.0,0.0,0.0,0.0015668836471347538,0.0015668836471347538,0.0,same,milestone5a_v1.candidate.joblib

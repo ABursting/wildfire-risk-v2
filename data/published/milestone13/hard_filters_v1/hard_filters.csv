@@ -1,0 +1,8 @@
+model,member,grid,sets_found,files_missing,versions_used,tcr,atmosphere,same_atmosphere_as,plus2C_ssp245,plus2C_ssp585,reaches_4C,F1_files,F2_not_poor,F3_new_atmosphere,F4_tcr,F5_warming_years,eligible,failed,calendar,header_matches,needs_calendar_fix
+NorESM2-MM,r1i1p1f1,gn,1,0,v2.0,1.22,CAM6,,2069-2088,2045-2064,False,True,True,True,True,True,True,,365_day,True,False
+GFDL-ESM4,r1i1p1f1,gr1,1,0,v2.0,1.63,AM4,,2064-2083,2043-2062,False,True,True,True,True,True,True,,365_day,True,False
+CNRM-ESM2-1,r1i1p1f2,gr,1,0,v2.0,1.83,ARPEGE-Climat-6.3,,2046-2065,2036-2055,True,True,True,True,True,True,True,,standard,True,False
+GFDL-CM4,r1i1p1f1,gr1,1,0,v2.0,2.0,AM4,,2040-2059,2032-2051,True,True,True,True,True,True,True,,365_day,True,False
+TaiESM1,r1i1p1f1,gn,1,0,v2.0,2.27,CAM5,,2034-2053,2027-2046,True,True,True,True,True,True,True,,365_day,True,False
+CanESM5,r1i1p1f1,gn,1,0,v2.0,2.71,CanAM5,,2015-2034,2013-2032,True,True,True,True,False,True,False,F4_tcr,365_day,True,False
+UKESM1-0-LL,r1i1p1f2,gn,1,0,v2.0,2.77,GA7.1,ACCESS-CM2,2025-2044,2022-2041,True,True,True,False,False,True,False,F3_new_atmosphere;F4_tcr,360_day,True,True

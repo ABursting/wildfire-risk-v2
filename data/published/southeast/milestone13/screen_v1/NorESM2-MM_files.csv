@@ -1,0 +1,6 @@
+model,scenario,variable,files,shape,time_start,time_end,days,calendar,units,nan_pct,min,median,max,median_sampled,problems,region
+NorESM2-MM,historical,tasmax,24,"(8760, 52, 80)",1991-01-01,2014-12-31,8760,noleap,K,46.8,255.54107666015625,299.24847412109375,330.9775390625,False,,southeast
+NorESM2-MM,historical,tasmin,24,"(8760, 52, 80)",1991-01-01,2014-12-31,8760,noleap,K,46.8,233.2036590576172,288.1794738769531,309.73931884765625,False,,southeast
+NorESM2-MM,historical,pr,24,"(8760, 52, 80)",1991-01-01,2014-12-31,8760,noleap,kg m-2 s-1,46.8,0.0,3.565763861956839e-08,0.0017493057530373335,False,,southeast
+NorESM2-MM,historical,hurs,24,"(8760, 52, 80)",1991-01-01,2014-12-31,8760,noleap,%,46.8,16.143001556396484,81.7053451538086,100.96927642822266,False,,southeast
+NorESM2-MM,historical,sfcWind,24,"(8760, 52, 80)",1991-01-01,2014-12-31,8760,noleap,m s-1,46.8,0.2210976630449295,2.88484263420105,18.85747718811035,False,,southeast

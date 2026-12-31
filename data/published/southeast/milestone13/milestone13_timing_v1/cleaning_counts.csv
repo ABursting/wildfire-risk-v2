@@ -1,0 +1,4 @@
+model,scenario,tasmax_temp_spikes_masked,tasmax_tasmax_above_record_kept,tasmax_values,tasmin_temp_spikes_masked,tasmin_values,hurs_hurs_clipped,hurs_values,pr_pr_masked,pr_values,sfcWind_values
+ACCESS-CM2,historical,0,0,19399158,0,19399158,3678,19399158,0,19399158,19399158
+ACCESS-CM2,ssp245,0,0,69512543,57,69512486,6081,69512543,0,69512543,69512543
+ACCESS-CM2,ssp585,0,3,69512543,25,69512518,4042,69512543,0,69512543,69512543

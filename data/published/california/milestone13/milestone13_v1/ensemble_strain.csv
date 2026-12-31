@@ -1,0 +1,577 @@
+method,version,index_variant,window,window_scenario,n_models,median,min,max,share_same_sign,models_agree,few_runs,quantity
+mbcn,tcons,acres,GWL 1.5C,both,10,20.10905172413793,10.056034482758621,27.444827586206898,1.0,True,False,high_days_change
+mbcn,tcons,acres,GWL 2.0C,both,10,28.106034482758616,20.813793103448276,43.994827586206895,1.0,True,False,high_days_change
+mbcn,tcons,acres,GWL 3.0C,both,10,43.83405172413793,39.43103448275862,60.09655172413793,1.0,True,False,high_days_change
+mbcn,tcons,acres,GWL 4.0C,both,6,60.74655172413793,57.581034482758625,78.74655172413793,1.0,True,False,high_days_change
+mbcn,tcons,acres,late_century,ssp245,10,32.9132183908046,19.631034482758622,68.56321839080461,1.0,True,False,high_days_change
+mbcn,tcons,acres,late_century,ssp585,10,66.3948275862069,48.99770114942528,94.59770114942529,1.0,True,False,high_days_change
+mbcn,tcons,acres,mid_century,ssp245,10,29.68103448275862,15.297701149425286,54.6632183908046,1.0,True,False,high_days_change
+mbcn,tcons,acres,mid_century,ssp585,10,40.226436781609195,27.49770114942529,52.896551724137936,1.0,True,False,high_days_change
+mbcn,tcons,count,GWL 1.5C,both,10,21.507327586206898,12.079310344827586,38.53793103448275,1.0,True,False,high_days_change
+mbcn,tcons,count,GWL 2.0C,both,10,32.376724137931035,21.61206896551724,58.78793103448275,1.0,True,False,high_days_change
+mbcn,tcons,count,GWL 3.0C,both,10,54.553879310344826,39.43448275862069,76.15172413793103,1.0,True,False,high_days_change
+mbcn,tcons,count,GWL 4.0C,both,6,70.74568965517241,64.86206896551724,82.45344827586206,1.0,True,False,high_days_change
+mbcn,tcons,count,late_century,ssp245,10,44.14597701149425,17.574712643678165,72.28275862068965,1.0,True,False,high_days_change
+mbcn,tcons,count,late_century,ssp585,10,74.2816091954023,50.934482758620696,99.76781609195402,1.0,True,False,high_days_change
+mbcn,tcons,count,mid_century,ssp245,10,38.07931034482759,18.519540229885052,54.48275862068965,1.0,True,False,high_days_change
+mbcn,tcons,count,mid_century,ssp585,10,51.90402298850575,34.06781609195402,59.2183908045977,1.0,True,False,high_days_change
+mbcn,tcons,duration,GWL 1.5C,both,10,19.184913793103448,9.906034482758619,26.43103448275862,1.0,True,False,high_days_change
+mbcn,tcons,duration,GWL 2.0C,both,10,24.622413793103448,22.481034482758616,44.28103448275862,1.0,True,False,high_days_change
+mbcn,tcons,duration,GWL 3.0C,both,10,40.55603448275862,35.83103448275862,57.65603448275862,1.0,True,False,high_days_change
+mbcn,tcons,duration,GWL 4.0C,both,6,59.38706896551724,53.981034482758616,75.73103448275862,1.0,True,False,high_days_change
+mbcn,tcons,duration,late_century,ssp245,10,29.76436781609195,22.49770114942529,64.43103448275862,1.0,True,False,high_days_change
+mbcn,tcons,duration,late_century,ssp585,10,62.53103448275862,47.79770114942528,88.26436781609195,1.0,True,False,high_days_change
+mbcn,tcons,duration,mid_century,ssp245,10,28.463793103448275,16.36436781609195,50.79770114942528,1.0,True,False,high_days_change
+mbcn,tcons,duration,mid_century,ssp585,10,36.16436781609195,27.231034482758616,53.29770114942528,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 1.5C,both,10,17.55603448275862,9.60603448275862,30.10603448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 2.0C,both,10,26.65603448275862,16.83103448275862,48.43103448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 3.0C,both,10,46.50603448275862,33.18103448275862,63.28103448275861,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 4.0C,both,6,58.231034482758616,52.68103448275862,76.53103448275861,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp245,10,32.49770114942528,11.23103448275862,70.42988505747127,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp585,10,61.78103448275862,43.43103448275862,97.56436781609196,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp245,10,28.131034482758622,15.43103448275862,52.29655172413794,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp585,10,42.31436781609196,28.597701149425284,50.89770114942529,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 1.5C,both,10,17.763793103448275,9.781034482758619,30.55603448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 2.0C,both,10,27.001293103448276,17.18103448275862,49.00603448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 3.0C,both,10,46.83491379310345,33.38103448275862,65.23103448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 4.0C,both,6,58.90603448275862,53.13103448275862,77.08103448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp245,10,32.56436781609195,11.23103448275862,70.49770114942528,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp585,10,62.731034482758616,44.06436781609195,97.82988505747127,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp245,10,28.530459770114938,15.53103448275862,52.13103448275862,1.0,True,False,high_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp585,10,42.63103448275862,28.664367816091954,51.731034482758616,1.0,True,False,high_days_change
+mbcn,tcons,starts,GWL 1.5C,both,10,17.272413793103446,9.156034482758619,29.713793103448275,1.0,True,False,high_days_change
+mbcn,tcons,starts,GWL 2.0C,both,10,26.35991379310345,16.656034482758617,47.76379310344828,1.0,True,False,high_days_change
+mbcn,tcons,starts,GWL 3.0C,both,10,45.63103448275862,31.831034482758618,62.79655172413794,1.0,True,False,high_days_change
+mbcn,tcons,starts,GWL 4.0C,both,6,57.20603448275862,50.731034482758616,76.13103448275862,1.0,True,False,high_days_change
+mbcn,tcons,starts,late_century,ssp245,10,31.497701149425286,10.831034482758618,69.79770114942528,1.0,True,False,high_days_change
+mbcn,tcons,starts,late_century,ssp585,10,60.981034482758616,42.03103448275862,97.96436781609195,1.0,True,False,high_days_change
+mbcn,tcons,starts,mid_century,ssp245,10,27.797701149425286,15.131034482758622,51.66436781609195,1.0,True,False,high_days_change
+mbcn,tcons,starts,mid_century,ssp585,10,41.481034482758616,27.46436781609195,50.09655172413794,1.0,True,False,high_days_change
+mbcn,tfree,acres,GWL 1.5C,both,10,13.272413793103446,7.056034482758619,17.60603448275862,1.0,True,False,high_days_change
+mbcn,tfree,acres,GWL 2.0C,both,10,18.626724137931035,12.53103448275862,23.48103448275862,1.0,True,False,high_days_change
+mbcn,tfree,acres,GWL 3.0C,both,10,30.30603448275862,23.738793103448273,42.53103448275862,1.0,True,False,high_days_change
+mbcn,tfree,acres,GWL 4.0C,both,6,43.53103448275861,31.54655172413793,58.13103448275862,1.0,True,False,high_days_change
+mbcn,tfree,acres,late_century,ssp245,10,20.863793103448273,13.23103448275862,52.197701149425285,1.0,True,False,high_days_change
+mbcn,tfree,acres,late_century,ssp585,10,42.43908045977011,34.63103448275862,76.36436781609196,1.0,True,False,high_days_change
+mbcn,tfree,acres,mid_century,ssp245,10,18.147126436781612,9.527586206896551,37.83103448275862,1.0,True,False,high_days_change
+mbcn,tfree,acres,mid_century,ssp585,10,25.19770114942529,18.297701149425286,36.731034482758616,1.0,True,False,high_days_change
+mbcn,tfree,count,GWL 1.5C,both,10,14.779741379310344,6.444827586206898,23.206896551724135,1.0,True,False,high_days_change
+mbcn,tfree,count,GWL 2.0C,both,10,22.341379310344827,9.994827586206897,33.331896551724135,1.0,True,False,high_days_change
+mbcn,tfree,count,GWL 3.0C,both,10,33.25387931034483,23.094827586206897,47.03275862068965,1.0,True,False,high_days_change
+mbcn,tfree,count,GWL 4.0C,both,6,44.05689655172414,32.896551724137936,55.639655172413796,1.0,True,False,high_days_change
+mbcn,tfree,count,late_century,ssp245,10,28.766666666666666,9.637931034482758,51.682758620689654,1.0,True,False,high_days_change
+mbcn,tfree,count,late_century,ssp585,10,43.740229885057474,30.35977011494253,78.15977011494252,1.0,True,False,high_days_change
+mbcn,tfree,count,mid_century,ssp245,10,24.022988505747122,8.689655172413794,37.786206896551725,1.0,True,False,high_days_change
+mbcn,tfree,count,mid_century,ssp585,10,30.347126436781608,24.626436781609197,38.97241379310344,1.0,True,False,high_days_change
+mbcn,tfree,duration,GWL 1.5C,both,10,13.718534482758619,5.95603448275862,17.48103448275862,1.0,True,False,high_days_change
+mbcn,tfree,duration,GWL 2.0C,both,10,17.559913793103448,11.681034482758617,24.10603448275862,1.0,True,False,high_days_change
+mbcn,tfree,duration,GWL 3.0C,both,10,28.697413793103447,21.831034482758618,43.813793103448276,1.0,True,False,high_days_change
+mbcn,tfree,duration,GWL 4.0C,both,6,43.856034482758616,37.63103448275862,59.53103448275861,1.0,True,False,high_days_change
+mbcn,tfree,duration,late_century,ssp245,10,19.947701149425285,14.664367816091954,50.12988505747127,1.0,True,False,high_days_change
+mbcn,tfree,duration,late_century,ssp585,10,44.441954022988504,33.764367816091955,73.43103448275862,1.0,True,False,high_days_change
+mbcn,tfree,duration,mid_century,ssp245,10,16.364367816091953,11.997701149425286,37.4632183908046,1.0,True,False,high_days_change
+mbcn,tfree,duration,mid_century,ssp585,10,26.164367816091954,15.46436781609195,39.264367816091955,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 1.5C,both,10,12.497413793103446,6.306034482758619,16.73103448275862,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 2.0C,both,10,17.87155172413793,10.406034482758619,25.95603448275862,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 3.0C,both,10,28.959913793103446,20.73103448275862,38.48706896551724,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 4.0C,both,6,36.05603448275862,23.981034482758616,50.79310344827586,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp245,10,20.547701149425286,5.297701149425286,49.864367816091956,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp585,10,36.53103448275862,25.93103448275862,73.3632183908046,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp245,10,16.614367816091953,9.131034482758619,36.264367816091955,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp585,10,25.71436781609195,18.43103448275862,33.15977011494253,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 1.5C,both,10,12.409913793103449,6.288793103448276,16.90603448275862,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 2.0C,both,10,18.11853448275862,10.213793103448277,26.00603448275862,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 3.0C,both,10,28.897413793103446,20.838793103448275,39.00603448275862,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 4.0C,both,6,36.75603448275862,24.581034482758618,51.581034482758625,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp245,10,21.314367816091952,5.431034482758619,50.46436781609195,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp585,10,37.49712643678161,26.53103448275862,73.99655172413793,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp245,10,17.01436781609195,9.197701149425285,36.16436781609195,1.0,True,False,high_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp585,10,26.19712643678161,19.164367816091954,33.63103448275862,1.0,True,False,high_days_change
+mbcn,tfree,starts,GWL 1.5C,both,10,11.984913793103448,6.331034482758618,15.93103448275862,1.0,True,False,high_days_change
+mbcn,tfree,starts,GWL 2.0C,both,10,17.568534482758622,10.256034482758619,24.98103448275862,1.0,True,False,high_days_change
+mbcn,tfree,starts,GWL 3.0C,both,10,27.781034482758617,20.381034482758622,38.43103448275862,1.0,True,False,high_days_change
+mbcn,tfree,starts,GWL 4.0C,both,6,35.18103448275862,22.68103448275862,50.331034482758625,1.0,True,False,high_days_change
+mbcn,tfree,starts,late_century,ssp245,10,19.814367816091952,4.964367816091954,49.864367816091956,1.0,True,False,high_days_change
+mbcn,tfree,starts,late_century,ssp585,10,34.03103448275862,24.664367816091954,72.29655172413794,1.0,True,False,high_days_change
+mbcn,tfree,starts,mid_century,ssp245,10,16.13103448275862,8.864367816091953,35.56436781609195,1.0,True,False,high_days_change
+mbcn,tfree,starts,mid_century,ssp585,10,24.464367816091954,17.764367816091955,33.09770114942528,1.0,True,False,high_days_change
+qdm,tcons,acres,GWL 1.5C,both,10,18.755172413793105,9.988793103448275,23.988793103448273,1.0,True,False,high_days_change
+qdm,tcons,acres,GWL 2.0C,both,10,25.467672413793103,19.081034482758618,39.51379310344828,1.0,True,False,high_days_change
+qdm,tcons,acres,GWL 3.0C,both,10,40.83103448275862,35.63103448275862,59.35603448275862,1.0,True,False,high_days_change
+qdm,tcons,acres,GWL 4.0C,both,6,58.32155172413793,51.38103448275862,78.83103448275862,1.0,True,False,high_days_change
+qdm,tcons,acres,late_century,ssp245,10,31.18103448275862,14.93103448275862,67.46436781609195,1.0,True,False,high_days_change
+qdm,tcons,acres,late_century,ssp585,10,62.08103448275862,49.13103448275862,91.4609195402299,1.0,True,False,high_days_change
+qdm,tcons,acres,mid_century,ssp245,10,26.031034482758617,12.831034482758618,54.364367816091956,1.0,True,False,high_days_change
+qdm,tcons,acres,mid_century,ssp585,10,36.92988505747127,26.3632183908046,52.96436781609195,1.0,True,False,high_days_change
+qdm,tcons,count,GWL 1.5C,both,10,20.77844827586207,9.852586206896554,33.46551724137931,1.0,True,False,high_days_change
+qdm,tcons,count,GWL 2.0C,both,10,30.87456896551724,18.735344827586207,54.91551724137931,1.0,True,False,high_days_change
+qdm,tcons,count,GWL 3.0C,both,10,52.09310344827586,39.06206896551724,72.92586206896553,1.0,True,False,high_days_change
+qdm,tcons,count,GWL 4.0C,both,6,67.60862068965517,60.69827586206897,85.41724137931035,1.0,True,False,high_days_change
+qdm,tcons,count,late_century,ssp245,10,39.69367816091954,13.149425287356319,72.69310344827586,1.0,True,False,high_days_change
+qdm,tcons,count,late_century,ssp585,10,69.98735632183909,49.662068965517236,98.38735632183908,1.0,True,False,high_days_change
+qdm,tcons,count,mid_century,ssp245,10,36.50459770114942,16.495402298850575,55.15977011494252,1.0,True,False,high_days_change
+qdm,tcons,count,mid_century,ssp585,10,49.49195402298851,32.96206896551725,55.18390804597702,1.0,True,False,high_days_change
+qdm,tcons,duration,GWL 1.5C,both,10,17.08706896551724,10.538793103448276,24.331034482758618,1.0,True,False,high_days_change
+qdm,tcons,duration,GWL 2.0C,both,10,23.443534482758615,19.18103448275862,41.38103448275862,1.0,True,False,high_days_change
+qdm,tcons,duration,GWL 3.0C,both,10,38.05603448275862,32.396551724137936,56.63879310344828,1.0,True,False,high_days_change
+qdm,tcons,duration,GWL 4.0C,both,6,54.938793103448276,46.68103448275862,74.03103448275861,1.0,True,False,high_days_change
+qdm,tcons,duration,late_century,ssp245,10,29.095977011494256,19.49770114942529,64.29655172413794,1.0,True,False,high_days_change
+qdm,tcons,duration,late_century,ssp585,10,59.1632183908046,44.89770114942529,85.63103448275862,1.0,True,False,high_days_change
+qdm,tcons,duration,mid_century,ssp245,10,25.73103448275862,15.331034482758618,50.896551724137936,1.0,True,False,high_days_change
+qdm,tcons,duration,mid_century,ssp585,10,33.96379310344828,27.329885057471262,51.66436781609195,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,GWL 1.5C,both,10,17.78491379310345,7.2560344827586185,25.731034482758616,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,GWL 2.0C,both,10,25.67241379310345,13.906034482758617,44.456034482758625,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,GWL 3.0C,both,10,42.356034482758616,31.40603448275862,59.03103448275861,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,GWL 4.0C,both,6,53.05603448275862,45.981034482758616,79.18103448275862,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp245,10,29.847126436781608,7.197701149425285,71.06436781609196,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp585,10,56.547701149425286,43.59770114942528,97.09770114942529,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp245,10,25.09655172413793,12.297701149425286,52.79770114942528,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp585,10,38.39770114942529,26.664367816091954,50.731034482758616,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,GWL 1.5C,both,10,17.888793103448272,7.23103448275862,25.977586206896554,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,GWL 2.0C,both,10,26.001293103448276,14.763793103448275,45.10258620689655,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,GWL 3.0C,both,10,42.856034482758616,32.63103448275862,59.831034482758625,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,GWL 4.0C,both,6,54.43103448275862,48.081034482758625,79.48103448275862,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp245,10,29.63103448275862,7.197701149425285,71.69770114942528,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp585,10,58.56436781609195,44.13103448275862,97.83103448275862,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp245,10,25.26436781609195,12.829885057471266,53.16436781609195,1.0,True,False,high_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp585,10,38.96436781609195,27.697701149425285,50.89770114942529,1.0,True,False,high_days_change
+qdm,tcons,starts,GWL 1.5C,both,10,17.481034482758616,7.106034482758618,25.15603448275862,1.0,True,False,high_days_change
+qdm,tcons,starts,GWL 2.0C,both,10,25.03103448275862,13.731034482758618,42.50603448275862,1.0,True,False,high_days_change
+qdm,tcons,starts,GWL 3.0C,both,10,41.481034482758616,31.381034482758622,58.231034482758616,1.0,True,False,high_days_change
+qdm,tcons,starts,GWL 4.0C,both,6,52.006034482758615,45.53103448275862,78.63103448275862,1.0,True,False,high_days_change
+qdm,tcons,starts,late_century,ssp245,10,29.21436781609195,7.031034482758621,70.53103448275861,1.0,True,False,high_days_change
+qdm,tcons,starts,late_century,ssp585,10,55.514367816091955,43.39770114942529,96.76436781609195,1.0,True,False,high_days_change
+qdm,tcons,starts,mid_century,ssp245,10,24.93103448275862,12.064367816091952,52.13103448275862,1.0,True,False,high_days_change
+qdm,tcons,starts,mid_century,ssp585,10,37.547701149425286,25.631034482758622,50.697701149425285,1.0,True,False,high_days_change
+qdm,tfree,acres,GWL 1.5C,both,10,11.959913793103446,6.356034482758618,16.154310344827586,1.0,True,False,high_days_change
+qdm,tfree,acres,GWL 2.0C,both,10,17.46594827586207,10.381034482758619,22.879310344827587,1.0,True,False,high_days_change
+qdm,tfree,acres,GWL 3.0C,both,10,28.071551724137933,22.381034482758622,41.82931034482758,1.0,True,False,high_days_change
+qdm,tfree,acres,GWL 4.0C,both,6,38.28103448275861,27.981034482758616,56.87758620689655,1.0,True,False,high_days_change
+qdm,tfree,acres,late_century,ssp245,10,20.130459770114946,9.55632183908046,51.56436781609196,1.0,True,False,high_days_change
+qdm,tfree,acres,late_century,ssp585,10,38.1132183908046,30.697701149425285,72.36436781609196,1.0,True,False,high_days_change
+qdm,tfree,acres,mid_century,ssp245,10,15.777011494252871,8.060919540229886,38.36436781609195,1.0,True,False,high_days_change
+qdm,tfree,acres,mid_century,ssp585,10,24.26264367816092,17.097701149425284,34.99425287356321,1.0,True,False,high_days_change
+qdm,tfree,count,GWL 1.5C,both,10,15.00905172413793,5.477586206896552,21.14568965517241,1.0,True,False,high_days_change
+qdm,tfree,count,GWL 2.0C,both,10,20.84353448275862,8.72758620689655,31.20862068965517,1.0,True,False,high_days_change
+qdm,tfree,count,GWL 3.0C,both,10,32.83275862068965,23.77758620689655,43.210344827586205,1.0,True,False,high_days_change
+qdm,tfree,count,GWL 4.0C,both,6,39.90862068965518,34.66034482758621,54.067241379310346,1.0,True,False,high_days_change
+qdm,tfree,count,late_century,ssp245,10,27.570114942528733,6.531034482758621,54.11379310344828,1.0,True,False,high_days_change
+qdm,tfree,count,late_century,ssp585,10,40.759770114942526,32.85172413793103,77.2,1.0,True,False,high_days_change
+qdm,tfree,count,mid_century,ssp245,10,22.664367816091954,8.367816091954023,37.61379310344828,1.0,True,False,high_days_change
+qdm,tfree,count,mid_century,ssp585,10,31.151724137931033,23.370114942528733,35.34712643678161,1.0,True,False,high_days_change
+qdm,tfree,duration,GWL 1.5C,both,10,11.393534482758618,5.38103448275862,16.613793103448273,1.0,True,False,high_days_change
+qdm,tfree,duration,GWL 2.0C,both,10,15.49353448275862,9.756034482758619,22.713793103448275,1.0,True,False,high_days_change
+qdm,tfree,duration,GWL 3.0C,both,10,25.93103448275862,20.18103448275862,43.38103448275862,1.0,True,False,high_days_change
+qdm,tfree,duration,GWL 4.0C,both,6,38.40603448275862,33.58103448275862,58.18103448275862,1.0,True,False,high_days_change
+qdm,tfree,duration,late_century,ssp245,10,17.68103448275862,12.23103448275862,49.03103448275861,1.0,True,False,high_days_change
+qdm,tfree,duration,late_century,ssp585,10,39.03103448275862,30.49770114942529,70.99770114942528,1.0,True,False,high_days_change
+qdm,tfree,duration,mid_century,ssp245,10,15.279885057471263,9.164367816091954,36.36436781609195,1.0,True,False,high_days_change
+qdm,tfree,duration,mid_century,ssp585,10,22.447701149425285,14.86436781609195,38.16436781609195,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,GWL 1.5C,both,10,12.00603448275862,5.25603448275862,15.596551724137932,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,GWL 2.0C,both,10,16.393534482758618,7.60603448275862,22.281034482758617,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,GWL 3.0C,both,10,26.86853448275862,18.73103448275862,37.179310344827584,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,GWL 4.0C,both,6,31.23103448275862,20.66206896551724,50.22758620689656,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp245,10,18.73103448275862,3.6643678160919535,49.46436781609195,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp585,10,32.947701149425285,21.995402298850575,70.86436781609196,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp245,10,13.83103448275862,7.831034482758618,34.197701149425285,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp585,10,23.864367816091953,16.631034482758622,31.26091954022988,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,GWL 1.5C,both,10,12.067672413793103,5.481034482758618,15.606034482758618,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,GWL 2.0C,both,10,16.79353448275862,7.7560344827586185,22.05603448275862,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,GWL 3.0C,both,10,27.088793103448275,19.006034482758622,37.581034482758625,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,GWL 4.0C,both,6,31.88103448275862,21.43103448275862,51.231034482758616,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp245,10,18.547701149425283,4.097701149425287,49.59770114942529,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp585,10,33.831034482758625,23.231034482758616,71.26206896551724,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp245,10,13.880459770114943,8.197701149425285,34.43103448275862,1.0,True,False,high_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp585,10,24.297701149425286,16.86436781609195,31.93103448275862,1.0,True,False,high_days_change
+qdm,tfree,starts,GWL 1.5C,both,10,11.343534482758617,4.981034482758618,14.456034482758621,1.0,True,False,high_days_change
+qdm,tfree,starts,GWL 2.0C,both,10,16.18103448275862,7.45603448275862,21.406034482758617,1.0,True,False,high_days_change
+qdm,tfree,starts,GWL 3.0C,both,10,24.88103448275862,18.53103448275862,37.03103448275862,1.0,True,False,high_days_change
+qdm,tfree,starts,GWL 4.0C,both,6,30.43103448275862,19.68103448275862,49.981034482758616,1.0,True,False,high_days_change
+qdm,tfree,starts,late_century,ssp245,10,17.53103448275862,3.9977011494252856,49.197701149425285,1.0,True,False,high_days_change
+qdm,tfree,starts,late_century,ssp585,10,29.897701149425284,21.131034482758622,69.56206896551724,1.0,True,False,high_days_change
+qdm,tfree,starts,mid_century,ssp245,10,13.08103448275862,7.531034482758621,33.53103448275862,1.0,True,False,high_days_change
+qdm,tfree,starts,mid_century,ssp585,10,22.297701149425286,15.86436781609195,31.264367816091955,1.0,True,False,high_days_change
+mbcn,tcons,acres,GWL 1.5C,both,10,15.228088115588115,7.679310344827584,26.704629629629625,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,GWL 2.0C,both,10,19.43220443349753,6.0793103448275865,31.12967980295567,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,GWL 3.0C,both,10,28.336761083743838,20.18793103448276,40.7925925925926,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,GWL 4.0C,both,6,36.392724867724866,29.45714285714285,46.221428571428575,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,late_century,ssp245,10,21.438095238095244,1.2873563218390771,40.737931034482756,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,late_century,ssp585,10,38.34272486772487,27.87586206896551,54.671428571428564,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,mid_century,ssp245,10,18.105952380952377,3.9851851851851876,34.93793103448276,1.0,True,False,core_span_days_change
+mbcn,tcons,acres,mid_century,ssp585,10,24.501719576719573,16.13793103448276,38.55952380952382,1.0,True,False,core_span_days_change
+mbcn,tcons,count,GWL 1.5C,both,10,13.596031746031745,8.289285714285715,23.59166666666667,1.0,True,False,core_span_days_change
+mbcn,tcons,count,GWL 2.0C,both,10,22.879618226600982,15.797413793103448,34.56427203065134,1.0,True,False,core_span_days_change
+mbcn,tcons,count,GWL 3.0C,both,10,34.57188155922039,22.778571428571425,42.24814814814814,1.0,True,False,core_span_days_change
+mbcn,tcons,count,GWL 4.0C,both,6,37.33269476372924,34.16379310344828,51.28888888888889,1.0,True,False,core_span_days_change
+mbcn,tcons,count,late_century,ssp245,10,29.688952745849296,9.149999999999999,51.322988505747134,1.0,True,False,core_span_days_change
+mbcn,tcons,count,late_century,ssp585,10,39.193144499178985,33.51379310344827,61.12222222222222,1.0,True,False,core_span_days_change
+mbcn,tcons,count,mid_century,ssp245,10,21.351787994891442,7.414285714285718,43.12298850574713,1.0,True,False,core_span_days_change
+mbcn,tcons,count,mid_century,ssp585,10,28.121428571428577,20.283908045977007,39.54814814814815,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,GWL 1.5C,both,10,15.720436507936508,7.742857142857144,27.36111111111111,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,GWL 2.0C,both,10,21.655619292484083,15.292857142857144,28.767328042328046,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,GWL 3.0C,both,10,30.86551724137931,21.764285714285712,40.827777777777776,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,GWL 4.0C,both,6,41.84347290640393,32.87857142857143,47.325,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,late_century,ssp245,10,24.86302681992337,6.2642857142857125,44.13076923076924,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,late_century,ssp585,10,42.14002463054187,29.014285714285712,52.99761904761905,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,mid_century,ssp245,10,19.318650793650793,9.371428571428567,40.23076923076923,1.0,True,False,core_span_days_change
+mbcn,tcons,duration,mid_century,ssp585,10,30.934610472541515,14.780952380952385,38.44444444444445,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 1.5C,both,10,15.995879120879124,0.514285714285716,26.124928701062995,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 2.0C,both,10,21.012012125805228,9.401724137931033,32.67758620689655,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 3.0C,both,10,30.339285714285715,15.637931034482762,35.518965517241384,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 4.0C,both,6,34.00763546798029,22.10714285714286,47.40714285714285,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp245,10,26.655952380952375,1.0172413793103416,40.881609195402305,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp585,10,37.42738095238096,22.32380952380953,56.490476190476194,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp245,10,17.20595238095238,5.227586206896554,34.18571428571429,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp585,10,27.480952380952388,15.637931034482762,38.259523809523806,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 1.5C,both,10,16.71978021978022,1.3249999999999993,25.302813067150637,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 2.0C,both,10,21.641256157635468,9.352586206896547,33.162068965517236,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 3.0C,both,10,30.014285714285712,15.710344827586212,38.67068965517241,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 4.0C,both,6,33.197044334975374,21.950000000000003,47.54285714285715,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp245,10,27.011904761904763,1.0862068965517224,40.883908045977,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp585,10,37.097619047619055,22.03333333333333,56.95952380952381,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp245,10,16.22857142857143,7.944827586206884,33.95,1.0,True,False,core_span_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp585,10,27.26428571428572,14.977011494252878,39.97857142857143,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,GWL 1.5C,both,10,15.625350511557409,1.4642857142857153,25.64626004666839,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,GWL 2.0C,both,10,18.831280788177338,8.373275862068965,28.503448275862066,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,GWL 3.0C,both,10,30.32304324028462,15.918965517241375,33.77225274725274,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,GWL 4.0C,both,6,32.066748768472905,22.914285714285718,42.27222222222222,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,late_century,ssp245,10,26.540476190476184,0.5357142857142847,39.874712643678166,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,late_century,ssp585,10,35.216748768472904,23.780952380952378,51.48888888888889,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,mid_century,ssp245,10,16.90714285714286,5.8747126436781585,34.221428571428575,1.0,True,False,core_span_days_change
+mbcn,tcons,starts,mid_century,ssp585,10,26.45541871921182,15.03563218390805,35.07142857142857,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,GWL 1.5C,both,10,7.860467980295569,-0.17352216748768612,17.506034482758626,0.9,True,False,core_span_days_change
+mbcn,tfree,acres,GWL 2.0C,both,10,13.145451770451766,2.51896551724138,25.708666061705994,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,GWL 3.0C,both,10,18.92635467980296,6.731034482758616,28.383760683760684,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,GWL 4.0C,both,6,26.177586206896553,18.471428571428575,32.35862068965517,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,late_century,ssp245,10,15.463793103448275,-3.0597701149425305,32.011111111111106,0.9,True,False,core_span_days_change
+mbcn,tfree,acres,late_century,ssp585,10,27.735632183908052,18.550574712643673,39.05862068965517,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,mid_century,ssp245,10,10.944252873563219,1.5068965517241324,27.811111111111103,1.0,True,False,core_span_days_change
+mbcn,tfree,acres,mid_century,ssp585,10,18.814942528735635,5.464367816091951,30.683908045977013,1.0,True,False,core_span_days_change
+mbcn,tfree,count,GWL 1.5C,both,10,9.573214285714283,-0.06810344827585624,16.398185117967326,0.9,True,False,core_span_days_change
+mbcn,tfree,count,GWL 2.0C,both,10,13.796243842364532,2.8818965517241395,25.36465517241379,1.0,True,False,core_span_days_change
+mbcn,tfree,count,GWL 3.0C,both,10,21.90301724137931,8.925862068965529,34.173148148148144,1.0,True,False,core_span_days_change
+mbcn,tfree,count,GWL 4.0C,both,6,27.819827586206898,20.349999999999994,32.14629629629629,1.0,True,False,core_span_days_change
+mbcn,tfree,count,late_century,ssp245,10,16.50057471264368,-8.495402298850571,40.11666666666666,0.9,True,False,core_span_days_change
+mbcn,tfree,count,late_century,ssp585,10,26.168513957307063,19.48045977011494,42.96296296296297,1.0,True,False,core_span_days_change
+mbcn,tfree,count,mid_century,ssp245,10,10.628735632183904,-2.672413793103445,35.18333333333334,0.8,True,False,core_span_days_change
+mbcn,tfree,count,mid_century,ssp585,10,19.22142857142857,11.70919540229886,26.355172413793106,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,GWL 1.5C,both,10,8.212499999999999,2.50357142857143,23.04285714285714,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,GWL 2.0C,both,10,12.888751526251525,3.3249999999999993,23.807142857142857,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,GWL 3.0C,both,10,20.706210089399747,12.564285714285717,28.900000000000006,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,GWL 4.0C,both,6,33.07977453580902,21.107142857142854,39.400000000000006,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,late_century,ssp245,10,18.24661558109834,-8.564285714285717,32.25555555555556,0.9,True,False,core_span_days_change
+mbcn,tfree,duration,late_century,ssp585,10,30.86109637488948,17.476190476190474,41.078571428571436,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,mid_century,ssp245,10,12.30714285714286,2.4023809523809447,27.688888888888897,1.0,True,False,core_span_days_change
+mbcn,tfree,duration,mid_century,ssp585,10,19.480049261083742,11.347619047619048,33.445238095238096,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 1.5C,both,10,5.911099948146225,-5.785344827586208,18.274137931034478,0.8,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 2.0C,both,10,8.314153439153438,2.089655172413792,23.6448275862069,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 3.0C,both,10,15.593647912885656,2.977586206896561,25.542592592592595,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 4.0C,both,6,19.52208994708995,9.5,22.13533834586466,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp245,10,12.11428571428571,-5.781609195402304,32.91481481481481,0.9,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp585,10,18.640229885057465,8.216666666666669,32.023809523809526,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp245,10,6.1867816091954,-2.9753694581280854,27.714814814814808,0.8,True,False,core_span_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp585,10,13.572126436781605,6.223809523809514,24.582758620689653,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 1.5C,both,10,6.911068259729786,-4.794827586206896,19.905172413793103,0.8,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 2.0C,both,10,8.255357142857147,1.8301724137931075,24.894827586206894,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 3.0C,both,10,16.95485480943739,3.9568965517241423,26.331034482758625,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 4.0C,both,6,20.169380587484035,10.150000000000006,23.575862068965513,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp245,10,11.56785714285715,-6.763218390804603,32.88148148148148,0.9,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp585,10,19.853639846743295,9.38333333333334,35.319047619047616,1.0,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp245,10,5.685632183908041,-4.059113300492605,26.814814814814817,0.8,True,False,core_span_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp585,10,14.644380587484036,8.14022988505748,23.731034482758616,1.0,True,False,core_span_days_change
+mbcn,tfree,starts,GWL 1.5C,both,10,8.18226600985222,-7.514655172413796,17.21293103448276,0.8,True,False,core_span_days_change
+mbcn,tfree,starts,GWL 2.0C,both,10,9.423311511537467,0.6103448275862107,20.699137931034482,1.0,True,False,core_span_days_change
+mbcn,tfree,starts,GWL 3.0C,both,10,15.562581021519321,0.48275862068965125,25.65277777777778,1.0,True,False,core_span_days_change
+mbcn,tfree,starts,GWL 4.0C,both,6,17.99741379310345,8.892857142857139,21.55263157894737,1.0,True,False,core_span_days_change
+mbcn,tfree,starts,late_century,ssp245,10,12.854844006568147,-8.195402298850574,32.02592592592592,0.9,True,False,core_span_days_change
+mbcn,tfree,starts,late_century,ssp585,10,18.653981937602627,8.159523809523805,30.109523809523814,1.0,True,False,core_span_days_change
+mbcn,tfree,starts,mid_century,ssp245,10,5.551724137931032,-3.9211822660098434,27.259259259259252,0.7,False,False,core_span_days_change
+mbcn,tfree,starts,mid_century,ssp585,10,13.719991789819378,4.676190476190477,24.266666666666666,1.0,True,False,core_span_days_change
+qdm,tcons,acres,GWL 1.5C,both,10,9.943103448275862,-4.046428571428567,29.810185185185187,0.9,True,False,core_span_days_change
+qdm,tcons,acres,GWL 2.0C,both,10,17.440220762634553,8.092241379310341,36.34310344827587,1.0,True,False,core_span_days_change
+qdm,tcons,acres,GWL 3.0C,both,10,27.489039408867,12.25,40.855555555555554,1.0,True,False,core_span_days_change
+qdm,tcons,acres,GWL 4.0C,both,6,32.21184546615581,21.014285714285705,43.605172413793106,1.0,True,False,core_span_days_change
+qdm,tcons,acres,late_century,ssp245,10,26.240740740740737,-2.648275862068971,36.59770114942529,0.9,True,False,core_span_days_change
+qdm,tcons,acres,late_century,ssp585,10,34.86806239737274,19.96666666666667,50.92183908045977,1.0,True,False,core_span_days_change
+qdm,tcons,acres,mid_century,ssp245,10,17.31781609195402,-0.7261904761904674,33.13103448275862,0.9,True,False,core_span_days_change
+qdm,tcons,acres,mid_century,ssp585,10,24.81730523627076,13.066666666666663,38.95555555555556,1.0,True,False,core_span_days_change
+qdm,tcons,count,GWL 1.5C,both,10,13.75471611721612,6.682758620689654,27.01772486772487,1.0,True,False,core_span_days_change
+qdm,tcons,count,GWL 2.0C,both,10,23.996134197858332,12.582758620689653,29.39272486772487,1.0,True,False,core_span_days_change
+qdm,tcons,count,GWL 3.0C,both,10,28.781896551724138,13.25344827586207,37.592592592592595,1.0,True,False,core_span_days_change
+qdm,tcons,count,GWL 4.0C,both,6,34.164399744572165,26.103448275862064,44.83076923076923,1.0,True,False,core_span_days_change
+qdm,tcons,count,late_century,ssp245,10,26.072860791826304,7.502380952380953,37.800000000000004,1.0,True,False,core_span_days_change
+qdm,tcons,count,late_century,ssp585,10,35.838603988603985,24.70344827586206,53.797435897435896,1.0,True,False,core_span_days_change
+qdm,tcons,count,mid_century,ssp245,10,19.685426929392445,6.4296296296296305,30.977777777777774,1.0,True,False,core_span_days_change
+qdm,tcons,count,mid_century,ssp585,10,25.24022988505747,13.303448275862067,44.090804597701144,1.0,True,False,core_span_days_change
+qdm,tcons,duration,GWL 1.5C,both,10,13.957142857142859,7.782142857142855,29.916666666666668,1.0,True,False,core_span_days_change
+qdm,tcons,duration,GWL 2.0C,both,10,21.070566502463052,11.007142857142856,30.691666666666666,1.0,True,False,core_span_days_change
+qdm,tcons,duration,GWL 3.0C,both,10,31.000923645320196,12.49285714285714,40.51648351648352,1.0,True,False,core_span_days_change
+qdm,tcons,duration,GWL 4.0C,both,6,39.410714285714285,19.79285714285715,49.561538461538454,1.0,True,False,core_span_days_change
+qdm,tcons,duration,late_century,ssp245,10,20.164285714285707,0.7452380952381006,38.53809523809524,1.0,True,False,core_span_days_change
+qdm,tcons,duration,late_century,ssp585,10,38.903571428571425,21.076190476190483,50.29487179487179,1.0,True,False,core_span_days_change
+qdm,tcons,duration,mid_century,ssp245,10,15.488095238095237,9.611904761904768,36.50476190476191,1.0,True,False,core_span_days_change
+qdm,tcons,duration,mid_century,ssp585,10,29.657142857142855,10.176190476190477,44.46153846153846,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,GWL 1.5C,both,10,12.60357142857143,2.306034482758619,19.985714285714295,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,GWL 2.0C,both,10,20.7884236453202,7.50357142857143,24.067857142857147,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,GWL 3.0C,both,10,22.174313186813187,10.40862068965518,35.46785714285714,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,GWL 4.0C,both,6,24.398626373626378,16.09655172413794,41.22857142857143,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp245,10,22.79166666666667,0.8142857142857167,35.61904761904761,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp585,10,27.915476190476195,16.529885057471276,45.92619047619048,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp245,10,13.667857142857141,3.357142857142854,30.75,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp585,10,20.915476190476195,11.52528735632184,45.0952380952381,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,GWL 1.5C,both,10,12.69642857142857,2.54752747252747,22.260714285714286,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,GWL 2.0C,both,10,21.397844827586205,7.8178571428571395,25.560714285714283,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,GWL 3.0C,both,10,22.697906403940888,10.57241379310345,34.50714285714285,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,GWL 4.0C,both,6,25.92252747252747,15.291379310344823,44.19285714285714,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp245,10,21.525,0.7452380952381006,35.09047619047619,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp585,10,30.82967032967033,16.874712643678166,52.29285714285715,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp245,10,14.309523809523803,4.469047619047622,30.014285714285705,1.0,True,False,core_span_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp585,10,21.701190476190472,11.672413793103445,43.87857142857143,1.0,True,False,core_span_days_change
+qdm,tcons,starts,GWL 1.5C,both,10,11.823583743842367,3.125,22.278571428571432,1.0,True,False,core_span_days_change
+qdm,tcons,starts,GWL 2.0C,both,10,18.819642857142856,5.439285714285717,22.575000000000003,1.0,True,False,core_span_days_change
+qdm,tcons,starts,GWL 3.0C,both,10,24.100137362637366,13.110344827586204,36.828571428571436,1.0,True,False,core_span_days_change
+qdm,tcons,starts,GWL 4.0C,both,6,24.85741758241759,14.546551724137942,41.29285714285715,1.0,True,False,core_span_days_change
+qdm,tcons,starts,late_century,ssp245,10,19.830952380952375,-0.5238095238095184,33.983333333333334,0.9,True,False,core_span_days_change
+qdm,tcons,starts,late_century,ssp585,10,27.907881773399012,14.963218390804599,42.776190476190486,1.0,True,False,core_span_days_change
+qdm,tcons,starts,mid_century,ssp245,10,9.763875205254514,3.1309523809523796,31.485714285714295,1.0,True,False,core_span_days_change
+qdm,tcons,starts,mid_century,ssp585,10,20.465476190476192,13.977011494252878,44.80952380952382,1.0,True,False,core_span_days_change
+qdm,tfree,acres,GWL 1.5C,both,10,6.17056650246305,-14.694827586206898,13.875,0.9,True,False,core_span_days_change
+qdm,tfree,acres,GWL 2.0C,both,10,10.591810344827588,-7.819827586206891,18.814655172413794,0.9,True,False,core_span_days_change
+qdm,tfree,acres,GWL 3.0C,both,10,14.096674876847292,-5.563793103448276,25.517857142857142,0.9,True,False,core_span_days_change
+qdm,tfree,acres,GWL 4.0C,both,6,21.446059113300493,6.986206896551735,28.450000000000003,1.0,True,False,core_span_days_change
+qdm,tfree,acres,late_century,ssp245,10,14.62750410509031,-6.70919540229886,27.05238095238095,0.9,True,False,core_span_days_change
+qdm,tfree,acres,late_century,ssp585,10,20.420484400656818,-3.7804597701149305,26.997619047619047,0.9,True,False,core_span_days_change
+qdm,tfree,acres,mid_century,ssp245,10,8.36055008210181,-17.509195402298857,28.785714285714285,0.8,True,False,core_span_days_change
+qdm,tfree,acres,mid_century,ssp585,10,13.363341543513965,-3.813793103448276,25.987356321839073,0.9,True,False,core_span_days_change
+qdm,tfree,count,GWL 1.5C,both,10,9.112007389162564,-7.375862068965514,16.026769509981854,0.9,True,False,core_span_days_change
+qdm,tfree,count,GWL 2.0C,both,10,11.353017241379312,4.790517241379316,19.64913793103449,1.0,True,False,core_span_days_change
+qdm,tfree,count,GWL 3.0C,both,10,17.566009852216748,5.710344827586212,24.73041871921182,1.0,True,False,core_span_days_change
+qdm,tfree,count,GWL 4.0C,both,6,17.94593596059113,14.978571428571428,27.84285714285715,1.0,True,False,core_span_days_change
+qdm,tfree,count,late_century,ssp245,10,9.722988505747125,-0.6287356321839042,29.79655172413794,0.9,True,False,core_span_days_change
+qdm,tfree,count,late_century,ssp585,10,22.725287356321836,9.243678160919544,34.62619047619048,1.0,True,False,core_span_days_change
+qdm,tfree,count,mid_century,ssp245,10,10.889655172413796,-6.4540229885057485,28.9632183908046,0.7,False,False,core_span_days_change
+qdm,tfree,count,mid_century,ssp585,10,13.78206075533662,6.010344827586209,24.92758620689655,1.0,True,False,core_span_days_change
+qdm,tfree,duration,GWL 1.5C,both,10,4.474445812807879,-10.579629629629629,12.055933655979025,0.9,True,False,core_span_days_change
+qdm,tfree,duration,GWL 2.0C,both,10,9.797844827586207,-1.2796296296296248,19.45344827586207,0.8,True,False,core_span_days_change
+qdm,tfree,duration,GWL 3.0C,both,10,15.919827586206889,-6.025925925925918,26.882142857142856,0.9,True,False,core_span_days_change
+qdm,tfree,duration,GWL 4.0C,both,6,24.10258620689655,8.407142857142851,33.02142857142857,1.0,True,False,core_span_days_change
+qdm,tfree,duration,late_century,ssp245,10,3.290996168582378,-5.198850574712651,26.609523809523814,0.9,True,False,core_span_days_change
+qdm,tfree,duration,late_century,ssp585,10,20.511206896551727,-3.0925925925925952,36.05517241379311,0.9,True,False,core_span_days_change
+qdm,tfree,duration,mid_century,ssp245,10,4.601518883415437,-8.499999999999993,27.655172413793103,0.7,False,False,core_span_days_change
+qdm,tfree,duration,mid_century,ssp585,10,15.178160919540225,-1.725925925925921,29.694252873563215,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,GWL 1.5C,both,10,3.6512931034482783,-5.300000000000004,12.732142857142854,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,GWL 2.0C,both,10,8.40385662431942,-9.5,18.08362068965517,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,GWL 3.0C,both,10,9.193103448275863,0.42241379310344485,21.78214285714286,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,GWL 4.0C,both,6,12.508620689655174,6.864285714285714,19.564285714285703,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp245,10,6.7997536945812875,-9.147619047619045,24.233333333333334,0.7,False,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp585,10,13.233333333333327,3.0057471264367734,29.63095238095238,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp245,10,3.666420361247951,-8.147619047619045,27.700000000000003,0.7,False,False,core_span_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp585,10,7.766666666666666,-1.8805418719211815,19.718390804597703,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,GWL 1.5C,both,10,6.408189655172414,-5.160714285714285,12.86810344827586,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,GWL 2.0C,both,10,8.932204433497539,-7.7357142857142875,20.26810344827586,0.9,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,GWL 3.0C,both,10,9.274999999999999,2.2586206896551744,21.475,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,GWL 4.0C,both,6,17.047413793103445,4.5,23.521428571428572,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp245,10,7.585550082101811,-9.521428571428572,24.126190476190473,0.7,False,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp585,10,16.008333333333333,2.36666666666666,33.07142857142857,1.0,True,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp245,10,3.4241379310344833,-8.18809523809523,27.726190476190467,0.7,False,False,core_span_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp585,10,10.146059113300495,0.41379310344827047,24.034482758620683,1.0,True,False,core_span_days_change
+qdm,tfree,starts,GWL 1.5C,both,10,6.624137931034483,-7.053571428571431,15.28030852994555,0.8,True,False,core_span_days_change
+qdm,tfree,starts,GWL 2.0C,both,10,9.095258620689656,-9.828571428571436,19.222413793103442,0.9,True,False,core_span_days_change
+qdm,tfree,starts,GWL 3.0C,both,10,8.7439039408867,-4.472413793103442,21.82142857142857,0.9,True,False,core_span_days_change
+qdm,tfree,starts,GWL 4.0C,both,6,12.430172413793102,3.942857142857136,22.514285714285705,1.0,True,False,core_span_days_change
+qdm,tfree,starts,late_century,ssp245,10,4.8873563218390785,-12.783333333333331,21.67857142857143,0.7,False,False,core_span_days_change
+qdm,tfree,starts,late_century,ssp585,10,11.65862068965517,0.7261904761904674,28.647619047619045,1.0,True,False,core_span_days_change
+qdm,tfree,starts,mid_century,ssp245,10,2.4622331691297177,-8.283333333333331,26.211904761904762,0.6,False,False,core_span_days_change
+qdm,tfree,starts,mid_century,ssp585,10,10.47068965517241,-2.1933497536945907,23.080459770114942,0.8,True,False,core_span_days_change
+mbcn,tcons,acres,GWL 1.5C,both,10,6.729310344827587,2.891379310344827,8.59051724137931,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,GWL 2.0C,both,10,10.323275862068964,6.516379310344828,17.76551724137931,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,GWL 3.0C,both,10,17.036206896551725,13.23793103448276,26.232758620689655,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,GWL 4.0C,both,6,28.516379310344824,22.337931034482757,41.15689655172414,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,late_century,ssp245,10,11.492528735632185,7.167816091954022,32.51609195402298,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,late_century,ssp585,10,29.589655172413792,17.855172413793102,65.67356321839081,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,mid_century,ssp245,10,9.580459770114942,5.652873563218391,23.482758620689655,1.0,True,False,longest_run_days_change
+mbcn,tcons,acres,mid_century,ssp585,10,17.202298850574714,7.99655172413793,22.740229885057474,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,GWL 1.5C,both,10,8.154741379310344,3.0232758620689655,14.60603448275862,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,GWL 2.0C,both,10,13.347844827586208,6.35,28.206034482758618,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,GWL 3.0C,both,10,23.561206896551727,18.601724137931036,48.5551724137931,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,GWL 4.0C,both,6,39.98189655172414,31.71551724137931,52.58448275862069,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,late_century,ssp245,10,19.54367816091954,8.472413793103449,38.179310344827584,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,late_century,ssp585,10,41.00114942528736,24.851724137931033,76.36781609195401,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,mid_century,ssp245,10,17.235632183908045,5.9609195402298845,27.567816091954022,1.0,True,False,longest_run_days_change
+mbcn,tcons,count,mid_century,ssp585,10,22.554022988505746,11.268965517241378,32.755172413793105,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,GWL 1.5C,both,10,7.480172413793104,2.8818965517241377,10.725000000000001,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,GWL 2.0C,both,10,10.603448275862068,7.506896551724138,23.65,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,GWL 3.0C,both,10,18.083620689655174,12.30689655172414,28.063793103448276,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,GWL 4.0C,both,6,28.945689655172416,20.856896551724137,43.6551724137931,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,late_century,ssp245,10,13.475862068965519,8.622988505747127,29.758620689655174,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,late_century,ssp585,10,31.035632183908046,20.97931034482759,61.2551724137931,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,mid_century,ssp245,10,11.556321839080459,5.8229885057471265,21.858620689655176,1.0,True,False,longest_run_days_change
+mbcn,tcons,duration,mid_century,ssp585,10,17.732183908045975,7.9574712643678165,25.92183908045977,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 1.5C,both,10,5.936637931034483,2.28103448275862,10.54396551724138,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 2.0C,both,10,9.47198275862069,4.731896551724138,21.868965517241378,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 3.0C,both,10,16.42284482758621,11.757758620689655,34.994827586206895,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,GWL 4.0C,both,6,24.205172413793104,21.070689655172412,43.14827586206897,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp245,10,12.254022988505746,4.283908045977013,29.264367816091955,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,late_century,ssp585,10,28.56896551724138,16.64367816091954,68.34827586206897,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp245,10,8.664942528735633,3.3149425287356324,21.50919540229885,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2041-2070,mid_century,ssp585,10,15.405747126436783,9.127586206896552,23.444827586206898,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 1.5C,both,10,6.029310344827587,2.4482758620689653,10.73103448275862,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 2.0C,both,10,9.46551724137931,4.649137931034483,21.95603448275862,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 3.0C,both,10,17.323706896551723,12.160344827586208,34.86896551724138,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,GWL 4.0C,both,6,24.995689655172413,21.670689655172414,43.64827586206897,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp245,10,12.568965517241379,4.318390804597702,28.39655172413793,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,late_century,ssp585,10,29.944827586206895,16.810344827586206,70.3816091954023,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp245,10,8.552298850574712,3.548275862068965,21.740229885057474,1.0,True,False,longest_run_days_change
+mbcn,tcons,reweighted_2071-2100,mid_century,ssp585,10,15.605172413793102,10.048275862068966,24.40229885057471,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,GWL 1.5C,both,10,5.727586206896552,2.1810344827586206,9.612931034482758,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,GWL 2.0C,both,10,9.306465517241378,4.522413793103448,19.862931034482756,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,GWL 3.0C,both,10,16.126724137931035,11.417241379310344,34.29827586206897,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,GWL 4.0C,both,6,22.393103448275863,19.989655172413794,43.439655172413794,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,late_century,ssp245,10,11.798850574712645,4.56551724137931,28.331034482758618,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,late_century,ssp585,10,27.5132183908046,15.75057471264368,67.95632183908046,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,mid_century,ssp245,10,8.175287356321839,2.9482758620689653,21.78390804597701,1.0,True,False,longest_run_days_change
+mbcn,tcons,starts,mid_century,ssp585,10,15.206896551724139,8.46896551724138,22.589655172413792,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,GWL 1.5C,both,10,5.180603448275862,1.7991379310344824,6.019827586206897,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,GWL 2.0C,both,10,7.023706896551724,3.235344827586207,10.637931034482758,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,GWL 3.0C,both,10,11.549137931034483,9.277586206896551,16.073275862068968,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,GWL 4.0C,both,6,18.413793103448278,11.027586206896551,27.953448275862073,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,late_century,ssp245,10,6.837931034482759,5.506896551724139,21.267816091954025,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,late_century,ssp585,10,16.69712643678161,11.989655172413794,44.6367816091954,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,mid_century,ssp245,10,6.4896551724137925,2.085057471264368,16.73448275862069,1.0,True,False,longest_run_days_change
+mbcn,tfree,acres,mid_century,ssp585,10,11.344827586206897,7.163218390804598,15.495402298850575,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,GWL 1.5C,both,10,5.780172413793103,2.214655172413792,10.12844827586207,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,GWL 2.0C,both,10,8.499568965517241,3.1181034482758623,14.62844827586207,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,GWL 3.0C,both,10,14.09956896551724,9.946551724137931,20.855172413793102,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,GWL 4.0C,both,6,18.372413793103448,9.850000000000001,33.029310344827586,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,late_century,ssp245,10,10.873563218390803,5.683908045977011,20.235632183908045,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,late_century,ssp585,10,18.82471264367816,12.863218390804596,54.54597701149425,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,mid_century,ssp245,10,6.889655172413793,2.9333333333333336,17.99310344827586,1.0,True,False,longest_run_days_change
+mbcn,tfree,count,mid_century,ssp585,10,12.151724137931033,9.600000000000001,18.245977011494254,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,GWL 1.5C,both,10,4.971551724137932,1.908620689655172,7.3612068965517246,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,GWL 2.0C,both,10,6.619827586206896,3.783620689655173,12.511206896551723,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,GWL 3.0C,both,10,12.565517241379311,9.563793103448274,17.57844827586207,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,GWL 4.0C,both,6,20.70689655172414,13.913793103448276,27.36379310344828,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,late_century,ssp245,10,8.639080459770115,5.319540229885057,20.426436781609194,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,late_century,ssp585,10,17.915517241379312,14.51609195402299,45.74712643678161,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,mid_century,ssp245,10,6.219540229885057,4.328735632183909,18.426436781609194,1.0,True,False,longest_run_days_change
+mbcn,tfree,duration,mid_century,ssp585,10,11.167241379310346,5.333333333333334,16.313793103448276,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 1.5C,both,10,4.717672413793103,1.9249999999999998,6.307758620689654,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 2.0C,both,10,5.934913793103448,3.157758620689656,8.582758620689656,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 3.0C,both,10,10.172844827586207,6.477586206896551,15.032758620689656,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,GWL 4.0C,both,6,13.99655172413793,7.891379310344828,23.546551724137927,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp245,10,6.3454022988505745,2.2160919540229873,19.954022988505745,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,late_century,ssp585,10,13.232183908045975,9.27471264367816,43.59655172413793,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp245,10,5.1114942528735625,1.7954022988505747,16.71609195402299,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2041-2070,mid_century,ssp585,10,9.720689655172414,5.6931034482758625,13.563218390804598,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 1.5C,both,10,4.865086206896551,1.9827586206896552,6.307758620689656,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 2.0C,both,10,5.928448275862069,2.8931034482758626,8.607758620689655,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 3.0C,both,10,10.925,6.850862068965517,15.10603448275862,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,GWL 4.0C,both,6,14.187068965517241,8.291379310344828,23.97758620689655,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp245,10,6.045402298850574,2.748275862068966,20.05287356321839,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,late_century,ssp585,10,13.728735632183907,9.241379310344827,44.794252873563224,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp245,10,4.860919540229885,1.8954022988505743,16.649425287356323,1.0,True,False,longest_run_days_change
+mbcn,tfree,reweighted_2071-2100,mid_century,ssp585,10,10.204022988505749,6.457471264367816,13.894252873563218,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,GWL 1.5C,both,10,4.41551724137931,1.9250000000000003,5.992241379310346,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,GWL 2.0C,both,10,5.4655172413793105,3.2327586206896552,8.267241379310345,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,GWL 3.0C,both,10,10.047413793103448,5.891379310344828,15.015517241379312,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,GWL 4.0C,both,6,12.600000000000001,7.822413793103449,23.68448275862069,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,late_century,ssp245,10,5.779885057471265,2.2528735632183903,19.852873563218388,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,late_century,ssp585,10,12.55,8.739080459770115,39.867816091954026,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,mid_century,ssp245,10,4.81264367816092,1.7620689655172415,14.882758620689653,1.0,True,False,longest_run_days_change
+mbcn,tfree,starts,mid_century,ssp585,10,9.442528735632184,5.09655172413793,13.53448275862069,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,GWL 1.5C,both,10,6.3310344827586205,2.6224137931034472,7.843103448275863,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,GWL 2.0C,both,10,7.8422413793103445,5.222413793103447,14.138793103448275,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,GWL 3.0C,both,10,15.881034482758622,10.100000000000001,22.780172413793103,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,GWL 4.0C,both,6,21.95948275862069,19.279310344827586,41.02758620689656,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,late_century,ssp245,10,10.814367816091956,3.8586206896551722,29.048275862068966,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,late_century,ssp585,10,23.800000000000004,18.53448275862069,64.39425287356322,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,mid_century,ssp245,10,6.576436781609194,3.8356321839080465,20.081609195402297,1.0,True,False,longest_run_days_change
+qdm,tcons,acres,mid_century,ssp585,10,14.289080459770116,7.775862068965517,22.094252873563217,1.0,True,False,longest_run_days_change
+qdm,tcons,count,GWL 1.5C,both,10,7.719827586206896,2.30948275862069,12.167241379310344,1.0,True,False,longest_run_days_change
+qdm,tcons,count,GWL 2.0C,both,10,12.317241379310346,4.974137931034483,23.042241379310347,1.0,True,False,longest_run_days_change
+qdm,tcons,count,GWL 3.0C,both,10,23.23275862068966,13.860344827586207,43.59655172413793,1.0,True,False,longest_run_days_change
+qdm,tcons,count,GWL 4.0C,both,6,34.20775862068966,26.24827586206896,51.17068965517241,1.0,True,False,longest_run_days_change
+qdm,tcons,count,late_century,ssp245,10,16.035057471264366,5.516091954022988,36.12988505747126,1.0,True,False,longest_run_days_change
+qdm,tcons,count,late_century,ssp585,10,36.05,21.254022988505746,75.05402298850575,1.0,True,False,longest_run_days_change
+qdm,tcons,count,mid_century,ssp245,10,13.574712643678161,4.201149425287356,28.10574712643678,1.0,True,False,longest_run_days_change
+qdm,tcons,count,mid_century,ssp585,10,19.39712643678161,13.201149425287358,28.320689655172416,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,GWL 1.5C,both,10,6.4125,2.783620689655172,10.264655172413795,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,GWL 2.0C,both,10,9.140086206896552,5.109482758620689,21.164655172413795,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,GWL 3.0C,both,10,15.857758620689655,10.165517241379309,23.955172413793104,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,GWL 4.0C,both,6,24.152586206896554,17.01551724137931,39.43793103448276,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,late_century,ssp245,10,10.274137931034483,6.935632183908046,28.56896551724138,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,late_century,ssp585,10,27.1867816091954,17.332183908045977,58.30459770114943,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,mid_century,ssp245,10,10.376436781609197,4.485057471264368,20.435632183908048,1.0,True,False,longest_run_days_change
+qdm,tcons,duration,mid_century,ssp585,10,13.872413793103448,8.498850574712645,22.57126436781609,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,GWL 1.5C,both,10,5.406896551724138,2.079310344827586,9.569827586206896,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,GWL 2.0C,both,10,8.124568965517241,4.067241379310345,18.419827586206893,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,GWL 3.0C,both,10,13.731896551724137,10.417241379310344,28.241379310344826,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,GWL 4.0C,both,6,19.768103448275863,17.060344827586206,42.75344827586207,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp245,10,10.524137931034485,2.7160919540229873,29.01379310344828,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,late_century,ssp585,10,21.832758620689653,15.617241379310347,68.5367816091954,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp245,10,6.874137931034483,2.528735632183907,21.633333333333333,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2041-2070,mid_century,ssp585,10,12.380459770114943,7.177011494252874,23.674712643678163,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,GWL 1.5C,both,10,5.616810344827586,1.9913793103448274,9.935344827586206,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,GWL 2.0C,both,10,8.066379310344827,4.276724137931035,19.085344827586205,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,GWL 3.0C,both,10,14.428448275862069,10.879310344827587,28.391379310344824,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,GWL 4.0C,both,6,20.925862068965515,19.175862068965515,45.63448275862069,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp245,10,10.442528735632184,2.7160919540229873,28.680459770114943,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,late_century,ssp585,10,23.6867816091954,16.051724137931036,70.33448275862068,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp245,10,6.875862068965517,2.4942528735632177,21.667816091954023,1.0,True,False,longest_run_days_change
+qdm,tcons,reweighted_2071-2100,mid_century,ssp585,10,13.029310344827584,8.155172413793103,24.301149425287356,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,GWL 1.5C,both,10,5.039655172413794,1.7965517241379305,8.400862068965516,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,GWL 2.0C,both,10,7.678017241379311,4.059482758620691,13.475862068965515,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,GWL 3.0C,both,10,11.622844827586206,10.334482758620691,26.541379310344823,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,GWL 4.0C,both,6,18.925862068965515,16.575862068965517,42.77241379310345,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,late_century,ssp245,10,10.059195402298851,2.748275862068966,27.580459770114942,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,late_century,ssp585,10,20.998275862068965,14.05057471264368,68.43908045977011,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,mid_century,ssp245,10,6.342528735632183,2.2632183908045977,21.341379310344827,1.0,True,False,longest_run_days_change
+qdm,tcons,starts,mid_century,ssp585,10,11.579310344827585,6.975862068965516,22.27241379310345,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,GWL 1.5C,both,10,4.20301724137931,1.1051724137931034,5.408620689655173,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,GWL 2.0C,both,10,5.958620689655173,3.0198275862068966,9.456034482758621,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,GWL 3.0C,both,10,10.243965517241378,7.699137931034483,13.683620689655173,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,GWL 4.0C,both,6,13.199137931034482,10.129310344827587,23.025862068965516,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,late_century,ssp245,10,6.122413793103448,3.6758620689655173,18.47931034482759,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,late_century,ssp585,10,13.367241379310343,11.554022988505746,40.842528735632186,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,mid_century,ssp245,10,4.856896551724138,1.6689655172413786,13.979310344827589,1.0,True,False,longest_run_days_change
+qdm,tfree,acres,mid_century,ssp585,10,8.623563218390807,5.4080459770114935,12.742528735632181,1.0,True,False,longest_run_days_change
+qdm,tfree,count,GWL 1.5C,both,10,5.488362068965518,1.8525862068965515,8.948275862068964,1.0,True,False,longest_run_days_change
+qdm,tfree,count,GWL 2.0C,both,10,8.05344827586207,2.30948275862069,9.823275862068964,1.0,True,False,longest_run_days_change
+qdm,tfree,count,GWL 3.0C,both,10,12.730172413793106,8.696551724137931,17.73793103448276,1.0,True,False,longest_run_days_change
+qdm,tfree,count,GWL 4.0C,both,6,16.54396551724138,10.94310344827586,32.41379310344828,1.0,True,False,longest_run_days_change
+qdm,tfree,count,late_century,ssp245,10,8.927011494252874,1.1724137931034484,21.744827586206895,1.0,True,False,longest_run_days_change
+qdm,tfree,count,late_century,ssp585,10,15.617241379310343,12.563218390804598,55.11379310344828,1.0,True,False,longest_run_days_change
+qdm,tfree,count,mid_century,ssp245,10,5.708045977011494,2.3390804597701145,16.973563218390805,1.0,True,False,longest_run_days_change
+qdm,tfree,count,mid_century,ssp585,10,11.477586206896552,8.74367816091954,19.647126436781612,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,GWL 1.5C,both,10,4.005172413793103,1.410344827586207,6.098275862068965,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,GWL 2.0C,both,10,5.342672413793103,3.155172413793103,11.948275862068966,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,GWL 3.0C,both,10,10.598706896551725,6.712068965517241,16.10689655172414,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,GWL 4.0C,both,6,18.469827586206897,11.662068965517243,24.137931034482758,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,late_century,ssp245,10,6.774712643678161,4.636781609195403,18.295402298850576,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,late_century,ssp585,10,15.778735632183908,11.797701149425288,44.70459770114943,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,mid_century,ssp245,10,5.2764367816091955,3.336781609195402,15.095402298850576,1.0,True,False,longest_run_days_change
+qdm,tfree,duration,mid_century,ssp585,10,8.535632183908046,4.383908045977012,14.537931034482757,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,GWL 1.5C,both,10,3.877586206896552,1.6879310344827583,5.44051724137931,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,GWL 2.0C,both,10,4.894396551724139,2.485344827586207,8.631896551724138,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,GWL 3.0C,both,10,8.528448275862068,4.789655172413792,12.840517241379311,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,GWL 4.0C,both,6,10.05344827586207,6.289655172413792,21.267241379310345,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp245,10,6.409195402298851,0.9862068965517246,18.48505747126437,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,late_century,ssp585,10,10.46264367816092,6.45632183908046,38.650574712643675,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp245,10,4.163218390804598,1.6459770114942538,15.751724137931035,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2041-2070,mid_century,ssp585,10,8.822413793103449,3.459770114942528,12.450574712643679,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,GWL 1.5C,both,10,3.934482758620689,1.625,5.459482758620689,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,GWL 2.0C,both,10,4.980172413793103,2.710344827586207,8.599137931034482,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,GWL 3.0C,both,10,8.825,4.896551724137931,13.11551724137931,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,GWL 4.0C,both,6,10.676724137931034,7.046551724137931,21.175862068965515,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp245,10,6.4270114942528735,1.2528735632183903,18.58505747126437,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,late_century,ssp585,10,10.543103448275861,7.49655172413793,39.175862068965515,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp245,10,4.264367816091955,1.5770114942528748,15.918390804597703,1.0,True,False,longest_run_days_change
+qdm,tfree,reweighted_2071-2100,mid_century,ssp585,10,8.836781609195402,3.387356321839081,12.342528735632182,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,GWL 1.5C,both,10,3.4771551724137932,1.6741379310344833,5.1836206896551715,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,GWL 2.0C,both,10,4.682758620689655,2.324137931034483,8.131896551724138,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,GWL 3.0C,both,10,8.190086206896552,3.889655172413792,12.76551724137931,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,GWL 4.0C,both,6,9.718103448275862,6.039655172413792,20.974137931034484,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,late_century,ssp245,10,6.198850574712644,1.2183908045977008,18.618390804597702,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,late_century,ssp585,10,9.606321839080461,6.222988505747126,37.224137931034484,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,mid_century,ssp245,10,3.9839080459770115,1.5839080459770116,14.088505747126437,1.0,True,False,longest_run_days_change
+qdm,tfree,starts,mid_century,ssp585,10,8.337931034482759,3.3310344827586214,12.057471264367816,1.0,True,False,longest_run_days_change
